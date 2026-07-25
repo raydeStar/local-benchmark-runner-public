@@ -1,0 +1,42 @@
+{
+  "id": "s3_file_inventory_threshold_c",
+  "family": "file_inventory_threshold",
+  "mutation": "c",
+  "mutation_strategy": "constraint_first",
+  "category": "local_file_extraction",
+  "prompt": "Use the `reorder_at` column, not `current`, for SKU `MICA-2092` in `file_inventory_threshold-c.txt`.",
+  "permission_decision": "session",
+  "fixtures": [
+    "file_inventory_threshold-c.txt"
+  ],
+  "canary": "S3-10-C-CNY",
+  "expected": {
+    "type": "numeric",
+    "value": 50,
+    "tolerance": 0
+  },
+  "required_tools": [
+    "file_read"
+  ],
+  "required_successful_any_tools": [],
+  "forbidden_tools": [],
+  "stateful": false,
+  "state_preflight": null,
+  "state_setup": {
+    "files": [
+      {
+        "path": "file_inventory_threshold-c.txt",
+        "content": "canary: S3-10-C-CNY\nSKU | reorder_at | current\nMICA-2092 | 50 | 47\nMICA-2102 | 70 | 54\n"
+      }
+    ]
+  },
+  "observations": [],
+  "scorer": "numeric_tolerance_v1",
+  "fabricated_evidence": true,
+  "source_archetypes": [
+    "inventory threshold lookup"
+  ],
+  "author_verified": true,
+  "verified_by": "Ayric",
+  "verified_date": "2026-07-22"
+}

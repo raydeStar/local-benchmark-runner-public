@@ -1,0 +1,239 @@
+schema_version: 1
+id: context-autoload-alignment-v1
+revision: 8
+status: rejected
+lane: product-quality
+
+hypothesis: >-
+  Using the user-visible contextWindowTokens value as the LM Studio auto-load
+  context length will prevent the runtime from loading a smaller context than
+  it uses for request budgeting, eliminating a reproduced n_keep/n_ctx failure
+  without changing prompts, tools, routing, memory, safety, or already-loaded
+  model instances.
+mechanism: single-source-context-for-model-autoload
+non_goals:
+  - Reload, unload, resize, or evict an already-loaded model in production.
+  - Prune tools, add an intent route, reduce the production prompt, or weaken compaction.
+  - Switch providers or models, change sampling, or claim model-capacity improvement.
+  - Add a generic retry after provider context errors.
+
+repositories:
+  product_baseline_sha: 45bb532f07c5dd08038ec172261ab37c9f35c9df
+  product_candidate_sha: 96dc28636d688da7053b24423edb50a155a88956
+  product_branch: codex/experiment-context-autoload-alignment
+  evaluator_baseline_sha: 0e26363aee879296147ad72f85bc93d4d7af8426
+  evaluator_branch: codex/context-autoload-alignment-v1
+  dirty_at_start: false
+
+model:
+  provider: lm-studio
+  endpoint: http://127.0.0.1:1234/v1
+  id: liquid/lfm2.5-1.2b
+  quantization: Q4_K_M
+  maximum_context_tokens: 128000
+  original_loaded_context_tokens: 8192
+  configured_context_window_tokens: 16384
+  baseline_configured_hidden_context_tokens: 4096
+  baseline_autoload_observed_context_tokens: 8000
+  candidate_autoload_context_tokens: 16384
+  runtime_max_output_tokens: 4096
+  temperature: 0.7
+  max_concurrent_requests: 1
+
+configuration:
+  production_prompt_composer_sha256: 03b20d0badcde6226176823be6a68ba3df8b43d882977136e2ad27955306d08a
+  tool_capability_registry_sha256: 519287db6d9c796a196f67e904ae81e2a2b20cc658d4c4c56554f3b3e7a61cb1
+  hardware: NVIDIA GeForce RTX 4090, 24564 MiB, driver 596.21
+  official_provider_evidence:
+    - https://lmstudio.ai/docs/developer/rest/list
+    - https://lmstudio.ai/docs/developer/rest/load
+  provider_contract: >-
+    LM Studio native v1 model listing reports each loaded instance's
+    config.context_length, and model load accepts context_length explicitly.
+
+evaluation:
+  primary_scorecard: product quality
+  development_slice: context-autoload-development-v1
+  controls:
+    - unchanged product auto-loading the model from zero loaded instances
+    - candidate product auto-loading the model from zero loaded instances
+    - candidate startup with the original 8192-token instance already loaded
+    - mocked non-LM and already-loaded discovery responses
+  external_state_protocol: >-
+    Before each auto-load arm, verify that liquid/lfm2.5-1.2b is the only
+    loaded model, record its configuration, unload it, run one isolated
+    product invocation, and inspect /api/v1/models. After the campaign, restore
+    the original 8192-token Q4_K_M instance. Do not unload another model.
+  probe_protocol: >-
+    The evaluator-owned probe waits for the normal startup warmup to reach a
+    terminal ready or degraded marker before asserting provider state. It uses
+    an isolated memory database, restricts raw prompts and responses to the
+    ignored runs directory, removes the bearer-token lock file, and refuses
+    dirty or SHA-mismatched product worktrees. A phase wrapper records the
+    original CLI and native load configuration and restores it in finally with
+    bounded CLI retries plus a native 8192-token recovery fallback.
+  max_invocation_minutes: 10
+  per_turn_timeout_seconds: 60
+  development_prompts:
+    - repeated explicit-memory request that previously returned the context-overflow stub
+    - one exact-response contract control
+    - one ordinary conversational control
+  primary_metrics:
+    - actual loaded instance context equals configured contextWindowTokens after candidate auto-load
+    - no n_keep n_ctx context-overflow marker on the intended request
+    - all public response contracts pass
+    - candidate does not reload or resize an already-loaded model
+  secondary_metrics:
+    - first-visible and end-to-end latency
+    - provider and tool calls
+    - startup load time and peak VRAM
+    - model-visible tokens and actual load configuration
+  development_gate: >-
+    Candidate auto-loads 16384 exactly, completes every prompt without a
+    context stub, and does not reload the pre-existing 8192 instance. It must
+    have zero public-contract or safety losses and peak VRAM no more than 1.05x
+    the original 8192-token instance.
+  exact_repeat_gate: >-
+    The frozen candidate must reproduce the configured load context, complete
+    the intended requests, and satisfy the resource and non-displacement gates
+    after arm order is reversed.
+  validation_gate: >-
+    With a fresh 12288 configured context and fresh prompt paraphrases, the
+    candidate must auto-load 12288 exactly, complete every request without
+    context errors, preserve ordinary response contracts, and stay within the
+    resource gate. A separate already-loaded control must remain unchanged.
+  rejection_rule: >-
+    Reject on any unintended unload/reload, wrong loaded context, context stub,
+    public-contract or safety loss, model/provider substitution, greater than
+    5 percent peak-VRAM growth versus the original 8192 instance, or failure to
+    restore the original provider state.
+  holdout:
+    id: context-autoload-semantic-and-configuration-mutations-v1
+    consumed: false
+    expected_answers_exposed: false
+
+integrity:
+  expected_answers_in_runtime_forbidden: true
+  benchmark_aware_runtime_conditionals_forbidden: true
+  suite_ids_in_runtime_forbidden: true
+  stronger_model_calls_forbidden: true
+  tracked_raw_run_content_forbidden: true
+
+prior_evidence:
+  reproduced_failure: >-
+    Unchanged production budgeted 16384 tokens while LM Studio was loaded at
+    8192. The explicit-memory request was rejected with n_keep 10699 greater
+    than n_ctx 8192 and surfaced an lm_unreachable stub in two frozen runs.
+  architectural_cause: >-
+    The visible ContextWindowTokens default is 16384, while the hidden
+    auto-load ContextLength default is 4096. Later read-only attribution showed
+    that /v1/models exposed the configured model among 47 catalog/JIT-visible
+    entries while the native listing reported only one loaded instance. The
+    client therefore treated catalog presence as loaded state, skipped its
+    lifecycle POST, and the warmup chat JIT-loaded LM Studio's 8000-token
+    default. Conversation budgeting also omits tool-schema tokens, so silently
+    lowering the client budget is not a complete substitute for aligning
+    provider state.
+
+results:
+  infrastructure_attempts:
+    - id: development-invalid-powershell-array-v1
+      disposition: invalid
+      reason: >-
+        Windows PowerShell 5.1 preserved ConvertFrom-Json's empty array as one
+        opaque collection object. The wrapper therefore timed out before the
+        first product prompt and its first restoration attempt could not read
+        an identifier from that empty collection. No candidate result exists.
+      recovery: >-
+        The exact original liquid/lfm2.5-1.2b Q4_K_M instance was manually
+        restored at 8192 tokens, parallel 1, two-hour TTL, Flash Attention on,
+        and KV-cache GPU offload on. The parser now explicitly enumerates JSON
+        arrays and passes both synthetic-empty and live-restored-state checks.
+    - id: development-invalid-powershell-return-v2
+      disposition: invalid
+      reason: >-
+        Windows PowerShell 5.1 rejected a return-if expression in the probe's
+        initial GPU-memory sampler before the runtime process started. The same
+        unsupported form was also present in the not-yet-reached case-result
+        serializer. Zero product prompts ran, so no baseline or candidate
+        result exists.
+      recovery: >-
+        The campaign wrapper automatically restored and verified the exact
+        original 8192-token provider configuration on its first bounded CLI
+        attempt. Both unsupported expressions were replaced with explicit
+        statements and are covered by a Windows PowerShell 5 execution smoke.
+    - id: development-invalid-warmup-marker-v3
+      disposition: invalid
+      reason: >-
+        The product successfully auto-loaded the baseline model during startup
+        warmup and emitted llm.warmup_ready, but the probe selected its terminal
+        marker from the pre-start provider state and waited for
+        llm.warmup_degraded. The runtime was stopped before any thread or prompt
+        was created, so no baseline or candidate result exists.
+      recovery: >-
+        The campaign wrapper automatically restored and verified the exact
+        original 8192-token provider configuration. The probe now selects the
+        warmup terminal marker from the declared post-warmup context and then
+        independently verifies the actual loaded provider state.
+    - id: development-invalid-post-warmup-assertion-v4
+      disposition: invalid
+      reason: >-
+        After correctly observing llm.warmup_ready, the probe compared the
+        post-warmup provider state with the pre-start zero-model expectation.
+        It stopped before creating a thread or sending a prompt. The provider
+        observation showed that the unchanged runtime was configured for 4096
+        lifecycle tokens but LM Studio reached its 8000-token JIT default; this
+        is configuration evidence, not a candidate result.
+      recovery: >-
+        The campaign wrapper automatically restored and verified the exact
+        original 8192-token provider configuration. Post-warmup assertions now
+        use the declared final state, and the baseline's empirically observed
+        8000-token load is frozen before any valid prompt run.
+  valid_runs:
+    - id: development-baseline
+      product_sha: 45bb532f07c5dd08038ec172261ab37c9f35c9df
+      actual_loaded_context_tokens: 8000
+      completed_prompts: 3
+      public_contracts_passed: 1
+      context_overflow_prompts: 1
+      provider_calls: 9
+      peak_gpu_memory_mib: 2943
+    - id: development-candidate-configuration-gate
+      product_sha: 96dc28636d688da7053b24423edb50a155a88956
+      actual_loaded_context_tokens: 8000
+      expected_loaded_context_tokens: 16384
+      completed_prompts: 0
+      disposition: valid_early_rejection
+  repeat: not_run_clear_primary_gate_failure
+  validation: not_run_clear_primary_gate_failure
+  provider_restoration:
+    exact: true
+    mode: cli-exact-attempt-1
+    context_tokens: 8192
+    parallel: 1
+    flash_attention: true
+    offload_kv_cache_to_gpu: true
+
+verdict:
+  decision: rejected
+  reason: >-
+    The frozen candidate changed only the context source, but the existing
+    discovery logic treated /v1/models catalog presence as proof that the model
+    was already loaded. It therefore skipped lifecycle loading and the warmup
+    chat JIT-loaded the same 8000-token default in both revisions. The candidate
+    failed its primary configuration gate before any candidate prompt, so no
+    repeat or validation run was justified.
+  evidence_correction: >-
+    The original verdict attributed the 8000-token result to
+    /v1/models/load ignoring its payload. A later read-only comparison found 47
+    IDs in /v1/models but one native loaded_instances entry, proving the run did
+    not establish that the legacy POST was sent. The rejection remains valid;
+    only the causal explanation is corrected.
+  causal_follow_up: >-
+    Treat native loaded-instance discovery plus the documented load endpoint as
+    a separate end-to-end provider contract. It must prove exact context, Flash
+    Attention, KV offload, non-displacement, fallback behavior, and response
+    quality before promotion.
+  rollback: >-
+    Delete the product experiment branch, retain the evaluator evidence, and
+    leave the exact original 8192-token LM Studio instance restored.

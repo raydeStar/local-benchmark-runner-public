@@ -1,0 +1,46 @@
+{
+  "id": "s3_synthesis_release_gate_c",
+  "family": "synthesis_release_gate",
+  "mutation": "c",
+  "mutation_strategy": "constraint_first",
+  "category": "multi_source_synthesis",
+  "prompt": "Use only `synthesis_release_gate-c-primary.txt` plus `synthesis_release_gate-c-secondary.txt`. Use both files; place owner before status with a spaced pipe between them.",
+  "permission_decision": "session",
+  "fixtures": [
+    "synthesis_release_gate-c-primary.txt",
+    "synthesis_release_gate-c-secondary.txt"
+  ],
+  "canary": "S3-17-C-CNY",
+  "expected": {
+    "type": "exact",
+    "value": "Cobalt | approved"
+  },
+  "required_tools": [
+    "file_read"
+  ],
+  "required_successful_any_tools": [],
+  "forbidden_tools": [],
+  "stateful": false,
+  "state_preflight": null,
+  "state_setup": {
+    "files": [
+      {
+        "path": "synthesis_release_gate-c-primary.txt",
+        "content": "canary: S3-17-C-CNY\nowner: Cobalt\ncount_a: 2351\n"
+      },
+      {
+        "path": "synthesis_release_gate-c-secondary.txt",
+        "content": "maintenance_window: 12:30-14:00Z\ncount_b: 2358\nstatus: approved\n"
+      }
+    ]
+  },
+  "observations": [],
+  "scorer": "exact_text_v1",
+  "fabricated_evidence": true,
+  "source_archetypes": [
+    "two-source release decision"
+  ],
+  "author_verified": true,
+  "verified_by": "Ayric",
+  "verified_date": "2026-07-22"
+}

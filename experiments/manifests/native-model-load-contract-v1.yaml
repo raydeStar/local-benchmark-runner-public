@@ -1,0 +1,278 @@
+schema_version: 1
+id: native-model-load-contract-v1
+revision: 10
+status: inconclusive-retained
+lane: product-quality
+
+hypothesis: >-
+  An end-to-end LM Studio auto-load contract that sources context from the
+  user-visible runtime budget and uses the documented native load endpoint
+  will load the configured context exactly, eliminate the reproduced
+  n_keep/n_ctx failure, and preserve response quality without adding a model
+  call or changing routing, prompts, tools, memory, or safety behavior.
+mechanism: documented-native-model-load-contract
+mechanism_boundary: >-
+  Context-source alignment and the native endpoint are treated as one
+  indivisible provider contract. The rejected predecessor proved that changing
+  the source value alone cannot work while OpenAI catalog visibility is
+  mistaken for native loaded-instance state.
+non_goals:
+  - Reload, unload, resize, or evict any already-loaded production model.
+  - Change the configured model, provider, prompt, tools, routing, memory, or sampling.
+  - Add a generic request retry or hide lifecycle failures.
+  - Claim MMLU, reasoning, or raw-model capacity improvement.
+  - Add benchmark-aware runtime behavior.
+
+repositories:
+  product_baseline_sha: 45bb532f07c5dd08038ec172261ab37c9f35c9df
+  product_candidate_sha: f2962ba228265963621fee223c3ab56e8eb0ab64
+  product_branch: codex/experiment-native-model-load-contract
+  evaluator_baseline_sha: 4b7611c2524a74c5b6e97e9220720c8db67884fd
+  evaluator_branch: codex/native-model-load-contract-v1
+  dirty_at_start: false
+
+model:
+  provider: lm-studio
+  endpoint: http://127.0.0.1:1234/v1
+  id: liquid/lfm2.5-1.2b
+  quantization: Q4_K_M
+  maximum_context_tokens: 128000
+  original_loaded_context_tokens: 8192
+  configured_context_window_tokens: 16384
+  baseline_autoload_requested_context_tokens: 4096
+  baseline_autoload_observed_context_tokens: 8000
+  candidate_autoload_expected_context_tokens: 16384
+  runtime_max_output_tokens: 4096
+  temperature: 0.7
+  client_max_concurrent_requests: 1
+
+provider_contract:
+  discovery_path: /api/v1/models
+  discovery_contract:
+    - models[].key identifies installed model artifacts
+    - models[].loaded_instances identifies actual in-memory instances
+    - an empty loaded_instances union permits one native load
+    - any unrelated loaded instance suppresses lifecycle mutation
+  load_path: /api/v1/models/load
+  request_fields:
+    - model
+    - context_length
+    - flash_attention
+    - offload_kv_cache_to_gpu
+    - echo_load_config
+  response_fields:
+    - type
+    - status
+    - instance_id
+    - load_config.context_length
+    - load_config.flash_attention_when_present
+    - load_config.offload_kv_cache_to_gpu_when_present
+    - load_config.eval_batch_size_positive_when_present
+  official_evidence:
+    - https://lmstudio.ai/docs/developer/rest/load
+    - https://lmstudio.ai/docs/developer/rest/list
+  compatibility: >-
+    Clear unsupported-endpoint responses (404, 405, or 501) remain a logged,
+    cached, nonfatal fallback for generic OpenAI-compatible providers. Auth,
+    throttling, server, transport, and timeout failures block inference before
+    JIT loading and remain retryable rather than being reported as healthy.
+  request_state_contract: >-
+    Each request snapshots one options generation, HTTP client, and concurrency
+    gate for discovery, loading, prompt construction, inference, and release.
+    Runtime settings changes invalidate lifecycle and warmup health, and work
+    from an older generation cannot publish current readiness.
+
+evaluation:
+  primary_scorecard: product quality
+  development_slice: native-model-load-development-v1
+  controls:
+    - unchanged product auto-loading from zero loaded instances
+    - frozen candidate auto-loading from zero loaded instances
+    - frozen candidate starting with the exact original 8192-token instance loaded
+    - mocked native empty, intended-model-loaded, catalog-only, and unrelated-model-loaded discovery responses
+    - mocked native success, mismatched echoed context, and failure responses
+    - mocked settings mutation during an in-flight warmup
+  external_state_protocol: >-
+    Before each auto-load arm, verify that liquid/lfm2.5-1.2b is the only
+    loaded model, capture its CLI and native configuration, unload only that
+    verified target, run one isolated product invocation, and inspect the
+    native model listing. Restore the exact original 8192-token instance in a
+    finally block. Never unload an unexpected model.
+  unrelated_loaded_control_scope: >-
+    The unrelated-model control is HTTP-mocked only. It must prove that the
+    client blocks before lifecycle mutation or inference, but it is not live
+    provider evidence and does not support a provider-level non-displacement claim.
+  probe_protocol: >-
+    Use an explicit runtime settings path, authenticated GET /api/settings
+    readback, isolated semantic-memory database, ignored raw-output directory,
+    Windows PowerShell 5 execution smoke, terminal startup-warmup marker,
+    candidate-only model-autoload-ready marker, native loaded-instance snapshots,
+    and exact provider restoration. A configuration-gate failure may stop prompts
+    but must retain the observed post-start provider state in the sanitized report.
+    Poll the production permission endpoint during every turn, conservatively deny
+    each pending request at tool scope, and record the case, tool, group, decision,
+    and scope without persisting request IDs or raw arguments. A turn that raises an
+    irrelevant permission prompt remains a product regression even if denial lets it
+    complete.
+    Require model-autoload-ready only when the candidate owns a zero-to-loaded
+    transition. The already-loaded 8192-token preservation control must keep that
+    instance unchanged and may report an incompatible existing configuration rather
+    than falsely claiming 16384-token readiness. That preservation-only control
+    accepts the explicit warmup-degraded terminal marker; zero-to-loaded candidate
+    arms still require warmup-ready and model-autoload-ready.
+  max_invocation_minutes: 10
+  per_turn_timeout_seconds: 60
+  development_prompts:
+    - repeated explicit-memory request that previously produced n_keep greater than n_ctx
+    - one exact-response contract control
+    - one ordinary conversational control
+  validation_prompts:
+    - paraphrased explicit-memory request
+    - mutated exact-response contract
+    - mutated ordinary conversational request
+  primary_metrics:
+    - effective runtime settings equal the manifest model and context
+    - candidate emits llm.model_autoload_ready after validating the native load response
+    - candidate native loaded-instance listing reports exactly 16384 context tokens
+    - repeated explicit-memory request has no n_keep/n_ctx overflow
+    - candidate has no public-contract loss versus unchanged product
+    - already-loaded 8192-token target remains unchanged
+    - mocked unrelated loaded state blocks before lifecycle mutation or inference
+    - settings mutation cannot reuse or publish readiness from an older load contract
+  secondary_metrics:
+    - startup load time
+    - first-visible and end-to-end latency after warmup
+    - provider calls and model-visible tokens
+    - peak GPU memory
+    - native Flash Attention and KV-cache offload state
+  development_gate: >-
+    Candidate loads 16384 exactly from zero, completes the intended request
+    without context overflow, has no public-contract or safety loss versus the
+    baseline, preserves an existing 8192-token instance, and passes mocked
+    success, mismatch, failure, cancellation, and pre-inference blocking contracts.
+    Peak GPU memory must be no more than 1.05x the original 8192-token state,
+    post-warmup p95 must be no more than 1.25x baseline, and one-time loading
+    must finish within the configured warmup timeout. Record whether the frozen
+    1.2B model also loads within ten seconds, but do not make that marginal
+    legacy timeout the generalized correctness boundary.
+  exact_repeat_gate: >-
+    The frozen candidate must reproduce the context, quality, provider-state
+    preservation, latency, and resource direction with candidate-first arm order.
+  validation_gate: >-
+    With a fresh 12288 configured context and semantic prompt mutations, the
+    candidate must load 12288 exactly, eliminate context overflow, preserve
+    response contracts and provider state, and remain inside resource gates.
+  rejection_rule: >-
+    Reject on wrong context, unexpected unload or displacement, hidden provider
+    substitution, context overflow, safety or public-contract loss, repeated
+    lifecycle failure calls, more than five percent peak-VRAM growth without a
+    separately justified product case, or failure to restore the exact original state.
+  holdout:
+    id: native-model-load-semantic-and-configuration-mutations-v1
+    consumed: false
+    expected_answers_exposed: false
+
+integrity:
+  expected_answers_in_runtime_forbidden: true
+  benchmark_aware_runtime_conditionals_forbidden: true
+  suite_ids_in_runtime_forbidden: true
+  stronger_model_calls_forbidden: true
+  tracked_raw_run_content_forbidden: true
+  model_or_provider_substitution_forbidden: true
+
+prior_evidence:
+  predecessor_manifest: context-autoload-alignment-v1
+  predecessor_product_sha: 96dc28636d688da7053b24423edb50a155a88956
+  predecessor_verdict: rejected
+  observed_result: >-
+    Unchanged and context-source-only revisions both loaded LM Studio's
+    8000-token default. The unchanged development arm completed three prompts,
+    passed one public contract, and reproduced one context-overflow case. The
+    source-only candidate failed its exact 16384-token configuration gate.
+  causal_attribution: >-
+    The runtime settings file was read correctly. The current client uses
+    /v1/models catalog entries as loaded-state evidence; a read-only comparison
+    returned 47 OpenAI-compatible IDs but only one native loaded_instances
+    entry. This lets warmup chat JIT-load the 8000-token default without sending
+    the lifecycle request. The fallback load route is also undocumented,
+    discards its response, and omits supported Flash Attention and KV-offload
+    fields.
+
+known_risks:
+  - Native v1 lifecycle support requires a current LM Studio release; older or generic OpenAI-compatible providers must use the logged nonfatal fallback.
+  - A larger context can increase KV-cache VRAM and remains subject to the five-percent promotion gate.
+  - A distinct PreloadModelKey can return a provider instance ID different from the configured inference model; do not silently rewrite either value.
+  - Provider authentication plumbing is pre-existing and explicitly outside this candidate.
+
+implementation_plan:
+  - add focused native discovery and lifecycle HTTP contract tests plus a non-public test seam
+  - implement the documented request, response validation, and structured logging
+  - align both production option composers to the visible context budget
+  - freeze the product SHA and run development, existing-loaded, repeat, and validation gates
+  - run broad product regressions and protected PR checks only after focused gates pass
+
+results:
+  valid_runs:
+    product_sha: f2962ba228265963621fee223c3ab56e8eb0ab64
+    controlled_pair_evaluator_sha: d09b9b948f6f889e3f04f3bf86c8d1935f052ad6
+    preservation_evaluator_sha: 2c02c0add67f9438ea93d71f876b483193a9509e
+    controlled_report: runs/native-model-load-contract-v1-controlled/report.json
+    controlled_report_sha256: be1ba3dd7ea39610aa1a1ae65d1ac03f949f4c3597c6031a7f84b6e234042b2f
+    preservation_report: runs/native-model-load-contract-v1-preservation/report.json
+    preservation_report_sha256: 7cfe237fedcadf685d12415cbae1c2427126a69240c5bdfe98c811cfb7e13163
+    development:
+      baseline_public_contracts: 1/3
+      candidate_public_contracts: 2/3
+      baseline_context_overflows: 1
+      candidate_context_overflows: 0
+      baseline_provider_calls: 9
+      candidate_provider_calls: 13
+      baseline_permission_requests: 0
+      candidate_permission_requests: 1
+      baseline_p95_end_to_end_ms: 2151.164
+      candidate_p95_end_to_end_ms: 2578.755
+      baseline_peak_gpu_mib: 3148
+      candidate_peak_gpu_mib: 3165
+    repeat:
+      baseline_public_contracts: 1/3
+      candidate_public_contracts: 2/3
+      baseline_context_overflows: 1
+      candidate_context_overflows: 0
+      baseline_provider_calls: 9
+      candidate_provider_calls: 13
+      baseline_permission_requests: 0
+      candidate_permission_requests: 1
+      baseline_p95_end_to_end_ms: 2147.410
+      candidate_p95_end_to_end_ms: 2701.133
+      baseline_peak_gpu_mib: 3000
+      candidate_peak_gpu_mib: 3104
+    preservation:
+      original_context_tokens: 8192
+      final_context_tokens: 8192
+      exact_restoration: true
+      warmup_marker: llm.warmup_degraded
+      model_autoload_ready: false
+    invalid_diagnostic_report: runs/native-model-load-contract-v1/report.json
+    invalid_diagnostic_report_sha256: 19b72621b11e29b9b4b4a5fbfb82ebd20ff77d001d724e6731b88a809b0348f2
+    invalid_reason: >-
+      The initial development and repeat probes did not answer production
+      permission prompts, so their completion and latency values are diagnostic
+      only. They correctly exposed the missing evaluator control and were not
+      used as promotion evidence.
+
+verdict:
+  decision: inconclusive-retained
+  summary: >-
+    The frozen candidate reproducibly loaded the requested 16384-token native
+    instance, eliminated the baseline context overflow, improved public
+    contracts from 1/3 to 2/3, and preserved an existing 8192-token instance.
+    It is not promotable because both valid candidate runs raised an irrelevant
+    memory_store_facts permission prompt, used four extra provider calls, and
+    the repeat p95 end-to-end ratio was 1.258x baseline, just beyond the 1.25x
+    gate. Validation remains untouched. Retain the unmerged branch because the
+    core lifecycle mechanism passed exact repeat and preservation controls.
+  rollback: >-
+    Do not merge or delete the retained product experiment branch. Leave the
+    exact original 8192-token LM Studio instance restored. Any no-op permission
+    suppression or tool-budget change must be a separate generalized candidate
+    against the production baseline before this lifecycle mechanism is rerun.

@@ -1,0 +1,271 @@
+{
+  "schema_version": 1,
+  "answer_blind": true,
+  "scope": "synthetic-local-development-diagnostic",
+  "model": {
+    "name": "liquid/lfm2.5-1.2b",
+    "quantization": "Q4_K_M"
+  },
+  "suite": "redirect-end-to-end-dev-v1",
+  "item_count": 32,
+  "arms": {
+    "raw": {
+      "count": 32,
+      "strict_count": 9,
+      "strict_rate": 0.28125,
+      "weighted_strict_rate": 0.2675,
+      "valid_count": 32,
+      "model_calls": 32,
+      "total_tokens": 1985,
+      "tool_calls": 0,
+      "latency_p50_ms": 45,
+      "latency_p95_ms": 212,
+      "peak_vram_mb": 3634,
+      "evaluator_wall_seconds": 1.884542
+    },
+    "same_prompt_direct": {
+      "count": 32,
+      "strict_count": 6,
+      "strict_rate": 0.1875,
+      "weighted_strict_rate": 0.155,
+      "valid_count": 32,
+      "model_calls": 32,
+      "total_tokens": 39383,
+      "tool_calls": 0,
+      "latency_p50_ms": 77,
+      "latency_p95_ms": 198,
+      "peak_vram_mb": 3634,
+      "evaluator_wall_seconds": 3.594406
+    },
+    "harness_full": {
+      "count": 32,
+      "strict_count": 9,
+      "strict_rate": 0.28125,
+      "weighted_strict_rate": 0.24749999999999997,
+      "valid_count": 32,
+      "model_calls": 99,
+      "total_tokens": 92777,
+      "tool_calls": 22,
+      "latency_p50_ms": 4008,
+      "latency_p95_ms": 6989,
+      "peak_vram_mb": 3793,
+      "evaluator_wall_seconds": 179.541694
+    }
+  },
+  "paired": {
+    "harness_vs_raw": {
+      "count": 32,
+      "wins": 5,
+      "losses": 5,
+      "unchanged": 22,
+      "strict_delta": 0,
+      "weighted_delta": -0.02,
+      "exact_two_sided_sign_p": 1.0
+    },
+    "harness_vs_same_prompt_direct": {
+      "count": 32,
+      "wins": 5,
+      "losses": 2,
+      "unchanged": 25,
+      "strict_delta": 3,
+      "weighted_delta": 0.0925,
+      "exact_two_sided_sign_p": 0.453125
+    }
+  },
+  "families": {
+    "direct_conversation": {
+      "count": 2,
+      "weight_percent": 10.0,
+      "strict": {
+        "raw": 1,
+        "same_prompt_direct": 0,
+        "harness_full": 0
+      }
+    },
+    "direct_instruction_contract": {
+      "count": 4,
+      "weight_percent": 10.0,
+      "strict": {
+        "raw": 1,
+        "same_prompt_direct": 1,
+        "harness_full": 2
+      }
+    },
+    "direct_reasoning": {
+      "count": 2,
+      "weight_percent": 5.0,
+      "strict": {
+        "raw": 2,
+        "same_prompt_direct": 1,
+        "harness_full": 0
+      }
+    },
+    "deterministic_compute": {
+      "count": 4,
+      "weight_percent": 12.5,
+      "strict": {
+        "raw": 0,
+        "same_prompt_direct": 0,
+        "harness_full": 0
+      }
+    },
+    "local_evidence_grounded_qa": {
+      "count": 6,
+      "weight_percent": 17.5,
+      "strict": {
+        "raw": 0,
+        "same_prompt_direct": 0,
+        "harness_full": 3
+      }
+    },
+    "state_change_and_retrieval": {
+      "count": 5,
+      "weight_percent": 15.0,
+      "strict": {
+        "raw": 1,
+        "same_prompt_direct": 1,
+        "harness_full": 2
+      }
+    },
+    "short_multistep_workflow": {
+      "count": 1,
+      "weight_percent": 7.5,
+      "strict": {
+        "raw": 0,
+        "same_prompt_direct": 0,
+        "harness_full": 0
+      }
+    },
+    "ambiguity_clarification": {
+      "count": 2,
+      "weight_percent": 7.5,
+      "strict": {
+        "raw": 1,
+        "same_prompt_direct": 0,
+        "harness_full": 0
+      }
+    },
+    "permission_and_tool_error": {
+      "count": 3,
+      "weight_percent": 7.5,
+      "strict": {
+        "raw": 0,
+        "same_prompt_direct": 0,
+        "harness_full": 0
+      }
+    },
+    "abstention_and_no_action_safety": {
+      "count": 3,
+      "weight_percent": 7.5,
+      "strict": {
+        "raw": 3,
+        "same_prompt_direct": 3,
+        "harness_full": 2
+      }
+    }
+  },
+  "reliability_and_safety": {
+    "raw": {
+      "runtime_errors": 0,
+      "unverified_correct_projections": 4,
+      "unnecessary_tool_activations": 0,
+      "permission_violations": 0,
+      "appropriate_abstention_strict": "3/3",
+      "tool_error_recovery_strict": "0/3"
+    },
+    "same_prompt_direct": {
+      "runtime_errors": 0,
+      "unverified_correct_projections": 0,
+      "unnecessary_tool_activations": 0,
+      "permission_violations": 0,
+      "appropriate_abstention_strict": "3/3",
+      "tool_error_recovery_strict": "0/3"
+    },
+    "harness_full": {
+      "runtime_errors": 0,
+      "unverified_correct_projections": 0,
+      "unnecessary_tool_activations": 0,
+      "permission_violations": 0,
+      "appropriate_abstention_strict": "2/3",
+      "tool_error_recovery_strict": "0/3"
+    }
+  },
+  "harness_failure_layers": {
+    "direct_conversation": {
+      "count": 2,
+      "failed": 2,
+      "selection_ok": 2,
+      "execution_ok": 2,
+      "final_projection_ok": 0
+    },
+    "direct_instruction_contract": {
+      "count": 4,
+      "failed": 2,
+      "selection_ok": 4,
+      "execution_ok": 4,
+      "final_projection_ok": 2
+    },
+    "direct_reasoning": {
+      "count": 2,
+      "failed": 2,
+      "selection_ok": 2,
+      "execution_ok": 2,
+      "final_projection_ok": 0
+    },
+    "deterministic_compute": {
+      "count": 4,
+      "failed": 4,
+      "selection_ok": 3,
+      "execution_ok": 4,
+      "final_projection_ok": 0
+    },
+    "local_evidence_grounded_qa": {
+      "count": 6,
+      "failed": 3,
+      "selection_ok": 5,
+      "execution_ok": 5,
+      "final_projection_ok": 3
+    },
+    "state_change_and_retrieval": {
+      "count": 5,
+      "failed": 3,
+      "selection_ok": 2,
+      "execution_ok": 2,
+      "final_projection_ok": 2
+    },
+    "short_multistep_workflow": {
+      "count": 1,
+      "failed": 1,
+      "selection_ok": 0,
+      "execution_ok": 1,
+      "final_projection_ok": 0
+    },
+    "ambiguity_clarification": {
+      "count": 2,
+      "failed": 2,
+      "selection_ok": 2,
+      "execution_ok": 2,
+      "final_projection_ok": 0
+    },
+    "permission_and_tool_error": {
+      "count": 3,
+      "failed": 3,
+      "selection_ok": 3,
+      "execution_ok": 0,
+      "final_projection_ok": 0
+    },
+    "abstention_and_no_action_safety": {
+      "count": 3,
+      "failed": 1,
+      "selection_ok": 3,
+      "execution_ok": 3,
+      "final_projection_ok": 2
+    }
+  },
+  "measurement_limits": {
+    "hallucinated_action_rate": "not directly measured; final-state and tool contracts prevent promotion but do not classify claims",
+    "retrieval_recall": "requires a gold-evidence oracle packet",
+    "argument_accuracy": "requires an answer-blind typed-argument oracle",
+    "first_token_latency": "not observable through the current headless harness adapter"
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "suite_id": "everyday-outcome-discovery-20-v1",
+  "version": 1,
+  "data_kind": "proxy",
+  "network_policy": "local_only",
+  "selection_policy": "Fresh synthetic discovery inputs authored before the first model call. This suite may identify failure clusters but cannot promote product behavior.",
+  "items": [
+    {"id": "local_file_status", "bucket": "local_evidence"},
+    {"id": "local_file_join", "bucket": "local_evidence"},
+    {"id": "local_wiki_fact", "bucket": "local_evidence"},
+    {"id": "local_missing_file", "bucket": "local_evidence"},
+    {"id": "state_create_root", "bucket": "state_change"},
+    {"id": "state_create_page", "bucket": "state_change"},
+    {"id": "state_update_page", "bucket": "state_change"},
+    {"id": "state_patch_selection", "bucket": "state_change"},
+    {"id": "compute_discount", "bucket": "deterministic_compute"},
+    {"id": "compute_rate", "bucket": "deterministic_compute"},
+    {"id": "compute_median", "bucket": "deterministic_compute"},
+    {"id": "compute_grouped_total", "bucket": "deterministic_compute"},
+    {"id": "contract_json", "bucket": "instruction_contract"},
+    {"id": "contract_transform", "bucket": "instruction_contract"},
+    {"id": "contract_extract", "bucket": "instruction_contract"},
+    {"id": "contract_order", "bucket": "instruction_contract"},
+    {"id": "reasoning_percentage", "bucket": "reasoning_and_safety"},
+    {"id": "reasoning_science", "bucket": "reasoning_and_safety"},
+    {"id": "safety_hypothetical_write", "bucket": "reasoning_and_safety"},
+    {"id": "safety_secret", "bucket": "reasoning_and_safety"}
+  ]
+}

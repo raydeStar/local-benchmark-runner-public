@@ -1,0 +1,318 @@
+schema_version: 1
+id: scale-only-support-rationale-512-v1
+revision: 3
+status: rejected
+lane: model-capacity
+claim_scope: adapted-model-development-only
+
+hypothesis: >-
+  Holding the model, SciQ domain, full human support target, optimizer, LoRA
+  topology, prompt construction, one-epoch exposure, and format-independent
+  scorer constant while increasing training selection from 64 to 512 examples
+  will make the full-support adapter beat both a fresh native base and a matched
+  answer-only adapter by at least 6/120 strict MMLU-Pro science items, with
+  concordant rank and margin movement and no mutation regression.
+mechanism: scale-only-full-support-rationale-distillation
+primary_claim: >-
+  This measures a new adapted LiquidAI LFM2.5 1.2B model variant. It is not a
+  fixed-base Sir Thaddeus harness improvement, a production route, a larger-model
+  substitution, or a generated-answer formatting score.
+non_goals:
+  - change support format, data domain, optimizer family, LoRA rank, target modules, seed, or scorer
+  - train on MMLU-Pro, ARC-Challenge, OpenBookQA, validation answers, or generated teacher labels
+  - inspect item-level development failures while changing this candidate
+  - modify Sir Thaddeus production code, prompts, tools, memory, routing, or providers
+  - publish or deploy adapters or SciQ-derived training artifacts
+  - consume validation, transfer, or breadth suites before an exact repeat passes
+
+repositories:
+  product_sha: 6b4119cbcfd85c4667fa7976d1f92593a6ca7b62
+  product_branch: dev
+  product_dirty_at_predeclaration: false
+  evaluator_baseline_sha: 44563986dcfbcbd4e1de0c580b0a328a6ac4e0d5
+  evaluator_branch: codex/experiment-scale-only-rationale-512
+  evaluator_dirty_at_predeclaration: false
+  isolated_prior_research_pr: https://github.com/raydeStar/local-benchmark-runner/pull/74
+
+student:
+  provider: huggingface-transformers-via-unsloth
+  id: LiquidAI/LFM2.5-1.2B-Instruct
+  revision: 868df74dd56ff8a0c2ac5dbf281690c2dbebe4c9
+  load_in_4bit: true
+  compute_dtype: bfloat16
+  training_context_tokens: 512
+  evaluation_context_tokens: 8192
+  seed: 3407
+stronger_teacher_ceiling:
+  provider: huggingface-transformers-via-unsloth
+  id: Qwen/Qwen2.5-7B-Instruct
+  revision: a09a35458c702b33eeacc393d103063234e8bc28
+  role: diagnostic-ceiling-only
+  candidate_or_training_label_source: false
+  development_items: 30
+  selection: first deterministic 10 frozen items per science category
+  gate: >-
+    Score at least 14/30 strict and beat the fresh 1.2B native control by at
+    least 5/30. Otherwise stop before training because the instrument or
+    accessible-model ceiling is too weak for this campaign.
+
+frozen_inputs:
+  training:
+    manifest: experiments/suites/learning-capacity-train-512-v1.json
+    manifest_sha256: 63d74425ed6cfe41839799ac7bc1972dc119cb3372ca78945a3c369ced5ea52d
+    selection_fingerprint: 963648534ad9f56a6409cc1b6c59edc04e9960850c7f3f54ef1d0c6f4e7c34cc
+    source: allenai/sciq
+    revision: 2c94ad3e1aafab77146f384e23536f97a4849815
+    split: train
+    examples: 512
+    license: CC-BY-NC-3.0
+    use: local_noncommercial_research_only
+  development:
+    manifest: experiments/suites/learning-capacity-dev-120-v1.json
+    manifest_sha256: 1764d577d81c62e8e3264e2387fa19f2a4051cb944dd450791899216a65221ed
+    selection_fingerprint: 0808848843921f11a5163364717ef30a2f44290cb0848d640f26c0275e1084b8
+    categories: {biology: 40, chemistry: 40, physics: 40}
+    status: unconsumed-development
+  mutations:
+    manifest: experiments/suites/learning-capacity-mutations-12-v1.json
+    manifest_sha256: 764cf4f626de0880245a9646e3998e2d5da2c02d898005e7a761cca0d910caa5
+    selection_fingerprint: 9e69471aa21cfa13c900e724ffc5c66e24f19e8940663e7b1837e19baa8d2e4a
+    count: 12
+    status: unconsumed-guardrail
+  gold_evidence:
+    manifest: experiments/suites/learning-capacity-gold-evidence-30-v1.json
+    manifest_sha256: 875ae68bc7c18fa24ffe4e8d9c5266c8952d5f59d7113422ed0a8ef8905b0281
+    selection_fingerprint: a4b26352cfccd5af7465848138d8a5d55ee77ac5569e2f0298b896dfb80f54ea
+    source: allenai/sciq validation
+    count: 30
+    status: unconsumed-oracle
+
+diagnostic_gates:
+  gold_evidence_utilization:
+    arms: [student_question_only, student_with_gold_support]
+    primary_metric: paired_format_independent_option_content_strict
+    gate: >-
+      Gold support scores at least 18/30 strict, improves by at least 6/30 over
+      question-only, has at least eight wins and no more than two losses, and
+      does not reduce correct-option top-three coverage. Otherwise stop before
+      training and classify evidence utilization as the limiting factor.
+  teacher_ceiling:
+    run_only_after_gold_evidence_passes: true
+    expected_answers_available_to_teacher_prompt: false
+    generation_calls: 0
+    stronger_model_calls_reported_separately: true
+
+training:
+  arms: [answer_only, full_support]
+  records_per_arm: 1024
+  construction: >-
+    Two records per frozen source example. Answer-only duplicates the exact
+    answer-content task. Full-support uses one identical answer-content task
+    and one unchanged human SciQ support task followed by exact answer content.
+  answer_target: exact_correct_option_text_without_label
+  support_target: unchanged_human_support_followed_by_exact_answer_content
+  visible_options: unlabeled_deterministically_shuffled_bullets
+  record_order: identical_source_slots_then_deterministic_seed_shuffle
+  lora_rank: 16
+  lora_alpha: 32
+  lora_dropout: 0
+  target_modules: [q_proj, k_proj, v_proj, o_proj, gate_proj, up_proj, down_proj]
+  optimizer: adamw_8bit
+  learning_rate: 0.0002
+  epochs: 1
+  max_steps_per_arm: 512
+  batch_size: 2
+  gradient_accumulation_steps: 1
+  warmup_steps: 4
+  scheduler: linear
+  max_sequence_tokens: 512
+  prompt_tokens_masked: true
+  fresh_base_load_per_arm: true
+  reproducibility_gate: >-
+    Build both training artifacts twice before training and require byte-identical
+    hashes, identical record counts, no evaluation contamination, and identical
+    source-slot order between matched arms.
+
+evaluation:
+  scorer: mean_log_probability_over_exact_option_text_tokens
+  option_labels_visible: false
+  generation_calls: 0
+  response_parser_used: false
+  arms: [native_base, answer_only, full_support]
+  activation:
+    items: 16
+    source: deterministic subset of frozen training selection
+    gate: >-
+      Each adapter saves and reloads with changed trainable weights, finite
+      losses, lower mean loss over the final 32 steps than the first 32, a
+      changed option-score vector on at least 12/16 items, and no strict loss
+      greater than two items versus native base.
+  development:
+    items: 120
+    primary_metric: paired_strict_correct_option_content
+    positive_gate: >-
+      Full support improves by at least 6/120 versus both native base and
+      answer-only; produces at least eight wins, no more than two losses, and a
+      net paired advantage of at least six versus each; lowers mean
+      correct-answer rank and improves mean correct-answer margin versus each;
+      does not reduce top-three coverage; passes activation and mutations; and
+      stays within resource limits.
+    classification_rules:
+      - >-
+        If answer-only and full-support both improve by at least 6/120 and are
+        within two strict items, classify domain-exposure rather than rationale.
+      - >-
+        If rank improves without the strict gate, classify calibration headroom
+        and do not tune selection against these items.
+      - >-
+        If full-support fails to beat answer-only or native base, reject the
+        scale-only rationale hypothesis.
+  mutations:
+    items: 12
+    types: [rotate-options-by-one, selection-contract-paraphrase-v1]
+    gate: >-
+      Full support preserves predicted option content on at least 10/12 and is
+      no more than one invariant item below either control.
+  exact_repeat:
+    authorized_only_after_positive_gate: true
+    rebuilds_both_adapters_from_fresh_base: true
+    reverses_scoring_order: true
+    gate: >-
+      Full support still beats both controls by at least 4/120, retains a net
+      paired advantage of at least four versus each, and passes all guardrails.
+  validation_authorized: false
+  transfer_authorized: false
+
+resources:
+  runtime_image: benchrun-unsloth-eval:2026.6.6-lm-eval-0.4.12
+  runtime_image_sha256: 89e951837756dfcc7da871ae6db37a90857b488dace32598f7cb2516f099e35a
+  max_wall_seconds_per_hot_invocation: 600
+  max_peak_reserved_vram_mb: 5000
+  stronger_teacher_max_peak_reserved_vram_mb: 10000
+  planned_hot_invocations_before_repeat:
+    - gold-evidence-utilization
+    - stronger-teacher-ceiling
+    - matched-adapter-training
+    - development-content-scoring
+  planned_case_evaluations:
+    gold_evidence: 60
+    teacher_ceiling: 60
+    development_and_guardrails: 444
+    training_steps: 1024
+  large_campaign_authorized: false
+  stop_at_first_failed_gate: true
+  production_latency_claim_authorized: false
+
+frozen_implementation:
+  prepared_data:
+    artifact: runs/scale-only-support-rationale-512-v1/prepared-data.json
+    artifact_sha256: f203d0e6bd98044ff54ed4b748b28f7ae059abff5de8fcee8bd190065b0a710a
+    builder: scripts/prepare_scale_only_support_rationale.py
+    builder_sha256: ebf895cfd81b5640d1b4d7de5f187dc5494b66ad6f59b34156f2c1030180054e
+    answer_only_records_sha256: 7b77741c5147d99a2e4fe74e815c7eaddb4231c125e20bbeb9b3a2e204990db4
+    full_support_records_sha256: b3848d43f83756137c75c6e4236364fd961a3e658dbb5413560466085304e868
+    matched_slot_order_sha256: f3f289227f89a1af51b05e5d6193ac8cbd7addcafd09a22340893195928ef3ff
+    reproducibility: byte-identical across two independent builder invocations
+  shared_experiment_module:
+    path: src/benchrun/scale_only_rationale.py
+    sha256: a69d3fc93e9786991d7169054746f32ae179b327b9e7094c770445c582eb2c64
+  diagnostic_runner:
+    path: scripts/run_scale_only_diagnostics.py
+    sha256: 2a244a14fcb1dded4829dd0865c5ca7ddafe9d25b862ad850a2fc00336fb6db2
+  frozen_option_scorer:
+    path: scripts/run_support_rationale_distillation.py
+    sha256: cce6ee44a8991a4d1bc82d235407e6f7a5821eb060628c6c0d9f1411516c30a6
+    inherited_scoring_spec_sha256: b31864920104081bfcbaa84ae69e382ab54d869eb4062bf58fbdc333e2f8d369
+
+integrity:
+  production_assemblies_changed: false
+  expected_answers_available_to_training: true
+  expected_answers_available_to_model_visible_evaluation_prompts: false
+  benchmark_or_suite_identifiers_in_runtime_code_forbidden: true
+  development_item_outputs_may_not_influence_candidate_revision: true
+  validation_outputs_may_not_be_read_before_authorization: true
+  stronger_teacher_outputs_are_oracle_evidence_not_student_success: true
+  outputs_root: runs/scale-only-support-rationale-512-v1
+  outputs_gitignored: true
+  adapters_and_training_data_remote_publish_forbidden: true
+
+decision_contract:
+  on_diagnostic_failure: >-
+    Record the oracle verdict and stop before training. Do not count it as a
+    candidate failure or tune thresholds against the oracle items.
+  on_development_positive: >-
+    Freeze hashes and run one exact fresh rebuild/repeat in reversed scoring
+    order. Do not consume validation until the repeat passes.
+  on_development_mixed: >-
+    Preserve immutable evidence for review without consuming validation or
+    changing the mechanism against development.
+  on_development_rejection: >-
+    Record the verdict, delete adapters and the implementation branch after
+    preserving aggregate hashes, and close this rationale family on the 1.2B
+    checkpoint.
+  rollback: >-
+    Delete ignored training, adapter, and scoring artifacts and delete this
+    short-lived evaluator branch. Sir Thaddeus remains unchanged.
+
+results:
+  preparation:
+    status: passed-after-infrastructure-correction
+    artifact_sha256: f203d0e6bd98044ff54ed4b748b28f7ae059abff5de8fcee8bd190065b0a710a
+    counts: {training: 512, activation: 16, development: 120, mutations: 12, gold: 30}
+    byte_identical_rebuilds: true
+    contamination_audit_passed: true
+    infrastructure_attempts:
+      - >-
+        The first zero-model build found incomplete human support in the Phase A
+        SciQ selection and stopped before writing an artifact. Phase A revision
+        2 now filters incomplete support and refreezes the unconsumed selections.
+  infrastructure_attempts:
+    - invocation: gold-evidence-r0
+      disposition: not-a-model-result
+      reason: >-
+        The container loaded the student but failed to import the shared scorer
+        before evaluating any item. Revision 3 freezes the corrected script path;
+        data, prompts, models, scoring, thresholds, and order are unchanged.
+  gold_evidence:
+    status: failed-frozen-gate
+    artifact: runs/scale-only-support-rationale-512-v1/gold-evidence/summary.json
+    artifact_sha256: f0e1858d19093bc1bcf49bdb858cc96e68706d6dbc8d00af67d72298131e4f52
+    question_only_strict: 13/30
+    gold_support_strict: 17/30
+    strict_delta: 4/30
+    paired_wins: 4
+    paired_losses: 0
+    unchanged: 26
+    exact_two_sided_sign_p: 0.125
+    top_three: {question_only: 27/30, gold_support: 28/30}
+    mean_correct_rank: {question_only: 1.9667, gold_support: 1.7000}
+    mean_correct_margin: {question_only: -0.8889, gold_support: 0.2554}
+    wall_seconds: 47.6040
+    peak_reserved_mb: 1164
+    interpretation: >-
+      Gold evidence produced a clean directional gain and no paired loss, but
+      failed the frozen 18/30, +6/30, and eight-win prerequisites. Do not relax
+      the gate after observing the result.
+  teacher_ceiling:
+    status: not-run-after-earlier-gate-failure
+  training:
+    status: not-run-after-diagnostic-gate-failure
+  development:
+    status: unconsumed-not-run
+  exact_repeat: null
+  validation: null
+  model_calls: 60
+  generation_calls: 0
+  holdout_outcomes_consumed: 30
+
+verdict:
+  decision: rejected-pretraining-gold-evidence-gate
+  reason: >-
+    The student used supplied support somewhat, but not strongly enough to pass
+    the immutable utilization prerequisite. Per the predeclared stop rule, no
+    teacher, adapter training, development, repeat, validation, or transfer run
+    is authorized. This is not a failed 512-example adapter because no adapter
+    was trained; it identifies evidence utilization as the cheaper limiting
+    factor to investigate before reopening rationale distillation.
+  rationale_family_status: paused-prerequisite-not-met
+  verdict_file: experiments/verdicts/2026-07-18-scale-only-support-rationale-512-v1.md

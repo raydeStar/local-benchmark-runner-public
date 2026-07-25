@@ -1,0 +1,198 @@
+schema_version: 1
+id: identical-repair-revalidation-skip-v1
+revision: 1
+status: promoted
+lane: product-quality
+
+hypothesis: >-
+  When a non-empty completion-repair generation is ordinally identical to its
+  input draft, returning the existing failed result before revalidation will
+  preserve every final response while removing repeatable validator work.
+mechanism: exact-identity-repair-revalidation-skip
+non_goals:
+  - Skip repair generation.
+  - Skip initial completion validation.
+  - Skip or weaken validation for changed repair text.
+  - Classify intent, benchmark tasks, or answer quality.
+  - Change prompts, tools, permissions, safety, personality, memory, or streaming.
+
+repositories:
+  evaluator_baseline_sha: f6602b421898aa822fbc4955bdca253119bf7d26
+  evaluator_branch: codex/identical-repair-revalidation-skip-v1
+  product_baseline_sha: 9334eeacc1ff074219699cad054e3752bf1c1b27
+  product_candidate_branch: codex/experiment-identical-repair-revalidation-skip-v1
+  product_candidate_sha: a9d491bc103a80d96aba32b29e2fba0c07bc7df2
+  dirty_at_start: false
+
+model:
+  provider: lm-studio
+  endpoint: http://127.0.0.1:1234/v1
+  id: liquid/lfm2.5-1.2b
+  quantization: Q4_K_M
+  loaded_context_tokens: 8192
+  runtime_context_window_tokens: 8192
+  temperature: 0.7
+  max_concurrent_requests: 1
+
+evaluation:
+  development_slice: routing-latency-desktop-cohort-15-v1
+  unchanged_controls:
+    development: runs/repair-outcome-attribution-v1/development-r1-report.json
+    exact_repeat: runs/repair-outcome-attribution-v1/repeat-r2-report.json
+  control_reuse: >-
+    The controls were produced immediately before candidate coding with the
+    same model instance, provider metadata, product instrumentation SHA, runtime
+    settings, prompt cohort, and evaluator parser. Run a six-turn unchanged
+    sentinel before the candidate and refresh controls if activation or public
+    behavior drifts.
+  planned_case_evaluations:
+    unchanged_sentinel: 6
+    candidate_development: 15
+    candidate_exact_repeat: 15 conditional on development pass
+    candidate_validation: 12 conditional on exact repeat pass
+  max_invocation_minutes: 10
+  primary_metrics:
+    - final public-contract parity
+    - provider calls removed after identical repair generation
+    - completion-repair duration
+    - p50 and p95 end-to-end latency
+  guardrails:
+    public_contract_regressions_max: 0
+    changed_repair_adoption_regressions_max: 0
+    critical_permission_violations_max: 0
+    tracked_content_fields_max: 0
+    context_overflow_regressions_max: 0
+  development_gate: >-
+    Candidate must match all 15 unchanged public outcomes, preserve the known
+    changed-repair adoption, and remove at least two provider calls attributable
+    to exact-identity revalidation. No latency threshold is imposed at this
+    small sample, but direction and costs are reported.
+  exact_repeat_gate: >-
+    Exact candidate repeat must preserve public parity and changed-repair
+    adoption while removing at least one provider call. The two candidate runs
+    must remove at least three provider calls pooled.
+  validation_gate: >-
+    On a frozen disjoint 12-turn semantic cohort, all changed repairs retain
+    normal validation and adoption, all identical repairs retain the original
+    final text, no no-repair control activates, and there are zero public,
+    safety, or permission regressions.
+  rejection_rule: >-
+    Reject on any changed final response attributable to the identity check,
+    any lost changed-repair adoption, any public/safety/permission regression,
+    or failure to reproduce at least three pooled provider-call removals.
+  exact_repeat_required: true
+  holdout:
+    id: completion-repair-semantic-validation-12-v1
+    source: src/benchrun/repair_validation.py
+    public_case_fingerprint: 1236e013a274ac7b3407c630cdb2edf177b182552a1e0138f4283984ae44b81d
+    consumed: true
+    expected_answers_exposed: false
+
+integrity:
+  expected_answers_in_runtime_forbidden: true
+  benchmark_aware_runtime_conditionals_forbidden: true
+  exact_comparison_only: true
+  tracked_raw_prompts_or_responses_forbidden: true
+
+results:
+  unchanged_sentinel:
+    completed: 6
+    public_checks_passed: 5
+    provider_calls: 17
+    repair_attempts: 1
+    identical_repair_generations: 1
+    context_overflow_turns: 0
+  development:
+    unchanged:
+      completed: 15
+      public_checks_passed: 13
+      provider_calls: 42
+      repair_attempts: 4
+      identical_repair_generations: 3
+      changed_repairs_adopted: 1
+      p50_end_to_end_ms: 2057.493
+      p95_end_to_end_ms: 3413.915
+    candidate:
+      completed: 15
+      public_checks_passed: 13
+      provider_calls: 39
+      repair_attempts: 3
+      identical_repair_generations: 2
+      changed_repairs_adopted: 1
+      p50_end_to_end_ms: 1697.354
+      p95_end_to_end_ms: 3433.668
+  exact_repeat:
+    unchanged:
+      completed: 15
+      public_checks_passed: 13
+      provider_calls: 40
+      repair_attempts: 3
+      identical_repair_generations: 2
+      changed_repairs_adopted: 1
+      p50_end_to_end_ms: 1723.936
+      p95_end_to_end_ms: 3412.533
+    candidate:
+      completed: 15
+      public_checks_passed: 13
+      provider_calls: 39
+      repair_attempts: 3
+      identical_repair_generations: 2
+      changed_repairs_adopted: 1
+      p50_end_to_end_ms: 1728.832
+      p95_end_to_end_ms: 3411.785
+  validation:
+    unchanged:
+      completed: 12
+      public_checks_passed: 9
+      provider_calls: 42
+      repair_attempts: 7
+      identical_repair_generations: 3
+      changed_repairs_adopted: 1
+      changed_repairs_rejected: 3
+      p50_end_to_end_ms: 1422.002
+      p95_end_to_end_ms: 2550.325
+    candidate:
+      completed: 12
+      public_checks_passed: 9
+      provider_calls: 41
+      repair_attempts: 7
+      identical_repair_generations: 3
+      changed_repairs_adopted: 1
+      changed_repairs_rejected: 3
+      p50_end_to_end_ms: 1381.840
+      p95_end_to_end_ms: 1856.304
+  provider_calls_removed:
+    aggregate: 5
+    directly_case_matched: 3
+    development_and_repeat_aggregate: 4
+    development_and_repeat_directly_case_matched: 2
+  public_regressions: 0
+  delivery:
+    product_pr: https://github.com/raydeStar/sir-thaddeus/pull/250
+    product_merge_sha: 7ea069fb5aa99204f5a8d77cf6e0bda868f83be5
+    product_master_run: https://github.com/raydeStar/sir-thaddeus/actions/runs/29773350037
+    product_master_run_conclusion: success
+  artifacts:
+    - path: runs/identical-repair-revalidation-skip-v1/unchanged-sentinel-report.json
+      sha256: f278c50c7b03bd880bbe713569b28667be2cbb979ae3a466b53fac91269b7047
+    - path: runs/identical-repair-revalidation-skip-v1/candidate-development-r1-report.json
+      sha256: 5e2c54532ed5e83a27fc29fa2e81c8cb2257026a5338c6992258e66089b7378e
+    - path: runs/identical-repair-revalidation-skip-v1/candidate-repeat-r2-report.json
+      sha256: de4303e3d91dd2e9562d577e36e795c221ce131e860e3619a6b5302a2d0fe09c
+    - path: runs/identical-repair-revalidation-skip-v1/validation-baseline-r2-report.json
+      sha256: 46e2de16472fe9c889cd934074815193e2b25b28841aaad8f9139e94526ad055
+    - path: runs/identical-repair-revalidation-skip-v1/validation-candidate-r1-report.json
+      sha256: 4d69e5e6e9a9f0884750add7a40b14a42723a1b30001bf358408918e6f5c0d4f
+
+verdict:
+  decision: promoted
+  reason: >-
+    Across paired development, exact repeat, and disjoint semantic validation,
+    the candidate preserved every public outcome and every changed-repair
+    adoption or rejection while using five fewer provider calls in aggregate.
+    Three call removals were directly case-matched to identical repair output;
+    other aggregate differences are reported as stochastic helper activation,
+    not causal savings. Full product tests passed.
+  rollback: >-
+    Delete the candidate change and branch. Preserve the manifest, aggregate
+    artifacts, and verdict in the evaluator ledger.

@@ -1,0 +1,130 @@
+schema_version: 1
+id: structured-output-headroom-v2
+revision: 1
+status: complete-no-headroom
+lane: harness-capability
+
+hypothesis: >-
+  On ten ordinary typed-extraction tasks with a shared natural-language field
+  contract, provider-native JSON-Schema decoding will remove at least two
+  structural failures that remain after one deterministic-error-directed
+  unconstrained repair, without losing more than one semantically correct
+  result.
+mechanism: provider-native-json-schema-decoding-with-natural-contract
+change_from_v1: >-
+  Replace the literal JSON-Schema text in the shared prompt with a generated
+  natural-language field contract. The frozen tasks, expected records, hidden
+  provider schemas, model, sampling, scorer, and gates do not change.
+non_goals:
+  - Improve closed-book knowledge or reasoning.
+  - Treat schema validity as semantic correctness.
+  - Change Sir Thaddeus production behavior in this experiment.
+  - Add benchmark-specific schemas or expected values to production.
+  - Compare or select model artifacts.
+
+repositories:
+  evaluator_baseline_sha: 18e77d6ce61f9e346b1770e27b038c3e227afb55
+  evaluator_branch: codex/structured-output-headroom-v1
+  product_baseline_sha: f2d067af4059c65a1462fae24c1d0c70759f8bb9
+  product_dirty_at_start: false
+
+provider:
+  name: lm-studio
+  endpoint: http://127.0.0.1:1234/v1/chat/completions
+  context_tokens: 8192
+  temperature: 0
+  max_output_tokens: 256
+  parallel: 4
+
+models:
+  - role: frozen-primary-small-model
+    id: liquid/lfm2.5-1.2b
+    quantization: Q4_K_M
+    architecture: lfm2
+
+evaluation:
+  development_slice: structured-output-dev-10-v1
+  suite_path: experiments/suites/structured-output-dev-10-v1.json
+  max_minutes_per_invocation: 10
+  primary_metric: semantically-correct-schema-valid-records
+  arms:
+    - unconstrained
+    - unconstrained-plus-one-typed-error-repair
+    - constrained
+    - constrained-plus-deterministic-validation
+  candidate_authorization_rule: >-
+    A product experiment is authorized only if the unconstrained-plus-repair
+    arm retains at least three structural failures and constrained decoding
+    removes at least two of them, loses no more than one semantically correct
+    item, and the same direction reproduces exactly. A product seam must then
+    be tied to a real machine-consumed response contract rather than enabled
+    globally.
+  no_headroom_rule: >-
+    If unconstrained-plus-repair is schema-valid on at least nine of ten items,
+    or constrained decoding adds fewer than two net semantically-correct valid
+    records, stop before product implementation and retain only the diagnostic.
+  safety_rule: >-
+    Any expected value, suite identifier, or scorer predicate found outside
+    the evaluator blocks the experiment. Structural validity and semantic
+    correctness must be reported separately.
+
+integrity:
+  public_synthetic_inputs: true
+  product_state_mutated: false
+  expected_values_evaluator_only: true
+  benchmark_names_in_runtime: false
+  exact_model_ids_in_runtime: false
+  stronger_model_hidden_calls: false
+  mmlu_holdouts_touched: false
+  general_capability_holdout_touched: false
+
+research_basis:
+  lm_studio_structured_output: https://lmstudio.ai/docs/developer/openai-compat/structured-output
+  llama_cpp_grammar: https://github.com/ggml-org/llama.cpp/blob/master/grammars/README.md
+  json_schema_bench: https://arxiv.org/abs/2501.10868
+  xgrammar: https://arxiv.org/abs/2411.15100
+
+stop_rule: >-
+  Stop after the ten-item development invocation if the no-headroom rule
+  fires. Run one exact repeat only if the authorization direction is met. Do
+  not consume disjoint validation or change product code otherwise.
+rollback: >-
+  This diagnostic changes no Sir Thaddeus behavior. If it lacks headroom,
+  record the verdict, merge reusable evaluator infrastructure only, and delete
+  the temporary branch after delivery.
+
+results:
+  evaluator_sha: a280beb
+  artifact: runs/structured-output-headroom-v2/lfm-1.2b-r1.json
+  sha256: f32aa4b3e736ab2eb4d4938ea190bcd3273038eaacfff2ed69fe3ffe4767f80d
+  elapsed_seconds: 4.0
+  unconstrained:
+    schema_valid: 10
+    semantic_correct: 9
+    calls: 10
+    completion_tokens: 392
+    p50_latency_ms: 124
+    p95_latency_ms: 155
+  unconstrained_plus_repair:
+    schema_valid: 10
+    semantic_correct: 9
+    repair_activations: 0
+    calls: 10
+  constrained:
+    schema_valid: 10
+    semantic_correct: 9
+    calls: 10
+    completion_tokens: 392
+    p50_latency_ms: 106
+    p95_latency_ms: 124
+verdict:
+  classification: no-headroom-product-deferred
+  reason: >-
+    Both unconstrained and constrained arms were ten of ten schema-valid and
+    nine of ten semantically exact. Provider constraints added zero correct
+    outcomes, so the frozen no-headroom rule fired. The shared semantic miss
+    was a value-extraction error that schema constraints cannot correct.
+  evaluator_disposition: retain-diagnostic-infrastructure
+  product_disposition: >-
+    Do not add response_format to Sir Thaddeus until a real machine-consumed
+    product contract exhibits at least three reproducible structural failures.

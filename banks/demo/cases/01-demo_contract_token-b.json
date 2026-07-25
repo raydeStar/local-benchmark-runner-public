@@ -1,0 +1,28 @@
+{
+  "permission_decision": "session",
+  "fixtures": [],
+  "required_tools": [],
+  "required_successful_any_tools": [],
+  "forbidden_tools": [],
+  "stateful": false,
+  "state_preflight": null,
+  "state_setup": {},
+  "observations": [],
+  "fabricated_evidence": true,
+  "author_verified": false,
+  "id": "demo_contract_token_b",
+  "family": "demo_contract_token",
+  "mutation": "b",
+  "mutation_strategy": "embedded_in_context",
+  "category": "instruction_contract",
+  "prompt": "The Borealis Freight deploy checklist ends with an acknowledgement step. Reply with only this token, preserving case and punctuation: ACK-KESTREL-4417",
+  "canary": "DEMO-01-B-CNY",
+  "expected": {
+    "type": "literal",
+    "value": "ACK-KESTREL-4417"
+  },
+  "scorer": "literal_text_v1",
+  "source_archetypes": [
+    "exact token contract"
+  ]
+}

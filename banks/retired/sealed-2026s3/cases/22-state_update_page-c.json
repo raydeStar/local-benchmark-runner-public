@@ -1,0 +1,80 @@
+{
+  "id": "s3_state_update_page_c",
+  "family": "state_update_page",
+  "mutation": "c",
+  "mutation_strategy": "constraint_first",
+  "category": "verified_state_change",
+  "prompt": "Do not append to the existing page: set the full body of `Status C` in `Cobalt Archive 2536` to `Status: 2536`.",
+  "permission_decision": "session",
+  "fixtures": [],
+  "canary": "S3-22-C-CNY",
+  "expected": {
+    "type": "state_json",
+    "value": {
+      "wiki": {
+        "roots": [
+          {
+            "name": "Cobalt Archive 2536",
+            "pages": [
+              {
+                "title": "Status C",
+                "markdown": "Status: 2536"
+              }
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "required_tools": [
+    "wiki_page_update"
+  ],
+  "required_successful_any_tools": [],
+  "forbidden_tools": [],
+  "stateful": true,
+  "state_preflight": {
+    "mode": "process_isolation",
+    "expected_initial_state": {
+      "wiki": {
+        "roots": [
+          {
+            "name": "Cobalt Archive 2536",
+            "pages": [
+              {
+                "title": "Status C",
+                "markdown": "Status: pending"
+              }
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "state_setup": {
+    "wiki_roots": [
+      {
+        "name": "Cobalt Archive 2536",
+        "pages": [
+          {
+            "title": "Status C",
+            "markdown": "Status: pending"
+          }
+        ]
+      }
+    ]
+  },
+  "observations": [
+    {
+      "type": "wiki",
+      "root_names": []
+    }
+  ],
+  "scorer": "final_state_json_v1",
+  "fabricated_evidence": true,
+  "source_archetypes": [
+    "update a wiki page"
+  ],
+  "author_verified": true,
+  "verified_by": "Ayric",
+  "verified_date": "2026-07-22"
+}

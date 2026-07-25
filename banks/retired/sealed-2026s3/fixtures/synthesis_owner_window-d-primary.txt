@@ -1,0 +1,3 @@
+canary: S3-18-D-CNY
+owner: Dovetail
+count_a: 2399

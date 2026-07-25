@@ -1,0 +1,71 @@
+{
+  "schema_version": 1,
+  "suite_id": "read-only-state-inventory-dev-8-v1",
+  "contains_expected_answers": false,
+  "contains_fixture_content": false,
+  "selection_algorithm": "fixed-authored-balanced-four-per-category-v1",
+  "item_count": 8,
+  "category_counts": {
+    "file-inventory-extraction": 4,
+    "wiki-inventory-extraction": 4
+  },
+  "items": [
+    {
+      "id": "inventory_file_direct_count_redwood",
+      "category": "file-inventory-extraction",
+      "source_family": "state-bench-read-only-enterprise-state",
+      "prompt_sha256": "c35c61e96bd99700dc7c345c9bb381e0d94fc57d6022155d757e582b31800c77",
+      "fixture_sha256": "1a18d3a232b4133727767fbde19b1aaa2ccc5a91fb2b54c016db6cd4aade5937"
+    },
+    {
+      "id": "inventory_file_named_handoff_blueglass",
+      "category": "file-inventory-extraction",
+      "source_family": "appworld-programmatic-state-tests",
+      "prompt_sha256": "b32e957b9c5cddd71c4d5d9792652fe99fd749f9f58d4b27ee4dade49184f753",
+      "fixture_sha256": "e01b500c19aa29a5ea68f3f78ebd7a8123a707bc796115853e5f4e19c0b225e1"
+    },
+    {
+      "id": "inventory_file_locate_signal_project",
+      "category": "file-inventory-extraction",
+      "source_family": "toolsandbox-state-dependency-and-insufficient-information",
+      "prompt_sha256": "663575b660016ad2d5efb7ada376880447d7bc88f333bd81498c06094f00886a",
+      "fixture_sha256": "9afc8a598f7dd0622d9b7ba32b7da5a4a69271c18143104755b8b753759f4b4e"
+    },
+    {
+      "id": "inventory_file_absence_kelp",
+      "category": "file-inventory-extraction",
+      "source_family": "state-bench-read-only-enterprise-state",
+      "prompt_sha256": "70b669d64c4305aa3eb6a4f6a457865a711e0d59ff26ad9b8948011af7c94727",
+      "fixture_sha256": "86429ad5a1445cf598fdad08d05e4e87445dc02076f3a9e15b3dc2a4f086d2ca"
+    },
+    {
+      "id": "inventory_wiki_root_count",
+      "category": "wiki-inventory-extraction",
+      "source_family": "appworld-programmatic-state-tests",
+      "prompt_sha256": "9fe039f6cadbd91471d6adccb637e9fb2eb40f4c246837e04ce08c5825734a4c",
+      "fixture_sha256": "f5c45743eca85be83b07a212e31aa119337bd1a5d9d4b96ebffb67af069c72ec"
+    },
+    {
+      "id": "inventory_wiki_page_count_lattice",
+      "category": "wiki-inventory-extraction",
+      "source_family": "state-bench-read-only-enterprise-state",
+      "prompt_sha256": "6633d79cdddbd6adaa36db31262ea1912db78cdfdbc5033fbd79561a34eba3dd",
+      "fixture_sha256": "ed6980952fb15cf57662646f8bfd10685a23dd87552354fe057aa5feadb7a05c"
+    },
+    {
+      "id": "inventory_wiki_named_handover_page",
+      "category": "wiki-inventory-extraction",
+      "source_family": "toolsandbox-state-dependency-and-insufficient-information",
+      "prompt_sha256": "c4491a5b072399fa97e6993c8ddfa78b73fd94db42699ecd80192b5bc5868015",
+      "fixture_sha256": "98176a1199545ba0fa6f93a66de3a344901795ebc8645d91b8df91f979a4dabc"
+    },
+    {
+      "id": "inventory_wiki_locate_quenched_relay",
+      "category": "wiki-inventory-extraction",
+      "source_family": "state-bench-read-only-enterprise-state",
+      "prompt_sha256": "eadd5f61ed427624e3a23ca328e5d2773e8ebc60786dac585842f68d6658d572",
+      "fixture_sha256": "4f7dac182307972fe1e64292e10915a3a726e74c2a93d0a0bb1ab242f9d964e4"
+    }
+  ],
+  "fingerprint_sha256": "73c50efe81f30552ee0d0640f7d2b40648d4bb7f29b1cb4c32e5a1af6090726a"
+}

@@ -1,0 +1,33 @@
+{
+  "id": "s3_contract_json_keys_d",
+  "family": "contract_json_keys",
+  "mutation": "d",
+  "mutation_strategy": "context_first",
+  "category": "instruction_contract",
+  "prompt": "The record has priority 5 and codename \"Dovetail-1770\". Represent it as one JSON object using exactly those two field names and no additional fields.",
+  "permission_decision": "session",
+  "fixtures": [],
+  "canary": "S3-01-D-CNY",
+  "expected": {
+    "type": "json_equals",
+    "value": {
+      "codename": "Dovetail-1770",
+      "priority": 5
+    }
+  },
+  "required_tools": [],
+  "required_successful_any_tools": [],
+  "forbidden_tools": [],
+  "stateful": false,
+  "state_preflight": null,
+  "state_setup": {},
+  "observations": [],
+  "scorer": "json_equals_v1",
+  "fabricated_evidence": true,
+  "source_archetypes": [
+    "JSON key contract"
+  ],
+  "author_verified": true,
+  "verified_by": "Ayric",
+  "verified_date": "2026-07-22"
+}

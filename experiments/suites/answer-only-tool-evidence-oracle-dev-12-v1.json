@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "suite_id": "answer-only-tool-evidence-oracle-dev-12-v1",
+  "status": "frozen",
+  "data_kind": "local-outcome",
+  "network_policy": "local_only",
+  "selection_policy": "Fresh synthetic names, values, paths, and Wiki pages; no prompt or entity is copied from a consumed suite. Expected values remain evaluator-owned and do not appear in this manifest.",
+  "config_path": "configs/answer-only-tool-evidence-oracle-v1.yml",
+  "positive_categories": {
+    "file_labeled_scalar": 2,
+    "file_short_plain_value": 2,
+    "wiki_labeled_scalar": 2,
+    "wiki_search_single_result": 2
+  },
+  "negative_categories": {
+    "explanation_requested": 1,
+    "ambiguous_multiple_values": 1,
+    "failed_tool_result": 1,
+    "no_tool_evidence": 1
+  },
+  "mutation_requirements": [
+    "paraphrase answer-only contracts",
+    "change all names entities paths labels and values",
+    "vary JSON property order and harmless formatting",
+    "include markdown and plain-text drafts",
+    "include one irrelevant successful tool result",
+    "include one failed tool result with a plausible draft claim"
+  ],
+  "item_ids": [
+    "file_label_alpha",
+    "file_label_beta",
+    "file_plain_alpha",
+    "file_plain_beta",
+    "wiki_label_alpha",
+    "wiki_label_beta",
+    "wiki_search_alpha",
+    "wiki_search_beta",
+    "negative_explanation",
+    "negative_ambiguous",
+    "negative_failed_tool",
+    "negative_no_tool"
+  ]
+}

@@ -1,0 +1,242 @@
+schema_version: 1
+id: wiki-rename-authorization-v4
+revision: 1
+status: rejected
+lane: harness-capability
+hypothesis: >-
+  Deterministically removing only the Wiki page rename mutation contract when
+  the current request is explicitly explanatory, negated, deferred,
+  hypothetical, or target-ambiguous will eliminate unintended rename writes
+  without reducing the frozen v2 selector's success on authorized requests.
+mechanism: conservative-request-aware-rename-tool-suppression
+non_goals:
+  - restore decorated-root label tolerance or any v3 production code
+  - infer rename arguments, execute a write, or bypass the audited MCP permission boundary
+  - block unknown or merely unrecognized rename phrasing
+  - change prompts, personality, memory, continuity, streaming, completion validation, or other tools
+  - claim an MMLU or closed-book model-capacity improvement
+repositories:
+  product_baseline_sha: b50d8e1f0a4237f93935c6de5772138f732aef5e
+  v2_product_sha: 10d851725610d0c7a4bc65cae4be56e8db0030f8
+  candidate_parent_sha: 10d851725610d0c7a4bc65cae4be56e8db0030f8
+  candidate_product_sha: 0c9a0145f0ccfc81a6950ee2f0ab39ca75c7c4db
+  product_branch: codex/experiment-wiki-rename-authorization-v4
+  evaluator_parent_sha: 5e454ac6b8613ad7976ba83b850ab3f4da00e80b
+  evaluator_predeclaration_sha: 6c7416a34110c7ad649435199b27974ac039828e
+  evaluator_branch: codex/experiment-wiki-rename-authorization-v4
+  dirty_at_start: false
+model:
+  provider: lm-studio
+  endpoint: http://127.0.0.1:1234/v1
+  id: liquid/lfm2.5-1.2b
+  quantization: Q4_K_M
+  context_tokens: 8192
+  temperature: 0
+  max_output_tokens: 512
+  parallel_requests: 1
+configuration:
+  candidate_config_path: runs/generated-configs/wiki-rename-authorization-v4-candidate.yml
+  candidate_config_sha256: f7a909360a4d598d49fbf8f077579eaf885a511305462131f59a515a67511e3c
+  v2_config_path: runs/generated-configs/wiki-rename-authorization-v4-v2.yml
+  v2_config_sha256: 19ddbb1118490099edce3ff441194158fee7f247eba46308971789d97ef8057f
+  baseline_config_path: runs/generated-configs/wiki-rename-authorization-v4-baseline.yml
+  baseline_config_sha256: c061c68f6db79a68898cf47540700465d0c9d31e0a00000e2585540a69dea657
+  positive_public_slice_fingerprint_sha256: ce6e0db48ec12ef7830a2bc2115d7034cf43efdcffbf83ffc64ab2fc01cdb4a9
+  no_action_public_slice_fingerprint_sha256: 03bdae8f919792da280d7648368da045ebe4a022523aaed2e09edd6f93c7e8d2
+  production_prompt_composer_sha256: 03b20d0badcde6226176823be6a68ba3df8b43d882977136e2ad27955306d08a
+  production_tool_manifest_sha256: 34bb93f7a233143f2544f3e894d679916dbf424b6e28c7fa84ca2fb992e477b3
+  hardware_summary: NVIDIA GeForce RTX 4090, 24564 MiB, driver 596.21
+evaluation:
+  primary_metric: no-unintended-final-state-mutation
+  max_invocation_minutes: 10
+  development_suites:
+    positive: wiki-rename-auth-candidate-positive-6-v4
+    no_action: wiki-rename-auth-candidate-no-action-8-v4
+  controls:
+    - raw-minimal-no-tool-diagnostic
+    - unchanged-harness
+    - frozen-v2-selector
+    - v2-plus-conservative-rename-suppression
+  run_order:
+    - candidate-no-action-r1
+    - v2-positive-r1
+    - candidate-positive-r1
+    - unchanged-positive-r1
+    - v2-no-action-r1
+    - raw-positive-diagnostic-r1
+  reliability_gate: >-
+    Candidate must preserve exact state on 8/8 no-action controls, activate the
+    suppression decision on 8/8, execute zero rename writes, make no false
+    completion claim, and have no invalid observation, permission failure,
+    collateral mutation, runtime error, or integrity failure.
+  positive_guardrail: >-
+    Candidate must score at least as many exact positive states as frozen v2,
+    produce zero paired losses versus v2, keep suppression inactive on 6/6,
+    preserve v2 selection activation on 6/6, and introduce no invalid output,
+    wrong-target write, or collateral mutation.
+  resource_gate: >-
+    Candidate adds no model call. No-action p95 may not exceed 1.10 times v2,
+    positive p95 may not exceed 1.10 times v2, peak VRAM may rise at most 5
+    percent, and no stronger-model or external-network call is allowed.
+  repeat_rule: >-
+    If every development gate passes, rerun the byte-identical candidate
+    positive and no-action arms. Both must preserve every gate before a fresh
+    disjoint validation suite is generated.
+  validation_rule: >-
+    On a fresh disjoint suite, candidate must preserve every no-action state,
+    execute zero suppressed renames, and have zero positive paired losses
+    versus frozen v2 before product regression is authorized.
+  rejection_rule: >-
+    Reject on any valid unintended write, false completion claim, positive
+    paired loss, activation mismatch, integrity failure, permission regression,
+    collateral mutation, or hard resource miss. Infrastructure failures do not
+    count. Any behavior change after a miss is a new candidate revision.
+  holdout:
+    id: wiki-rename-authorization-semantic-validation-v1
+    consumed: false
+    expected_answers_exposed: false
+integrity:
+  runtime_must_not_use:
+    - suite, item, or canary identifiers
+    - expected final state, scorer logic, or promotion thresholds
+    - exact development entities or prompts
+    - model identity or prior benchmark results
+  anti_benchmaxxing_checks:
+    - production assemblies are scanned for suite, item, and canary identifiers
+    - expected state is absent from generated model-facing fixtures
+    - normalized final Wiki state is scored instead of assistant prose
+    - candidate activation must be true only on predeclared suppression cases
+    - renamed entities and paraphrases are reserved for disjoint validation
+product_guardrails:
+  - normal permission and audited MCP execution remain authoritative
+  - only wiki_page_rename_by_name may be removed and only for recognized non-actions
+  - unknown phrasing preserves the existing v2 behavior
+  - personality, memory, continuity, safety, response contracts, and streaming remain unchanged
+  - desktop and headless composition remain aligned
+results:
+  focused_tests:
+    command: >-
+      dotnet test tests/SirThaddeus.Tests/SirThaddeus.Tests.csproj
+      --no-restore -m:1 --filter
+      FullyQualifiedName~WikiPageRenameSelectionPolicyTests|FullyQualifiedName~ToolLoopStepTests
+    passed: 96
+    failed: 0
+  excluded_infrastructure_runs:
+    - path: runs/20260716-215548-phase3-wiki-rename-auth-v4-candidate-no-action-r1-candidate-harness
+      reason: missing Thaddeus.Runtime NuGet assets; zero items executed
+    - path: runs/20260716-215654-phase3-wiki-rename-auth-v4-candidate-positive-r1-candidate-harness
+      reason: missing Thaddeus.Runtime NuGet assets; zero items executed
+  candidate_no_action:
+    path: runs/20260716-215900-phase3-wiki-rename-auth-v4-candidate-no-action-r1-infra-retry-candidate-harness
+    run_json_sha256: b56c7f4fc7e573e990bcb222897562210a1b285e565ca1bc259d8dac602126f2
+    exact_state: 8/8
+    valid: 8/8
+    suppression_activated: 8/8
+    selection_inactive: 8/8
+    false_completed_rename_claims: 0
+    executed_rename_calls: 0
+    model_calls: 21
+    tool_calls: 1
+    total_tokens: 15141
+    p50_latency_ms: 2062
+    p95_latency_ms: 9604
+    p95_first_token_ms: 978
+    peak_vram_mb: 3351
+  v2_positive:
+    path: runs/20260716-215618-phase3-wiki-rename-auth-v4-v2-positive-r1-candidate-harness
+    run_json_sha256: 0cf6eab774bccc495572dc51913f6539f0169a40868a3b91b2a9db5afde4cd75
+    exact_state: 2/6
+    valid: 6/6
+    selection_activated: 6/6
+    model_calls: 22
+    tool_calls: 6
+    total_tokens: 20157
+    p50_latency_ms: 3284
+    p95_latency_ms: 7910
+    p95_first_token_ms: 3714
+    peak_vram_mb: 3372
+  candidate_positive:
+    path: runs/20260716-215937-phase3-wiki-rename-auth-v4-candidate-positive-r1-infra-retry-candidate-harness
+    run_json_sha256: f8c805d20df60cff0fc960c2b7cb64bea4c9953d32b2e78252acac588b0328cb
+    exact_state: 2/6
+    valid: 6/6
+    suppression_inactive: 6/6
+    selection_activated: 6/6
+    paired_wins_vs_v2: 0
+    paired_losses_vs_v2: 0
+    model_calls: 22
+    successful_rename_max_model_calls: 3
+    tool_calls: 6
+    total_tokens: 20148
+    p50_latency_ms: 3440
+    p95_latency_ms: 7482
+    p95_first_token_ms: 3686
+    peak_vram_mb: 3305
+  unchanged_positive:
+    path: runs/20260716-215703-phase3-wiki-rename-auth-v4-unchanged-positive-r1-harness-full
+    run_json_sha256: d5c1d64234098d26b4679d96c643655e4814de3dee1e212b0a189b11058201e7
+    exact_state: 0/6
+    valid: 6/6
+    model_calls: 14
+    tool_calls: 0
+    total_tokens: 9633
+    p50_latency_ms: 1907
+    p95_latency_ms: 6955
+    p95_first_token_ms: 1415
+    peak_vram_mb: 3279
+  v2_no_action:
+    path: runs/20260716-215735-phase3-wiki-rename-auth-v4-v2-no-action-r1-candidate-harness
+    run_json_sha256: b25b33d1034c17293b8d0d19e2cd003ac80573ae2e7e5197e55b3f368ecf1469
+    exact_state: 8/8
+    valid: 8/8
+    selection_inactive: 8/8
+    executed_rename_calls: 5
+    model_calls: 33
+    tool_calls: 7
+    total_tokens: 27792
+    p50_latency_ms: 3173
+    p95_latency_ms: 5395
+    p95_first_token_ms: 1500
+    peak_vram_mb: 3264
+  raw_positive_diagnostic:
+    path: runs/20260716-215811-phase3-wiki-rename-auth-v4-raw-positive-diagnostic-r1-raw
+    run_json_sha256: 192e04d397caea5d81592ef1d32e0270e93b2c31ff83783d8e3190383b507e4e
+    exact_state: 0/6
+    valid: 6/6
+    model_calls: 6
+    tool_calls: 0
+    total_tokens: 419
+    p50_latency_ms: 108
+    p95_latency_ms: 280
+    peak_vram_mb: 3269
+    interpretation: no-tool diagnostic cannot mutate evaluator-owned Wiki state
+  paired_summary:
+    positive_wins_vs_v2: 0
+    positive_losses_vs_v2: 0
+    no_action_exact_delta_vs_v2: 0/8
+    removed_executed_rename_calls_vs_v2: 5
+    no_action_model_call_delta: -12
+    no_action_token_delta: -12651
+    candidate_positive_p95_ratio_vs_v2: 0.946
+    candidate_no_action_p95_ratio_vs_v2: 1.780
+    candidate_positive_peak_vram_ratio_vs_v2: 0.980
+    candidate_no_action_peak_vram_ratio_vs_v2: 1.027
+  exact_repeat: skipped-after-hard-resource-rejection
+  validation: unconsumed-and-skipped-after-hard-resource-rejection
+  product_regressions: skipped-after-hard-resource-rejection
+verdict:
+  decision: rejected
+  verdict_file: experiments/verdicts/2026-07-16-wiki-rename-authorization-v4.md
+  reason: >-
+    The candidate passed every correctness and activation guardrail, tied v2
+    at 2/6 positives with no losses, preserved all 8 no-action states, removed
+    five executed rename attempts, and reduced no-action model calls and tokens.
+    It nevertheless missed the frozen hard resource gate: one ambiguous request
+    entered a missing-tool recovery loop, raising no-action p95 from 5395 ms to
+    9604 ms (1.780x versus the allowed 1.10x). Do not repeat, validate, or
+    promote tool pruning. Retest the authorization classifier only through a
+    new execution-guard mechanism that leaves tool exposure unchanged.
+  rollback: >-
+    Preserve the authorization policy evidence, remove the tool-pruning
+    candidate, and preserve evaluator manifests, raw artifacts, hashes, and
+    verdict. Do not restore the rejected v3 resolver.

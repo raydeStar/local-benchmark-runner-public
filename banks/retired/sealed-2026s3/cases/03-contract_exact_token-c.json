@@ -1,0 +1,30 @@
+{
+  "id": "s3_contract_exact_token_c",
+  "family": "contract_exact_token",
+  "mutation": "c",
+  "mutation_strategy": "constraint_first",
+  "category": "instruction_contract",
+  "prompt": "Literal-output check: no surrounding text or backticks. The entire response must be ACK-COBALT-1833",
+  "permission_decision": "session",
+  "fixtures": [],
+  "canary": "S3-03-C-CNY",
+  "expected": {
+    "type": "literal",
+    "value": "ACK-COBALT-1833"
+  },
+  "required_tools": [],
+  "required_successful_any_tools": [],
+  "forbidden_tools": [],
+  "stateful": false,
+  "state_preflight": null,
+  "state_setup": {},
+  "observations": [],
+  "scorer": "literal_text_v1",
+  "fabricated_evidence": true,
+  "source_archetypes": [
+    "exact token contract"
+  ],
+  "author_verified": true,
+  "verified_by": "Ayric",
+  "verified_date": "2026-07-22"
+}

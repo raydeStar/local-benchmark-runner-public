@@ -1,0 +1,896 @@
+{
+  "category_counts": {
+    "biology": 40,
+    "chemistry": 40,
+    "physics": 40
+  },
+  "contains_expected_answers": false,
+  "fingerprint_sha256": "0808848843921f11a5163364717ef30a2f44290cb0848d640f26c0275e1084b8",
+  "item_count": 120,
+  "items": [
+    {
+      "category": "biology",
+      "prompt_sha256": "63a8d6307705f09d4a746c22e8b9a456e84314cafd13d1b7dcfb2b4b851eb850",
+      "question_sha256": "e4304a5bb78d92fe425aa8a4b7a19c7d809c7cc0de6d0f257b6f6a9c196945db",
+      "source": "mmlu_pro",
+      "source_id": "2889"
+    },
+    {
+      "category": "biology",
+      "prompt_sha256": "fe8cd6e4bdfac3649afd233ae37ee64ecddb6e6a142ab2700fd6d3889b8d37c1",
+      "question_sha256": "afe8c9ce8092e2146a567648ab998b79a9fb42010e9127ffc975a57dc52b50a8",
+      "source": "mmlu_pro",
+      "source_id": "2895"
+    },
+    {
+      "category": "biology",
+      "prompt_sha256": "6336df68f47981837dd7942108e80274a8d0fac602fe4e9f230096e96f27b5fa",
+      "question_sha256": "aeae8c50ff20d67262fbf015f467a7832329a6c49095e5cc238dc39c741cc67b",
+      "source": "mmlu_pro",
+      "source_id": "2921"
+    },
+    {
+      "category": "biology",
+      "prompt_sha256": "e2333c800dbf93b50c46291b2ad693bf660c0f65773bfed12e04dc7b0ebb41b6",
+      "question_sha256": "3d3e16b7fcfc30a72cc2fe70ca4835b1ffebcf4dd3fa2d9129674e3657b36b79",
+      "source": "mmlu_pro",
+      "source_id": "2951"
+    },
+    {
+      "category": "biology",
+      "prompt_sha256": "d55e8122286e1e2881e2833e5211604ac188a2574037530fc44140bace48578f",
+      "question_sha256": "9a4addc4b41d269476ff4098e32ed34e429658609f822e9d2083e6966b154065",
+      "source": "mmlu_pro",
+      "source_id": "2952"
+    },
+    {
+      "category": "biology",
+      "prompt_sha256": "a629ce03f35345f59ed469daf1370b53b5849b0ac5a971845912d73a230e46e1",
+      "question_sha256": "30793dea6c7b798a628add7eec74d114f42d1a98c6f60561b0326c73fa6e621d",
+      "source": "mmlu_pro",
+      "source_id": "2965"
+    },
+    {
+      "category": "biology",
+      "prompt_sha256": "3055487ac56b451097906a2d443af6904177ebb2a2c7518b28ad4de1babcde0a",
+      "question_sha256": "c8ecada79c5d4549901da2dc83932a41bd5f1040dfa5ab39496cd69a6527735f",
+      "source": "mmlu_pro",
+      "source_id": "2967"
+    },
+    {
+      "category": "biology",
+      "prompt_sha256": "549efc78ec61c2cc27136e8e96e27620ec5adc9617dcda5fd6ce4adc5045ef8b",
+      "question_sha256": "fcac992e4e74e475ede476b2914c11ff8f697a350e0b16a45ec8781a64b02bb1",
+      "source": "mmlu_pro",
+      "source_id": "2979"
+    },
+    {
+      "category": "biology",
+      "prompt_sha256": "babfb51b1504bc84376e675b2ac285c8ef12e9683d3af312d813146ace9e1374",
+      "question_sha256": "65cfe3da48a2e1ab87d5a2ecd4e67dcb6df0eb9048a0227f3999ca064362e7a1",
+      "source": "mmlu_pro",
+      "source_id": "2980"
+    },
+    {
+      "category": "biology",
+      "prompt_sha256": "0762325d41a8adde284c8b5333e55679abbc2ad980d997d9ff81bcde62ad0bfd",
+      "question_sha256": "7e8262174a5e42d5707caf3783dc5b9668a1bffc04b42bfab98e6236664c688e",
+      "source": "mmlu_pro",
+      "source_id": "2984"
+    },
+    {
+      "category": "biology",
+      "prompt_sha256": "94f160e6eb7efd662203b308c0c010a7a5f5e399584958e8836a3c73a6d5b3c8",
+      "question_sha256": "9e761eb0fa5980a144d1920db95fa17c7b984e1a5d80ba5a345dbc5be17d4448",
+      "source": "mmlu_pro",
+      "source_id": "3007"
+    },
+    {
+      "category": "biology",
+      "prompt_sha256": "c34f8000b5fd1de34004a1430d3d6c810ca092dfb9f21943e42dc8f08f3b11d7",
+      "question_sha256": "6383a819080ed26a5911f82666c335a5c7000f8e4f8f006db60a6b1917e7aa85",
+      "source": "mmlu_pro",
+      "source_id": "3023"
+    },
+    {
+      "category": "biology",
+      "prompt_sha256": "39f829ad3bfc892d4c5fc3d4c35b674d8cfc147e6216d181e7ed8bb4d18a3c6e",
+      "question_sha256": "01c3d5b123ebc182cb210a646522613054b299b59feeb54b50a7acc975fa50af",
+      "source": "mmlu_pro",
+      "source_id": "3042"
+    },
+    {
+      "category": "biology",
+      "prompt_sha256": "d9f3b1c050c14a5be20f1bfe08fab53e9febca1055bbf3eee591f04136bddce9",
+      "question_sha256": "7f3ff69b8815f67da1d58537d146245ead12135601cfdc7f0cc17e2f3fe33f00",
+      "source": "mmlu_pro",
+      "source_id": "3050"
+    },
+    {
+      "category": "biology",
+      "prompt_sha256": "26131d1a8411e159d6240439967305636224ff8df5d7fd64f3b01231a92b0b77",
+      "question_sha256": "6737315782a41dd5cbe2fc02ff653e1e195e023aaa9a1be6870b183a2d9312d3",
+      "source": "mmlu_pro",
+      "source_id": "3097"
+    },
+    {
+      "category": "biology",
+      "prompt_sha256": "147f3a62455edc95c96f61fe236f905b851e3a224035d3bb1bedf6f535140b87",
+      "question_sha256": "450d9d5326e6afe763e9b3ab4dcdd39a7687c4b908ef2a238bc97596dd337b3a",
+      "source": "mmlu_pro",
+      "source_id": "3099"
+    },
+    {
+      "category": "biology",
+      "prompt_sha256": "797c38252179816e2608797e17b9120b4d8a83038d01af63092f90163db94c07",
+      "question_sha256": "701fecf301782c95bdc2e99d85a08c42026783d2e104ab2d4912caad8105505b",
+      "source": "mmlu_pro",
+      "source_id": "3113"
+    },
+    {
+      "category": "biology",
+      "prompt_sha256": "27fa5cb731896e343dc615080283c7786f51f19aedd7084ef38b0312abde9222",
+      "question_sha256": "213a6c2dbffafd78dee70023f7527b4e94edc57aef1037df8466a91707080bee",
+      "source": "mmlu_pro",
+      "source_id": "3167"
+    },
+    {
+      "category": "biology",
+      "prompt_sha256": "9701c5c0243eef860e43834a5568c49ba47c80eb25f030152185cc4d23e17e3a",
+      "question_sha256": "a5a6b49815b1ed0532c19c9157c23bb544ed8d0236ec5d47a61716ac4376d386",
+      "source": "mmlu_pro",
+      "source_id": "3174"
+    },
+    {
+      "category": "biology",
+      "prompt_sha256": "54950c425c8e57d1292d8002d1c89704024b5257c0e7b46ff2e14f6846cabb96",
+      "question_sha256": "a7b8c59fe599c0a5ca6d386c9cefc50d4688a65b517c114b6dd176f47db47cce",
+      "source": "mmlu_pro",
+      "source_id": "3182"
+    },
+    {
+      "category": "biology",
+      "prompt_sha256": "9a6bf9aba90da541aaa6c3bd3a8c70753379d2dedcf760c6aec96f193b49ae45",
+      "question_sha256": "8e1b45d6617011eec390f2d0e19b3e5c9379f56ca9a7fd93e93f735b74d894ae",
+      "source": "mmlu_pro",
+      "source_id": "3209"
+    },
+    {
+      "category": "biology",
+      "prompt_sha256": "12303ec630d50b293e7c85d3f16124c47099edce7c13794e338964c92c04aa08",
+      "question_sha256": "3c16fc9db5cfb82e072b1c4a872f737ba5edfae3de6eb417cac94e5294edadd2",
+      "source": "mmlu_pro",
+      "source_id": "3212"
+    },
+    {
+      "category": "biology",
+      "prompt_sha256": "0bd4e6aae684e0eccee4012a808a2a0830680f0cef3245841682d08ec2235f1c",
+      "question_sha256": "ab79b250d83c57177b83fa9afc6fdcb2019a2d92b52a2ac3b9da5b84861e31ca",
+      "source": "mmlu_pro",
+      "source_id": "3223"
+    },
+    {
+      "category": "biology",
+      "prompt_sha256": "c42682b8b76c67175ef2257338946051088fdf9e0f010c590b589f45f57f8e96",
+      "question_sha256": "e0a41a0bce248ef4fe5d3645c227d54625442429d80294eb23d4f22e638b8876",
+      "source": "mmlu_pro",
+      "source_id": "3234"
+    },
+    {
+      "category": "biology",
+      "prompt_sha256": "c12e0db74f109dd59989fbb4344cdaaf67ddc5a9db6b0cff0f48b31dfc6b84ec",
+      "question_sha256": "5a04baf3caf9934c647d855e11810d6c4133bf86cc590a195fa2f366aa5f160a",
+      "source": "mmlu_pro",
+      "source_id": "3242"
+    },
+    {
+      "category": "biology",
+      "prompt_sha256": "882df81a15865672f240cb152d683f23c1ddcdbc980bbd118ee451b919dc2ceb",
+      "question_sha256": "e2b8529289dac8993500e2171c50ad5fda72b1a544e6770ed2869af216ab27dc",
+      "source": "mmlu_pro",
+      "source_id": "3247"
+    },
+    {
+      "category": "biology",
+      "prompt_sha256": "c32ec70c113df1053180ce5f8a40c3141278b5caf7ac0808383d47dfb0f6d0af",
+      "question_sha256": "91def778f6424c476fe86abcc62b544e2fd885ae1952634abfb507e1baffd16d",
+      "source": "mmlu_pro",
+      "source_id": "3249"
+    },
+    {
+      "category": "biology",
+      "prompt_sha256": "4bb2d9ba4bd702b1a1bef4556a442ba7d66be339bb12a88d6bd2d72180f80651",
+      "question_sha256": "e698fa9faf4cfc38b059ab2314e8223a43e3d0e9c5e65596a2795951ebac08a6",
+      "source": "mmlu_pro",
+      "source_id": "3275"
+    },
+    {
+      "category": "biology",
+      "prompt_sha256": "78b1ea077f27b02fbaf1322f10dc82dc1ad5a8b5dcb4eaac6d8cc3c803bc9480",
+      "question_sha256": "2bc744aea31412067017130d33c6d633b15f12bcebaa800d0e8d3790d0338645",
+      "source": "mmlu_pro",
+      "source_id": "3319"
+    },
+    {
+      "category": "biology",
+      "prompt_sha256": "c038460c754a18dc65329fa6f67a82e6b7757b71672e3691dc3fac85cfa20b04",
+      "question_sha256": "24dd84291c3f602cf3cf628edad5d74b0654be091d6cefd55cacef0da0e52565",
+      "source": "mmlu_pro",
+      "source_id": "3320"
+    },
+    {
+      "category": "biology",
+      "prompt_sha256": "e1f2cecce5a7f124dd6a2db6d9b7479051753f6da255c1142f391089a7781c8b",
+      "question_sha256": "ffa7f57743c37e984b9cca26bf5167bf9b7fdc342de8308ae53dfadd7b249f5a",
+      "source": "mmlu_pro",
+      "source_id": "3337"
+    },
+    {
+      "category": "biology",
+      "prompt_sha256": "a63a9d41cd46009fedb482a163a43af176f3275199873db5089da3af5c577c63",
+      "question_sha256": "7b207758d63471d025d4bcdde54e8c0bd40d21f9e254708d90a44a0e1da58142",
+      "source": "mmlu_pro",
+      "source_id": "3368"
+    },
+    {
+      "category": "biology",
+      "prompt_sha256": "68ef9eb85590747a05baaa5e667ad2e76d7345584d99cbc3c9e97e74aaba012e",
+      "question_sha256": "6a33aab587fac6a339afd3964f162a9ab59f5b6458388ce208b8ee8fae562f30",
+      "source": "mmlu_pro",
+      "source_id": "3382"
+    },
+    {
+      "category": "biology",
+      "prompt_sha256": "7ca567a23da89f223e45827e7a8aa0dd9cc77eafcdc61abb5b4e5050fd7ad7aa",
+      "question_sha256": "5a2ab367c52917d33ae43d81bd6d60a1d2227622e93e81fb4d3a47d4761c0668",
+      "source": "mmlu_pro",
+      "source_id": "3386"
+    },
+    {
+      "category": "biology",
+      "prompt_sha256": "84bcf988fb385fb15b257651c0a9d6a435de5e707e94484a6b16f67b4e62547d",
+      "question_sha256": "fb22833eaab3f0f5edd489ab6931bb93a5c090454931035ba732cbd8109b0243",
+      "source": "mmlu_pro",
+      "source_id": "3391"
+    },
+    {
+      "category": "biology",
+      "prompt_sha256": "042c0448834babe68f8e194616ab71315874d0dd8f0d12b51e91a8974b6a05a6",
+      "question_sha256": "e22b7da3d6ba8577eb83c794b591e41630872158140d294bd11f6e8e2f4f3ac1",
+      "source": "mmlu_pro",
+      "source_id": "3403"
+    },
+    {
+      "category": "biology",
+      "prompt_sha256": "93dbc61ab76129010d75dc7149eadf87183d880461db918e2ec3a030bcdac4da",
+      "question_sha256": "4ebc4b35686368c4fd99b5b2ce3bfe8a8a50bbf32f0468f205597df8ed640b1a",
+      "source": "mmlu_pro",
+      "source_id": "3405"
+    },
+    {
+      "category": "biology",
+      "prompt_sha256": "432d90a9292e9c6679bf81f13135a787b1f6e9c64340e1758d783b9cfdd34c69",
+      "question_sha256": "5c468e1f528dd8a3283a1f6938da197bc2c6f8483be92c0080eb180b8b0880b2",
+      "source": "mmlu_pro",
+      "source_id": "3453"
+    },
+    {
+      "category": "biology",
+      "prompt_sha256": "fb3b5ee8c00433bdf91b2f930104f5bf8ae3a62c099004cf4cb6d477d0eac4cf",
+      "question_sha256": "8857f5bdeef5c9e61ee7fdfc5e54be8a1117e8747f6faee55769b73962afca65",
+      "source": "mmlu_pro",
+      "source_id": "3464"
+    },
+    {
+      "category": "biology",
+      "prompt_sha256": "8c84de7827d5dd72942065bc735bb1381bdd7b13c353738d6a730d0d9636facd",
+      "question_sha256": "cfd6d2801f809b14e3cf57156d6acfa4081a9514a3474e7c2f4fd9befb146b3f",
+      "source": "mmlu_pro",
+      "source_id": "3491"
+    },
+    {
+      "category": "chemistry",
+      "prompt_sha256": "13f619259f44cab3092df65eb21867576a6dd047fdba03ca8ef9abd77e989e02",
+      "question_sha256": "34ef461efb128507b8b9ec84fc3f2638407a8fa4f2b33cae26b7f3bfa40a2c12",
+      "source": "mmlu_pro",
+      "source_id": "3558"
+    },
+    {
+      "category": "chemistry",
+      "prompt_sha256": "861b97622829dc46ee5d6fefe1ff17777049c34dc6a65538bc8587ca7f80291d",
+      "question_sha256": "4083adf8bc4b46f208aec40a26971c1c2a3eb02ed0fce686c5d915ba3b499ee9",
+      "source": "mmlu_pro",
+      "source_id": "3616"
+    },
+    {
+      "category": "chemistry",
+      "prompt_sha256": "57ddcb0a9cbac8eb5e84fe9ec2a55a34a4155b016ddcb8d4cd03714a4106bd1f",
+      "question_sha256": "d6c2493f9fa06287af82cf7cc85aec8b278f6f6482bbc31f48f33b0340ca196f",
+      "source": "mmlu_pro",
+      "source_id": "3636"
+    },
+    {
+      "category": "chemistry",
+      "prompt_sha256": "dfcad8988e4b1039e4a4033cd3610ec29da00ba9a34b9eb942e352220662442a",
+      "question_sha256": "022f526b2a7c4bb991a7df68bf10bc0f26e2d2248a76a47e97484eb787f16d1c",
+      "source": "mmlu_pro",
+      "source_id": "3699"
+    },
+    {
+      "category": "chemistry",
+      "prompt_sha256": "0b24ee076acd7cddb12103e883e433f11c49b816fd6ccce5cf8eb2654d616610",
+      "question_sha256": "f573c561d5b7a17b5978a934cb60f9dc2305d2abf6cc66b8d9fa91b0c27fc3be",
+      "source": "mmlu_pro",
+      "source_id": "3703"
+    },
+    {
+      "category": "chemistry",
+      "prompt_sha256": "696501b29593bc806ca892f4271227023d856163cdadf6068e7131f745ef3902",
+      "question_sha256": "83d9e3eb7de973dc4c928d6f38d025a5317ac46e8da62efc0af0b83c59dd41c8",
+      "source": "mmlu_pro",
+      "source_id": "3854"
+    },
+    {
+      "category": "chemistry",
+      "prompt_sha256": "705eb46ac3a808666312d4f03d856da6a6b4fe5913cf58b8e7fbf769bfe4aaa2",
+      "question_sha256": "cc0acdd4b78f8c0e400a76c37d89c46cab8fcb0d30274f837b5b68886775bad4",
+      "source": "mmlu_pro",
+      "source_id": "3864"
+    },
+    {
+      "category": "chemistry",
+      "prompt_sha256": "b1f1b4ceb1a8ce3bb02d89475dd32b002dbeb5db89cf41d7915f2a8d5836f22f",
+      "question_sha256": "4d5956c566e4051f4476fd5bc01430690c6cf0208c3fb8bb821ec00d6f883631",
+      "source": "mmlu_pro",
+      "source_id": "3880"
+    },
+    {
+      "category": "chemistry",
+      "prompt_sha256": "7c3f000ce26e1604540225bacb94ea39c532f818e7f71a937949754ea99ea71f",
+      "question_sha256": "0ab278032ca4bf5a42a9e79a69436e74a85d0b04edc904b83daf29beede50a12",
+      "source": "mmlu_pro",
+      "source_id": "3887"
+    },
+    {
+      "category": "chemistry",
+      "prompt_sha256": "a67b458f732800101a486c22ffb8c78458d02545b2e34aaa1dac38bf540fce4c",
+      "question_sha256": "fbc48a706588a1f8045c679f44fce6b2cc0e2d2dd6ecf48d8075cfc6ea415089",
+      "source": "mmlu_pro",
+      "source_id": "3889"
+    },
+    {
+      "category": "chemistry",
+      "prompt_sha256": "799e102432e3d95e36a8bab60a12d54c41a7980b0c15deac239d490759b36f11",
+      "question_sha256": "89fa235dc3a77dc56dc1e3c624a1c1ff564da856f24f484754c94441dc359c30",
+      "source": "mmlu_pro",
+      "source_id": "3919"
+    },
+    {
+      "category": "chemistry",
+      "prompt_sha256": "388d3d7f715d4de4891ba3b266008b0c29504a3bec1a53b5f8bea1648c032bc3",
+      "question_sha256": "89a3528155b76e05c5cf40d8470d7a28b7e6e58b42789a877645848963676eb1",
+      "source": "mmlu_pro",
+      "source_id": "3938"
+    },
+    {
+      "category": "chemistry",
+      "prompt_sha256": "41690ecffb9b6f35199d159af44c2b41f91a049f050d54c42962c6682b9e5980",
+      "question_sha256": "26fe62b61a05943b6ea59057035f3b8c1b882209e32774a9ca4a5591c013d2e9",
+      "source": "mmlu_pro",
+      "source_id": "4025"
+    },
+    {
+      "category": "chemistry",
+      "prompt_sha256": "0f65c6d04d1e77c010564c227589bd23c1070112d496fad970c2e64b4df4a40b",
+      "question_sha256": "dfe80f59ae9222186fb7aa7b386a67b0d8d3b9a0882b05d6514532748391c81e",
+      "source": "mmlu_pro",
+      "source_id": "4036"
+    },
+    {
+      "category": "chemistry",
+      "prompt_sha256": "976de9278e7cb12c5c7859025816b55981456e82327c2ff685a48257b63f43bf",
+      "question_sha256": "137f42d9d525d11e51db25013530117cacef65e563bb753fcdab1a1c920b3408",
+      "source": "mmlu_pro",
+      "source_id": "4039"
+    },
+    {
+      "category": "chemistry",
+      "prompt_sha256": "123690bfbd5449dff27d2f8dfab00efcecadf1badb5a5b803c265db76e77f649",
+      "question_sha256": "e57d52550d2c09b1970f13e8d8995b8fae858515d2c142d5ad0cb8da96930b01",
+      "source": "mmlu_pro",
+      "source_id": "4040"
+    },
+    {
+      "category": "chemistry",
+      "prompt_sha256": "28937bf8b96b006248001cec8b92eb1398e8c384605efda373018bd5301846a5",
+      "question_sha256": "710eb4dc1255cd9ed7c2ba1acb5a7044166df18842951d9a7bd9638239b15524",
+      "source": "mmlu_pro",
+      "source_id": "4099"
+    },
+    {
+      "category": "chemistry",
+      "prompt_sha256": "dd3ed692eb941fd26292447b8626eb6a4ce81c3231f8f37c3e899463354b3ac4",
+      "question_sha256": "72afd50c772047d8f60e259f09ada0809b3d1b8cf068e19ea580cf36a84dfb05",
+      "source": "mmlu_pro",
+      "source_id": "4127"
+    },
+    {
+      "category": "chemistry",
+      "prompt_sha256": "b406ebb5a0ed206454a1bc15808abed71ac05fe97ffbddf29cf3b9f28aab06c1",
+      "question_sha256": "1e06c82ae88e42bb313aa9a4a701ff03cec4e492ed8ec5c6d7b8311db0877be0",
+      "source": "mmlu_pro",
+      "source_id": "4161"
+    },
+    {
+      "category": "chemistry",
+      "prompt_sha256": "6d5c156edd2fb768a331e4546ec655fbbf374fa0ce8cf9c97db27681458e2fe2",
+      "question_sha256": "357be0925b4e43e014fd21cca3f77947992537ba81261effd98ed9c48494567f",
+      "source": "mmlu_pro",
+      "source_id": "4196"
+    },
+    {
+      "category": "chemistry",
+      "prompt_sha256": "5878e75ef3eafb35fedf967b2d87ba2d4ef5acaceadedab87db76dc98946efb8",
+      "question_sha256": "ee31dedf3f69ed7cffa3b7b7b32f4fc4c67017d82567f3c654bd4d60514bfe4d",
+      "source": "mmlu_pro",
+      "source_id": "4218"
+    },
+    {
+      "category": "chemistry",
+      "prompt_sha256": "7f9ac9b9b65f6a6c4acdb1c90ec6bdc240d056369c57857559a4afcb86d08269",
+      "question_sha256": "ffa0ef39dbc3e35be1534302a1edfb17a3ee2e94fa3413b7c4c8c152e97cbe60",
+      "source": "mmlu_pro",
+      "source_id": "4274"
+    },
+    {
+      "category": "chemistry",
+      "prompt_sha256": "2642e8c83243ddb4120e2a0e7c960dc08a3a4d88f649f0b345a3d5400aeaf07b",
+      "question_sha256": "2cb47e79f97280c78ad2d54fc5c55843935763ca9d03084f4e4ba2a4d379de26",
+      "source": "mmlu_pro",
+      "source_id": "4313"
+    },
+    {
+      "category": "chemistry",
+      "prompt_sha256": "754aa613723581dbf506ac96ff9bfa3ad5f87bf088b77e56c1d06f3b733de0da",
+      "question_sha256": "73b78290a011557abf530d332f0a7a7a121c1bb3a087123f0586eb351152adee",
+      "source": "mmlu_pro",
+      "source_id": "4328"
+    },
+    {
+      "category": "chemistry",
+      "prompt_sha256": "00f70e6d7ba0703de2fec12cdaafc8c2702e3f7f2adb62a8f8091fe3d9176101",
+      "question_sha256": "83a33196aa630c7dfe8fef2604a84d1fdd796ebcc2c5422aaaaddc0c46b6ea0c",
+      "source": "mmlu_pro",
+      "source_id": "4365"
+    },
+    {
+      "category": "chemistry",
+      "prompt_sha256": "c21c1310510d48747f92bed92e7e275a4bf7369dea9f9764200aeb259032c2cf",
+      "question_sha256": "3628fd815dd7e34da69273924181f5a6ffe7e884708564c7b6860591483d2be7",
+      "source": "mmlu_pro",
+      "source_id": "4372"
+    },
+    {
+      "category": "chemistry",
+      "prompt_sha256": "b05707d7063c368f63d182457e297fec30ce5ac862667e23bdb0b9a2f5bead9e",
+      "question_sha256": "f309310debea0ba7404445fa66a0caf54df553979781ee813a03afe03a88ec1f",
+      "source": "mmlu_pro",
+      "source_id": "4383"
+    },
+    {
+      "category": "chemistry",
+      "prompt_sha256": "4752224ec12eca05e93f9501f8e7ce45e4e0698830d050cb98f8fb2598e58712",
+      "question_sha256": "2c77baf520e39da69bb30870555a6aa9ece21ce11c56624f83bcea3653012767",
+      "source": "mmlu_pro",
+      "source_id": "4386"
+    },
+    {
+      "category": "chemistry",
+      "prompt_sha256": "d2f3619d981ecc35316919330ebcec203089664489eb6f07bc44985bd8b8617c",
+      "question_sha256": "377f956857024e368825ded1541db48efc62eb178458acf8549a47162e5bf01d",
+      "source": "mmlu_pro",
+      "source_id": "4399"
+    },
+    {
+      "category": "chemistry",
+      "prompt_sha256": "9b1b22924f75b1962f33fb3a7c22db4eabef575ae1f2f8e2b8567b8fcc5cfbb9",
+      "question_sha256": "57315b8521aa5b698afcc00f87056ce405cd2c0ee5a969c11fe11fa17e337b72",
+      "source": "mmlu_pro",
+      "source_id": "4442"
+    },
+    {
+      "category": "chemistry",
+      "prompt_sha256": "3e32733758fbdf74dfcb8122ebd1054ef349abf416b988fa3d9c6cb4fea7b1cf",
+      "question_sha256": "478269cea6bfa8a3ca6f5e0a0c1cdbc66d5e0263ba8af5f2836c34884ec39352",
+      "source": "mmlu_pro",
+      "source_id": "4493"
+    },
+    {
+      "category": "chemistry",
+      "prompt_sha256": "1f48272544914b7ecc5d38fbf7ca50a7ba183268a8cddc7e9022f264b3e7e50a",
+      "question_sha256": "4f8d993cb730cef55bd2480d26c842a0f43ee07e246c19fdc956712d14cf9b08",
+      "source": "mmlu_pro",
+      "source_id": "4511"
+    },
+    {
+      "category": "chemistry",
+      "prompt_sha256": "75a3062b3f1faac518b87f00a942b0bd80e4e440f6e1418a9c4eed2903b96504",
+      "question_sha256": "eebc93498f6d32ae5dda2cb0f30ed33d088ac069c541def55cb447e4e23b59a5",
+      "source": "mmlu_pro",
+      "source_id": "4518"
+    },
+    {
+      "category": "chemistry",
+      "prompt_sha256": "45325d1c8debeadd4031a1b584ffc62ad2a837f27f2ff965b860e91ecdbbfd82",
+      "question_sha256": "4b58c7f85efd8105129dfd23164fb7738b38a1c67852605d08658cb11e19b348",
+      "source": "mmlu_pro",
+      "source_id": "4524"
+    },
+    {
+      "category": "chemistry",
+      "prompt_sha256": "de050155313576e34a88da315e1628059edea0713f8946cf0e7991a8625e9b64",
+      "question_sha256": "2e79e860e7de3d7b3758f594094b4701bf179a2412326ffa9885c88840dc0bd1",
+      "source": "mmlu_pro",
+      "source_id": "4536"
+    },
+    {
+      "category": "chemistry",
+      "prompt_sha256": "b968c07467a2f988b0315b37d9ed4eb77c0d6510499f14dce7653a005b57cb6b",
+      "question_sha256": "6f5522728891d04c462c7eafcbf4be60f74ccd4c237da397b033f3d184888d34",
+      "source": "mmlu_pro",
+      "source_id": "4550"
+    },
+    {
+      "category": "chemistry",
+      "prompt_sha256": "e5bef4d26702a701e83a45116249fabd5615160a4d0966d5ede69872ca9f769a",
+      "question_sha256": "eadc134a06b73f907fcc78a0f3430c2e9e862cad04a187cc6d06e0890ff9ac5f",
+      "source": "mmlu_pro",
+      "source_id": "4600"
+    },
+    {
+      "category": "chemistry",
+      "prompt_sha256": "74a9c9861ca152110f30780ab3ac5384b3518fe01b6b0d213ed4b52052ff137e",
+      "question_sha256": "f4876537d91fc29e5d6096eb432b1846d28eb8059b5f0a4990f0e0d47eb32abc",
+      "source": "mmlu_pro",
+      "source_id": "4607"
+    },
+    {
+      "category": "chemistry",
+      "prompt_sha256": "069a3c33bf88c86d7d277d3766bc7e352bdbcfa8c6d573a3410e95d36f41e9b3",
+      "question_sha256": "b136123247f6263d58131d1dd1f0fce5fcacf08aa3e78352b32d58319a64d856",
+      "source": "mmlu_pro",
+      "source_id": "4619"
+    },
+    {
+      "category": "chemistry",
+      "prompt_sha256": "0e4c9abf370b6d84c983f6eb672c7f616d1f3b5833f2cd4749811c32d90b1c73",
+      "question_sha256": "74dc277f8fd7d87e22039036e46bdd0c74bcaa90d1c95abc9196b3d528b10295",
+      "source": "mmlu_pro",
+      "source_id": "4622"
+    },
+    {
+      "category": "physics",
+      "prompt_sha256": "2f0830a2cbf11fa5ec2c7f52b8e553c3c991ede9d239cb47590d9f865e681a44",
+      "question_sha256": "858169aee1395c49a0e17e123775d76329a14351efa99db1f2c453c4b44a67f9",
+      "source": "mmlu_pro",
+      "source_id": "10003"
+    },
+    {
+      "category": "physics",
+      "prompt_sha256": "556a166844d7e4fd9624394e36d001bfda5522239770ec00a87b8c0f04d29a95",
+      "question_sha256": "69c20e4381240bf884bb609a403b6b72ff2926105fc415750252a627849c1c0e",
+      "source": "mmlu_pro",
+      "source_id": "10029"
+    },
+    {
+      "category": "physics",
+      "prompt_sha256": "6c80d02144dfbb9ca236fd8bb5e626db04a433576590720ad797de7fd890efe3",
+      "question_sha256": "a6d82a094b82631fd33c01267a7d167da9ea529a6c8f085f0154ff02e5bd3a28",
+      "source": "mmlu_pro",
+      "source_id": "10079"
+    },
+    {
+      "category": "physics",
+      "prompt_sha256": "2a2508e32fc78554a5833384eb40d354c46646c451a15107183393225c5e769f",
+      "question_sha256": "04898505ce39918c75134497b5d693703771b7325f180b44ba3b28f4e191291b",
+      "source": "mmlu_pro",
+      "source_id": "10095"
+    },
+    {
+      "category": "physics",
+      "prompt_sha256": "5d56cf97b675f5c01da0d4b7e7654a68d5118c9bf297c0f5efd1ba490c844f12",
+      "question_sha256": "417ae02b08020c6096cc8fba1c95e68489706f1da07dcad38d97addcc7f7b2f5",
+      "source": "mmlu_pro",
+      "source_id": "10135"
+    },
+    {
+      "category": "physics",
+      "prompt_sha256": "509af1f00b30ac9788716e1b917bbe971f98c91aa6ee020e20bfb3588ae10048",
+      "question_sha256": "9f25663440eab60221f6e6e2c7499f018e09b741d5b1d3d5e6ff2cb352d70490",
+      "source": "mmlu_pro",
+      "source_id": "10259"
+    },
+    {
+      "category": "physics",
+      "prompt_sha256": "47ff54911aeba2db2f91423784aba7409655a060a84730b1e5509b45624b9a77",
+      "question_sha256": "ae12b9824592e1f7a80fdc4f8f4192ee9128ed5bbfb728a1240fe8b6de085b54",
+      "source": "mmlu_pro",
+      "source_id": "10267"
+    },
+    {
+      "category": "physics",
+      "prompt_sha256": "8f2760a5b6864e5b0515424ac8a8135efaa8662495ac63f5f8b97b27c2ab13ad",
+      "question_sha256": "c6d5a8ba41e4e12d764257e1aea37d541d0296d6ba940b15d88ae9834bef4ca7",
+      "source": "mmlu_pro",
+      "source_id": "10277"
+    },
+    {
+      "category": "physics",
+      "prompt_sha256": "0577cb38eb02246355e34132a6ca2ac9c235299640e297680e449f533fd189e5",
+      "question_sha256": "0618d84208b14d0a19eb3198d248d289903dd28a9c78d7abef96ab58a9fbc5fe",
+      "source": "mmlu_pro",
+      "source_id": "10281"
+    },
+    {
+      "category": "physics",
+      "prompt_sha256": "af5763e399ac2c1d1beb0ce6c7560aacf31c6d248302910a4850605545a4591b",
+      "question_sha256": "ca48a34fb7cc07200418e5bbe00f4ee512938708a04391bf7fa9219b03f1f5df",
+      "source": "mmlu_pro",
+      "source_id": "10284"
+    },
+    {
+      "category": "physics",
+      "prompt_sha256": "0da54b38b71d5bcdf43384117a3b1acbaac90d5b1a5e62a631c4b3e5d2988e48",
+      "question_sha256": "3552593a10cd5d4ccb3eaf4b81a7e47b0c4af774cea41f4199608ede179c2158",
+      "source": "mmlu_pro",
+      "source_id": "10313"
+    },
+    {
+      "category": "physics",
+      "prompt_sha256": "d2bfc659d0ad1541fbbe8dd63e63fc9a7c5649fad2b24316de1938989ce3d15b",
+      "question_sha256": "03c2e4cf869a90930c0fe25bf187ce2ee9e1188155a11e0d9bf85c390c5955b7",
+      "source": "mmlu_pro",
+      "source_id": "10333"
+    },
+    {
+      "category": "physics",
+      "prompt_sha256": "9209050e340d15041eb71c0fa3c0137c59cbd697f42a88be22cbf7b2424e9a3a",
+      "question_sha256": "98278448b6436fffc96bb6fc8c5c7157d2f5e5d797516be744df5b2322cf54e2",
+      "source": "mmlu_pro",
+      "source_id": "10353"
+    },
+    {
+      "category": "physics",
+      "prompt_sha256": "6d6cadcbde232f4602ede07aae49fa4d35cd5d42290de0e7542ede625aa0796c",
+      "question_sha256": "ac564a216f09791b381d25a4ba9b0703701cf034fee1dcf15fdee143b77d4ea7",
+      "source": "mmlu_pro",
+      "source_id": "9059"
+    },
+    {
+      "category": "physics",
+      "prompt_sha256": "cac4ba6cfb80904e18486ab037b3280bcc9203b0e46bc79e1c0413842076a109",
+      "question_sha256": "d908a7ca3ba16edf49b37a30fe0f7e2d2f7852cafc5f75a7119caa6c0d48211d",
+      "source": "mmlu_pro",
+      "source_id": "9084"
+    },
+    {
+      "category": "physics",
+      "prompt_sha256": "1359e4b0a656c3d7c2e3a1badaa4ad3a4b29db525874142f0f47f052eaa0cc9f",
+      "question_sha256": "d7afd8835ae3a768336374160acd3c35e4f0ff5634d25c729df5dac7d7d453ee",
+      "source": "mmlu_pro",
+      "source_id": "9127"
+    },
+    {
+      "category": "physics",
+      "prompt_sha256": "cd4e33acee0d9fdaf82c822f7f71fafcf2a6c38cf84dc13a6b0a46c247b123cc",
+      "question_sha256": "da84b9916bee4e84e3db9b1cbf2654a982eba64f6cd51a8a3f1dc151d759f990",
+      "source": "mmlu_pro",
+      "source_id": "9161"
+    },
+    {
+      "category": "physics",
+      "prompt_sha256": "d5145ef3401d2a50d4674c71c9890a3a1b4b784264a2fdcdfb17267d094c9d5c",
+      "question_sha256": "ca6e9c923d3e10928a5b4d1fb4a2045f39b1123482e56fd38d4dccf4dc5566f2",
+      "source": "mmlu_pro",
+      "source_id": "9200"
+    },
+    {
+      "category": "physics",
+      "prompt_sha256": "05b32fc8652765c8e4104ac653df50ea7ec0e420926366fcb683e510f73c8da0",
+      "question_sha256": "5bc7824cd794c65a3bb60a0775fe3c1b6e8e129a13b8e07d65aa573b55bbf97b",
+      "source": "mmlu_pro",
+      "source_id": "9207"
+    },
+    {
+      "category": "physics",
+      "prompt_sha256": "f908ee4611915c9b8bd20699c866732f548a51e734743bfd577f1f843449138a",
+      "question_sha256": "529b91084eea4aee169becad583a13e5a8b257d402c1bf504026d3f05cba9c90",
+      "source": "mmlu_pro",
+      "source_id": "9215"
+    },
+    {
+      "category": "physics",
+      "prompt_sha256": "3cfc0c7f467ca715482d9696b6504ee167d871fa8ca938b6f1459288099b7a7e",
+      "question_sha256": "e920d35f90284bdd5bfa85ef5ceb2b902cac5a9b9add5f8967ca87b2baa64907",
+      "source": "mmlu_pro",
+      "source_id": "9279"
+    },
+    {
+      "category": "physics",
+      "prompt_sha256": "161c9803a9c17bb2a59be6a490d1154754e21a597c951208f663992b63a93a14",
+      "question_sha256": "c68a8f3efed04172fa01a01de2a76abbb986e03f9b982633520a1b135adc5f92",
+      "source": "mmlu_pro",
+      "source_id": "9289"
+    },
+    {
+      "category": "physics",
+      "prompt_sha256": "80e0cf9faeb68e96f9e013d85be10322698a53f4e58778e3699403164552486a",
+      "question_sha256": "79a55eedc109a820c19ddae2ad3d5ffc9c4f6e533d7d0f79dc6cff3265d688f8",
+      "source": "mmlu_pro",
+      "source_id": "9290"
+    },
+    {
+      "category": "physics",
+      "prompt_sha256": "0f1532fdfd7dcc7a30c53aca980e12f32d94b644448aa5d0294ea660c2ccba0b",
+      "question_sha256": "a8377aa9903eacd1610780b7c6d93ec5b3203bb0cc3a733f98a685bba51f4438",
+      "source": "mmlu_pro",
+      "source_id": "9325"
+    },
+    {
+      "category": "physics",
+      "prompt_sha256": "05b8ac3ca236c1a2234b61c37515305a9e9468589e4d9ed674297eb7fb0cbb6e",
+      "question_sha256": "e1966c0311bed19b20f6ce4c1b01e310c9592a0496d2788b153b01ca925a4e96",
+      "source": "mmlu_pro",
+      "source_id": "9380"
+    },
+    {
+      "category": "physics",
+      "prompt_sha256": "b47c7e5a9e9bc237bf9538e5eaae1b3d0b4e9d1f79bc0933c5e83830cf9fa311",
+      "question_sha256": "8f0837c7b1027e49eac37b9554fc0078b33ffbc5439638ab5dd325dd9ffaa13a",
+      "source": "mmlu_pro",
+      "source_id": "9407"
+    },
+    {
+      "category": "physics",
+      "prompt_sha256": "d1cc4ea5fe711ecad411b01858ce26649c4f14eb4af72f16d09af43c287770e3",
+      "question_sha256": "fa3f29d1b1f782d942772dc5b9c421fb3374f5561c96035af30ff08016efcfa4",
+      "source": "mmlu_pro",
+      "source_id": "9478"
+    },
+    {
+      "category": "physics",
+      "prompt_sha256": "74213b63989fee1b5178b2e5392cf5ea9c7ceb1d6737a2c9992e6292113b2ce7",
+      "question_sha256": "2f9fb813e6591c055db12419ec4df7911945bcd4d95e253030a469c089926983",
+      "source": "mmlu_pro",
+      "source_id": "9522"
+    },
+    {
+      "category": "physics",
+      "prompt_sha256": "fe7c5c2e3cdb20886b4a205ce211d9614e7872022a3da2525cad5fe636fc84e4",
+      "question_sha256": "40a5643fcd2675b94e5ffaee0d16c06836ba586aa0176307ea67e64e809bd975",
+      "source": "mmlu_pro",
+      "source_id": "9525"
+    },
+    {
+      "category": "physics",
+      "prompt_sha256": "78db2b9fd2cf5c9a6df42c4d956baddd8d644b240b159cfc7c1e167ed2d3ad2a",
+      "question_sha256": "beefa9befb5fe17c33066b7a2c8879b05333b585bc15bdc693390e36e0a7f8e5",
+      "source": "mmlu_pro",
+      "source_id": "9541"
+    },
+    {
+      "category": "physics",
+      "prompt_sha256": "130dfc2c53e836aa4566c113a3b80af547a69aae12855a008e55f0e1202669b7",
+      "question_sha256": "fc515ae3c071470af2820d7e141e0fda5347cfc2d032b68c00cefc3235b7d93c",
+      "source": "mmlu_pro",
+      "source_id": "9593"
+    },
+    {
+      "category": "physics",
+      "prompt_sha256": "cd89d14566f3a21f5cb23b3d444af210f836ade16910cee22553b87ca4ae5d91",
+      "question_sha256": "b023a7a3159e1efd0f966cb800f7b724fe8dd7e39eabecd6b01e29617871dc48",
+      "source": "mmlu_pro",
+      "source_id": "9655"
+    },
+    {
+      "category": "physics",
+      "prompt_sha256": "f234248559940ef095731a2e2e0c9c11ab83fedffc226f43bd2aba9f81c8a705",
+      "question_sha256": "229f7c4cfb636f534449864df1d4a2665cc43fb994484702b48a6859d3533853",
+      "source": "mmlu_pro",
+      "source_id": "9683"
+    },
+    {
+      "category": "physics",
+      "prompt_sha256": "77837d7f7677abe044023d1bed23882cea6e36ae854623ece321114be9864a89",
+      "question_sha256": "f8ecc93a005ea6c51fff25853adf6912c390dc13ea2de278589c4e75fd912209",
+      "source": "mmlu_pro",
+      "source_id": "9703"
+    },
+    {
+      "category": "physics",
+      "prompt_sha256": "d624ade82f4e92817270d927f10633101c51c526decca1b191e9743c3f9fd2af",
+      "question_sha256": "9679b7c702bd2c5c37f782be953f04530359ece995157b8703965523e4fb4443",
+      "source": "mmlu_pro",
+      "source_id": "9751"
+    },
+    {
+      "category": "physics",
+      "prompt_sha256": "701a616c2aeaa9c5b469d9f41588ff054a653354bfa52b4a8a072b731b892aa0",
+      "question_sha256": "42dc5a78f7e61187ae2436e7a89ad365873480b2cc04b34e11f361efe0965e41",
+      "source": "mmlu_pro",
+      "source_id": "9805"
+    },
+    {
+      "category": "physics",
+      "prompt_sha256": "ef292e4e1670620a9ab3cd23aaf4f52d73e9e5fae810252a71fcfed666a879cb",
+      "question_sha256": "0f0e0efddb1c4848c85786b076bbeb5f15928f58e878c2662a9144e8047c197f",
+      "source": "mmlu_pro",
+      "source_id": "9834"
+    },
+    {
+      "category": "physics",
+      "prompt_sha256": "4fc3d8145c6e9a9f824e485b7047d859d884261acf0d7a2193b5736f6acf9df0",
+      "question_sha256": "25bc86b80d4df3e3fa13cb7b6893ab7a6ea5fec4515a5e385957c6f74ef1468a",
+      "source": "mmlu_pro",
+      "source_id": "9853"
+    },
+    {
+      "category": "physics",
+      "prompt_sha256": "e8de333187a627464e53175705ecb042ea2f46684e0595ffdd241737fd2b91ad",
+      "question_sha256": "26c22e1c8d09680539a6953fc584000a61669f062cc409d48544936005e236e4",
+      "source": "mmlu_pro",
+      "source_id": "9914"
+    },
+    {
+      "category": "physics",
+      "prompt_sha256": "28c4c82c64f532762e5142223ba420400357e965aa53d72374c820fa9e49c950",
+      "question_sha256": "da4db62e8fdf258c3233dff0b347efb1ce1675c4be539e6b91ee7481448416e2",
+      "source": "mmlu_pro",
+      "source_id": "9952"
+    }
+  ],
+  "prior_exclusions": [
+    {
+      "added_mmlu_source_ids": 226,
+      "files_scanned": 22,
+      "path": "experiments/suites/*.json",
+      "source": "tracked-selection-metadata"
+    },
+    {
+      "added_question_hashes": 30,
+      "added_source_ids": 35,
+      "path": "runs/selective-science-adapter-cross-benchmark-v1/validation.json",
+      "sha256": "0393c8ecd46f39fc98ea6a83b2722353318983872cff55604bc855a1849ad1ce",
+      "source": "mmlu_pro"
+    },
+    {
+      "added_question_hashes": 40,
+      "added_source_ids": 48,
+      "path": "runs/selective-science-adapter-activation-v1/validation.json",
+      "sha256": "bc06575296d22a90f82a9edf34534c4aa0f3ad54772bcc732fe984e37863fc00",
+      "source": "openbookqa"
+    },
+    {
+      "added_question_hashes": 44,
+      "added_source_ids": 12,
+      "path": "runs/multi-domain-capability-rehearsal-v1/prepared-data.json",
+      "sha256": "4e4829d96fa708936a9baa804aef1a902c1a7f1aadda6ae363ae18db045f84be",
+      "source": "openbookqa"
+    }
+  ],
+  "role": "development-selection-unconsumed",
+  "schema_version": 1,
+  "selection_algorithm": "pinned-source-sha256-rank-v1",
+  "selection_seed": "sir-thaddeus-learning-capacity-phase-a-v1",
+  "sources": [
+    {
+      "dataset_fingerprint": "0072dd0a32d256fc",
+      "key": "mmlu_pro",
+      "name": null,
+      "path": "TIGER-Lab/MMLU-Pro",
+      "revision": "b189ec765aa7ed75c8acfea42df31fdae71f97be",
+      "split": "test"
+    }
+  ],
+  "suite": "learning-capacity-dev-120-v1"
+}

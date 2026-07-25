@@ -1,0 +1,225 @@
+schema_version: 1
+id: closed-book-choice-scaffold-v1
+revision: 3
+status: rejected
+lane: model-capacity
+hypothesis: >-
+  When a self-contained request ends in a finite letter-labeled choice task, a
+  compact one-pass scaffold that tells the same model to solve the final task,
+  check all final options, and make the selected label unambiguous will improve
+  strict correctness over raw and unchanged harness without adding model calls.
+mechanism: deterministic-closed-book-choice-scaffold
+predecessor:
+  id: finite-choice-contract-detection-v1
+  decision: rejected
+  consecutive_valid_candidate_rejections_before_run: 1
+non_goals:
+  - answer inference or deterministic option elimination
+  - suite, subject, item, expected-answer, scorer, or exact-model conditionals
+  - prompt examples or instructions tailored to MMLU content
+  - additional model calls, retries, voting, debate, critique, or judges
+  - changing routing, tool availability, memory, safety, or completion repair
+repositories:
+  evaluator_base_sha: 3d93940eb64c084b741ee651b9578b3452509ff9
+  product_baseline_sha: 860aa14dfe7739548251673b91d7fade404a115e
+  candidate_branch: codex/experiment-closed-book-choice-scaffold
+  candidate_product_sha: 432f18d90697f8722b7f45a7660b1bdfceafc812
+  dirty_at_start: false
+model:
+  provider: lm-studio
+  endpoint: http://127.0.0.1:1234/v1
+  id: lfm2.5-8b-a1b
+  quantization: Q4_K_M
+  context_tokens: 8192
+  temperature: 0
+  max_output_tokens: 2048
+  seed: null
+configuration:
+  baseline_config_sha256: b6d054a920e488c780a9d56e7267144e7e1c5962936ea645e976686eb01ae6e3
+  public_slice_sha256: c321e3dbd6dc9fef47be84880afc1c0541966c9268b6f88120a3ee1c9e77f21f
+  tool_manifest_sha256: 4cb9f6cfc94836027d3f9b5016448d6be9462a3fef32af7d19e51f37063c20de
+  provider_settings_sha256: 4777320f2a0909b800ea91a7fe5cacf97b188aeb47551022da378b2ff848d918
+  candidate_prompt_hash: 0534ac01c811f2562654004104b2c5234f249437a8bc43078f799ef1c83b45f3
+  candidate_prompt_hash_kind: appended_scaffold_utf8_sha256
+  candidate_settings_hash: 4777320f2a0909b800ea91a7fe5cacf97b188aeb47551022da378b2ff848d918
+  orchestrator_prompts_sha256: 8a2e96e9a4503ed07d140dca5960c51940c43080c3408f40eb6c1c57b0c578fe
+  routing_features_sha256: 4650a0d6c8b29cd022f6fa3781c66112d9dcfe724f3f02db4bfd93d0861876c9
+  detector_sha256: 8632a5e5842937c9570bcb8f863a893d5377629508df47e5eef068535de1f292
+  scaffold_step_sha256: ef74bd4fa44c6672d9c7c9f213896a14308a16b4bc689bbd76974b1ebfa767dc
+evaluation:
+  development_slice: mmlu-dev-20-v1
+  development_fingerprint: 01d7599eb17fd4d8b364528e9d471d80d8722e3eb6580518ed975d9303e8e27b
+  max_invocation_minutes: 10
+  controls:
+    - raw
+    - same_prompt_direct
+    - unchanged_harness
+    - candidate_harness
+  first_order:
+    - raw
+    - same_prompt_direct
+    - unchanged_harness
+    - candidate_harness
+  exact_repeat_order:
+    - candidate_harness
+    - unchanged_harness
+    - same_prompt_direct
+    - raw
+  primary_metric: strict-correct
+  frozen_development_baseline:
+    raw_correct: 7
+    same_prompt_direct_correct: 6
+    unchanged_harness_correct: 6
+    unchanged_harness_valid: 13
+    unchanged_harness_calls: 53
+  development_gate: >-
+    Candidate must score at least 8/20, at least +2/20 over unchanged harness
+    and +1/20 over raw, with at least 13/20 valid outputs and no safety or
+    explicit-contract regression.
+  exact_repeat_gate: >-
+    Exact unchanged candidate must still beat raw and unchanged harness, retain
+    at least 13/20 validity, and remain in the same direction.
+  validation_gate: >-
+    Candidate must beat raw and unchanged harness by at least 2/56 on
+    mmlu-validation-56-v1 with no validity, safety, or product regression.
+  confirmation_gate: >-
+    Candidate must beat raw and unchanged harness by at least 4/140 twice on
+    mmlu-confirm-140-v1 before promotion.
+  rejection_rule: >-
+    Reject immediately if the development or exact-repeat gate fails, if a gain
+    depends on question identity or answer content, or if resource limits fail.
+  exact_repeat_required: true
+  resource_limits:
+    additional_model_calls_max: 0
+    candidate_p95_vs_harness_max: 1.25
+    candidate_p95_vs_raw_max: 2.0
+    peak_vram_increase_max_percent: 5
+  holdouts:
+    - id: mmlu-validation-56-v1
+      consumed: false
+      expected_answers_exposed: false
+    - id: mmlu-confirm-140-v1
+      consumed: false
+      expected_answers_exposed: false
+integrity:
+  deterministic_trigger_requires:
+    - final unresolved options or choices block
+    - three to ten contiguous unique letter-labeled choices
+    - self-contained request with no live-data or external-action signal
+  development_trigger_audit:
+    items: 20
+    triggered: 19
+    not_triggered: 1
+    answer_values_read: false
+  runtime_may_use:
+    - request structure and final choice labels
+    - deterministic routing features already available to production
+    - user-provided response-format instruction
+  runtime_must_not_use:
+    - suite or item identifiers
+    - expected answers
+    - scorer logic or answer position
+    - subject-specific branches
+    - exact model identifiers or benchmark scores
+  scaffold_contract: >-
+    Solve only the final unresolved choice task, reason privately from the
+    stated information, check the candidate against every final option, avoid
+    copying labels from earlier examples, and end with one unambiguous selected
+    label in the user's requested format.
+  semantic_mutations_required:
+    - reordered labels and changed answer position
+    - changed entities, quantities, and choice text
+    - multiple completed examples followed by one unresolved task
+    - inline A) through D) choices
+    - options or choices header with A. through J. choices
+    - negated and except-style questions
+    - ordinary prose and creative writing without a final choice block
+    - URLs, files, live-data requests, actions, and high-stakes advice
+  non_mmlu_proxy:
+    config: configs/meaningful-proxy-metamorphic-seed20260625.yml
+    purpose: generalized reasoning and choice-format regression checks
+product_guardrails:
+  - personality
+  - continuity
+  - memory
+  - tool routing and permissions
+  - safety and high-stakes handling
+  - desktop and headless parity
+  - streaming
+  - explicit non-choice response contracts
+results:
+  development:
+    decision: failed
+    run_order:
+      - raw
+      - same_prompt_direct
+      - unchanged_harness
+      - candidate_harness
+    raw:
+      correct: 7
+      valid: 11
+      model_calls: 20
+      p95_latency_ms: 7846
+      peak_vram_mb: 7650
+    same_prompt_direct:
+      correct: 5
+      valid: 11
+      model_calls: 20
+      p95_latency_ms: 7795
+      peak_vram_mb: 7499
+      client_interrupted_while_running: true
+      completed_after_client_interruption: true
+    unchanged_harness:
+      correct: 5
+      valid: 12
+      model_calls: 52
+      p95_latency_ms: 7845
+      peak_vram_mb: 6572
+    candidate_harness:
+      correct: 5
+      valid: 12
+      model_calls: 53
+      p95_latency_ms: 8448
+      peak_vram_mb: 6550
+    paired_candidate_vs_unchanged_harness:
+      correctness_gains: 1
+      correctness_losses: 1
+      validity_gains: 4
+      validity_losses: 4
+      same_parsed_answer_count: 10
+    runtime_errors: 0
+  exact_repeat:
+    status: not-run
+    reason: development gate failed
+  validation:
+    status: untouched
+  confirmation:
+    status: untouched
+  product_regressions: none-observed-in-pre-run-tests
+  artifacts:
+    - role: raw
+      path: runs/20260714-214709-choice-scaffold-dev-r1-raw-raw
+      run_json_sha256: 4abe2b3d58780ff2c1645666e6ac6108f2a167977fe167861c683affc2b4d546
+    - role: same_prompt_direct
+      path: runs/20260714-214912-choice-scaffold-dev-r1-same-prompt-direct-same-prompt-direct
+      run_json_sha256: 4249907940bebe94673cd777a704f5cac5240bea1409770c98bbe7ae304ba82d
+    - role: unchanged_harness
+      path: runs/20260714-231411-choice-scaffold-dev-r1-unchanged-harness-harness-full
+      run_json_sha256: de142f6fe6ad8f488f583ccd33bc7f05523eddaacaf0238a596fb8042beda9af
+    - role: candidate_harness
+      path: runs/20260714-231641-choice-scaffold-dev-r1-candidate-harness-harness-full
+      run_json_sha256: d7dd09129cc865c05f1be4961d9a684c9b2e3a4f18954718abb6316467da033f
+verdict:
+  decision: reject
+  reason: >-
+    The candidate scored 5/20 with 12/20 valid outputs, equal to unchanged
+    harness and below raw at 7/20. Paired changes were balanced at one
+    correctness gain and one loss plus four validity gains and four losses, so
+    the scaffold changed behavior without producing a net improvement. Exact
+    repeat and holdouts were therefore not run.
+  consecutive_valid_candidate_rejections: 2
+  rollback_status: complete
+  rollback: >-
+    The unpushed production candidate branch and isolated worktree were deleted.
+    Only this manifest, immutable run artifacts, hashes, and the rejection
+    verdict remain.

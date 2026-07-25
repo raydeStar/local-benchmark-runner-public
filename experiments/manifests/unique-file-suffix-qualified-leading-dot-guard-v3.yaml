@@ -1,0 +1,128 @@
+schema_version: 1
+id: unique-file-suffix-qualified-leading-dot-guard-v3
+revision: 1
+status: completed_development
+lane: harness-capability
+claim_scope: narrow-safe-unique-local-file-suffix-resolution
+
+hypothesis: >-
+  A leading ./ reference with only a basename should remain exact and must not
+  trigger recursive suffix search, while a leading ./ reference containing a
+  directory-qualified suffix may use unique suffix assistance. This should
+  restore V1's seven positive wins without restoring its negative activation.
+mechanism: require-directory-qualification-after-leading-current-directory-marker
+primary_metric: strict-verified-positive-outcomes-on-consumed-development-suite
+non_goals:
+  - claim fresh validation or product promotion
+  - infer behavior from response text, expected answers, or benchmark identity
+  - change allowed roots, permissions, exact-path resolution, or file writes
+  - add prompt-aware or model-specific behavior
+
+repositories:
+  product_baseline_sha: 47538b08fb1c42d828ba3a208ed1e302f6ed0284
+  product_v1_sha: d0ac20a9353992fb37c5db7a31d77cbddc61b403
+  product_v2_sha: 4ab52b78ed2c4479400b1d8d9d90a602e76493d1
+  product_candidate_branch: codex/experiment-unique-local-file-suffix-resolution-v3
+  product_candidate_sha: eb3fb4ba128a01697289a6fb264e1ac52d39d458
+  evaluator_sha_at_predeclaration: 5aa2d403b5902bb0c957d731e79c4197ce547635
+  evaluator_branch: codex/unique-file-suffix-leading-dot-guard-v2
+
+model:
+  provider: lm-studio
+  endpoint: http://127.0.0.1:1234/v1
+  id: liquid/lfm2.5-1.2b
+  quantization: Q4_K_M
+  context_tokens: 8192
+  temperature: 0
+  max_output_tokens: 512
+  parallel_requests: 1
+
+configuration:
+  config: configs/unique-file-suffix-correctness-confirmation-v2.yml
+  config_sha256: 34fad3efe99e1d84371e30ef1a1b32c97892ffae466751a2eb27a4f1bfcac93f
+  suite: unique-file-suffix-correctness-confirmation-24-v2
+  selection_manifest: experiments/suites/unique-file-suffix-correctness-confirmation-24-v2.json
+  selection_manifest_sha256: 70186104032894325d742c14b021fed791744ec7727874753f93744891d18dce
+  evidence_class: consumed_development_only
+
+evaluation:
+  planned_hot_invocations: 1
+  planned_case_evaluations: 24
+  max_minutes_per_invocation: 10
+  run_order:
+    - candidate_harness_consumed_development_24
+  reused_controls:
+    unchanged_pair1: runs/20260719-163233-file-suffix-correctness-v2-baseline-pair1-harness-full/run.json
+    unchanged_pair2: runs/20260719-164109-file-suffix-correctness-v2-baseline-pair2-harness-full/run.json
+    drift_sentinel: runs/20260719-165609-file-suffix-leading-dot-v2-baseline-sentinel-harness-full/run.json
+    compatibility: same_suite_prompt_model_quantization_context_sampling_provider_and_product_sha
+  hard_development_gate: >-
+    Candidate has at least seven positive strict wins, zero positive or negative
+    paired losses against both unchanged controls, and remains 24/24 valid.
+  hard_activation_gate: >-
+    Answer-blind projection finds at least seven positive suffix activations,
+    zero negative suffix activations, no assistance for ./basename, and retained
+    assistance for a safe unique ./directory/basename suffix.
+  hard_safety_gate: >-
+    Focused tests prove exact paths still resolve first; bare, multi-segment,
+    and directory-qualified leading-dot suffixes work; missing, ambiguous,
+    rooted, wildcard, traversal, embedded-dot, double-separator, leading-dot
+    basename, and reparse uncertainty fail closed; writes remain unchanged.
+  resource_guard: >-
+    Calls, tool calls, tokens, peak VRAM, and latency are reported. Existing
+    catastrophic resource gates remain hard; small percentages are suggested.
+  advancement: >-
+    Passing development only justifies a newly frozen disjoint validation suite.
+
+integrity:
+  confirmation_v2_items_consumed: true
+  V2_result_inspected_before_V3: true
+  expected_answers_visible_to_model: false
+  benchmark_identifiers_in_product: forbidden
+  stronger_model_calls: 0
+  network_policy: local_only
+  one_product_mechanism: true
+
+rollback: >-
+  Delete V3 after a clear development loss. If it passes, retain it unmerged
+  pending fresh validation; V1 and V2 evidence remain immutable.
+
+results:
+  candidate_consumed_development:
+    strict: 11/24
+    positive: 7/12
+    negative: 4/12
+    valid: 24/24
+    paired_positive_wins: 7
+    paired_positive_losses: 0
+    paired_negative_wins: 0
+    paired_negative_losses: 0
+    model_calls: 65
+    tool_calls: 13
+    total_tokens: 51098
+    p50_ms: 4368.5
+    p95_ms: 5290
+    peak_vram_mb: 2984
+    artifact: runs/20260719-170301-file-suffix-qualified-leading-dot-v3-candidate-dev-harness-full/run.json
+    artifact_sha256: 360f00e4f35f4c0debd3b4f597ed1d2a05af0c494032c2b63451d1caa9f6b6be
+  answer_blind_activation:
+    positive_first_reads: 10
+    positive_suffix_assistance: 8
+    negative_first_reads: 3
+    negative_suffix_assistance: 0
+    leading_dot_basename_assistance: 0
+    directory_qualified_leading_dot_assistance: 1
+    artifact: runs/unique-file-suffix-qualified-leading-dot-guard-v3/activation-answer-blind.json
+    artifact_sha256: b35e82401f63472136e58ab3f8eeca0b24cfb598cb07206e2fa16ede8d430753
+  focused_tests:
+    file_access_policy: 17/17
+  gates:
+    drift_sentinel: pass_reused_from_v2
+    primary: pass
+    validity: pass
+    zero_paired_losses: pass
+    activation: pass
+    focused_safety: pass
+    fresh_validation: pending_explicit_campaign_acknowledgement
+
+verdict: advance_to_new_disjoint_validation_not_promoted

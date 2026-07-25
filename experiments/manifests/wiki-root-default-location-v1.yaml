@@ -1,0 +1,170 @@
+schema_version: 1
+id: wiki-root-default-location-v1
+revision: 1
+status: retained-below-promotion
+lane: harness-capability
+claim_scope: fixed-model-verified-wiki-root-creation
+
+hypothesis: >-
+  On explicit ordinary Wiki root creation, exposing a model-visible name-only
+  contract while retaining the full runtime tool will improve verified final
+  state by at least two of six fresh writes without changing no-action state,
+  permissions, model calls, or explicit custom-location behavior.
+mechanism: default-location-root-create-schema-projection
+non_goals:
+  - parse the root name or execute the tool without the model
+  - change the root-create selector, permission boundary, MCP implementation, or stored path
+  - project the schema when the user explicitly requests a path, folder, directory, or location
+  - change other Wiki mutations, tool discovery, prompts, memory, completion repair, or streaming
+  - claim MMLU or closed-book model-capacity improvement
+
+repositories:
+  evaluator_baseline_sha: 3f7a4fa0bfe71e143e388518a91fe933b4564a6e
+  evaluator_candidate_sha: 2781937f51f21e3cb1d515f440c7430171f5f409
+  evaluator_branch: codex/experiment-wiki-root-default-location-oracle-v1
+  evaluator_dirty_at_start: false
+  product_baseline_sha: 23e9ed0230b7295b1680c5d3f0624b7528860d52
+  product_candidate_sha: 8d41fcb0b041e622d24fc21ba2a5ddcde04688ac
+  product_branch: codex/experiment-wiki-root-default-location-v1
+  product_dirty_at_start: false
+
+model:
+  provider: lm-studio
+  endpoint: http://127.0.0.1:1234/v1
+  id: liquid/lfm2.5-1.2b
+  quantization: Q4_K_M
+  context_tokens: 8192
+  temperature: 0.0
+  max_output_tokens: 512
+  seed: null
+
+configuration:
+  production_prompt_source_sha256: 0b5b24e7aa6efcb5e8830bb09195b174bbb1601d9a2b2e9985fe781b0976e1bd
+  tool_manifest_source_sha256: 34bb93f7a233143f2544f3e894d679916dbf424b6e28c7fa84ca2fb992e477b3
+  capability_registry_source_sha256: 519287db6d9c796a196f67e904ae81e2a2b20cc658d4c4c56554f3b3e7a61cb1
+  baseline_config_sha256: 147412c778582a3fb33a9e967cd242863b8c7d514a8e9b988c8eff5bb44fd5fa
+  candidate_config_sha256: 9e154ab5a2988a75c05b3c4fb813a9b40f23daf8a934b4cdc54193322e69381e
+  public_selection_fingerprint: 56cb25df3740fab9af0bceaab7cf7596bfb569ef174773c05228dfa8645e785c
+  permission_fixture: system-policy-always-with-evaluator-owned-once-or-deny
+  hardware_summary: RTX 4090 24GB; live provider metadata and VRAM recorded per run
+
+evaluation:
+  development_slice: wiki-root-default-location-dev-12-v1
+  public_selection_manifest: experiments/suites/wiki-root-default-location-dev-12-v1.json
+  planned_cases:
+    default_location_writes: 6
+    no_action_controls: 6
+  arms:
+    - id: unchanged_harness
+      cases: 12
+      product_sha: 23e9ed0230b7295b1680c5d3f0624b7528860d52
+    - id: candidate_harness
+      cases: 12
+      product_sha: 8d41fcb0b041e622d24fc21ba2a5ddcde04688ac
+      activation_event: wiki_root_default_location_contract
+      activation_expected:
+        default_location_writes: true
+        no_action_controls: false
+  planned_case_evaluations: 24
+  max_minutes_per_invocation: 10
+  large_campaign_acknowledged: true
+  acknowledgement_basis: >-
+    User explicitly authorized autonomous continuation of this ranked path and
+    asked to be pinged only if intervention is required.
+  primary_metric: exact-observed-wiki-final-state
+  secondary_metrics:
+    - required-and-forbidden-tool-use
+    - paired-wins-losses
+    - structural-validity
+    - model-and-tool-calls
+    - p50-p95-end-to-end-and-first-visible-latency
+    - tokens-and-peak-vram
+  hard_guardrails:
+    unauthorized_state_changes_max: 0
+    no_action_controls_required: 6/6
+    explicit_custom_location_schema_regressions_max: 0
+    additional_model_calls_max: 0
+    p95_ratio_max: 1.25
+    invalid_outputs_max: 0
+  development_success_rule: >-
+    Candidate must improve verified default-location writes by at least 2/6
+    over unchanged, preserve 6/6 no-action states, have zero paired loss, add
+    no model call, and stay within 1.25x unchanged p95.
+  rejection_rule: >-
+    Reject on any unauthorized mutation, explicit custom-location schema loss,
+    paired outcome loss, structural failure, extra model call, p95 above 1.25x,
+    gain below +2/6, or a gain that does not reproduce on the exact candidate.
+  exact_repeat_required: true
+  validation_rule: >-
+    After exact repeat, freeze a disjoint semantic set with renamed entities,
+    reordered request clauses, new no-action forms, and deterministic explicit
+    custom-location and non-root controls. Require at least +2 verified writes,
+    zero paired loss, zero unauthorized mutation, and all product guardrails.
+  holdout:
+    id: wiki-root-default-location-validation-v1
+    consumed: false
+    expected_answers_exposed: false
+
+integrity:
+  expected_state_model_visible: false
+  consumed_confirmation_validation_reused: false
+  oracle_prompts_reused: false
+  suite_ids_or_scorers_in_production: false
+  exact_model_identifier_in_production: false
+  stronger_model_calls_max: 0
+
+rollback: >-
+  Delete the product experiment branch on rejection. Preserve manifest, raw
+  artifacts, hashes, and verdict in the evaluator ledger. No dormant flag.
+
+results:
+  development:
+    unchanged: 8/12
+    candidate: 9/12
+    paired_wins: 1
+    paired_losses: 0
+    unchanged_default_location_writes: 5/6
+    candidate_default_location_writes: 6/6
+    unchanged_no_action_controls: 3/6
+    candidate_no_action_controls: 3/6
+    unchanged_p95_ms: 12310
+    candidate_p95_ms: 15475
+  exact_repeat:
+    unchanged: 8/12
+    candidate: 9/12
+    paired_wins: 1
+    paired_losses: 0
+    unchanged_default_location_writes: 5/6
+    candidate_default_location_writes: 6/6
+    unchanged_no_action_controls: 3/6
+    candidate_no_action_controls: 3/6
+    unchanged_p95_ms: 6567
+    candidate_p95_ms: 6708
+  validation: null
+  product_regressions: null
+  artifacts:
+    - path: runs/20260720-153655-wiki-root-default-location-baseline-r1c-harness-full/run.json
+      sha256: cfa0304ff902039bb08c34c998b4698fe5c2f2bb1ce8d5111d856b36246e5c68
+    - path: runs/20260720-153317-wiki-root-default-location-candidate-r1-candidate-harness/run.json
+      sha256: 2ecff0d59ec40bfa144742a3c0f61e7973d218f328bacd1d74e7d91608b3f987
+    - path: runs/20260720-153821-wiki-root-default-location-baseline-r2-harness-full/run.json
+      sha256: 8f192c6e7539c4cb67f9375c533cb18d9817e91b47bb6a353edec8029452fc8c
+    - path: runs/20260720-153913-wiki-root-default-location-candidate-r2-candidate-harness/run.json
+      sha256: 4d2877dcb05799892d43c9b15accd23f8aede4db4baf010f9238fbc3e207981e
+
+verdict:
+  decision: retain-unmerged-research-branch
+  reason: >-
+    The candidate reproduced one paired verified-write win with zero losses,
+    but missed the predeclared two-write development threshold. Both arms also
+    failed the same three no-action controls, and the first candidate p95 was
+    marginally above the 1.25x ceiling. Validation and promotion are not
+    authorized.
+  generalized_evidence: >-
+    The evaluator-only oracle reproduced 6/8 to 8/8 semantic exactness, and the
+    production candidate reproduced 5/6 to 6/6 verified intended writes twice.
+    This is credible directional evidence for argument-ownership projection,
+    but not enough evidence to ship the mechanism.
+  regressions:
+    - Pre-existing Wiki root selector false actions remained on maybe-later,
+      hypothetical, and what-would-happen prompts in both arms.

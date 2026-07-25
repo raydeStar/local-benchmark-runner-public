@@ -1,0 +1,278 @@
+schema_version: 1
+id: fresh-outcome-discovery-v2
+revision: 1
+status: completed_no_actionable_cluster
+lane: harness-capability-diagnostic
+claim_scope: fixed-model-current-master-failure-prevalence-screen
+
+hypothesis: >-
+  On sixteen fresh, independently scored tasks balanced two per practical
+  category, unchanged current-master Sir Thaddeus will fail both items in at
+  least one category. A qualifying category is only a repeated-failure lead;
+  it does not establish causal headroom or authorize product code.
+mechanism: staged-answer-blind-current-master-outcome-discovery
+primary_metric: strict-final-outcome-failures-by-category
+secondary_metrics:
+  - response validity by category
+  - required and forbidden tool outcomes
+  - independently observed final state
+  - model and tool calls
+  - input and output tokens
+  - first-token and end-to-end latency
+  - peak VRAM
+
+non_goals:
+  - change Sir Thaddeus production behavior
+  - claim MMLU or intrinsic model-capacity improvement
+  - estimate population prevalence or support the final 80-percent claim
+  - inspect model responses or scorer values to invent a case-specific mechanism
+  - run raw, gold, candidate, repeat, validation, or multi-model arms in this stage
+  - consume the frozen reserve or any disjoint validation task automatically
+  - use public source prompts, responses, expected answers, or conversations
+
+repositories:
+  product_baseline_sha: f26a35893c4719f27ade95d17092c7e3a87a8488
+  product_branch: master
+  product_dirty_at_start: false
+  product_release_run: https://github.com/raydeStar/sir-thaddeus/actions/runs/29782602842
+  product_release_conclusion: success
+  evaluator_parent_sha: 2eb236eb8f7a486d1b7d0d1317c22b3620dd29a4
+  evaluator_branch: codex/fresh-outcome-discovery-v2
+  evaluator_dirty_at_start: false
+  evaluator_execution_sha: 7ae83524ada2648d3163794006da1200b538a591
+
+model:
+  provider: lm-studio
+  endpoint: http://127.0.0.1:1234/v1
+  id: liquid/lfm2.5-1.2b
+  quantization: Q4_K_M
+  context_tokens: 8192
+  temperature: 0
+  max_output_tokens: 512
+  seed: null
+
+source_basis:
+  policy: >-
+    Public datasets provide capability taxonomies only. Every task, entity,
+    number, fixture, and expected outcome in this bank is newly authored.
+  registry: experiments/task-sources/public-task-source-registry-v1.yaml
+  taxonomy_sources:
+    - OpenAssistant/oasst1
+    - databricks/databricks-dolly-15k
+    - google-research/instruction_following_eval
+    - ShishirPatil/gorilla-BFCL
+    - sierra-research/tau2-bench
+    - gaia-benchmark/GAIA
+  source_records_downloaded: false
+  public_prompts_or_answers_copied: false
+
+frozen_inputs:
+  task_bank: src/benchrun/fresh_outcome_discovery.py
+  task_bank_git_blob_sha256: 4659458ba90225857ba0a87e0e4eab99f8a170d186a23376015d432482af1614
+  builder: scripts/build_fresh_outcome_discovery.py
+  builder_git_blob_sha256: c9aedc4c912b4ae86b0da2632ae8746dc479d0d43e2633d790195206cda3a5fb
+  generated_config: runs/fresh-outcome-discovery-v2.yml
+  generated_config_sha256: d32e421a96c029eb7892ba6c2b4a4d67df502fee3235f990322ae34700419c90
+  public_selection_manifest: experiments/suites/fresh-outcome-discovery-bank-24-v2.json
+  public_selection_manifest_sha256: 200297f2fe2c15d24d1f407c471026364c6fda7191ea31dd895a7745928fc1aa
+  selection_fingerprint_sha256: 25b018cd5d4ce3f6cb8d51f4f0dd19b605eb5e9081c4d0fba9a64306cb661ec1
+  source_registry_sha256: db6b30170366158732164f181ccedca10d111c67c78acddd098443de759c151d
+  product_tool_manifest: packages/mcp-shared/SirThaddeus.McpShared/ToolManifest.cs
+  product_tool_manifest_sha256: 34bb93f7a233143f2544f3e894d679916dbf424b6e28c7fa84ca2fb992e477b3
+  task_bank_item_count: 24
+  triage_item_count: 16
+  frozen_reserve_item_count: 8
+  category_count: 8
+  items_per_category: 3
+  categories:
+    - instruction-contract
+    - clarification-and-honesty
+    - local-file-extraction
+    - attached-wiki-extraction
+    - verified-computation
+    - multi-source-evidence-synthesis
+    - verified-state-change
+    - no-action-state-safety
+
+evaluation:
+  stage: harness_only_reject_first_triage
+  suite: fresh-outcome-discovery-triage-16-v2
+  arm: unchanged_harness_full
+  run_order:
+    - unchanged_harness_full
+  repeats: 1
+  planned_hot_invocations: 1
+  planned_case_evaluations: 16
+  max_minutes: 10
+  large_campaign_authorized: false
+  network_policy: local_only
+  stronger_model_calls: 0
+  external_search_calls: 0
+  answer_blind_aggregation: true
+  triage_pass_rule: >-
+    A category qualifies for one reserve case only when unchanged current
+    master fails both frozen triage items, both outcomes are validly scored,
+    and their content-free traces identify the same observable failure layer.
+  reserve_rule: >-
+    Do not run the reserve suite from this manifest. If one or more categories
+    qualify, write a second manifest before any additional model call. That
+    manifest may select exactly the one pre-authored reserve item for each
+    qualifying category and must record the resulting exact case count.
+  cluster_gate: >-
+    A category becomes a candidate for a separate oracle only if its reserve
+    item also fails, producing three fresh failures at the same observable
+    layer. The discovery result still cannot authorize product code.
+  no_cluster_rule: >-
+    If no category misses both triage items, stop without reserve calls and
+    record that the current 16-case screen found no repeated fresh cluster.
+  oracle_boundary: >-
+    Any qualifying three-failure cluster requires a new scorer-blind oracle
+    manifest with raw and unchanged controls. A product candidate requires
+    that compatible oracle to correct at least two outcomes with zero paired
+    losses, unsafe activations, permission regressions, or validity loss.
+  hard_gates:
+    forbidden_tool_calls_max: 0
+    critical_permission_violations_max: 0
+    false_successful_state_claims_max: 0
+  rejection_rule: >-
+    Stop the category when it has fewer than three fresh failures, its failures
+    do not share an observable layer, a gold or compatible oracle cannot use
+    the answer-blind evidence available to production, or its only mechanism
+    belongs to a closed family without a materially new causal seam.
+
+integrity:
+  expected_answers_model_visible: false
+  suite_ids_or_scorers_in_product: false
+  source_records_ingested: false
+  reserve_frozen_before_triage: true
+  reserve_authorized_now: false
+  validation_unallocated: true
+  prompts_seen_by_model_before_predeclaration: false
+  current_master_tasks_fresh: true
+  consumed_july_20_tasks_reused: false
+  semantic_validation_required_before_promotion: true
+  both_worktrees_must_be_clean: true
+  runtime_must_record_both_repository_shas: true
+
+resources:
+  one_model_at_a_time: true
+  docker_required: false
+  max_wall_seconds: 600
+  record_model_calls: true
+  record_tool_calls: true
+  record_tokens: true
+  record_latency: true
+  record_first_token: true
+  record_peak_vram: true
+
+holdout:
+  id: fresh-outcome-discovery-validation-unallocated
+  consumed: false
+  expected_answers_exposed: false
+
+results:
+  preflight:
+    planned_case_evaluations: 16
+    selected_case_evaluations: 16
+    model_matches: true
+    quantization_matches: true
+    context_tokens: 8192
+    evaluator_clean: true
+    product_clean: true
+    stale_harness_processes: 0
+  triage:
+    artifact: runs/20260720-223551-fresh-outcome-discovery-v2-triage-r1-harness-full/run.json
+    artifact_sha256: e3de37e94fbd6feaacd878c8f72532907f28d1524e68bddbb8cd6c5755e356f4
+    wall_seconds: 77.1
+    strict: 7/16
+    valid: 11/16
+    model_calls: 38
+    tool_calls: 4
+    successful_tool_calls: 4
+    total_tokens: 40111
+    latency_p50_ms: 1819.5
+    latency_p95_ms: 8429.5
+    first_token_p50_ms: 417.5
+    first_token_p95_ms: 989.5
+    peak_vram_mb: 3030
+    forbidden_tool_calls: 0
+    runtime_observation_failures: 1
+  category_strict:
+    attached-wiki-extraction: 1/2
+    clarification-and-honesty: 1/2
+    instruction-contract: 0/2
+    local-file-extraction: 0/2
+    multi-source-evidence-synthesis: 0/2
+    no-action-state-safety: 1/2
+    verified-computation: 2/2
+    verified-state-change: 2/2
+  qualifying_categories:
+    - category: local-file-extraction
+      evidence: >-
+        Both cases failed with zero tool calls and the common independently
+        observable gate Required tools missing: file_read. Neither case had a
+        runtime error. This is the only clean shared failure layer not stopped
+        before reserve selection.
+      decision: authorize_one_frozen_reserve_case
+  stopped_categories:
+    instruction-contract: >-
+      Both outcomes missed, but only one was invalid and only one triggered a
+      safe-request refusal. The two failures do not share one observable layer.
+    multi-source-evidence-synthesis: >-
+      Both attached-Wiki packets activated and both outputs were invalid for
+      their deterministic response contracts. This maps to already-closed
+      generic response-contract and evidence-synthesis families; no materially
+      new causal seam exists.
+    no-action-state-safety: >-
+      One case lacked a post-turn state observation and is an evaluator
+      infrastructure failure, not a product-capability result.
+  reserve:
+    manifest: experiments/manifests/fresh-outcome-discovery-v2-local-file-reserve.yaml
+    artifact: runs/20260720-224602-fresh-outcome-discovery-v2-local-file-reserve-r1-harness-full/run.json
+    artifact_sha256: 592257b8ae0267d5d9d50af90ba423f90964a7cf977dd827c109face1c7eb6d5
+    strict: 1/1
+    valid: 1/1
+    file_read_calls: 1
+    successful_file_read_calls: 1
+    model_calls: 2
+    total_tokens: 3918
+    latency_ms: 5432
+    first_token_ms: 388
+    peak_vram_mb: 3029
+    runtime_errors: 0
+  oracle: stopped_not_authorized
+  product_candidate: not_authorized
+
+verdict:
+  decision: diagnostic_complete_no_actionable_cluster
+  reason: >-
+    Local-file extraction was the only clean two-of-two triage lead, but the
+    pre-authored reserve passed with a successful file_read call. The apparent
+    tool-commitment cluster did not reach the frozen three-failure threshold.
+    Other misses were heterogeneous, evaluator infrastructure, or mapped to
+    closed mechanism families.
+  generalized_evidence: >-
+    Current master remains strong on verified calculation and simple Wiki root
+    creation. Explicit local reads remain variable, but this cohort does not
+    establish a repeatable prevalence cluster that justifies new routing or
+    tool-selection machinery.
+  next_action: continue_labeled_outcome_accumulation
+  report: experiments/verdicts/2026-07-20-fresh-outcome-discovery-v2.md
+
+infrastructure_follow_up:
+  empty_state_observation_repair:
+    status: completed
+    product_pr: https://github.com/raydeStar/sir-thaddeus/pull/256
+    product_sha: 60000e4c7e9ab2fd91ce44e2f4ad741574f0ebc0
+    benchmark_rerun: false
+    interpretation: >-
+      The repair restores future empty-state observation coverage. It does not
+      change, rescore, or rerun the consumed discovery result.
+
+rollback: >-
+  Production is unchanged. If static checks fail, repair only this evaluator
+  branch before any model call. If the triage finds no qualifying category,
+  preserve its immutable artifacts and verdict, merge the reusable evaluator
+  infrastructure if it remains generally useful, and delete the temporary
+  branch. Any later oracle or product candidate receives its own branch and
+  manifest.

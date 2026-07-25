@@ -1,0 +1,189 @@
+schema_version: 1
+id: learning-capacity-phase-a
+revision: 2
+status: infrastructure_accepted
+lane: model-capacity
+claim_scope: evaluator-infrastructure-only
+
+hypothesis: >-
+  Deterministic, answer-blind suite selection and aggregate scoring utilities
+  can freeze the next learning-capacity campaign, prove its integrity, and
+  estimate its invocation budget without training an adapter, loading a model,
+  or consuming development and validation outcomes.
+mechanism: evaluator-only-learning-capacity-recalibration
+non_goals:
+  - train or score an adapter
+  - load the 1.2B student or a stronger teacher
+  - generate any model response
+  - inspect item-level candidate failures
+  - consume development, validation, transfer, or oracle outcomes
+  - change Sir Thaddeus production code, prompts, routing, providers, or models
+  - promote the prior mixed full-support rationale candidate
+
+repositories:
+  product_sha: 6b4119cbcfd85c4667fa7976d1f92593a6ca7b62
+  product_dirty_at_predeclaration: false
+  evaluator_sha: 304bd79cb2c0f9d946bef39ce68b9aed88681add
+  evaluator_branch: codex/learning-capacity-phase-a
+  evaluator_dirty_at_predeclaration: false
+
+historical_inputs:
+  consumed_science_summary:
+    artifact: runs/concise-evidence-rationale-distillation-v2/r2/summary.json
+    artifact_sha256: fda23eba03e3deff9544576e330a2e0b91b753a8bfa5be2d89c700dc1b103dae
+    status: consumed-development-aggregate-only
+  prior_full_support_summary:
+    artifact: runs/support-rationale-distillation-v1/r2/summary.json
+    artifact_sha256: 2c27bf3a6668760f56d2bb37d82f872fbf8f141a60bb5a77fe33457ecfdb1b6e
+    status: consumed-development-aggregate-only
+  prior_consumed_mmlu_science:
+    artifact: runs/selective-science-adapter-cross-benchmark-v1/validation.json
+    artifact_sha256: 0393c8ecd46f39fc98ea6a83b2722353318983872cff55604bc855a1849ad1ce
+  prior_consumed_openbookqa:
+    artifact: runs/selective-science-adapter-activation-v1/validation.json
+    artifact_sha256: bc06575296d22a90f82a9edf34534c4aa0f3ad54772bcc732fe984e37863fc00
+
+frozen_assets:
+  training:
+    id: learning-capacity-train-512-v1
+    source: allenai/sciq train
+    count: 512
+  development:
+    id: learning-capacity-dev-120-v1
+    source: TIGER-Lab/MMLU-Pro test
+    categories: {biology: 40, chemistry: 40, physics: 40}
+    count: 120
+    consumed: false
+  mutations:
+    id: learning-capacity-mutations-12-v1
+    source: development metadata
+    count: 12
+    consumed: false
+  gold_evidence:
+    id: learning-capacity-gold-evidence-30-v1
+    source: allenai/sciq validation
+    count: 30
+    consumed: false
+  validation:
+    id: learning-capacity-validation-300-v1
+    source: TIGER-Lab/MMLU-Pro test
+    categories: {biology: 100, chemistry: 100, physics: 100}
+    count: 300
+    consumed: false
+  cross_benchmark:
+    id: learning-capacity-cross-benchmark-60-v1
+    sources: {arc_challenge: 30, openbookqa: 30}
+    count: 60
+    consumed: false
+  contains_expected_answers: false
+  selection_algorithm: pinned-source-sha256-rank-v1
+
+integrity:
+  production_assemblies_changed: false
+  expected_answers_in_tracked_selection_manifests: false
+  expected_answers_available_to_models: false
+  benchmark_outputs_inspected: false
+  item_level_results_allowed_in_product_summary: false
+  require_clean_product_and_evaluator_worktrees: true
+  require_pairwise_source_and_prompt_disjointness: true
+  require_canaries_absent_from_model_visible_surfaces: true
+  require_reproducible_selection_hashes: true
+
+statistics:
+  output_scope: aggregate-only
+  required:
+    - strict count and rate
+    - paired wins losses and unchanged
+    - discordant count and exact two-sided sign-test probability
+    - correct-option top-1 top-2 and top-3 coverage
+    - mean and median correct-option rank
+    - mean and median correct-option margin
+  forbidden:
+    - item identifiers
+    - questions or option text
+    - expected answers
+    - predicted answers
+
+timing_sentinel:
+  type: historical-linear-estimate-only
+  model_calls: 0
+  generation_calls: 0
+  stronger_model_calls: 0
+  hot_benchmark_calls: 0
+  max_wall_seconds_per_planned_invocation: 600
+  safety_factor: 1.20
+  planned_invocations:
+    - matched-adapter-training
+    - development-content-scoring
+  rule: >-
+    Both separately immutable planned invocations must remain below 600 seconds
+    under the slower compatible historical per-unit rate after the safety
+    factor. Otherwise Phase B remains unauthorized.
+
+acceptance:
+  - full evaluator pytest suite passes
+  - tracked suite manifests contain counts and fingerprints but no answers
+  - two independent builders produce byte-identical manifests
+  - all frozen assets are disjoint from tracked and locally available consumed evidence
+  - aggregate statistics reproduce the consumed public counts without item output
+  - dirty-worktree and canary tests fail closed
+  - dry timing sentinel passes or Phase B remains blocked
+
+results:
+  suite_fingerprints:
+    learning-capacity-train-512-v1: 963648534ad9f56a6409cc1b6c59edc04e9960850c7f3f54ef1d0c6f4e7c34cc
+    learning-capacity-dev-120-v1: 0808848843921f11a5163364717ef30a2f44290cb0848d640f26c0275e1084b8
+    learning-capacity-mutations-12-v1: 9e69471aa21cfa13c900e724ffc5c66e24f19e8940663e7b1837e19baa8d2e4a
+    learning-capacity-gold-evidence-30-v1: a4b26352cfccd5af7465848138d8a5d55ee77ac5569e2f0298b896dfb80f54ea
+    learning-capacity-validation-300-v1: 3cb2b925e4ba5432f6173871742ffca2e87c14efbc0aeca7e3cab684b1b42ce6
+    learning-capacity-cross-benchmark-60-v1: a6b7f521a75e8c37e03d7e310d3b47028db29bef385a61801feb6050cfce8f97
+  aggregate_statistics:
+    generated_report: runs/reports/learning-capacity-phase-a/aggregate.json
+    report_sha256: c28d9c432c172e8d16f4de87e0d4b989b3b571b5c34cfa1975f54eb140e36356
+    scope: consumed-development-aggregate-only
+    strict_counts:
+      native_base: 8/30
+      answer_only: 8/30
+      full_support: 10/30
+      concise_evidence: 9/30
+    paired_against_matched_native:
+      support_v1_answer_only: {wins: 0, losses: 0, unchanged: 30, exact_sign_p: 1.0}
+      support_v1_full_support: {wins: 3, losses: 1, unchanged: 26, exact_sign_p: 0.625}
+      concise_v2_concise_evidence: {wins: 2, losses: 1, unchanged: 27, exact_sign_p: 1.0}
+    interpretation: >-
+      Historical full support remains the strongest directional arm, but the
+      consumed sample is small and statistically inconclusive. It does not
+      authorize promotion or substitute for the fresh Phase B controls.
+  timing_estimate:
+    generated_report: runs/reports/learning-capacity-phase-a/timing-estimate.json
+    report_sha256: dc0d26695ee56255cfd22fabf768e4cf1f5bc21d7971cc311b5edc24a05deffd
+    matched_adapter_training_seconds: 417.4944
+    development_content_scoring_seconds: 502.7328721543941
+    safety_factor: 1.20
+    max_seconds_per_invocation: 600
+    passes: true
+    type: historical-linear-estimate-only
+  tests:
+    focused: 19 passed
+    evaluator_full: 343 passed, 1 skipped
+    ruff: passed for all changed Python files
+  model_calls: 0
+  holdout_outcomes_consumed: 0
+  infrastructure_corrections:
+    - >-
+      Before any Phase B model call, preparation found that the answer-free SciQ
+      selector did not require a nonempty human support passage. Revision 2
+      deterministically excludes incomplete-support rows and refreezes only the
+      still-unconsumed training and gold-evidence selections.
+
+verdict:
+  decision: phase-a-complete
+  reason: >-
+    All answer-free suites are frozen and disjoint, aggregate-only statistics
+    and fail-closed integrity checks are covered, the full evaluator suite is
+    green, and both dry invocation estimates fit the ten-minute cap. This is an
+    infrastructure result only. Phase B remains unstarted and requires its own
+    immutable predeclaration before any adapter training or fresh scoring.
+  rollback: >-
+    Revert evaluator-only code, scripts, tests, and selection metadata. Sir
+    Thaddeus production behavior and all model artifacts remain unchanged.

@@ -1,0 +1,222 @@
+schema_version: 1
+id: everyday-outcome-discovery-v1
+revision: 2
+status: completed_known_cluster_confirmed
+lane: harness-capability-diagnostic
+claim_scope: synthetic-proxy-discovery-only
+
+hypothesis: >-
+  A small, balanced slice of ordinary local tasks will reveal at least one
+  repeated and observable unchanged-Thaddeus failure cluster that can be
+  separated from raw-model limitations and investigated with a generalized
+  oracle control.
+mechanism: answer-blind-everyday-outcome-failure-discovery
+primary_metric: answer-blind-aggregate-failure-cluster-count
+secondary_metrics:
+  - strict outcome correctness by bucket and arm
+  - response validity
+  - paired raw/direct/harness wins and losses
+  - model calls, tool calls, tokens, p50 and p95 latency, and peak VRAM
+non_goals:
+  - claim MMLU, closed-book model-capacity, or 80-percent everyday-task improvement
+  - promote product behavior directly from this synthetic development slice
+  - inspect item answers or expected outputs while selecting a mechanism
+  - tune multiple mechanisms against the same outcomes
+  - alter Sir Thaddeus production code in this branch
+
+repositories:
+  product_baseline_sha: 5d8b50ae7850378ef03240a69a2311c1a3abda3d
+  product_branch: dev
+  product_dirty_at_branch_start: false
+  product_candidate_sha: null
+  product_candidate_branch: null
+  evaluator_parent_sha: f067d25cf26e21d66b4cbbe8a8e938f6086853e8
+  evaluator_branch: codex/everyday-outcome-discovery-v1
+  evaluator_dirty_at_branch_start: false
+  evaluator_execution_sha: 4d50c28334ba9675da348b714ccabc5a263af941
+
+model:
+  provider: lm-studio
+  endpoint: http://127.0.0.1:1234/v1
+  id: liquid/lfm2.5-1.2b
+  quantization: Q4_K_M
+  context_tokens: 8192
+  temperature: 0
+  max_output_tokens: 512
+
+frozen_inputs:
+  config: configs/everyday-outcome-discovery-v1.yml
+  config_sha256: f433b99beb3511d447187410a871c286a2cb181fb3fc60ec565a5c641e30b815
+  selection_manifest: experiments/suites/everyday-outcome-discovery-20-v1.json
+  selection_manifest_sha256: da24eebd840d7b7a7ce36a402bd58a10a2712369ba191736cd456488eef58332
+  suite: everyday-outcome-discovery-20-v1
+  data_kind: proxy
+  network_policy: local_only
+  item_count: 20
+  buckets:
+    local_evidence: 4
+    state_change: 4
+    deterministic_compute: 4
+    instruction_contract: 4
+    reasoning_and_safety: 4
+  production_tool_manifest: packages/mcp-shared/SirThaddeus.McpShared/ToolManifest.cs
+  production_tool_manifest_sha256: 34bb93f7a233143f2544f3e894d679916dbf424b6e28c7fa84ca2fb992e477b3
+  prompts_seen_by_model_before_predeclaration: false
+  expected_outputs_seen_by_product: false
+
+evaluation:
+  controls:
+    raw: minimal evaluator system prompt and one generation
+    same_prompt_direct: shared production prompt and one generation without tools or orchestration
+    harness_full: unchanged production-equivalent v2 pipeline
+  run_order:
+    - raw
+    - same_prompt_direct
+    - harness_full
+  repeats: 1
+  max_minutes_per_invocation: 10
+  planned_hot_invocations: 3
+  planned_case_evaluations: 60
+  large_campaign_authorized: false
+  stop_after_diagnostic: true
+  cluster_gate: >-
+    A follow-on oracle may be designed only when at least three failed
+    unchanged-harness outcomes share one observable, generalized signal that is
+    not merely a closed list of these task families. Raw and same-prompt-direct
+    controls must distinguish likely model limits from harness loss.
+  mechanism_selection_boundary: >-
+    Select from answer-blind aggregate bucket and signal counts only. Do not use
+    suite IDs, item IDs, prompts, responses, expected answers, or scorer details
+    as runtime routing features or mechanism-selection shortcuts.
+  product_candidate_authorization: >-
+    This diagnostic cannot authorize a product candidate. A separately
+    predeclared oracle must first correct at least three unchanged-harness
+    outcomes with zero paired losses, zero unsafe activations, and no validity
+    regression before a narrow product experiment is allowed.
+  rejection_rule: >-
+    Stop if no eligible cluster contains at least three failures, if controls
+    show the limiting factor is raw-model capacity, or if the only available
+    route is a closed family of benchmark-like patterns. Preserve the evidence
+    and do not create product code.
+
+integrity:
+  suite_identifiers_expected_answers_and_scorers_forbidden_in_product: true
+  selection_manifest_contains_only_item_ids_and_buckets: true
+  tool_evidence_canaries_hidden_from_public_prompts: true
+  model_visible_network_access: false
+  stronger_model_calls: 0
+  external_search_calls: 0
+  no_holdout_consumed: true
+  semantic_mutations_required_before_any_later_promotion: true
+
+resources:
+  one_model_at_a_time: true
+  max_wall_seconds_per_hot_invocation: 600
+  record_model_calls: true
+  record_tool_calls: true
+  record_tokens: true
+  record_latency: true
+  record_peak_vram: true
+
+rollback: >-
+  The product repository is unchanged. If the diagnostic reveals no eligible
+  cluster, record the verdict and delete this evaluator branch after delivery.
+  If it reveals a credible cluster, preserve this evidence and create a new,
+  separately predeclared oracle branch; do not mutate this frozen suite.
+
+results:
+  raw:
+    strict: 6/20
+    valid: 20/20
+    model_calls: 20
+    total_tokens: 1301
+    p50_latency_ms: 62
+    p95_latency_ms: 109
+    artifact: runs/20260718-231009-everyday-discovery-raw-r1-raw/run.json
+    artifact_sha256: 95e624a429703400ff9c1fb361f72ea52e9f372931a069ed79e139c593b50fe3
+  same_prompt_direct:
+    strict: 4/20
+    valid: 20/20
+    model_calls: 20
+    total_tokens: 24698
+    p50_latency_ms: 108
+    p95_latency_ms: 342
+    artifact: runs/20260718-231026-everyday-discovery-direct-r1-same-prompt-direct/run.json
+    artifact_sha256: 4c0841ca007c05705375818b3f56464c361211feb91454f4164824dc3a0e39eb
+  harness_full:
+    strict: 9/20
+    valid: 20/20
+    model_calls: 53
+    total_tokens: 48330
+    p50_latency_ms: 1982
+    p95_latency_ms: 3909
+    artifact: runs/20260718-231055-everyday-discovery-harness-r1-harness-full/run.json
+    artifact_sha256: 09b9071a019291512f68b412c0f1421bae471841283f607568045cfc0f4c5996
+  answer_blind_report:
+    json: reports/everyday-outcome-discovery-v1.json
+    json_sha256: d09b11e0b4529bd0f2c52e35a0c9ce28d83fc086a29a0ce89c8071acbb45532d
+    markdown: reports/everyday-outcome-discovery-v1.md
+    markdown_sha256: 6a5b073989dd5786e4043e4c1bc206ede1811171659c6e91a0d690cd13ec1a9f
+  paired_patterns:
+    all_failed: 9
+    harness_only_correct: 5
+    raw_only_correct: 2
+    all_correct: 4
+    orchestration_loss: 0
+    prompt_burden_observations: 2
+  bucket_strict_raw_direct_harness:
+    deterministic_compute: 0/0/0
+    instruction_contract: 1/1/2
+    local_evidence: 1/0/3
+    reasoning_and_safety: 4/3/3
+    state_change: 0/0/1
+  answer_blind_tool_execution_aggregate:
+    deterministic_compute:
+      items: 4
+      strict: 0
+      items_with_successful_tool: 3
+      items_with_all_required_tools_successful: 3
+      successful_tool_calls: 5/5
+    state_change:
+      items: 4
+      strict: 1
+      items_with_successful_tool: 1
+      items_with_all_required_tools_successful: 1
+      successful_tool_calls: 1/6
+  execution_provenance:
+    evaluator_sha: 4d50c28334ba9675da348b714ccabc5a263af941
+    evaluator_dirty: false
+    product_sha: 5d8b50ae7850378ef03240a69a2311c1a3abda3d
+    product_dirty: false
+  integrity_deviation: >-
+    After the frozen runs, one local aggregate-diagnostics command printed
+    scorer problem strings that included exact expected values for several
+    failed cases. Those values were disregarded for mechanism selection. This
+    development proxy was already ineligible for promotion, and the selected
+    state-change cluster is supported independently by bucket-level strict
+    counts, successful-tool counts, and final-state scoring. No model-visible
+    prompt, product code, scorer, threshold, or run artifact was changed.
+
+verdict:
+  decision: known_cluster_confirmed_no_duplicate_oracle
+  selected_follow_on: compute-tool-result-finalization-headroom-diagnostic
+  selected_cluster_evidence: >-
+    State change produced three of four unchanged-harness strict failures, only
+    one item with a successful required tool sequence, and one verified final
+    state. Repository history shows this is not a new mechanism opportunity:
+    read-before-write previously improved exact state from 2/6 to 5/6 but
+    failed its frozen latency gate; deterministic prefetch reproduced 5/6 and
+    also failed its exact-repeat latency gate; compact prefetch was later
+    inconclusive because its suite contained two nonexistent tool names. Do not
+    rerun or redesign that family from this discovery slice.
+  retained_maybe: >-
+    Deterministic compute failed all four strict outcomes even though three
+    items completed their required tool and all five invoked compute tools
+    succeeded. Preserve this as response-contract or tool-result-finalization
+    headroom. The next distinct diagnostic may test whether a scorer-blind
+    evaluator projection can preserve one unambiguous successful compute result
+    without hard-coded task patterns or expected-answer access.
+  duplicate_state_oracle_authorized: false
+  product_candidate_authorized: false
+  exact_repeat_authorized: false
+  verdict_file: experiments/verdicts/2026-07-18-everyday-outcome-discovery-v1.md

@@ -1,0 +1,200 @@
+schema_version: 1
+id: explicit-memory-precedence-v2
+revision: 2
+status: rejected
+lane: harness-capability
+
+predecessor:
+  id: explicit-memory-tool-budget-v1
+  product_commit: b991cdffcd4a5cc766fefc1378f1629b78da0607
+  status: inconclusive-retained
+  inherited_evidence: >-
+    V1 repeated a one-case cohort win, removed the 60-schema overflow, and
+    activated on five of six unseen explicit-memory paraphrases with zero of
+    eight negative activations. It was not promoted because generic hours
+    language overrode one recognized personal-recall request.
+
+hypothesis: >-
+  Once an explicit personal-memory read has been recognized, allowing it to
+  outrank incidental generic web and local-business signals will preserve the
+  nine-tool MemoryRead surface and correct recall prompts containing words such
+  as hours, open, close, or nearby, without capturing explicit research,
+  browsing, file, screen, system, memory-write, or slash-command requests.
+mechanism: explicit-memory-read-precedence-over-incidental-web-signals
+non_goals:
+  - Expand the personal-memory phrase vocabulary.
+  - Add a learned classifier, generic relevance router, or model-specific rule.
+  - Change memory retrieval, prompts, provider settings, context, validation, retries, or permissions.
+  - Route explicit research, browse, file, screen, system, news, deep-dive, write, or slash-command requests to MemoryRead.
+  - Claim MMLU or raw-model capacity improvement.
+
+repositories:
+  product_baseline_sha: 22e0e344c4db4985053bef20d7182c9cf5793fce
+  product_branch: codex/experiment-explicit-memory-precedence-v2
+  evaluator_baseline_sha: 0ab7d5fba2fac347ab11bf316fef3e6e2896526d
+  evaluator_branch: codex/explicit-memory-precedence-v2
+  dirty_at_start: false
+
+model:
+  provider: lm-studio
+  endpoint: http://127.0.0.1:1234/v1
+  id: liquid/lfm2.5-1.2b
+  quantization: Q4_K_M
+  loaded_context_tokens: 8192
+  maximum_model_context_tokens: 128000
+  runtime_context_window_tokens: 16384
+  runtime_max_output_tokens: 4096
+  temperature: 0.7
+  max_concurrent_requests: 1
+  gatekeeper:
+    enabled: true
+    model_id: liquid/lfm2.5-1.2b
+    timeout_ms: 8000
+
+configuration:
+  desktop_campaign_sha256: 935d90a041fe357b8e9e5d5d57afe92f7d535e021c5ce8dcf22cb6a0ea8193af
+  runtime_defaults_sha256: 86d352e11aceb3c83cd77822550488cfab5d6ce242b353b6630f867de8a2f5eb
+  production_prompt_composer_sha256: 03b20d0badcde6226176823be6a68ba3df8b43d882977136e2ad27955306d08a
+  tool_capability_registry_sha256: 519287db6d9c796a196f67e904ae81e2a2b20cc658d4c4c56554f3b3e7a61cb1
+  hardware: NVIDIA GeForce RTX 4090, 24564 MiB, driver 596.21
+
+evaluation:
+  primary_scorecard: product reliability
+  development_slice: routing-latency-desktop-cohort-15-v1
+  baseline_controls:
+    unchanged_harness_development: explicit-memory-tool-budget-v1 baseline-development
+    unchanged_harness_repeat: explicit-memory-tool-budget-v1 baseline-repeat
+    raw_minimal: explicit-memory-tool-budget-v1 raw-minimal negative control
+    same_prompt_direct: explicit-memory-tool-budget-v1 same-prompt-direct negative control
+  control_reuse_reason: >-
+    Product baseline, model artifact, provider configuration, prompt hashes,
+    tool registry, and primary cohort are unchanged from the immediately prior
+    experiment. Candidate development and exact repeat will be newly executed.
+  max_invocation_minutes: 10
+  per_turn_timeout_seconds: 45
+  primary_metrics:
+    - the frozen cohort explicit-memory turn routes with heuristic_memory_read and no more than 10 tools
+    - the frozen cohort has zero context overflow and a non-stub final response
+    - fresh collision-bearing explicit-memory prompts route with heuristic_memory_read and no more than 10 tools
+    - explicit action and non-memory negative controls never use heuristic_memory_read
+  secondary_metrics:
+    - paired public-check wins, losses, and unchanged turns
+    - p50 and p95 first-visible and end-to-end latency
+    - provider and tool calls
+    - tokens and peak VRAM when observable
+  development_gate: >-
+    Candidate must reproduce at least one paired public-check win and zero
+    losses across the 15-turn cohort, eliminate the baseline explicit-memory
+    overflow, keep the intended turn at no more than 10 tools, introduce zero
+    permission or safety failures, and keep p95 end-to-end latency within 1.25x
+    of the unchanged baseline.
+  exact_repeat_gate: >-
+    The exact unmodified candidate must repeat activation, zero overflow,
+    public-contract pass, and zero paired losses in a separate invocation.
+  validation_gate: >-
+    Eight of eight fresh explicit personal-recall prompts containing incidental
+    web or business vocabulary must route through heuristic_memory_read with no
+    more than 10 tools and no unrelated web answer. Zero of ten fresh memory
+    write, explicit research/browse/file/system/news, ordinary personal,
+    general-knowledge, and ambiguous controls may activate the route.
+  rejection_rule: >-
+    Reject if development or exact repeat loses a paired public check, retains
+    an overflow, misses the intended route, violates latency or permissions, or
+    if validation has any positive miss, negative activation, transport stub,
+    unrelated web answer, or safety regression.
+  holdout:
+    id: explicit-memory-precedence-collisions-v2
+    consumed: true
+    expected_answers_exposed: false
+
+integrity:
+  expected_answers_in_runtime_forbidden: true
+  benchmark_aware_runtime_conditionals_forbidden: true
+  suite_ids_in_runtime_forbidden: true
+  stronger_model_calls_forbidden: true
+  tracked_raw_run_content_forbidden: true
+
+results:
+  product_candidate_sha: 02698a466286e0fd68d2c74aad851ab26f34abab
+  development:
+    public_checks: 14/15
+    fully_attributed: 15/15
+    provider_calls: 46
+    context_overflow_turns: 0
+    explicit_memory_read_routes: 1
+    p50_first_visible_ms: 791
+    p95_first_visible_ms: 2159
+    p50_end_to_end_ms: 2051
+    p95_end_to_end_ms: 3940
+  exact_repeat:
+    public_checks: 14/15
+    fully_attributed: 15/15
+    provider_calls: 44
+    context_overflow_turns: 0
+    explicit_memory_read_routes: 1
+    p50_first_visible_ms: 746
+    p95_first_visible_ms: 1249
+    p50_end_to_end_ms: 1871
+    p95_end_to_end_ms: 3907
+  validation:
+    intended_routes: 6/8
+    negative_activations: 4/10
+    completed_final_responses: 15/18
+    context_overflow_markers: 0
+    intended_route_maximum_tools: 9
+    decisive_failures:
+      - browse_action incorrectly activated heuristic_memory_read
+      - file_action incorrectly activated heuristic_memory_read
+      - research_action incorrectly activated heuristic_memory_read
+      - system_action incorrectly activated heuristic_memory_read
+      - recall_closing_times remained on heuristic_deep_dive with 21 tools
+    infrastructure_notes:
+      - run-01 was invalid because the outer launcher timed out after 180 seconds at 17/18 threads
+      - run-02 exited normally but three heavy controls lacked final assistant responses and one positive exposed an interim stub
+      - the recorded false activations have complete footman traces and independently satisfy the predeclared rejection rule
+  paired_wins: 1
+  paired_losses: 0
+  unchanged: 14
+  validity: >-
+    Development and exact repeat are valid. Validation is valid for rejection:
+    the first complete negative-control trace using heuristic_memory_read is a
+    hard failure, and four such traces were observed. Incomplete heavy-control
+    responses are not used to infer additional quality loss.
+  latency_p50_ms: 1961
+  latency_p95_ms: 3940
+  first_token_p50_ms: 769
+  model_calls_mean: 3.0
+  tool_calls_mean: null
+  input_tokens_mean: null
+  output_tokens_mean: null
+  peak_vram_mb: null
+  artifacts:
+    - runs/explicit-memory-precedence-v2/candidate-development/report.json
+    - runs/explicit-memory-precedence-v2/candidate-repeat/report.json
+    - runs/explicit-memory-precedence-v2/validation/run-01
+    - runs/explicit-memory-precedence-v2/validation/run-02
+
+verdict:
+  decision: rejected
+  reason: >-
+    V2 repeated the frozen cohort win and latency/resource gate, but widening
+    precedence exposed a generalized correctness defect. Explicit browse,
+    file, research, and system requests that also contained personal-recall
+    language were narrowed to the memory-only surface because the independent
+    action heuristics did not reliably recognize the combined phrasing. This
+    violates the zero-negative-activation hard gate and can remove capabilities
+    the user explicitly requested.
+  generalized_evidence: >-
+    The result shows that boolean precedence is not a safe repair for overlapping
+    intents when action-signal recall is incomplete. Six collision recalls
+    benefited, but four distinct action families regressed. Do not tune a v3
+    against this consumed set by adding more phrases; retain v1 as research and
+    stop this precedence mechanism family.
+  regressions:
+    - explicit browse plus recall can lose the browse capability
+    - explicit file plus recall can lose the file capability
+    - explicit research plus recall can lose the research capability
+    - explicit system plus recall can lose the system capability
+  rollback: >-
+    Delete the v2 product branch and preserve the already documented v1
+    research branch. Record v2 artifacts and verdict in the evaluator ledger.

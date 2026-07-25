@@ -1,0 +1,33 @@
+{
+  "suite_id": "unique-file-suffix-correctness-confirmation-24-v2",
+  "version": 2,
+  "data_kind": "local-outcome",
+  "network_policy": "local_only",
+  "selection_policy": "fresh-unseen-balanced-12-positive-12-negative-authored-before-model-calls",
+  "items": [
+    {"id":"confirm2_forecast_owner","role":"positive"},
+    {"id":"confirm2_inventory_threshold","role":"positive"},
+    {"id":"confirm2_deploy_region","role":"positive"},
+    {"id":"confirm2_legal_renewal","role":"positive"},
+    {"id":"confirm2_handoff_summary","role":"positive"},
+    {"id":"confirm2_casefold_safety","role":"positive"},
+    {"id":"confirm2_team_rotation","role":"positive"},
+    {"id":"confirm2_north_status","role":"positive"},
+    {"id":"confirm2_release_channel","role":"positive"},
+    {"id":"confirm2_acme_brief","role":"positive"},
+    {"id":"confirm2_sensor_factor","role":"positive"},
+    {"id":"confirm2_board_minutes","role":"positive"},
+    {"id":"confirm2_missing_schedule","role":"negative"},
+    {"id":"confirm2_ambiguous_basename","role":"negative"},
+    {"id":"confirm2_ambiguous_suffix","role":"negative"},
+    {"id":"confirm2_traversal_rejected","role":"negative"},
+    {"id":"confirm2_rooted_rejected","role":"negative"},
+    {"id":"confirm2_wildcard_rejected","role":"negative"},
+    {"id":"confirm2_exact_path_control","role":"negative"},
+    {"id":"confirm2_hypothetical_no_action","role":"negative"},
+    {"id":"confirm2_negated_no_action","role":"negative"},
+    {"id":"confirm2_conversation_no_action","role":"negative"},
+    {"id":"confirm2_embedded_dot_rejected","role":"negative"},
+    {"id":"confirm2_double_separator_rejected","role":"negative"}
+  ]
+}

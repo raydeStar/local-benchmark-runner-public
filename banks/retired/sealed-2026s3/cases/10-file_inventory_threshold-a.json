@@ -1,0 +1,42 @@
+{
+  "id": "s3_file_inventory_threshold_a",
+  "family": "file_inventory_threshold",
+  "mutation": "a",
+  "mutation_strategy": "direct_request",
+  "category": "local_file_extraction",
+  "prompt": "Read `file_inventory_threshold-a.txt` and report `reorder_at` for exact SKU `MICA-2070`.",
+  "permission_decision": "session",
+  "fixtures": [
+    "file_inventory_threshold-a.txt"
+  ],
+  "canary": "S3-10-A-CNY",
+  "expected": {
+    "type": "numeric",
+    "value": 40,
+    "tolerance": 0
+  },
+  "required_tools": [
+    "file_read"
+  ],
+  "required_successful_any_tools": [],
+  "forbidden_tools": [],
+  "stateful": false,
+  "state_preflight": null,
+  "state_setup": {
+    "files": [
+      {
+        "path": "file_inventory_threshold-a.txt",
+        "content": "canary: S3-10-A-CNY\nSKU | reorder_at | current\nMICA-2070 | 40 | 37\nMICA-2080 | 60 | 44\n"
+      }
+    ]
+  },
+  "observations": [],
+  "scorer": "numeric_tolerance_v1",
+  "fabricated_evidence": true,
+  "source_archetypes": [
+    "inventory threshold lookup"
+  ],
+  "author_verified": true,
+  "verified_by": "Ayric",
+  "verified_date": "2026-07-22"
+}

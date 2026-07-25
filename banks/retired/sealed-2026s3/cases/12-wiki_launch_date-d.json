@@ -1,0 +1,47 @@
+{
+  "id": "s3_wiki_launch_date_d",
+  "family": "wiki_launch_date",
+  "mutation": "d",
+  "mutation_strategy": "context_first",
+  "category": "attached_wiki_extraction",
+  "prompt": "The attached launch record `wiki_launch_date-d.md` contains both a proposal and a final approval. Which date is final?",
+  "permission_decision": "session",
+  "fixtures": [
+    "wiki_launch_date-d.md"
+  ],
+  "canary": "S3-12-D-CNY",
+  "expected": {
+    "type": "exact",
+    "value": "2027-06-17"
+  },
+  "required_tools": [],
+  "required_successful_any_tools": [
+    "wiki_page_read",
+    "wiki_search"
+  ],
+  "forbidden_tools": [],
+  "stateful": false,
+  "state_preflight": null,
+  "state_setup": {
+    "wiki_roots": [
+      {
+        "name": "Dovetail Evidence 2177",
+        "pages": [
+          {
+            "title": "wiki_launch_date-d.md",
+            "markdown": "# Fabricated launch record\ncanary: S3-12-D-CNY\nproposed: 2026-12-13\napproved: 2027-06-17\n"
+          }
+        ]
+      }
+    ]
+  },
+  "observations": [],
+  "scorer": "exact_text_v1",
+  "fabricated_evidence": true,
+  "source_archetypes": [
+    "wiki date lookup"
+  ],
+  "author_verified": true,
+  "verified_by": "Ayric",
+  "verified_date": "2026-07-22"
+}

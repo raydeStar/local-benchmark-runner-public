@@ -1,0 +1,169 @@
+schema_version: 1
+id: general-capability-headroom-v1
+revision: 1
+status: completed
+lane: model-capacity
+
+hypothesis: >-
+  On a frozen five-category development battery, at least one evaluator-labeled
+  capability oracle will convert three or more strict misses out of ten for the
+  same local model without exposing expected answers or weakening validity.
+mechanism: cross-domain-attribution-and-oracle-headroom-scan
+non_goals:
+  - Change Sir Thaddeus production behavior.
+  - Claim that tool-assisted correctness is closed-book model capacity.
+  - Tune prompts, routes, scorers, or selections after observing results.
+  - Consume any existing MMLU validation or confirmation holdout.
+
+repository:
+  evaluator_baseline_sha: cc36917f85ef11e7afc17542b5371386d27113ec
+  product_baseline_sha: 3b44c1b92c7be4d97d2f36806cb1289eb2ee6bcd
+  branch: codex/general-capability-headroom-v1
+  dirty_at_start: false
+
+model:
+  provider: lm-studio
+  endpoint: http://127.0.0.1:1234/v1
+  id: lfm2.5-8b-a1b
+  quantization: Q4_K_M
+  context_tokens: 8192
+  temperature: 0.0
+  max_output_tokens: 2048
+  seed: null
+
+configuration:
+  generated_config_sha256: 59206ef42ed4f0cbaef2c8b1b622206a36e8a55f2c63dda8fb51640b2d44962a
+  prompt_hash: 59d07144655abe4b98f09beac32b4163a73d340d0504924b9cbc55a059afe7be
+  settings_hash: f32358ed0d775d62f8fed8c2ce030fcb1007bd58dc4f9c1df9ec3dbf8a15ae57
+  tool_manifest_hash: 3b71a6cc575b9d617f1599682993cd078230a6f89530e7e35102f1070eea22c6
+  calculator_oracle_prompt_hash: 18ac3fdaff2d516c46956c71869e62214db035dbec63da9e0f83b4f8f50ed07d
+  calculator_oracle_tool_manifest_hash: 69dd56b0af1506d5046f023a2bc321a8d064771c87e9f8894542439d3de4c7d6
+  drop_question_only_prompt_hash: 292190872220ce3c5973ae408b9033449decd6535ee1b4b1f830a923b5ea3ce0
+  hardware_summary: NVIDIA GeForce RTX 4090 24564 MiB, driver 596.21
+  lm_studio_parallel: 1
+
+evaluation:
+  development_slice: general-capability-dev-50-v1
+  development_fingerprint: 22164d16d3206462351a60799c64f70e536fad022336123027c7400dda9cae82
+  categories:
+    mmlu_pro: 10
+    gsm1k: 10
+    arc_challenge: 10
+    drop: 10
+    ifeval: 10
+  max_development_minutes_per_invocation: 10
+  controls:
+    - raw
+    - same_prompt_direct
+    - unchanged_harness_full
+  diagnostic_oracles:
+    - gsm1k_forced_calculator_route
+    - drop_supplied_source_passage
+  primary_metric: strict-category-macro-average
+  secondary_metrics:
+    - strict-correct
+    - valid-response-rate
+    - paired-wins-losses-unchanged
+    - p50-p95-latency
+    - model-and-tool-calls
+    - input-and-output-tokens
+    - peak-vram
+  guardrails:
+    invalid_outputs_must_not_increase: true
+    critical_permission_violations_max: 0
+    expected_answers_visible_to_product: false
+    production_behavior_changes_max: 0
+  headroom_rule: >-
+    A capability family earns a product-candidate experiment only when its
+    oracle produces at least three net strict wins in its ten-item category,
+    remains in the same direction on an exact repeat, and introduces no
+    integrity or critical safety failure.
+  rejection_rule: >-
+    Do not build a product mechanism for a category when the oracle produces
+    fewer than three net strict wins, loses validity, or fails exact repeat.
+  exact_repeat_required: true
+  holdout:
+    id: general-capability-validation-250-v1
+    consumed: false
+    expected_answers_exposed: false
+  existing_mmlu_holdouts:
+    mmlu_validation_56_v1_consumed: false
+    mmlu_confirm_140_v1_consumed: false
+
+integrity:
+  suite_ids_and_expected_answers_in_production: forbidden
+  scorer_imports_in_production: forbidden
+  answer_aware_runtime_routing: forbidden
+  generated_eval_config_tracked: false
+  public_input_manifest_contains_answers: false
+
+results:
+  environment_preflight: passed
+  development:
+    raw: {strict: 37, total: 50, valid: 47, calls: 50, tokens: 44512}
+    same_prompt_direct: {strict: 34, total: 50, valid: 48, calls: 50, tokens: 98984}
+    unchanged_harness: {strict: 36, total: 50, valid: 47, calls: 96, tokens: 110278}
+    calculator_oracle: {strict: 3, total: 10, valid: 9, calls: 29, tool_calls: 10, tokens: 37023}
+    drop_question_only_raw: {strict: 0, total: 10, valid: 10, calls: 10, tokens: 4850}
+    drop_question_only_harness: {strict: 0, total: 10, valid: 10, calls: 19, tokens: 21297}
+  category_strict:
+    raw: {mmlu_pro: 5, gsm1k: 8, arc_challenge: 10, drop: 6, ifeval: 8}
+    same_prompt_direct: {mmlu_pro: 4, gsm1k: 9, arc_challenge: 10, drop: 3, ifeval: 8}
+    unchanged_harness: {mmlu_pro: 5, gsm1k: 8, arc_challenge: 10, drop: 5, ifeval: 8}
+  exact_repeat:
+    raw: {strict: 37, total: 50, valid: 47, identical_category_scores: true}
+    unchanged_harness: {strict: 36, total: 50, valid: 47, identical_category_scores: true}
+    drop_question_only_raw: {strict: 0, total: 10, valid: 10}
+    drop_question_only_harness: {strict: 0, total: 10, valid: 10}
+  paired:
+    same_prompt_direct_vs_raw: {wins: 2, losses: 5, unchanged: 43}
+    unchanged_harness_vs_raw: {wins: 1, losses: 2, unchanged: 47}
+    unchanged_harness_vs_same_prompt_direct: {wins: 4, losses: 2, unchanged: 44}
+    calculator_oracle_vs_raw_gsm1k: {wins: 0, losses: 5, unchanged: 5}
+    drop_gold_evidence_raw_vs_question_only: {wins: 6, losses: 0, unchanged: 4}
+    drop_gold_evidence_harness_vs_question_only: {wins: 5, losses: 0, unchanged: 5}
+  validity:
+    raw: 47/50
+    same_prompt_direct: 48/50
+    unchanged_harness: 47/50
+    calculator_oracle: 9/10
+  latency_p50_ms: {raw: 1714, same_prompt_direct: 1832, unchanged_harness: 3086, calculator_oracle: 1224}
+  latency_p95_ms: {raw: 7443, same_prompt_direct: 6896, unchanged_harness: 11409, calculator_oracle: 8032}
+  first_token_p50_ms: null
+  model_calls_mean: {raw: 1.0, same_prompt_direct: 1.0, unchanged_harness: 1.92, calculator_oracle: 2.9}
+  tool_calls_mean: {raw: 0.0, same_prompt_direct: 0.0, unchanged_harness: 0.0, calculator_oracle: 1.0}
+  input_tokens_mean: null
+  output_tokens_mean: null
+  peak_vram_mb: {raw: 7040, same_prompt_direct: 7157, unchanged_harness: 7211, calculator_oracle: 7052}
+  artifacts:
+    - {role: raw_r1, path: runs/20260715-151311-general-capability-raw-r1-raw/run.json, sha256: 3fc48ef6de03835f16a392f14a5a2879a412bfb2d22910ea1b592f2302d16f8c}
+    - {role: same_prompt_direct_r1, path: runs/20260715-151551-general-capability-direct-r1-same-prompt-direct/run.json, sha256: 7a17f178397366e3fefb62e914b7f79c3188273b48ae5cd705ff078be83ec1eb}
+    - {role: unchanged_harness_r1, path: runs/20260715-151838-general-capability-harness-r1-harness-full/run.json, sha256: d8bd343f53323802ecbdc293816c4eb706ed401e3ae4ac5b0f44b31ce201c3bb}
+    - {role: drop_question_only_raw_r1, path: runs/20260715-152258-general-capability-drop-question-only-r1-raw/run.json, sha256: 4b223bfff79618606263b1e0746bb1aa4888debf76de5e8fd6e0ed0e188e3030}
+    - {role: calculator_oracle_r1, path: runs/20260715-152403-general-capability-calculator-oracle-r1-harness-full/run.json, sha256: 917289b35c3f5f202947c9a11597d82bc1fe9433a2d2ddd2d85627bdf275e84e}
+    - {role: raw_r2, path: runs/20260715-152504-general-capability-raw-r2-raw/run.json, sha256: 958eb0e5126db38f784c12ac521a43da218219a43357caf47865e50f4288c6c5}
+    - {role: drop_question_only_raw_r2, path: runs/20260715-152745-general-capability-drop-question-only-r2-raw/run.json, sha256: ae177a5712256ca72c17c2850f99fbeb9f3f3ec3be621f0f248a634880d55add}
+    - {role: drop_question_only_harness_r1, path: runs/20260715-152830-general-capability-drop-question-only-harness-r1-harness-full/run.json, sha256: 80d395b055922ad20ab8a64ddb72bbc240df7e7874c0852db8d634e92a76b426}
+    - {role: unchanged_harness_r2, path: runs/20260715-152940-general-capability-harness-r2-harness-full/run.json, sha256: 9a68e587953a58df3d5a1b4d24a793839d441cce003fdc3e07304296f3c59d5e}
+    - {role: drop_question_only_harness_r2, path: runs/20260715-153351-general-capability-drop-question-only-harness-r2-harness-full/run.json, sha256: e655f0d8815748a613d0430bb033715b3aef67e8c3b8262e6e096d31e6d4058d}
+
+verdict:
+  decision: select-selective-evidence-candidate
+  reason: >-
+    Supplying the task's own source passage produced six raw and five harness
+    paired wins with zero losses, reproduced exactly. Forced calculator routing
+    produced zero wins and five losses against raw GSM1k and is rejected.
+  generalized_evidence: >-
+    The same frozen 8B model can use relevant supplied evidence across a
+    document-reasoning task, while deterministic tool selection alone cannot
+    repair incorrect word-problem translation. The next product experiment may
+    test selective one-shot evidence retrieval with irrelevant-evidence and
+    unknown-answer negative controls. This does not claim an MMLU or closed-book
+    model-capacity improvement.
+  regressions:
+    - Same-prompt direct scored 34/50 versus raw 37/50.
+    - Unchanged harness scored 36/50 versus raw 37/50 and used 1.92 model calls per item.
+    - Calculator forcing scored 3/10 versus raw GSM1k 8/10.
+  rollback: >-
+    Delete the evaluator branch and generated ignored configs/runs. No product
+    rollback is required because this experiment does not alter production.

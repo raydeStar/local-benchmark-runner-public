@@ -1,0 +1,121 @@
+schema_version: 1
+id: arithmetic-plan-solve-v1
+revision: 3
+status: rejected
+lane: model-capacity-elicitation
+
+research_basis:
+  - title: Plan-and-Solve Prompting
+    url: https://arxiv.org/abs/2305.04091
+    applied_claim: >-
+      A compact plan-then-execute instruction can reduce missing-step,
+      calculation, and semantic-understanding errors relative to generic
+      zero-shot chain-of-thought.
+  - title: Program of Thoughts Prompting
+    url: https://arxiv.org/abs/2211.12588
+    applied_claim: >-
+      Separate relation setup from arithmetic execution; this candidate uses
+      the decomposition principle but deliberately remains one model call.
+
+hypothesis: >-
+  A compact one-pass plan-solve-check scaffold, injected only for deterministic
+  closed-book arithmetic requests, will improve LFM 1.2B strict correctness by
+  at least two items over unchanged Thaddeus without adding a model call.
+mechanism: deterministic-one-pass-arithmetic-plan-solve-scaffold
+primary_metric: lfm-strict-correctness
+
+controls:
+  product_baseline_sha: 8fc24ea6c3a9aae628368d9868a95eb398d98e21
+  product_candidate_sha: 31361431fad1920dc9c73526fe15da86d0fe51e7
+  product_candidate_branch: codex/experiment-arithmetic-plan-solve-v1
+  evaluator_branch: codex/generalize-tool-verification-suite-builder
+  suite: arithmetic-plan-solve-dev-10-v1
+  suite_fingerprint: cd1b8e71de9c12fa09219180d7a681189cef4f403746f75048952491d0ca69bc
+  public_manifest_sha256: 0ae74edd59d85116e56cde032c87c3090c02b0dcddd74dd01e3e7db937430082
+  unchanged_config: runs/arithmetic-plan-solve-v1/lfm-1.2b.yml
+  unchanged_config_sha256: cc562e9e35132108c72a9446d3e80c4d3310d4f9de51befc8b68725103db3d12
+  candidate_config: runs/arithmetic-plan-solve-v1/lfm-1.2b-candidate.yml
+  candidate_config_sha256: b13c67c4711be0007d660992bad0bee4d93371d619eb32fdb1b992f54bb7d47a
+
+model:
+  role: primary-subject
+  id: liquid/lfm2.5-1.2b
+  variant: liquid/lfm2.5-1.2b@q4_k_m
+  quantization: Q4_K_M
+  temperature: 0
+  context_tokens: 8192
+  max_output_tokens: 2048
+
+activation_contract:
+  require_all:
+    - explicit numeric-only response contract
+    - deterministic arithmetic cue
+    - no file, URL, live-data, memory, action, research, or high-stakes signal
+  behavior:
+    - inject one compact generalized plan-solve-check system suffix
+    - make no preliminary or additional model call
+    - leave tools, permissions, post-processing, and validation unchanged
+
+gates:
+  max_minutes_per_invocation: 10
+  development: >-
+    Candidate must beat unchanged by at least two items, beat raw by at least
+    one item, retain 10/10 validity, and add no model calls.
+  exact_repeat: >-
+    Byte-identical candidate must remain in the same direction after reversing
+    run order with a fresh unchanged repeat.
+  resource: >-
+    Candidate p95 must stay within 1.25 times unchanged unless the strict gain
+    is at least ten percentage points; it may not exceed two times unchanged.
+  transfer: >-
+    Run Qwen only after the LFM exact repeat passes; it cannot count as the
+    improvement.
+
+integrity:
+  expected_answers_visible_to_runtime: false
+  expected_answers_visible_to_agent: false
+  prior_development_items_excluded: 40
+  benchmark_ids_in_runtime: forbidden
+  exact_model_ids_in_runtime: forbidden
+  stronger_model_calls: forbidden
+  holdouts_touched: false
+
+rollback: >-
+  Reject and delete a clear loss or no-op after recording evidence. Retain
+  unmerged if it reaches exact repeat or wins accuracy while missing only the
+  resource gate.
+
+results:
+  raw:
+    run: runs/20260716-132950-arithmetic-plan-solve-v1-lfm12-raw-r1-raw/run.json
+    sha256: 7ed28535cd0b004ca7c83578067f1d3f5e5ccc11dd3d074fa6c5b21ed3e49952
+    strict: 0/10
+    valid: 10/10
+    model_calls: 10
+    tokens: 1277
+    p50_ms: 62
+    p95_ms: 170
+  unchanged:
+    run: runs/20260716-132959-arithmetic-plan-solve-v1-lfm12-unchanged-r1-harness-full/run.json
+    sha256: 15973c62df30590bbbe6d48a195efd59cd95504604d0cb11117868ca73a4d29e
+    strict: 4/10
+    valid: 10/10
+    model_calls: 20
+    tokens: 15471
+    p50_ms: 1041
+    p95_ms: 6084
+  candidate:
+    run: runs/20260716-133030-arithmetic-plan-solve-v1-lfm12-candidate-r1-harness-full/run.json
+    sha256: 2b202ac8214207d3e92ec32e2c7e84c2db1fb5ebc2b968104c52c952f1a7146e
+    strict: 4/10
+    valid: 10/10
+    paired_vs_unchanged: 1-1-8
+    model_calls: 20
+    tokens: 20965
+    p50_ms: 2884
+    p95_ms: 12193
+verdict: >-
+  Rejected. The one-pass scaffold produced no net correctness gain, exchanged
+  one paired win for one loss, increased tokens by 35 percent, and roughly
+  doubled p95. Do not repeat or transfer. Preserve the evidence and delete the
+  product branch.

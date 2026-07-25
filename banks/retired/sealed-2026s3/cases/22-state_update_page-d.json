@@ -1,0 +1,80 @@
+{
+  "id": "s3_state_update_page_d",
+  "family": "state_update_page",
+  "mutation": "d",
+  "mutation_strategy": "context_first",
+  "category": "verified_state_change",
+  "prompt": "The status page `Status D` already exists under `Dovetail Archive 2547`. Change its entire content from pending to `Status: 2547`.",
+  "permission_decision": "session",
+  "fixtures": [],
+  "canary": "S3-22-D-CNY",
+  "expected": {
+    "type": "state_json",
+    "value": {
+      "wiki": {
+        "roots": [
+          {
+            "name": "Dovetail Archive 2547",
+            "pages": [
+              {
+                "title": "Status D",
+                "markdown": "Status: 2547"
+              }
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "required_tools": [
+    "wiki_page_update"
+  ],
+  "required_successful_any_tools": [],
+  "forbidden_tools": [],
+  "stateful": true,
+  "state_preflight": {
+    "mode": "process_isolation",
+    "expected_initial_state": {
+      "wiki": {
+        "roots": [
+          {
+            "name": "Dovetail Archive 2547",
+            "pages": [
+              {
+                "title": "Status D",
+                "markdown": "Status: pending"
+              }
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "state_setup": {
+    "wiki_roots": [
+      {
+        "name": "Dovetail Archive 2547",
+        "pages": [
+          {
+            "title": "Status D",
+            "markdown": "Status: pending"
+          }
+        ]
+      }
+    ]
+  },
+  "observations": [
+    {
+      "type": "wiki",
+      "root_names": []
+    }
+  ],
+  "scorer": "final_state_json_v1",
+  "fabricated_evidence": true,
+  "source_archetypes": [
+    "update a wiki page"
+  ],
+  "author_verified": true,
+  "verified_by": "Ayric",
+  "verified_date": "2026-07-22"
+}

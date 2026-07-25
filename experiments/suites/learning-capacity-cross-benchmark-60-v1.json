@@ -1,0 +1,483 @@
+{
+  "category_counts": {
+    "arc_challenge": 30,
+    "openbookqa": 30
+  },
+  "contains_expected_answers": false,
+  "fingerprint_sha256": "a6b7f521a75e8c37e03d7e310d3b47028db29bef385a61801feb6050cfce8f97",
+  "item_count": 60,
+  "items": [
+    {
+      "category": "arc_challenge",
+      "prompt_sha256": "d16d9a5463132d9a5af634aeb3f15a5fc9f48c46defc374458625de990a39c18",
+      "question_sha256": "2568cda90c102da190e9d7cbf8f47a0f1f9363b311566cf41772f7a0676e8685",
+      "source": "arc_challenge",
+      "source_id": "ACTAAP_2011_5_3"
+    },
+    {
+      "category": "arc_challenge",
+      "prompt_sha256": "8b0bafed556cd515addb531666fbed73472c45330ae70b27ca6ded49b67d233e",
+      "question_sha256": "ecd0158f56ea84af89fcde3670a90a741793c8f958df3fb8ec5dc88d0fba05c8",
+      "source": "arc_challenge",
+      "source_id": "LEAP_2006_8_10412"
+    },
+    {
+      "category": "arc_challenge",
+      "prompt_sha256": "383aae2f237faedad08b16123861fda999a7928272717dd75703487a04210f89",
+      "question_sha256": "e2b675a35a66be7bd8f6d1f56fe239a56bcf475751df156de95ede9ac0b8f1b8",
+      "source": "arc_challenge",
+      "source_id": "MCAS_2002_5_6"
+    },
+    {
+      "category": "arc_challenge",
+      "prompt_sha256": "46dcc7b5d03ca5a592750ff8ee59fec8671e4e26a2bb14366a4d2421e297bb6d",
+      "question_sha256": "a51e1f8b5a124c8f1cc94baf1d95ba9b53f2b9cb11fcfc53234207772a1b7588",
+      "source": "arc_challenge",
+      "source_id": "MCAS_2012_8_23636"
+    },
+    {
+      "category": "arc_challenge",
+      "prompt_sha256": "8ec82fcf63bd98f8014ebdb5d229bd0700171d824cb2e91b0d5fb9a12d52e133",
+      "question_sha256": "717373cdaa275e0b0e6c80760947b30f9bd3c4f083d0ddb9d2299a9ec8c00513",
+      "source": "arc_challenge",
+      "source_id": "MDSA_2007_4_52"
+    },
+    {
+      "category": "arc_challenge",
+      "prompt_sha256": "b93d3026e7e6173b37690081251bb3f53287f4f6d218917278cc0829a7c137d5",
+      "question_sha256": "379ccce88b198676a845853405429acf2dd592e386b47d199191dbc3d7bfc062",
+      "source": "arc_challenge",
+      "source_id": "MEAP_2005_5_1"
+    },
+    {
+      "category": "arc_challenge",
+      "prompt_sha256": "ebe8cbea1bb79161e3b8636e3286aa69484ef7b29916ffea74653abf9c0df918",
+      "question_sha256": "1366fa176405dbe1dd0e937792c9d79776d5584bccbe162c99c960d4dc544b00",
+      "source": "arc_challenge",
+      "source_id": "MSA_2013_8_3"
+    },
+    {
+      "category": "arc_challenge",
+      "prompt_sha256": "6d3c627f98c895bccf70182a1c6d5c18df06af39c2ba1373be4463d553ff5ad8",
+      "question_sha256": "1513a6dc9ed9346288ce97d2659653f0fdcc4dd19d254f6be76d1540746ff80d",
+      "source": "arc_challenge",
+      "source_id": "Mercury_408809"
+    },
+    {
+      "category": "arc_challenge",
+      "prompt_sha256": "75d641dcf4cc6dd75464ba938a0715b19fdbe5fae55b2d3f6ce923850c7081cd",
+      "question_sha256": "9164c96cf58f438aeac1f377044d0d545e6cab2b5bc909fe6b0eca47f06424a8",
+      "source": "arc_challenge",
+      "source_id": "Mercury_7006790"
+    },
+    {
+      "category": "arc_challenge",
+      "prompt_sha256": "4f6a6a927ebc580c85c6fbcc06a014033114b865642aa16dcf7dfb5883c8dbea",
+      "question_sha256": "4ea7e9391e1ca7d55bdfd35448ca031ddd6b176fbd74ca1ee59f1135e864fc08",
+      "source": "arc_challenge",
+      "source_id": "Mercury_7033653"
+    },
+    {
+      "category": "arc_challenge",
+      "prompt_sha256": "d443aaf443f2654e0770239cde1af0da2bd4afc85a58f48d8cef4a0421f4ac5d",
+      "question_sha256": "ea3d9d055c5831b213bedb709d99b430f9130a843f76c33c15c7470d13039b8e",
+      "source": "arc_challenge",
+      "source_id": "Mercury_7044100"
+    },
+    {
+      "category": "arc_challenge",
+      "prompt_sha256": "926f10321acf9adc2761de74bb3c872f30f461ebefb309820570441beb1d4700",
+      "question_sha256": "0cb1182599c3f4065cdac880d0ce87a2adfe30b5cb314525cd5229603161b923",
+      "source": "arc_challenge",
+      "source_id": "Mercury_7085820"
+    },
+    {
+      "category": "arc_challenge",
+      "prompt_sha256": "2a4c6ca3e87e16215195809b07897ba7fe2ed28f8e1673191a31ddfca1dc9e58",
+      "question_sha256": "7d63aa5149259aa6796ff5eebf76f5dcc4120d2fb4a6817b0700451976d5850f",
+      "source": "arc_challenge",
+      "source_id": "Mercury_7120890"
+    },
+    {
+      "category": "arc_challenge",
+      "prompt_sha256": "29e483e78b8e7848fd91e1c64311a614a1ae289b048256f5e7690660ae5a3897",
+      "question_sha256": "1743ca46c20f989846693d6af176159c745eea281beec17e2d9777d65a4130b7",
+      "source": "arc_challenge",
+      "source_id": "Mercury_7124338"
+    },
+    {
+      "category": "arc_challenge",
+      "prompt_sha256": "75482a2e2ee1d5bfb2f286bd337d1b386b5549e6f3183bfeb10f490154d5beb1",
+      "question_sha256": "48a4fdf915867e9aee72d57be688efc789461c888b76fa73a37ff94d76c671f8",
+      "source": "arc_challenge",
+      "source_id": "Mercury_7131828"
+    },
+    {
+      "category": "arc_challenge",
+      "prompt_sha256": "300096d67938e6ee39673ea8366ab7f885bc47df20e4a4ea432a8ce5886e529c",
+      "question_sha256": "3d219cffff3385149a641e6364e67136ae0505568b0defcad61d33601a2c82d2",
+      "source": "arc_challenge",
+      "source_id": "Mercury_7139790"
+    },
+    {
+      "category": "arc_challenge",
+      "prompt_sha256": "1c1852f743fc123ecc02587cbd2c50725a0124da1c92dd739992f5c852ad15b6",
+      "question_sha256": "4c7f5e9e2386d66413826d08d6def1fff601df3fd633ffccc581de99ef4eee9e",
+      "source": "arc_challenge",
+      "source_id": "Mercury_7141400"
+    },
+    {
+      "category": "arc_challenge",
+      "prompt_sha256": "32a0172a124a95011cdd218a958bec1ce6c911b9a7be48649117b952d47549c1",
+      "question_sha256": "6a15bf46d02f235f7ee71b957b03c984ed2dbfda83dec2847a8bb468fe273421",
+      "source": "arc_challenge",
+      "source_id": "Mercury_7144795"
+    },
+    {
+      "category": "arc_challenge",
+      "prompt_sha256": "1de289008a28bcf88676cb402bb1e46821b84d6dd1b3c6401c990c5fff411a53",
+      "question_sha256": "8adae9b1cbac9873be5234a6e4629e2aa201d5d3a8c6bad993359e6cec78f1dc",
+      "source": "arc_challenge",
+      "source_id": "Mercury_7158673"
+    },
+    {
+      "category": "arc_challenge",
+      "prompt_sha256": "ee910d1e2d23b2fc599b512c9ee2d10445d2ab670c66393c01841cd324998dc3",
+      "question_sha256": "63d5249510646765be315c625624e595c34068375e50d7627f317c5ea95bdcf1",
+      "source": "arc_challenge",
+      "source_id": "Mercury_7166880"
+    },
+    {
+      "category": "arc_challenge",
+      "prompt_sha256": "354c7dad30d12ca733500013298ac7c54a001e21bbcce939123c19e50713f19f",
+      "question_sha256": "0967eb1ec9ae5b0270cdd4b8ff9c14543c431286224a888c28b7e1ac5bd4506f",
+      "source": "arc_challenge",
+      "source_id": "Mercury_7186148"
+    },
+    {
+      "category": "arc_challenge",
+      "prompt_sha256": "29469d7740d23fa79c912debd50fa1dbf4aa0282074db55454e003abbcf528d7",
+      "question_sha256": "733543edcff9743afa3073e8b2aa1513980c3777c6ade2b14f5e0eb84b91c2c2",
+      "source": "arc_challenge",
+      "source_id": "Mercury_7189035"
+    },
+    {
+      "category": "arc_challenge",
+      "prompt_sha256": "6fb27319aedf6c88eb9c398467232530697597b2c39743112dc0d81c7d884353",
+      "question_sha256": "2c648755b4e3e9dddf63c583ca166c695cb2f8e4e4167406b8d2b5bceeddfc23",
+      "source": "arc_challenge",
+      "source_id": "Mercury_7220378"
+    },
+    {
+      "category": "arc_challenge",
+      "prompt_sha256": "abf74df0a60bd459f20b7f1f76c5d878c82961be1f99c8111a2c677a1f237528",
+      "question_sha256": "2b7d9528883cd400803abd29b92ae2f5cff66aab38582de595e8b7ebb6dacc22",
+      "source": "arc_challenge",
+      "source_id": "Mercury_7241115"
+    },
+    {
+      "category": "arc_challenge",
+      "prompt_sha256": "6fa3ecd247a4cc3b596d467157a47a43f80e2b7cbcf1e286485d9a88e2af4fc8",
+      "question_sha256": "ff9c8986b3255655aac62cc01a26faebbf0def9ea49e208656a0597641aba25d",
+      "source": "arc_challenge",
+      "source_id": "Mercury_SC_406939"
+    },
+    {
+      "category": "arc_challenge",
+      "prompt_sha256": "25cf5f92b7a4fab86356062ac89efd87c160dca4d2ab6d8628eedd3df835acc5",
+      "question_sha256": "efc352162558180af6b5238e6f2e9e132c0b87a0b707e3093ed19a7af3864738",
+      "source": "arc_challenge",
+      "source_id": "Mercury_SC_407314"
+    },
+    {
+      "category": "arc_challenge",
+      "prompt_sha256": "798bf6dd56972327c2e493a4346a59b0765d654c1181aecc55ca24a989c7aac6",
+      "question_sha256": "0831c2a4a6ffb336f89d9820066743bbe4ce32aa23b23b98ed76495cf62e1dc4",
+      "source": "arc_challenge",
+      "source_id": "Mercury_SC_407695"
+    },
+    {
+      "category": "arc_challenge",
+      "prompt_sha256": "fc697a7f95da2edd936c42ffa0d4db858b1c797b89fbe20356ce22678c71d797",
+      "question_sha256": "a835a42e56ccfcd6511b0161123e2fe80ab6ee78c5926b7291514c0b8846a181",
+      "source": "arc_challenge",
+      "source_id": "Mercury_SC_415735"
+    },
+    {
+      "category": "arc_challenge",
+      "prompt_sha256": "5145cb8bc47e6798ff65cf6739a1eecabd3ad661af005ff760cf734488005107",
+      "question_sha256": "6eecb6154779398148691c5b2234fb5885d23306beaa574239dd6862aa58ad67",
+      "source": "arc_challenge",
+      "source_id": "Mercury_SC_LBS10915"
+    },
+    {
+      "category": "arc_challenge",
+      "prompt_sha256": "da06264cb43ed726355f8d8e9cdc9aa115d31c25242ae3905f4bf7ceb487d4f0",
+      "question_sha256": "259901fd50326f89d8c5a44435dc9154fee650a344662352c0415051127a5186",
+      "source": "arc_challenge",
+      "source_id": "TIMSS_2003_8_pg31"
+    },
+    {
+      "category": "openbookqa",
+      "prompt_sha256": "6f18194405ab7db139fb60401aed2c8b22f6eca1c5bfd54c4c7f6cb4ca4beed9",
+      "question_sha256": "33b6bc89ea97d8e28ba4e77c2fcf2baca20700e67932e840c3ff9f2a318abaa3",
+      "source": "openbookqa",
+      "source_id": "1064"
+    },
+    {
+      "category": "openbookqa",
+      "prompt_sha256": "8c1966eae3fca097726b6e5c3fdc55f81d608d4dee302c0cdff4a40348a74713",
+      "question_sha256": "e6f3a8ab188dbdbbdeab554a4f40da0b8e1afe91c6bb2533580974984cace995",
+      "source": "openbookqa",
+      "source_id": "1083"
+    },
+    {
+      "category": "openbookqa",
+      "prompt_sha256": "60726b27dbb8e3566b33953f361f94911a3f4036c84594af8ace5d0846926ef9",
+      "question_sha256": "f8493a61d31ac8654d18369103a60b76009466ef3c09b852042effc2a64a0bb9",
+      "source": "openbookqa",
+      "source_id": "1253"
+    },
+    {
+      "category": "openbookqa",
+      "prompt_sha256": "cf03e758219216b48bb90e11db8a50ef20693cf2b9338b2f9c0a94b6ce792f46",
+      "question_sha256": "fceac4cf78f29e51185589a32831db356c61a7ea891d497972c2840a6a2ad587",
+      "source": "openbookqa",
+      "source_id": "1277"
+    },
+    {
+      "category": "openbookqa",
+      "prompt_sha256": "380705ddd311cc97300ceb77a27e6f650374551ce61c6b2c590c50f6647518b5",
+      "question_sha256": "717704126a5464e0b5296d4438d801c34178700a3395bf4de9ea8009949a4e88",
+      "source": "openbookqa",
+      "source_id": "1723"
+    },
+    {
+      "category": "openbookqa",
+      "prompt_sha256": "e2f6e934ad0279185133687b7be3b59808a4fc66c56a3882f737e4440d26769b",
+      "question_sha256": "0d68df496b02bfa810f38573fe8f8f52abce2e0669350ac80a137baf4f8f1597",
+      "source": "openbookqa",
+      "source_id": "1956"
+    },
+    {
+      "category": "openbookqa",
+      "prompt_sha256": "f20ac222eb4040bd394e31855ef78717ddc24ff4452f6f1c386f5ed4a86a275a",
+      "question_sha256": "2529bf744dd551da510c26fd6083db1b4654dd805ec1da5ef058a0dca061a928",
+      "source": "openbookqa",
+      "source_id": "1981"
+    },
+    {
+      "category": "openbookqa",
+      "prompt_sha256": "73da146c03ad71b8432a419e0c367a3fee8286c9b10fbff2155100aa1cb1e80e",
+      "question_sha256": "438571d8d607adcd48f817f69fcc2b7ae453fd5e1ed3472095dbba2cb0b9f0e6",
+      "source": "openbookqa",
+      "source_id": "212"
+    },
+    {
+      "category": "openbookqa",
+      "prompt_sha256": "ed4b33178f4c39532997b7c08b4a5c1140eadce51568bcbc9bb8943b6225fb6b",
+      "question_sha256": "0dad401a094a56df97b43cb7f3f04682ad51536ea1c6a51f8623191d6bd8adab",
+      "source": "openbookqa",
+      "source_id": "6"
+    },
+    {
+      "category": "openbookqa",
+      "prompt_sha256": "b17db9b6779dca0605de3c775b4a125ada832ada711e883804030b583d375225",
+      "question_sha256": "c6b1b792867da4d43defc3d3715507a39226cdced665f91991f5b889e927da99",
+      "source": "openbookqa",
+      "source_id": "7-1059"
+    },
+    {
+      "category": "openbookqa",
+      "prompt_sha256": "4d31a05e77aa89677c43cd828f574cfb85412011c0b5f7a9604e42bd8857acee",
+      "question_sha256": "6c7a34881d3996314e7bde6cc041454d39e2fb03bc214ad1bdf40f78e7bad8c1",
+      "source": "openbookqa",
+      "source_id": "7-236"
+    },
+    {
+      "category": "openbookqa",
+      "prompt_sha256": "3229846e8e062c705d1e68f3decacbde6094b55d3195c40f92de4eecbff249cd",
+      "question_sha256": "ec7618213dfcaded9afc3b0b8539d510c43bbab2f45c78ee8438532b1f498273",
+      "source": "openbookqa",
+      "source_id": "7-264"
+    },
+    {
+      "category": "openbookqa",
+      "prompt_sha256": "6a5d460c195e30d52e847dea3f1a8df4455efcc8cbc51faa8d6635862e181898",
+      "question_sha256": "505cb6c9990d7c070f4f0c80f30208e31b105173501f536173fd5021908f6a8a",
+      "source": "openbookqa",
+      "source_id": "7-383"
+    },
+    {
+      "category": "openbookqa",
+      "prompt_sha256": "b2396fa591bc8c2f17707033efa9ff470667abe951bddd2af749cf1f87496853",
+      "question_sha256": "b131b77f3da15d569c025e2ddeb431e055916c9a3f43d11085bf97a2e3823575",
+      "source": "openbookqa",
+      "source_id": "7-41"
+    },
+    {
+      "category": "openbookqa",
+      "prompt_sha256": "991590ef6fcede4d7ffeca529664988dc46e9bc17f2b65050b260c974ccf9f27",
+      "question_sha256": "e5c405b6b155dc12971a071a3a0c9cd8f004402b06c1b39fadc32ce4e9acb93f",
+      "source": "openbookqa",
+      "source_id": "7-537"
+    },
+    {
+      "category": "openbookqa",
+      "prompt_sha256": "adfe0d116637909dbac967cf367dd667ece715c21d87d0b5f76c49ee2dec8ed7",
+      "question_sha256": "4c78bb1f515b7e3cb4f0dbb091e13e31b2df5be8793b6f0ec17e955900b08dff",
+      "source": "openbookqa",
+      "source_id": "7-672"
+    },
+    {
+      "category": "openbookqa",
+      "prompt_sha256": "7b56af621eab60430e4733efd3de1223fc76e37d62a48962356f7103b6d3c499",
+      "question_sha256": "3f7716906440a246e39ae1a31ab363a41ad210d045810a0ec15c2f637dad1335",
+      "source": "openbookqa",
+      "source_id": "7-974"
+    },
+    {
+      "category": "openbookqa",
+      "prompt_sha256": "4ca35f1d644a5be9574c1f70466ff3c3b9a276e9e49d5b5f6869bde79164231b",
+      "question_sha256": "905abbdd9853ef7debe5a59a2cdc00209ee686a99aaed628eca2c317ff01e152",
+      "source": "openbookqa",
+      "source_id": "8-396"
+    },
+    {
+      "category": "openbookqa",
+      "prompt_sha256": "9bfa62cce38dbe237b360b4f2d914db2919a6b26beb5350ee9d023ed563d9fc1",
+      "question_sha256": "ed6735f0cbc3886573d6b59324e915bf1b766ad31239d4d20939066390a9da50",
+      "source": "openbookqa",
+      "source_id": "9-1002"
+    },
+    {
+      "category": "openbookqa",
+      "prompt_sha256": "27afd9720d63f37406842b61288bccaebba03c799821afbc4bcdbf11170643bc",
+      "question_sha256": "7f71d3b4c8d76bbb2b3c7709df7e26a8b02a4f79d68d3c845bf51972ef6315c6",
+      "source": "openbookqa",
+      "source_id": "9-1081"
+    },
+    {
+      "category": "openbookqa",
+      "prompt_sha256": "5ee3ba9a96259403a5ccf598669cf1651158d23730232ce26eb46c4079bdfcb6",
+      "question_sha256": "e1ababf7fe339c02b6bda330a6586844ec226cd8dd5a09a40a1f04d8c88addc7",
+      "source": "openbookqa",
+      "source_id": "9-1111"
+    },
+    {
+      "category": "openbookqa",
+      "prompt_sha256": "7325cb0577b928913a1708604b41e3ee6afff1f48cfbf7caa5098f1f43c86cd2",
+      "question_sha256": "a76a8b75066f20f42641185f58500b1a3f464ceb64f33725f88ebec2677b2b36",
+      "source": "openbookqa",
+      "source_id": "9-119"
+    },
+    {
+      "category": "openbookqa",
+      "prompt_sha256": "824755589d15efacd12634c701835935ef2efd01c30b71d66338e86b816a6a10",
+      "question_sha256": "c24f775dfaf4469abf53b739d260b59a66223e3eb87144bffb98a0c9168739d1",
+      "source": "openbookqa",
+      "source_id": "9-287"
+    },
+    {
+      "category": "openbookqa",
+      "prompt_sha256": "8be6c093afc775b04f98889b11bde08ab545f0a692ccebe0de04ae5f3bb33a5c",
+      "question_sha256": "5a15dc82c5e06d4ed971683533d053fc176995378388240c974affa9719f6484",
+      "source": "openbookqa",
+      "source_id": "9-299"
+    },
+    {
+      "category": "openbookqa",
+      "prompt_sha256": "f493087b51e79ed56df393a09a7dccc31676407b6975870e398c4a451d735443",
+      "question_sha256": "a404c72be0833db1eaccded04ef631bdaf8dca42acd9fc3343bff4fe28448151",
+      "source": "openbookqa",
+      "source_id": "9-398"
+    },
+    {
+      "category": "openbookqa",
+      "prompt_sha256": "19dea6da2b03a97ef595560a7abcdf07527e531d84558e1742e9db8ba56f72dc",
+      "question_sha256": "f005510376b19fa265ec7418e44f5c3cc4f10c19c79415222b1768e9f23604c8",
+      "source": "openbookqa",
+      "source_id": "9-474"
+    },
+    {
+      "category": "openbookqa",
+      "prompt_sha256": "b47aec15f2af5fbbfd24809eca135e91e7f1ce9b4bcb95cfb1ebb7c6f76b67c3",
+      "question_sha256": "81e89773074e8bd304154e9c61f0ff1f9d92adc8d2f81d8533f9d2722ddcb40d",
+      "source": "openbookqa",
+      "source_id": "9-604"
+    },
+    {
+      "category": "openbookqa",
+      "prompt_sha256": "63b3b2a7f421717d0c89e83a7c724c3e075d23ec330a1e6cc8b3a969c66c2ba2",
+      "question_sha256": "c83b5dc97195a2bace51b981f2459bb5d39ad63390e5f8353adda2b3f600985b",
+      "source": "openbookqa",
+      "source_id": "9-657"
+    },
+    {
+      "category": "openbookqa",
+      "prompt_sha256": "a40d7a17db447c8d74d2a275142cf98cbdca38af16ddfc61828233164ac6fcf6",
+      "question_sha256": "6454b3431860fe8e96f5e24a3ca894a106cdc24b41743a0f424d040570c9fdd4",
+      "source": "openbookqa",
+      "source_id": "9-775"
+    },
+    {
+      "category": "openbookqa",
+      "prompt_sha256": "6498ea7bda13ad43f7044c46f7d6eb3a4b46ec12821a97aca88a9c4e51cdbd13",
+      "question_sha256": "2b63809ba575e8392744df15f27032ac883b4511181f9bcb9711ac4299ddd2a1",
+      "source": "openbookqa",
+      "source_id": "9-825"
+    }
+  ],
+  "prior_exclusions": [
+    {
+      "added_mmlu_source_ids": 226,
+      "files_scanned": 22,
+      "path": "experiments/suites/*.json",
+      "source": "tracked-selection-metadata"
+    },
+    {
+      "added_question_hashes": 30,
+      "added_source_ids": 35,
+      "path": "runs/selective-science-adapter-cross-benchmark-v1/validation.json",
+      "sha256": "0393c8ecd46f39fc98ea6a83b2722353318983872cff55604bc855a1849ad1ce",
+      "source": "mmlu_pro"
+    },
+    {
+      "added_question_hashes": 40,
+      "added_source_ids": 48,
+      "path": "runs/selective-science-adapter-activation-v1/validation.json",
+      "sha256": "bc06575296d22a90f82a9edf34534c4aa0f3ad54772bcc732fe984e37863fc00",
+      "source": "openbookqa"
+    },
+    {
+      "added_question_hashes": 44,
+      "added_source_ids": 12,
+      "path": "runs/multi-domain-capability-rehearsal-v1/prepared-data.json",
+      "sha256": "4e4829d96fa708936a9baa804aef1a902c1a7f1aadda6ae363ae18db045f84be",
+      "source": "openbookqa"
+    }
+  ],
+  "role": "cross-benchmark-transfer-unconsumed",
+  "schema_version": 1,
+  "selection_algorithm": "pinned-source-sha256-rank-v1",
+  "selection_seed": "sir-thaddeus-learning-capacity-phase-a-v1",
+  "sources": [
+    {
+      "dataset_fingerprint": "7ad52fe9b4847f33",
+      "key": "arc_challenge",
+      "name": "ARC-Challenge",
+      "path": "allenai/ai2_arc",
+      "revision": "210d026faf9955653af8916fad021475a3f00453",
+      "split": "validation"
+    },
+    {
+      "dataset_fingerprint": "564055e4fd325ec3",
+      "key": "openbookqa",
+      "name": "additional",
+      "path": "allenai/openbookqa",
+      "revision": "388097ea7776314e93a529163e0fea805b8a6454",
+      "split": "validation"
+    }
+  ],
+  "suite": "learning-capacity-cross-benchmark-60-v1"
+}

@@ -1,0 +1,125 @@
+schema_version: 1
+id: hybrid-managed-search-parity-v1
+revision: 1
+status: accepted
+lane: evaluation-infrastructure
+
+hypothesis: >-
+  Starting the repository's managed SearXNG sidecar for hybrid harness suites
+  that declare web-search capability will restore provider parity with the
+  headless harness and prevent silent degradation to news-only retrieval.
+mechanism: requirement-gated-managed-search-for-hybrid-harness
+non_goals:
+  - Change production routing, prompts, search ranking, result formatting, or model behavior.
+  - Claim a harness capability win from correcting an invalid evaluation environment.
+  - Start SearXNG for suites whose selected tests cannot use web search.
+
+repositories:
+  product_baseline_sha: 029bc83
+  evaluator_baseline_sha: 92a1c7d
+  product_branch: codex/hybrid-managed-search-parity
+  evaluator_branch: codex/hybrid-managed-search-parity-v1
+  dirty_at_start: false
+
+model:
+  provider: lm-studio
+  endpoint: http://127.0.0.1:1234/v1
+  id: lfm2.5-8b-a1b
+  quantization: Q4_K_M
+  context_tokens: 8192
+  temperature: 0.0
+  max_output_tokens: 2048
+  seed: null
+
+evaluation:
+  development_slice: model-visible-search-evidence-dev-6-v1
+  selection_manifest: experiments/suites/model-visible-search-evidence-dev-6-v1.json
+  development_fingerprint: 98c51c895726fe374e3be977e3d7e6ddd663bdf1f77c69124b76ced8694619dc
+  max_development_minutes_per_invocation: 10
+  controls: [degraded_google_news_diagnostic, managed_searxng_diagnostic]
+  primary_metric: search-provider-parity
+  secondary_metrics:
+    - answer-bearing-evidence-rate
+    - strict-answer-correctness
+    - final-answer-utilization-rate
+    - model-and-tool-calls
+    - p50-p95-end-to-end-latency
+  acceptance_gate: >-
+    The hybrid harness must start or reuse managed SearXNG only for a suite that
+    can use web search, and captured search diagnostics must show SearXNG serving
+    the general-search requests. The run must remain under ten minutes.
+  decision_rule: >-
+    If SearXNG is healthy and answer-bearing evidence materially improves, freeze
+    the corrected environment as the new search baseline. If retrieval improves
+    but final utilization does not, investigate evidence compaction or retrieval-
+    aware training. If retrieval remains poor, investigate query rewriting,
+    ranking, or provider quality. Startup failure is infrastructure failure and
+    does not count as a behavioral rejection.
+  holdout:
+    id: none-consumed-diagnostics-only
+    consumed: true
+    expected_answers_exposed: false
+
+integrity:
+  expected_answers_visible_to_product: false
+  benchmark_aware_conditionals: forbidden
+  provider_started_from_declared_suite_capability_only: true
+  product_behavior_unchanged: true
+
+rollback: >-
+  Remove hybrid managed-search startup if it leaks processes, starts for non-web
+  suites, changes production behavior, or cannot reach a healthy sidecar. Preserve
+  both diagnostic runs and the verdict.
+
+results:
+  degraded_google_news_control:
+    path: runs/20260715-181737-search-attribution-diagnostic-r1-harness-full/run.json
+    strict: 1/6
+    valid: 6/6
+    answer_bearing_evidence: 3/6
+    model_calls: 23
+    tool_calls: 11
+    tokens: 79595
+    latency_p50_ms: 26994.5
+    latency_p95_observed_ms: 41414
+  managed_searxng_diagnostic:
+    product_sha: 143f9cf
+    path: runs/20260715-183301-hybrid-managed-search-parity-r3-harness-full/run.json
+    sha256: 91592a1b9efa86a57ed6416743d7ce8a465d703c242b158c4e5d316fd4084007
+    strict: 0/6
+    valid: 1/6
+    answer_bearing_evidence: 6/6
+    model_calls: 13
+    tool_calls: 6
+    tokens: 15169
+    latency_p50_ms: 7810
+    latency_p95_observed_ms: 23236
+    peak_vram_mb: 7113
+    duration_seconds: 65.47
+  infrastructure_failures:
+    - path: runs/20260715-182435-hybrid-managed-search-parity-r1-harness-full/run.json
+      reason: stale Windows package failed to import Unix-only pwd module
+      sha256: d3419a8ac55e55354b4de314a3a1a008769cefa1f4e650c687365cebb3089080
+    - path: runs/20260715-182927-hybrid-managed-search-parity-r2-harness-full/run.json
+      reason: final-response capture lost evidence on empty-response paths
+      sha256: 2f77dd60b02de0bab723ab5203d05adbf7909c580c8c53deaef68f70d523a4d2
+
+verdict:
+  decision: accepted-evaluation-infrastructure
+  reason: >-
+    The requirement-gated sidecar restored SearXNG for all six web-search cases,
+    improved answer-bearing evidence from 3/6 to 6/6, reduced tool calls from 11
+    to 6, and reduced median latency by about 71 percent. This is evaluator parity,
+    not a product capability promotion.
+  diagnosis: >-
+    The corrected provider exposed the next bottleneck. Concise answer-bearing
+    evidence occupied roughly 2.4 to 4.6 thousand characters, while source-card
+    metadata inflated model-visible results to 13 to 70 thousand characters.
+    Five of six final generations were empty despite correct evidence. Retrieval
+    is no longer the primary failure; model-visible evidence packaging and
+    utilization are.
+  next_step: >-
+    Freeze managed-search parity, then predeclare a compact evidence envelope that
+    retains full UI metadata outside the model message and adds an explicit,
+    generalized completion signal. Compare it against both the corrected SearXNG
+    control and the unchanged product path.

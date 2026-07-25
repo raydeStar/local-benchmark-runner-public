@@ -1,0 +1,102 @@
+schema_version: 1
+id: causal-evaluation-infrastructure-v1
+revision: 1
+status: infrastructure_accepted
+lane: evaluation-infrastructure
+
+hypothesis: >-
+  If candidate runs must provide a full-production-composition diagnostic
+  artifact and satisfy an answer-blind activation contract before scoring,
+  then no-op or miscomposed candidates will fail closed before their accuracy
+  result is interpreted.
+mechanism: causal-candidate-run-contract
+non_goals:
+  - Change Sir Thaddeus prompts, routing, tools, memory, validation, or replies.
+  - Improve a benchmark score.
+  - Run a hot model campaign as part of infrastructure acceptance.
+  - Make live public web retrieval a strict local promotion dependency.
+
+repositories:
+  evaluator_baseline_sha: 52038547b890d498d10b4df8f4c0dc0d537e90cb
+  evaluator_branch: codex/causal-evaluation-infrastructure
+  product_baseline_sha: 496b8f48d6090ef9bdd958577ad0139d2783d7bb
+  product_branch: codex/causal-harness-diagnostics
+  dirty_at_start: false
+
+evaluation:
+  development_slice: deterministic-unit-and-fixture-tests
+  max_development_minutes_per_invocation: 10
+  primary_metric: fail-closed-causal-attribution
+  acceptance:
+    - Candidate mode refuses items without an explicit activation expectation.
+    - Missing or inverted activation evidence prevents a correctness verdict.
+    - Activation evidence comes from the v2 full production composition.
+    - Per-turn artifacts separate startup, reset, end-to-end, product pipeline,
+      provider, tool-loop, validator, prompt-build, and first-visible timings.
+    - Existing raw, same-prompt, and full-harness behavior remains compatible.
+    - A frozen local outcome battery covers tool aliases, irrelevant tools,
+      local documents, Wiki and file state, and no-tool negatives.
+  rejection_rule: >-
+    Reject or revise the infrastructure if it changes assistant behavior,
+    exposes prompt or response content in diagnostics, accepts a no-op candidate,
+    or breaks existing evaluator artifacts.
+  exact_repeat_required: false
+  holdout:
+    id: none-infrastructure-only
+    consumed: false
+    expected_answers_exposed: false
+
+integrity:
+  diagnostics_content_allowlist:
+    - event names
+    - stage names
+    - booleans
+    - counts
+    - durations
+  prompt_or_response_content_forbidden: true
+  benchmark_aware_runtime_conditionals_forbidden: true
+  live_web_strict_promotion_forbidden: true
+
+results:
+  evaluated_product_sha: 3c07a9c
+  evaluated_evaluator_sha: 4139821
+  focused_product_tests: "2394 passed, 0 failed"
+  evaluator_pytest: "full suite passed; 2 integration tests skipped"
+  compatibility_tests: >-
+    Existing evaluator parser, raw/direct/full harness fixtures, state scoring,
+    immutable copied-artifact paths, and product test suite passed.
+  live_composition_artifact:
+    run_record: runs/20260716-164911-phase1-live-composition-r5-harness-full/run.json
+    run_record_sha256: f7035f84fd41ad2ab150e8e4b71c3736a16c6a44fd6458257533e2bd13ec8518
+    diagnostics_sha256: 6a0a2a2dff6af951658e689b43048242270c5f40e7057cd0c38c946814e59d8c
+    strict_result: "1/1; infrastructure smoke only"
+    full_composition_observed: true
+    allowlisted_event_count: 34
+    provider_requests: 2
+    first_visible_ms: 285.0726
+    product_pipeline_ms: 279.686
+    provider_total_ms: 259
+  diagnostic_attempts:
+    - >-
+      Initial invocation produced no turn because the clean product worktree
+      lacked Thaddeus.Runtime restore assets. Classified as infrastructure.
+    - >-
+      The next two turns completed but failed closed with zero events because
+      File.ReadLines could not share the live Serilog file on Windows.
+    - >-
+      The final turn used explicit read sharing and proved full composition.
+  protected_ci:
+    product_pr: https://github.com/raydeStar/sir-thaddeus/pull/211
+    product_check: "CI (PR) / test passed"
+    evaluator_pr: https://github.com/raydeStar/local-benchmark-runner/pull/30
+    evaluator_check: "Python 3.11 pytest passed"
+
+verdict:
+  decision: infrastructure_accepted
+  reason: >-
+    Focused and full local suites passed, the live v2 proof exported only
+    allowlisted fields, and missing or mismatched activation/composition data
+    fails closed. This does not claim a benchmark or product capability gain.
+  rollback: >-
+    Revert the harness diagnostic artifact and evaluator candidate contract.
+    No production behavior flag or alternate routing path may remain.

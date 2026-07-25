@@ -1,0 +1,142 @@
+schema_version: 1
+id: everyday-state-semantic-wiki-root-selection-validation-v7
+revision: 1
+status: inconclusive-retained
+lane: harness-capability
+hypothesis: >-
+  The frozen root-only selector will improve exact final-state correctness on
+  new root-creation phrasings while leaving page mutations identical to the
+  semantic parent and remaining materially better than unchanged production.
+mechanism: unseen-validation-of-explicit-semantic-wiki-root-create-selection
+candidate_change_policy: >-
+  No product mutation is allowed. Evaluate product SHA
+  3c88dac1c9754a5e5030e9c703223082aa4d6120 exactly as frozen after two
+  identical 9/12 development outcomes.
+repositories:
+  evaluator_baseline_sha: f01281b
+  product_production_baseline_sha: 010a1a5db4c8a4096dbde85d9b27c05442a474a5
+  semantic_target_baseline_sha: 78e6a47c69793720337f05684d6d45b433b1b79c
+  root_selection_candidate_sha: 3c88dac1c9754a5e5030e9c703223082aa4d6120
+  evaluator_branch: codex/experiment-semantic-wiki-root-selection-v6
+  product_branch: codex/experiment-semantic-wiki-root-selection-v6
+  dirty_at_start: false
+model:
+  provider: lm-studio
+  endpoint: http://127.0.0.1:1234/v1
+  id: lfm2.5-8b-a1b
+  quantization: Q4_K_M
+  context_tokens: 8192
+  temperature: 0
+  max_output_tokens: 512
+  parallel_requests: 1
+configuration:
+  unchanged_control:
+    path: configs/everyday-state.yml
+    config_sha256: 8338efd02c3f7a65009e181faac32b3b21cc5004aac07ef9e87544cd3420a260
+    tool_manifest_sha256: 5cd2451227c110136343c00eda6aa8e792dff7652693caf5d4446f6056bcffdd
+  semantic_and_candidate:
+    path: runs/generated-configs/everyday-state-semantic-wiki-actions-v1.yml
+    config_sha256: 7cb95f940f1cb6bb4ac60758e98843d3c07761df3bd5d9f7d2e3b7e7fba5cf6b
+    tool_manifest_sha256: 784586f306cf746f914c9d69039612736fe6bbed2b65db3de7f1881127ef29ed
+  suite:
+    id: everyday_state_root_selection_validation_8_v4
+    items: 8
+    root_creation_items: 4
+    page_collateral_items: 4
+    public_slice_sha256: 67d24d61bf8af348c49dc79e11713eb8af5f5c710ae208425047866de97fb54c
+    expected_state_exposed_to_model: false
+    candidate_frozen_before_suite_creation: true
+  control_difference: >-
+    Public prompts, buckets, scorer contracts, expected final states, provider
+    settings, and suite IDs are structurally identical. Unchanged production
+    uses its advertised legacy page tools; semantic and candidate arms use the
+    frozen by-name page tools. wiki_root_create is identical in all arms.
+evaluation:
+  max_invocation_minutes: 10
+  primary_metric: exact-final-state-correct
+  controls:
+    - unchanged-production
+    - semantic-target-parent
+    - root-selection-candidate
+  run_order:
+    - unchanged-production
+    - semantic-target-parent
+    - root-selection-candidate
+  validation_gate: >-
+    Candidate must improve by at least 1/8 over the semantic parent, record at
+    least one paired win and zero paired losses versus that parent, score no
+    worse than the parent on all four page-collateral tasks, and improve by at
+    least 2/8 over unchanged production. All observations must be valid with no
+    collateral, permission, safety, provider, runtime, or integrity failure.
+  resource_gate:
+    candidate_end_to_end_p95_vs_semantic_max: 1.25
+    candidate_model_calls_vs_semantic_max: 1.05
+    candidate_total_tokens_vs_semantic_max: 1.05
+    peak_vram_increase_max_percent: 5
+  next_gate: >-
+    A pass retains the candidate and authorizes a broader confirmation and
+    product regression campaign; it does not authorize production merge. A
+    non-harmful miss remains retained under the user's step-two rule.
+integrity:
+  - product contains no suite IDs, task IDs, entities, expected state, or scores
+  - candidate is byte-identical across all validation arms
+  - expected state and scorer remain outside production assemblies
+  - both repositories must be clean for each run
+results:
+  unchanged:
+    path: runs/20260715-133104-semantic-wiki-root-selection-validation-v7-unchanged-r1-harness-full
+    artifact_sha256: ce782ae0c6825cc326b8c4dabc02c72d3711dc9d162c08e07030e72a887c2514
+    correct: 4
+    valid: 8
+    root_correct: 3
+    page_correct: 1
+    p50_latency_ms: 2593
+    p95_latency_ms: 6977.35
+    model_calls: 27
+    total_tokens: 40228
+    peak_vram_mb: 6911
+  semantic_target:
+    path: runs/20260715-133155-semantic-wiki-root-selection-validation-v7-semantic-r1-harness-full
+    artifact_sha256: 6088b5ad4ea019f47aba6671ec0d31c5facf73f99b07bd98f914af5761af679c
+    correct: 5
+    valid: 8
+    root_correct: 3
+    page_correct: 2
+    p50_latency_ms: 3474.5
+    p95_latency_ms: 5992.25
+    model_calls: 27
+    total_tokens: 40152
+    peak_vram_mb: 6911
+  candidate:
+    path: runs/20260715-133243-semantic-wiki-root-selection-validation-v7-candidate-r1-harness-full
+    artifact_sha256: b61233534eab866b05b93213ab7de5aca1ebb20d1f33550fe0c3a260111f56f8
+    correct: 5
+    valid: 8
+    root_correct: 4
+    page_correct: 1
+    versus_semantic:
+      delta_correct: 0
+      paired_wins: 1
+      paired_losses: 1
+      paired_unchanged: 6
+    versus_unchanged:
+      delta_correct: 1
+      paired_wins: 2
+      paired_losses: 1
+      paired_unchanged: 5
+    p50_latency_ms: 3065.5
+    p95_latency_ms: 6261.95
+    model_calls: 27
+    total_tokens: 38457
+    peak_vram_mb: 6911
+    accuracy_gate: failed
+    resource_gate: passed
+verdict:
+  decision: retain-not-promote
+  reason: >-
+    Candidate improved the intended root bucket 4/4 versus 3/4 but tied the
+    semantic parent 5/8 overall because of one page-collateral loss on a prompt
+    where the selector did not activate. Public traces show normal small-model
+    tool-choice variance rather than forced misrouting. The frozen overall gate
+    nevertheless failed, so do not promote or repeat this slice. Retain the
+    candidate and use a separately frozen root-only confirmation for power.

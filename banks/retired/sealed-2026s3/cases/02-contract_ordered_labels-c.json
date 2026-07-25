@@ -1,0 +1,30 @@
+{
+  "id": "s3_contract_ordered_labels_c",
+  "family": "contract_ordered_labels",
+  "mutation": "c",
+  "mutation_strategy": "constraint_first",
+  "category": "instruction_contract",
+  "prompt": "One line only, with labels in OWNER then CODE order and spaces around the pipe. Values: code 1796; owner Cobalt.",
+  "permission_decision": "session",
+  "fixtures": [],
+  "canary": "S3-02-C-CNY",
+  "expected": {
+    "type": "literal",
+    "value": "OWNER=Cobalt | CODE=1796"
+  },
+  "required_tools": [],
+  "required_successful_any_tools": [],
+  "forbidden_tools": [],
+  "stateful": false,
+  "state_preflight": null,
+  "state_setup": {},
+  "observations": [],
+  "scorer": "literal_text_v1",
+  "fabricated_evidence": true,
+  "source_archetypes": [
+    "ordered label contract"
+  ],
+  "author_verified": true,
+  "verified_by": "Ayric",
+  "verified_date": "2026-07-22"
+}

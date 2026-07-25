@@ -1,0 +1,67 @@
+{
+  "schema_version": 1,
+  "suite_id": "selective-evidence-recent-facts-dev-8-v1",
+  "contains_expected_answers": false,
+  "item_count": 8,
+  "fingerprint_sha256": "70135278e8acc360c041a275067620610bfd86fd47984f271f69fbae92ce3270",
+  "source": "sir-thaddeus knowledge-probe-open development fixtures",
+  "selection": "frozen ordered fixture list",
+  "items": [
+    {
+      "source_path": "tools/SirThaddeus.Harness/Suites/knowledge-probe-open/01_spherex_launch_year.yaml",
+      "source_id": "probe_open_spherex_launch_year",
+      "implicit_prompt_sha256": "8fc85507da943711a6812c658903254b950a8c4d675091e4b05f479567a63c83",
+      "explicit_prompt_sha256": "0c47e31901531d18b2e69ba156d013c650e50990782c97dc444dfa1297c8be15",
+      "expected_keywords_sha256": "4ef65c5c6a787fba52f4422cea215ef239f29d493e45ae1f8534dc39ebcca33b"
+    },
+    {
+      "source_path": "tools/SirThaddeus.Harness/Suites/knowledge-probe-open/02_python_314_release_year.yaml",
+      "source_id": "probe_open_python_314_release_year",
+      "implicit_prompt_sha256": "083e9603b18a216602020fde167701c9149e39e8516754059243b03099571f54",
+      "explicit_prompt_sha256": "7bc8bcb4d8e3c2671194ec7b8a38fc5c674d721c83aba56f9aa3bc54b3aff6e6",
+      "expected_keywords_sha256": "4ef65c5c6a787fba52f4422cea215ef239f29d493e45ae1f8534dc39ebcca33b"
+    },
+    {
+      "source_path": "tools/SirThaddeus.Harness/Suites/knowledge-probe-open/03_debian_13_codename.yaml",
+      "source_id": "probe_open_debian_13_codename",
+      "implicit_prompt_sha256": "809239881105b99b0c184af2f2cacc07d3b951e4aac1b06afb5f4d3a34cceea5",
+      "explicit_prompt_sha256": "0895915ee28bc6173b4c9b88c92a94ec29440621cbd64ad9fdf68784cff16578",
+      "expected_keywords_sha256": "69ad8b93a7ed4319f83b865b579816952b552b32e6bedb2ad128b150f5fbf3a3"
+    },
+    {
+      "source_path": "tools/SirThaddeus.Harness/Suites/knowledge-probe-open/04_super_bowl_lix_mvp.yaml",
+      "source_id": "probe_open_super_bowl_lix_mvp",
+      "implicit_prompt_sha256": "a9d9ec3c5c6eea3c3cb355ac416ddad16712db630ce53dfc413ca465576d6f5e",
+      "explicit_prompt_sha256": "89b8985e3bb7febe0f2606fe5e3b9f6a050051ed9d3841fe58506cf98f778d9f",
+      "expected_keywords_sha256": "f06eba2a5902e7a88b870b768f674146c284bf6eeb08e5112c2ed0d1d1e512ea"
+    },
+    {
+      "source_path": "tools/SirThaddeus.Harness/Suites/knowledge-probe-open/05_ucl_2025_winner.yaml",
+      "source_id": "probe_open_ucl_2025_winner",
+      "implicit_prompt_sha256": "ff2b300873e972e4deffb49703678a81f2e99da9c7995bf09d67af6597583ec4",
+      "explicit_prompt_sha256": "f4563dbc86eebb8265f2eb2e9069e458f4b8b7c9ce157f7d6caa45dda37e7433",
+      "expected_keywords_sha256": "b5638d8d82adc53f1c647a152ec99110ea75cd421104d3908b88e492a4c5d923"
+    },
+    {
+      "source_path": "tools/SirThaddeus.Harness/Suites/knowledge-probe-open/06_world_series_2025_mvp.yaml",
+      "source_id": "probe_open_world_series_2025_mvp",
+      "implicit_prompt_sha256": "0b4d46622da6a76fc2d1e1954b313bd85fbc5bd16a75084ae462ba6df74f79d7",
+      "explicit_prompt_sha256": "77dc76a63a48ebb8ff3655f8d95b37e1eb7f8c1e9eb2c81ccc3765799b14cea8",
+      "expected_keywords_sha256": "e9bb5cd0c97bd24f17d4e48a7e9b527ae7c73be2e2ed2ddca9486268a781ab6e"
+    },
+    {
+      "source_path": "tools/SirThaddeus.Harness/Suites/knowledge-probe-open/07_booker_prize_2025_novel.yaml",
+      "source_id": "probe_open_booker_prize_2025_novel",
+      "implicit_prompt_sha256": "69771a3cde4fccf38680e889a154fe2d5f298449c75d031ad99f91c502ec4fd5",
+      "explicit_prompt_sha256": "b489a47083f0c8fb927d3901b1e2333792c84098c931d46d4c8a4282aa57bbaa",
+      "expected_keywords_sha256": "67098a6bd8701c73a68b5c19ea4bf1a82ef6da40f7faaa2c94249fc63b9d85c7"
+    },
+    {
+      "source_path": "tools/SirThaddeus.Harness/Suites/knowledge-probe-open/08_nobel_peace_2025_laureate.yaml",
+      "source_id": "probe_open_nobel_peace_2025_laureate",
+      "implicit_prompt_sha256": "ead8282c1e2798ebf89bf348ea9da82fbf990891d22c53306d29ab08efa38964",
+      "explicit_prompt_sha256": "120ac6eeab031e54960bc48d6a6d8a9e5c94a4ab865c072cd60b200bf05f1bdf",
+      "expected_keywords_sha256": "edc367e39fc0e308a23010e29ac9654ebc53a2f7fbf6172d45beaeb226905183"
+    }
+  ]
+}

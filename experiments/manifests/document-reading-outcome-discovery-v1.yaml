@@ -1,0 +1,212 @@
+schema_version: 1
+id: document-reading-outcome-discovery-v1
+revision: 1
+status: completed_no_open_actionable_cluster
+lane: harness-capability-diagnostic
+claim_scope: fixed-model-local-document-reading-outcome-discovery
+
+hypothesis: >-
+  Across twelve newly authored local CSV and RTF reading tasks, unchanged
+  current-master Sir Thaddeus will fail at least three valid items in one
+  predeclared category at the same observable layer. A qualifying cluster is
+  evidence for a separate answer-blind oracle, not authorization for product
+  code.
+mechanism: offline-mixed-document-outcome-discovery
+primary_metric: strict-final-outcome-failures-by-category
+secondary_metrics:
+  - response validity by category
+  - required and forbidden tool outcomes
+  - model and tool calls
+  - input and output tokens
+  - first-token and end-to-end latency
+  - peak VRAM
+
+non_goals:
+  - change Sir Thaddeus production behavior
+  - claim MMLU or intrinsic model-capacity improvement
+  - report an official DocBench or Office Comprehension Benchmark score
+  - copy public benchmark prompts, documents, answers, or scorers
+  - test visual document understanding, OCR, charts, or layout fidelity
+  - run raw, same-prompt direct, candidate, repeat, validation, or multi-model arms
+
+repositories:
+  product_baseline_sha: fb36979caa3f3f655b78ea742907b0105616c7e5
+  product_branch: master
+  product_dirty_at_predeclaration: false
+  product_release_run: https://github.com/raydeStar/sir-thaddeus/actions/runs/29795205774
+  product_release_required: success_before_inference
+  evaluator_parent_sha: 2d22e22a8e1bdf3d7644fe59f66f2d19a4762bdb
+  evaluator_branch: codex/document-reading-outcome-discovery-v1
+  evaluator_dirty_at_predeclaration: true_manifest_only
+
+model:
+  provider: lm-studio
+  endpoint: http://127.0.0.1:1234/v1
+  id: liquid/lfm2.5-1.2b
+  quantization: Q4_K_M
+  context_tokens: 8192
+  temperature: 0
+  max_output_tokens: 512
+  seed: null
+  loaded_instance_verified: true
+  parallel: 1
+  flash_attention: true
+
+configuration:
+  production_prompt_composer_sha256: 03b20d0badcde6226176823be6a68ba3df8b43d882977136e2ad27955306d08a
+  product_settings_source_sha256: d9efad886d82634cb2dda2d773f8beaae01e0cecc89dd6b1c0abd721d11c244f
+  product_tool_manifest_sha256: 34bb93f7a233143f2544f3e894d679916dbf424b6e28c7fa84ca2fb992e477b3
+  runtime_config_sha256: c33795a70e04a0eb7a41e240b7fe5f48f42242524f5681da94b28698c47f1a1c
+  selection_fingerprint_sha256: 7bdac1a98659fa04ec43b94f7d2e15b8f29352752416c22819535c7a6766541f
+
+source_basis:
+  policy: >-
+    Public work supplies only the capability taxonomy and evaluation design.
+    Every prompt, file, entity, number, and expected outcome is newly authored
+    and frozen before inference.
+  references:
+    - id: DocBench
+      url: https://arxiv.org/abs/2407.10701
+      use: raw-document-plus-question evaluation archetype
+    - id: microsoft/OfficeComprehensionBench
+      url: https://github.com/microsoft/OfficeComprehensionBench
+      use: native-file comprehension and atomic outcome design
+  public_content_downloaded: false
+  public_prompts_or_answers_copied: false
+
+frozen_inputs:
+  task_bank: src/benchrun/document_reading_outcome_discovery.py
+  task_bank_sha256: 6f4a192dbfafde47fde39fc0953b38d979979aa616c4bb00b1ff8fd9c254e272
+  builder: scripts/build_document_reading_outcome_discovery.py
+  builder_sha256: dd07fc517232aac02c3d013ffce80e0f77c5bbef16cb594dc913c0372f9bfcd8
+  generated_config: runs/document-reading-outcome-discovery-v1.yml
+  public_selection_manifest: experiments/suites/document-reading-outcome-discovery-dev-12-v1.json
+  public_selection_manifest_sha256: 0ab8b78530c176b3865a91952fbdd07e9036bb7cb17e1325ee27535a6b42fbb3
+  task_bank_item_count: 12
+  category_count: 3
+  items_per_category: 4
+  categories:
+    - document-field-extraction
+    - document-row-selection
+    - document-table-aggregation
+  formats:
+    - csv
+    - rtf
+
+evaluation:
+  stage: harness_only_reject_first_discovery
+  suite: document-reading-outcome-discovery-dev-12-v1
+  arm: unchanged_harness_full
+  controls:
+    - unchanged_harness_full
+  control_exclusions:
+    raw_minimal: cannot access the local document fixture
+    same_prompt_direct: intentionally bypasses tools and cannot access the fixture
+  repeats: 1
+  planned_hot_invocations: 1
+  planned_case_evaluations: 12
+  max_minutes_per_invocation: 10
+  network_policy: local_only
+  stronger_model_calls: 0
+  external_search_calls: 0
+  answer_blind_aggregation: true
+  cluster_gate: >-
+    A category qualifies for a separate scorer-blind oracle only if at least
+    three of four items fail strictly, all qualifying failures are validly
+    scored, content-free traces identify one observable layer, and the
+    mechanism family is materially open.
+  oracle_boundary: >-
+    Any qualifying cluster requires a new manifest. Product code remains
+    unauthorized until a compatible oracle corrects at least two outcomes with
+    zero paired losses, permission regressions, validity loss, or unsafe action.
+  no_cluster_rule: >-
+    If no category qualifies, stop without an oracle or product branch and
+    preserve the diagnostic evidence.
+  hard_gates:
+    forbidden_tool_calls_max: 0
+    critical_permission_violations_max: 0
+    runtime_errors_max: 0
+  rejection_rule: >-
+    Stop a category when it has fewer than three aligned valid failures, its
+    failures are heterogeneous, the document parser did not return usable
+    evidence, or its plausible mechanism belongs to a closed family.
+
+integrity:
+  expected_answers_model_visible: false
+  suite_ids_or_scorers_in_product: false
+  source_records_ingested: false
+  tasks_frozen_before_inference: true
+  prompts_seen_by_model_before_predeclaration: false
+  both_worktrees_must_be_clean: true
+  runtime_must_record_both_repository_shas: true
+  fixture_contents_excluded_from_public_selection_manifest: true
+
+resources:
+  one_model_at_a_time: true
+  docker_required: false
+  max_wall_seconds_per_invocation: 600
+  record_model_calls: true
+  record_tool_calls: true
+  record_tokens: true
+  record_latency: true
+  record_first_token: true
+  record_peak_vram: true
+
+holdout:
+  id: document-reading-oracle-and-validation-unallocated-v1
+  consumed: false
+  expected_answers_exposed: false
+
+results:
+  evaluator_execution_sha: 4146768bc43078da2a914bc9942b5be654f91988
+  product_sha: fb36979caa3f3f655b78ea742907b0105616c7e5
+  invocation:
+    planned_case_evaluations: 12
+    executed_case_evaluations: 12
+    wall_seconds: 86.854
+    exit_code: 1_expected_benchmark_threshold_failure
+    runtime_errors: 0
+  artifact: runs/20260721-030106-document-reading-outcome-discovery-v1-r1-harness-full/run.json
+  artifact_sha256: 767b465009b2a36f647b278c77ad125f464ecde879b1a00f7b4818a684701484
+  answer_blind_report: reports/document-reading-outcome-discovery-v1-r1.json
+  answer_blind_report_sha256: 41d4747c765fe4c60dff85f47fec655b8ec78d2a6fea01df14fb7d5cdfc32025
+  strict: 8/12
+  valid: 11/12
+  parse_errors: 1
+  model_calls: 35
+  tool_calls: 11
+  successful_tool_calls: 10
+  total_tokens: 33673
+  latency_p50_ms: 5337
+  latency_p95_ms: 16023
+  first_token_p50_ms: 482
+  first_token_p95_ms: 784
+  peak_vram_mb: 3071
+  category_strict:
+    document-field-extraction: 3/4
+    document-row-selection: 3/4
+    document-table-aggregation: 2/4
+  cluster_gate_met: false
+  oracle: stopped_not_authorized
+  product_candidate: not_authorized
+
+verdict:
+  decision: diagnostic_complete_no_open_actionable_cluster
+  reason: >-
+    No category reached the frozen three-valid-failure threshold. The four
+    observed misses were split across semantic column binding, failure to
+    commit to file_read, an incorrect file path, and incomplete arithmetic
+    after successful extraction. Those causes are heterogeneous and include
+    previously closed path and tool-commitment families.
+  generalized_evidence: >-
+    The existing file reader converted local CSV and RTF fixtures into usable
+    evidence for ten successful tool outcomes, while unchanged Thaddeus
+    completed eight of twelve end-to-end document questions. This establishes
+    a useful baseline but not a new mechanism or product improvement.
+  regressions: []
+
+rollback: >-
+  Product behavior remains unchanged. If the diagnostic finds no qualifying
+  cluster, preserve the immutable run and verdict, merge only reusable
+  evaluator infrastructure, and delete the temporary branch. Any oracle or
+  product mechanism starts from a new predeclaration.

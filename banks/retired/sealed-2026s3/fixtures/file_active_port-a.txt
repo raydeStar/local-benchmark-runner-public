@@ -1,0 +1,5 @@
+canary=S3-08-A-CNY
+[active]
+port=7100
+[archive]
+port=8100

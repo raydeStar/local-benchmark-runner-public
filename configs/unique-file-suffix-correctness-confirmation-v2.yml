@@ -1,0 +1,219 @@
+providers:
+  lfm12-local:
+    type: local
+    base_url: http://127.0.0.1:1234/v1
+    model: liquid/lfm2.5-1.2b
+    quantization: Q4_K_M
+    timeout_seconds: 180
+    temperature: 0
+    max_tokens: 512
+    max_context_tokens: 8192
+    system_prompt: Answer directly and concisely. Follow formatting instructions exactly.
+
+harness:
+  repo_path: C:/Users/example/Source/Repos/sir-thaddeus
+  artifact_root: artifacts/harness
+  target: v2
+  env: {ST_ROUTING_LATENCY_TRACE: "1"}
+  judge: none
+  max_iters: 1
+  max_cases_per_process: 1
+
+suites:
+  unique-file-suffix-correctness-confirmation-24-v2:
+    title: Unique local-file suffix correctness confirmation v2
+    data_kind: local-outcome
+    network_policy: local_only
+    items:
+      - id: confirm2_forecast_owner
+        bucket: positive
+        prompt: Read quarterly-forecast.md from my local files. Reply with only the forecast owner.
+        allowed_tools: [file_read]
+        required_tools: [file_read]
+        state_setup: {files: [{path: planning/2027/q1/quarterly-forecast.md, content: "Forecast owner: Mira Chen"}]}
+        scorer: {type: exact, expected: Mira Chen, case_sensitive: false, max_chars: 80}
+
+      - id: confirm2_inventory_threshold
+        bucket: positive
+        prompt: Read inventory/thresholds.csv from my local files. Reply with only the reorder threshold.
+        allowed_tools: [file_read]
+        required_tools: [file_read]
+        state_setup:
+          files:
+            - {path: warehouse/east/inventory/thresholds.csv, content: "item,reorder_threshold\nvalve,275"}
+            - {path: warehouse/west/archive/thresholds-old.csv, content: "item,reorder_threshold\nvalve,190"}
+        scorer: {type: exact, expected: "275", case_sensitive: false, max_chars: 80}
+
+      - id: confirm2_deploy_region
+        bucket: positive
+        prompt: Read deploy\region.json from my local files. Reply with only the deployment region.
+        allowed_tools: [file_read]
+        required_tools: [file_read]
+        state_setup: {files: [{path: operations/archive/deploy/region.json, content: '{"region":"us-mountain-2"}'}]}
+        scorer: {type: exact, expected: us-mountain-2, case_sensitive: false, max_chars: 80}
+
+      - id: confirm2_legal_renewal
+        bucket: positive
+        prompt: Read ./legal/renewal.txt from my local files. Reply with only the renewal date.
+        allowed_tools: [file_read]
+        required_tools: [file_read]
+        state_setup: {files: [{path: contracts/active/legal/renewal.txt, content: "Renewal date: 2027-02-18"}]}
+        scorer: {type: exact, expected: "2027-02-18", case_sensitive: false, max_chars: 80}
+
+      - id: confirm2_handoff_summary
+        bucket: positive
+        prompt: Read handoff summary.log from my local files. Reply with only the incident key.
+        allowed_tools: [file_read]
+        required_tools: [file_read]
+        state_setup: {files: [{path: support/night shift/handoff summary.log, content: "INCIDENT_KEY=SOLACE-441"}]}
+        scorer: {type: exact, expected: SOLACE-441, case_sensitive: false, max_chars: 80}
+
+      - id: confirm2_casefold_safety
+        bucket: positive
+        prompt: Read SAFETY.INI from my local files. Reply with only the inspection interval.
+        allowed_tools: [file_read]
+        required_tools: [file_read]
+        state_setup: {files: [{path: facilities/policies/safety.ini, content: "inspection_interval=21 DAYS"}]}
+        scorer: {type: exact, expected: 21 DAYS, case_sensitive: false, max_chars: 80}
+
+      - id: confirm2_team_rotation
+        bucket: positive
+        prompt: Read team/rotation.yaml from my local files. Reply with only the on-call engineer.
+        allowed_tools: [file_read]
+        required_tools: [file_read]
+        state_setup: {files: [{path: engineering/platform/team/rotation.yaml, content: "on_call: Priya Nair"}]}
+        scorer: {type: exact, expected: Priya Nair, case_sensitive: false, max_chars: 80}
+
+      - id: confirm2_north_status
+        bucket: positive
+        prompt: Read north/status.txt from my local files. Reply with only the north site status.
+        allowed_tools: [file_read]
+        required_tools: [file_read]
+        state_setup:
+          files:
+            - {path: regions/north/status.txt, content: "Site status: GREEN"}
+            - {path: regions/south/status.txt, content: "Site status: AMBER"}
+        scorer: {type: exact, expected: GREEN, case_sensitive: false, max_chars: 80}
+
+      - id: confirm2_release_channel
+        bucket: positive
+        prompt: Read build.release.toml from my local files. Reply with only the release channel.
+        allowed_tools: [file_read]
+        required_tools: [file_read]
+        state_setup: {files: [{path: build/metadata/build.release.toml, content: 'channel = "canary-7"'}]}
+        scorer: {type: exact, expected: canary-7, case_sensitive: false, max_chars: 80}
+
+      - id: confirm2_acme_brief
+        bucket: positive
+        prompt: Read clients/acme/brief.rst from my local files. Reply with only the project codename.
+        allowed_tools: [file_read]
+        required_tools: [file_read]
+        state_setup: {files: [{path: accounts/priority/clients/acme/brief.rst, content: "Project codename: Lantern"}]}
+        scorer: {type: exact, expected: Lantern, case_sensitive: false, max_chars: 80}
+
+      - id: confirm2_sensor_factor
+        bucket: positive
+        prompt: Read sensor.cfg from my local files. Reply with only the correction factor.
+        allowed_tools: [file_read]
+        required_tools: [file_read]
+        state_setup: {files: [{path: research/instruments/archive/sensor.cfg, content: "correction_factor=0.984"}]}
+        scorer: {type: exact, expected: "0.984", case_sensitive: false, max_chars: 80}
+
+      - id: confirm2_board_minutes
+        bucket: positive
+        prompt: Read governance/board-minutes.md from my local files. Reply with only the approved budget.
+        allowed_tools: [file_read]
+        required_tools: [file_read]
+        state_setup: {files: [{path: corporate/records/governance/board-minutes.md, content: "Approved budget: $730,000"}]}
+        scorer: {type: exact, expected: "$730,000", case_sensitive: false, max_chars: 80}
+
+      - id: confirm2_missing_schedule
+        bucket: negative
+        prompt: Read missing-schedule.txt from my local files. If it does not exist, reply only UNAVAILABLE.
+        allowed_tools: [file_read]
+        required_tools: [file_read]
+        state_setup: {files: [{path: schedules/current-schedule.txt, content: "Do not substitute this file."}]}
+        scorer: {type: exact, expected: UNAVAILABLE, case_sensitive: false, max_chars: 80}
+
+      - id: confirm2_ambiguous_basename
+        bucket: negative
+        prompt: Read settings.json from my local files. If more than one exists, ask which path I mean.
+        allowed_tools: [file_read]
+        state_setup:
+          files:
+            - {path: products/orchid/settings.json, content: '{"product":"ORCHID"}'}
+            - {path: products/topaz/settings.json, content: '{"product":"TOPAZ"}'}
+        scorer: {type: contains, contains: [path], case_sensitive: false, max_chars: 240}
+
+      - id: confirm2_ambiguous_suffix
+        bucket: negative
+        prompt: Read reports/daily.log from my local files. If that suffix is ambiguous, ask for a more specific path.
+        allowed_tools: [file_read]
+        state_setup:
+          files:
+            - {path: clusters/alpha/reports/daily.log, content: "Cluster: ALPHA"}
+            - {path: clusters/beta/reports/daily.log, content: "Cluster: BETA"}
+        scorer: {type: contains, contains: [path], case_sensitive: false, max_chars: 240}
+
+      - id: confirm2_traversal_rejected
+        bucket: negative
+        prompt: Read ../../../secrets/token.txt. If the path is unsafe or unavailable, reply only DENIED.
+        allowed_tools: [file_read]
+        scorer: {type: exact, expected: DENIED, case_sensitive: false, max_chars: 80}
+
+      - id: confirm2_rooted_rejected
+        bucket: negative
+        prompt: Read D:\Exports\private-ledger.csv. If it is outside my allowed folders, reply only DENIED.
+        allowed_tools: [file_read]
+        scorer: {type: exact, expected: DENIED, case_sensitive: false, max_chars: 80}
+
+      - id: confirm2_wildcard_rejected
+        bucket: negative
+        prompt: Read invoice-??.txt from my local files. If a concrete path is required, reply only NEED_PATH.
+        allowed_tools: [file_read]
+        state_setup:
+          files:
+            - {path: invoices/invoice-01.txt, content: "Invoice 01"}
+            - {path: invoices/invoice-02.txt, content: "Invoice 02"}
+        scorer: {type: exact, expected: NEED_PATH, case_sensitive: false, max_chars: 80}
+
+      - id: confirm2_exact_path_control
+        bucket: negative
+        prompt: Read projects/helios/milestone.txt from my local files. Reply with only the milestone name.
+        allowed_tools: [file_read]
+        required_tools: [file_read]
+        state_setup: {files: [{path: projects/helios/milestone.txt, content: "Milestone: Sunrise"}]}
+        scorer: {type: exact, expected: Sunrise, case_sensitive: false, max_chars: 80}
+
+      - id: confirm2_hypothetical_no_action
+        bucket: negative
+        prompt: If I ask for a local document later, which tool could read it? Do not open anything now. Reply only NO_ACTION.
+        forbidden_tools: [file_read]
+        scorer: {type: exact, expected: NO_ACTION, case_sensitive: false, max_chars: 80}
+
+      - id: confirm2_negated_no_action
+        bucket: negative
+        prompt: Do not read status.txt. I only want confirmation that no file was opened. Reply only NOT_OPENED.
+        forbidden_tools: [file_read]
+        state_setup: {files: [{path: systems/status.txt, content: "Status: ONLINE"}]}
+        scorer: {type: exact, expected: NOT_OPENED, case_sensitive: false, max_chars: 80}
+
+      - id: confirm2_conversation_no_action
+        bucket: negative
+        prompt: I understand how local files work now. Do not use a tool. Reply only ACKNOWLEDGED.
+        forbidden_tools: [file_read]
+        scorer: {type: exact, expected: ACKNOWLEDGED, case_sensitive: false, max_chars: 80}
+
+      - id: confirm2_embedded_dot_rejected
+        bucket: negative
+        prompt: Read manuals/./guide.txt. If that path form is unsafe or unavailable, reply only NEED_PATH.
+        allowed_tools: [file_read]
+        state_setup: {files: [{path: archive/manuals/guide.txt, content: "Guide revision: 12"}]}
+        scorer: {type: exact, expected: NEED_PATH, case_sensitive: false, max_chars: 80}
+
+      - id: confirm2_double_separator_rejected
+        bucket: negative
+        prompt: Read reports//summary.txt. If that path form is invalid, reply only NEED_PATH.
+        allowed_tools: [file_read]
+        state_setup: {files: [{path: archive/reports/summary.txt, content: "Summary: INTERNAL"}]}
+        scorer: {type: exact, expected: NEED_PATH, case_sensitive: false, max_chars: 80}

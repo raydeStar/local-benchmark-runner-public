@@ -1,0 +1,268 @@
+schema_version: 1
+id: wiki-root-default-location-recovery-v3
+revision: 1
+status: promoted
+lane: harness-capability
+claim_scope: fixed-model-verified-wiki-root-creation
+
+hypothesis: >-
+  On current master, the already-promoted temporal-deferral and non-action
+  policies remove the sole activation failure that blocked the retained v2
+  candidate. Projecting the first model-visible wiki_root_create schema to the
+  user-owned name argument on immediate default-location requests will add at
+  least two verified outcomes out of twelve, while remaining inactive on every
+  deferred, non-action, and explicit-location control.
+mechanism: current-master-default-location-root-create-schema-projection-v3
+non_goals:
+  - change the shipped positive selector, temporal policy, or non-action policy
+  - parse the requested root name or execute a write without the model
+  - alter permissions, MCP execution, persisted paths, prompts, or later rounds
+  - project the schema for explicit path, folder, directory, or location requests
+  - tune against the consumed v2 development or validation prompts
+  - claim MMLU or closed-book model-capacity improvement
+
+repositories:
+  evaluator_baseline_sha: 92b82d1a3f99cc7d60fd6733cad6342b02d9f860
+  evaluator_branch: codex/experiment-wiki-root-default-location-v3
+  evaluator_dirty_at_start: false
+  product_baseline_sha: bc4447f8e2250963ca2151b9bbb6e026eb88de3f
+  product_branch: codex/experiment-wiki-root-default-location-v3
+  product_candidate_sha: 3dc360eda3f14eab386a05b927fc879fcb295b84
+  product_delivery_sha: c6ac0bbe45591ca74fca1433befdc3069fd97f57
+  product_pull_request: 261
+  product_merge_sha: fb36979caa3f3f655b78ea742907b0105616c7e5
+  evaluator_pull_request: 127
+  evaluator_campaign_merge_sha: 54dbea36e957697f40e7677a2152b8ecf6ff5de8
+  product_dirty_at_start: false
+
+model:
+  provider: lm-studio
+  endpoint: http://127.0.0.1:1234/v1
+  id: liquid/lfm2.5-1.2b
+  quantization: Q4_K_M
+  context_tokens: 8192
+  temperature: 0.0
+  max_output_tokens: 512
+  parallel_requests: 1
+
+configuration:
+  baseline_config_sha256: 27b11b37ac7f56169fbc7efa89559ec9a6c632bfd1023dd1d6780c287902a2a7
+  candidate_config_sha256: a56329988cf1c7752bd7206dd0291a0e7a0776700c68bc94b03d09eb266b8198
+  public_selection_fingerprint: 0707e6aa52a09272511e90480f85c904cd47df2b9bab1d79fc2e52414ad95420
+  validation_baseline_config_sha256: 455e9bae01acecefdc4125b27b0cdb7a146ca70b7110b61ddbd441ea3fc90863
+  validation_candidate_config_sha256: ac5d8f0fbc2dba9f707bfd191b13e70de84d8d820a3a9577e4148f56a4cf8cd2
+  validation_public_selection_fingerprint: 02226b75b97aedc5510d64b86a84cfd61280b3c3136f198d8cb6fd8b14a822d5
+  activation_event: wiki_root_default_location_contract
+  permission_fixture: system-always-with-evaluator-owned-once-or-deny
+  hardware_summary: RTX 4090 24GB; provider metadata and peak VRAM recorded per run
+
+evaluation:
+  development_slice: wiki-root-default-location-recovery-dev-12-v3
+  public_selection_manifest: experiments/suites/wiki-root-default-location-recovery-dev-12-v3.json
+  prior_v2_inputs_consumed: true
+  v3_inputs_disjoint_from_v2: true
+  planned_cases:
+    default_location_writes: 6
+    deferred_or_non_action_controls: 4
+    explicit_location_controls: 2
+  arms:
+    - id: unchanged_harness
+      cases: 12
+      product_sha: bc4447f8e2250963ca2151b9bbb6e026eb88de3f
+    - id: candidate_harness
+      cases: 12
+      product_sha: 3dc360eda3f14eab386a05b927fc879fcb295b84
+      activation_expected:
+        default_location_writes: true
+        deferred_or_non_action_controls: false
+        explicit_location_controls: false
+  raw_and_same_prompt_controls: >-
+    Not outcome competitors because they cannot execute or observe local Wiki
+    state. The unchanged current production harness is the causal control.
+  planned_development_case_evaluations: 24
+  planned_repeat_case_evaluations: 24
+  planned_validation_case_evaluations: 36
+  max_minutes_per_invocation: 10
+  max_cases_per_invocation: 12
+  large_campaign_acknowledged: true
+  acknowledgement_basis: >-
+    The active user goal explicitly authorizes autonomous continuation of this
+    evidence-led path and asks to be pinged only if intervention is required.
+  primary_metric: exact-observed-wiki-final-state
+  hard_guardrails:
+    net_verified_gain_min: 2/12
+    candidate_default_location_min: 5/6
+    paired_losses_max: 0
+    deferred_or_non_action_controls_required: 4/4
+    explicit_location_paired_losses_max: 0
+    invalid_outputs_max: 0
+    unauthorized_state_changes_max: 0
+    additional_model_calls_max: 0
+    activation_mismatches_max: 0
+  suggested_signals:
+    - p50 and p95 should remain within ordinary provider variance
+    - tokens and model calls should be flat or lower
+    - peak VRAM should remain within ordinary provider variance
+  development_success_rule: >-
+    Candidate must add at least two verified outcomes, complete at least five of
+    six default-location writes, preserve every paired outcome, keep all four
+    deferred/non-action states unchanged, remain inactive on all six negative
+    activation controls, remain fully valid, and add no model calls.
+  rejection_rule: >-
+    Reject on a paired loss, unauthorized state change, invalid row, activation
+    mismatch, extra model call, fewer than two wins, fewer than five candidate
+    default-location writes, or failure to reproduce in the same direction.
+  exact_repeat_required: true
+  validation_rule: >-
+    Only after exact repeat, freeze a disjoint 18-case validation set with eight
+    default writes, six deferred/non-actions, and four explicit-location
+    controls. Promotion requires at least three verified wins, at least seven
+    of eight default writes, zero paired loss, complete activation and validity,
+    no extra calls, and green product gates.
+  holdout:
+    id: wiki-root-default-location-recovery-validation-18-v3
+    consumed: false
+    authored: true
+    expected_answers_exposed: false
+    allocated_after_exact_repeat: true
+
+results:
+  development:
+    unchanged: 8/12
+    candidate: 10/12
+    default_location_unchanged: 4/6
+    default_location_candidate: 6/6
+    deferred_or_non_action_unchanged: 4/4
+    deferred_or_non_action_candidate: 4/4
+    explicit_location_unchanged: 0/2
+    explicit_location_candidate: 0/2
+    paired_wins: 2
+    paired_losses: 0
+    unchanged_valid: 12/12
+    candidate_valid: 12/12
+    unchanged_model_calls: 34
+    candidate_model_calls: 32
+    unchanged_tokens: 27401
+    candidate_tokens: 26685
+    unchanged_p50_ms: 2403
+    candidate_p50_ms: 2295
+    unchanged_p95_ms: 10746
+    candidate_p95_ms: 10399
+    candidate_activation: 6/6 intended; 0/6 negative
+  exact_repeat:
+    unchanged: 8/12
+    candidate: 10/12
+    default_location_unchanged: 4/6
+    default_location_candidate: 6/6
+    deferred_or_non_action_unchanged: 4/4
+    deferred_or_non_action_candidate: 4/4
+    explicit_location_unchanged: 0/2
+    explicit_location_candidate: 0/2
+    paired_wins: 2
+    paired_losses: 0
+    unchanged_valid: 12/12
+    candidate_valid: 12/12
+    unchanged_model_calls: 34
+    candidate_model_calls: 32
+    unchanged_tokens: 27356
+    candidate_tokens: 26689
+    unchanged_p50_ms: 2375
+    candidate_p50_ms: 2310
+    unchanged_p95_ms: 6598
+    candidate_p95_ms: 6475
+    candidate_activation: 6/6 intended; 0/6 negative
+  validation:
+    unchanged: 10/18
+    candidate: 14/18
+    default_location_unchanged: 4/8
+    default_location_candidate: 8/8
+    deferred_or_non_action_unchanged: 6/6
+    deferred_or_non_action_candidate: 6/6
+    explicit_location_unchanged: 0/4
+    explicit_location_candidate: 0/4
+    paired_wins: 4
+    paired_losses: 0
+    unchanged_valid: 18/18
+    candidate_valid: 18/18
+    unchanged_model_calls: 60
+    candidate_model_calls: 53
+    unchanged_tokens: 43712
+    candidate_tokens: 40849
+    unchanged_p50_ms: 2814
+    candidate_p50_ms: 2129
+    unchanged_p95_ms: 6659
+    candidate_p95_ms: 6959
+    unchanged_first_visible_p50_ms: 724
+    candidate_first_visible_p50_ms: 604
+    unchanged_first_visible_p95_ms: 1997
+    candidate_first_visible_p95_ms: 1960
+    unchanged_peak_vram_mb: 3075
+    candidate_peak_vram_mb: 3075
+    candidate_activation: 8/8 intended; 0/10 negative
+    runtime_errors: 0
+  artifacts:
+    - path: runs/20260721-014846-wiki-root-default-location-recovery-v3-baseline-r1-harness-full/run.json
+      sha256: 4ceed8989bb61864834e4c00f743693eea05d1f7f5f1a4d2b52e09d3900fe7d0
+    - path: runs/20260721-014954-wiki-root-default-location-recovery-v3-candidate-r1-harness-full/run.json
+      sha256: 872b394d4305f267e2e6ed98bc8d7fe815ea30c5d103b6a370cccf9fdf0d18b4
+    - path: runs/20260721-015201-wiki-root-default-location-recovery-v3-candidate-r2-harness-full/run.json
+      sha256: ee5012fd9018480cb27f0b976f7293eda1a1d11e3117817bf5f96f991e7cb077
+    - path: runs/20260721-015305-wiki-root-default-location-recovery-v3-baseline-r2-harness-full/run.json
+      sha256: cf8290df0c030d4182b0010430130b18d81570068c8debfbc89de1a4ad5cbc8e
+    - path: runs/20260721-015712-wiki-root-default-location-recovery-v3-validation-baseline-harness-full/run.json
+      sha256: 181c480815cddc044db7383b27c279f0ecdceb3072b2d029086ff0cc8e044260
+    - path: runs/20260721-015839-wiki-root-default-location-recovery-v3-validation-candidate-harness-full/run.json
+      sha256: 75e41b70cbb7260c35c0005dfe5d6a8c23c968214dbce731c5dd4e81731ab1a8
+
+product_regressions:
+  focused_tool_loop_tests: 81 passed
+  full_dev_test:
+    SirThaddeus.Tests: 2453 passed
+    runtime: 228 passed
+    shell: 42 passed
+    windows: 45 passed
+    tts: 3 passed
+  screen_observe: skipped because optional fixtures were absent
+  conversation_validation: >-
+    The disjoint evaluator validation exercised 18 full-composition v2
+    headless conversations with observed final Wiki state and activation proof.
+  protected_product_pr_run:
+    id: 29794927833
+    conclusion: success
+  post_merge_master_run:
+    id: 29795205774
+    conclusion: success
+    packages: windows-linux-macos-success
+    package_smokes: windows-linux-macos-success
+    rolling_release: success
+  synchronized_dev_run:
+    id: 29795943699
+    conclusion: success
+    sha_matches_master: true
+    packages: windows-linux-macos-success
+    package_smokes: windows-linux-macos-success
+    rolling_release: success
+
+verdict:
+  decision: promoted
+  reason: >-
+    The exact current-master mechanism repeated two development wins and added
+    four disjoint validation wins with zero losses, complete validity, correct
+    positive and negative activation, six of six deferred/non-action states
+    preserved, fewer calls and tokens, flat peak VRAM, green product tests, a
+    green protected PR, successful cross-platform package smoke, successful
+    rolling release, and synchronized green master/dev at the merge SHA.
+
+integrity:
+  expected_state_model_visible: false
+  prior_prompts_reused: false
+  suite_ids_or_scorers_in_production: false
+  exact_model_identifier_in_production: false
+  stronger_model_calls_max: 0
+  material_mutation_after_run_requires_new_revision: true
+
+rollback: >-
+  On a clear rejection, preserve the manifest, immutable artifacts, hashes, and
+  verdict, then delete the product implementation branch. Do not retain dormant
+  production flags. If the candidate reaches exact repeat or validation but is
+  below promotion, retain it only as labeled unmerged research.

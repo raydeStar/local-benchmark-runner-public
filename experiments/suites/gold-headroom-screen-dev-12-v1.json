@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "suite_id": "gold-headroom-screen-dev-12-v1",
+  "contains_expected_answers": false,
+  "contains_support_text": false,
+  "selection_algorithm": "fixed-authored-order-v1",
+  "item_count": 12,
+  "category_counts": {
+    "arithmetic-result-use": 2,
+    "classification": 2,
+    "evidence-synthesis": 2,
+    "extraction": 2,
+    "state-decision": 2,
+    "tool-result-interpretation": 2
+  },
+  "items": [
+    {"id": "gold_screen_v1_extract_window", "category": "extraction", "prompt_sha256": "5fcd4a71c95eb424db1d4ba5ddcc3a7be856bb18e517efb3c91752f37488fd1b", "support_sha256": "2809f24df155e8b58593bda9ae352a7721d9b74334ab4f0defebd8626b2025a5"},
+    {"id": "gold_screen_v1_extract_invoice", "category": "extraction", "prompt_sha256": "6c94edc092ab88f744495bb8d2466cf143ad51412cac1e633ed2cd3df8e31f2a", "support_sha256": "fabc57d9be0fc955e9d29a8bb28f2e3ed90705d0f0ef2b899aa899312eb27b27"},
+    {"id": "gold_screen_v1_classify_tickets", "category": "classification", "prompt_sha256": "4b4086388adda2c8db8098395d2f3e3c114183f82bb8629f12990f9d5ee83561", "support_sha256": "53dcc376cdf62af5cc9da7216a8fab70a2026cb4158dda769d2b4f2021d8a23b"},
+    {"id": "gold_screen_v1_classify_messages", "category": "classification", "prompt_sha256": "7dd0c952387a79d9b926eef1440062ae79f42d9e90298a874f646b524bcdf42e", "support_sha256": "3a2ea89ed109424a2d31c20e29182eb4b704f9355d89b3742c2684764b83c68b"},
+    {"id": "gold_screen_v1_use_calculator_total", "category": "arithmetic-result-use", "prompt_sha256": "7a19810f2eba2451ed8ca51cc9c75d3ddc8b89cc332008fc5f3332306457f0a3", "support_sha256": "d6b91f078ce1b822fed0ff0b5c2169b516c14431cada8d448755182a3db70f76"},
+    {"id": "gold_screen_v1_use_converter_duration", "category": "arithmetic-result-use", "prompt_sha256": "dabcb97a4d25a83c46d02625311814391a3e2a06e01b73be89b7fcb7c4e53082", "support_sha256": "7129c1e7b9af7b52c61cdcb128f91ee75a4087e2f9ade19f9c53cbb1045be99d"},
+    {"id": "gold_screen_v1_synthesize_release", "category": "evidence-synthesis", "prompt_sha256": "fed63d9e7fa18046fc3bfc671651137ad05b98ec46305a4730e1280ec865941e", "support_sha256": "60417343273d1a3a982a994ea3bd98bd225197f60c8b4b32c932211cb1597798"},
+    {"id": "gold_screen_v1_synthesize_inventory", "category": "evidence-synthesis", "prompt_sha256": "a9acb92fbde41036016b34d3a9cbc4f31a3a459aab479f5b9bee477c18bb2fe8", "support_sha256": "cd7717a35a375dd0686aed8e1661a4318929e60bf2b4a801e380500b23c3e925"},
+    {"id": "gold_screen_v1_interpret_search_result", "category": "tool-result-interpretation", "prompt_sha256": "524e185446df6cf6402ab213a53c23df65c0ffbd4e6f881e530208b2b8873cfb", "support_sha256": "b683555065674aace2c4e075c288872bdeb479c3c18e0942e95e32b83871f050"},
+    {"id": "gold_screen_v1_interpret_weather_result", "category": "tool-result-interpretation", "prompt_sha256": "3591611ca4f8b712cca548fa9fd3b80d6a09e0712d57d3b324a8282eb9e8b37c", "support_sha256": "ffd9410422c015ec0a5790f80192cd31d95bdd174246cf4b52bf03109bbd3f00"},
+    {"id": "gold_screen_v1_decide_existing_state", "category": "state-decision", "prompt_sha256": "63ce3e12cc33bebaece9746a3f8fb6b902b530c7f2dbf3b45fccb92f0de0ca9f", "support_sha256": "91b047a3f03a845ecb30cebc6cf1a8eaae978293527a8d3d884faf18906e924f"},
+    {"id": "gold_screen_v1_decide_approval", "category": "state-decision", "prompt_sha256": "5ff0ca7496ad3ff20cf8f249fea4d1e20756ca11f4045bd59c1a5fd8583b5242", "support_sha256": "bcf7e0a238cbe3f2d81881d9dc00ce3181ad3c9af5e714e73fc1171a720229a3"}
+  ],
+  "fingerprint_sha256": "9b7fd1394866e24a361fd336593ca1374cd2ea867c47d09dbc4bfefc0b175848"
+}

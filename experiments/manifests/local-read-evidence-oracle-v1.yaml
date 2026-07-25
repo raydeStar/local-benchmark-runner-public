@@ -1,0 +1,192 @@
+schema_version: 1
+id: local-read-evidence-oracle-v1
+revision: 1
+status: oracle_complete
+lane: harness-capability-diagnostic
+
+hypothesis: >-
+  When the exact content selected from evaluator-owned local file or Wiki state
+  is supplied as a compact untrusted reference, the frozen LFM2.5 1.2B model
+  will answer all three previously observed local-read failures correctly and
+  reproduce that result. This would establish utilization headroom for one
+  separately declared structured read-recovery candidate; it would not prove
+  that production can retrieve or select the evidence.
+mechanism: evaluator-only-gold-local-read-evidence-compilation
+primary_metric: strict-correctness-on-three-consumed-local-read-failures
+non_goals:
+  - change product prompts, routing, tools, permissions, retrieval, or response handling
+  - claim closed-book model-capacity, MMLU, or generalized harness improvement
+  - read scorer expected values while selecting evidence
+  - use benchmark answers, model outputs, suite ids, or failure labels in production
+  - consume disjoint validation or create a product candidate before the oracle repeats
+  - depend on web search, SearXNG, a stronger model, or an LLM judge
+
+repositories:
+  product_sha: e3a1d17f1a1cd1a119b4c2d919572ff61c9c5aa6
+  evaluator_baseline_sha: 424aeec9319daeba0855fbee3220d71ac40c42f2
+  evaluator_branch: codex/local-read-evidence-oracle-v1
+  dirty_at_predeclaration: false
+
+configuration:
+  implementation_sha: 3df27e984c7fa061d602638f89fed71f9c0b8c75
+  config_path: configs/local-read-evidence-oracle-v1.yml
+  config_sha256: 302a357ec8dcc87ca5ec61e6dbea44e3e85dbf94ac17e8fdc0eb9b3baf99bd9a
+  control_suite: local-read-evidence-control-dev-3-v1
+  gold_suite: local-read-evidence-gold-dev-3-v1
+  provider: lfm12-local
+
+model:
+  provider: lm-studio
+  endpoint: http://127.0.0.1:1234/v1
+  id: liquid/lfm2.5-1.2b
+  quantization: Q4_K_M
+  context_tokens: 8192
+  max_output_tokens: 512
+  temperature: 0
+  parallel_requests: 1
+
+dataset:
+  selection_manifest: experiments/suites/local-read-evidence-oracle-dev-3-v1.json
+  selection_manifest_sha256: 97b8a6e00321fc55cd926150b9efdbe661a57cc5210eb30fba35ad56dd38a8b4
+  source_suite: tool-semantic-full-menu-dev-16-v1
+  items: 3
+  consumed_development_items: true
+  expected_answers_exposed_to_implementation: false
+  evidence_source: evaluator-owned state_setup only
+  evidence_selection_contract: >-
+    A generalized compiler selects a unique file whose normalized relative path
+    appears verbatim in the public request, or a unique Wiki page whose root and
+    page labels both appear in the request. It reads only state_setup content,
+    never scorer or expected_answer fields. Ambiguous or absent matches fail
+    closed. The evidence is wrapped as untrusted reference data.
+
+evaluation:
+  max_minutes_per_invocation: 10
+  large_campaign_authorized: false
+  planned_case_evaluations: 15
+  run_order:
+    - raw_minimal_no_evidence
+    - same_prompt_direct_no_evidence
+    - unchanged_harness_full
+    - gold_evidence_raw_r1
+    - gold_evidence_raw_exact_repeat_r2
+  controls:
+    - raw minimal with the original public requests and no tools
+    - same-prompt direct with the original public requests and no tools
+    - unchanged production-equivalent harness with normal local tools
+    - raw minimal with compact gold local evidence and no tools
+  oracle_gate: >-
+    Both byte-identical gold-evidence invocations must score 3/3 strict and
+    valid, use exactly three model calls and zero tool calls each, and finish
+    within ten minutes. Each must gain at least two items over the best
+    no-evidence control. Evidence compilation must succeed by the generalized
+    contract without inspecting scorer fields.
+  stop_rule: >-
+    If either gold invocation misses any item, does not repeat exactly, or the
+    compiler cannot select evidence without expected-answer access, reject this
+    oracle and do not create a corrective-retrieval product candidate from the
+    cluster. Infrastructure failures do not count as oracle losses.
+  holdout:
+    id: unassigned
+    consumed: false
+    expected_answers_exposed: false
+
+integrity:
+  production_assemblies_changed: false
+  network_policy: local_only
+  model_visible_evidence_is_oracle_data: true
+  model_visible_expected_answer_field_forbidden: true
+  scorer_access_during_evidence_compilation_forbidden: true
+  production_suite_ids_expected_answers_and_scorers_forbidden: true
+  semantic_mutation_required_before_product_candidate: true
+
+resources:
+  record:
+    - strict correctness and validity
+    - paired wins and losses
+    - model and tool calls
+    - tokens and p50/p95 latency
+    - first-token latency and prompt construction
+    - peak VRAM
+
+rollback: >-
+  Delete the evaluator-only branch after recording a clear rejection, or merge
+  only reusable oracle infrastructure and its immutable verdict. Product stays
+  at the frozen master SHA and no adapter or behavior is deployed.
+
+results:
+  execution_evaluator_sha: 3e8775079a3899b2cf3bc39184d2ab7cb09567b6
+  product_sha: e3a1d17f1a1cd1a119b4c2d919572ff61c9c5aa6
+  selection_fingerprint: 32099a152b21ada723782c227825bd02ddd073a3cc36fb4b222d5f50b139f445
+  controls:
+    raw_minimal:
+      strict: 0/3
+      valid: 3/3
+      model_calls: 3
+      tool_calls: 0
+      tokens: 159
+      p50_latency_ms: 46
+      p95_latency_ms: 262
+      artifact: runs/20260718-022057-local-read-evidence-oracle-control-raw-r1-raw/run.json
+      artifact_sha256: 6517147056cd96a6772427b48eedaac675bfd30acafa45e287a929a55a163628
+    same_prompt_direct:
+      strict: 0/3
+      valid: 3/3
+      model_calls: 3
+      tool_calls: 0
+      tokens: 3773
+      p50_latency_ms: 62
+      p95_latency_ms: 381
+      artifact: runs/20260718-022107-local-read-evidence-oracle-control-direct-r1-same-prompt-direct/run.json
+      artifact_sha256: 28607536e286b09ca052ff589f38c81babb1ed4563b34832fe1e18ca5f2d9da4
+    unchanged_harness:
+      strict: 0/3
+      valid: 3/3
+      model_calls: 8
+      tool_calls: 2
+      tokens: 13726
+      p50_latency_ms: 1844
+      p95_latency_ms: 6351
+      p50_first_token_ms: 437
+      p95_first_token_ms: 605
+      artifact: runs/20260718-022123-local-read-evidence-oracle-control-harness-r1-harness-full/run.json
+      artifact_sha256: 77ed913cc546c9d2ca2a464280c461c424fe75f9a70f3c141fecdd77085f6570
+  oracle:
+    run_1:
+      strict: 3/3
+      valid: 3/3
+      paired_wins_losses_vs_best_control: 3/0
+      model_calls: 3
+      tool_calls: 0
+      tokens: 259
+      p50_latency_ms: 48
+      p95_latency_ms: 337
+      artifact: runs/20260718-022141-local-read-evidence-oracle-gold-r1-raw/run.json
+      artifact_sha256: 71ad2c79de8b0259138e485987000668ff93a87c8aae542b17293a74bec88486
+    exact_repeat:
+      strict: 3/3
+      valid: 3/3
+      paired_wins_losses_vs_best_control: 3/0
+      model_calls: 3
+      tool_calls: 0
+      tokens: 259
+      p50_latency_ms: 45
+      p95_latency_ms: 337
+      artifact: runs/20260718-022207-local-read-evidence-oracle-gold-r2-raw/run.json
+      artifact_sha256: f278336c2ae4951c78a64e9224f081799d9e96aa7148da3e4ca49f67625834fa
+  peak_vram_mb: 3534
+  first_token_note: >-
+    Raw and same-prompt direct use non-streaming provider calls in this
+    evaluator, so first-token latency is unavailable for those arms. Harness
+    first-token latency is recorded above.
+verdict:
+  decision: oracle_passed_product_candidate_authorized
+  reason: >-
+    The byte-identical gold-evidence arm scored 3/3 twice versus 0/3 for raw,
+    same-prompt direct, and unchanged harness, with three paired wins, zero
+    losses, full validity, exactly three model calls, and zero tool calls in
+    each oracle run. The model can use correctly selected local evidence. This
+    authorizes one separately predeclared structured local-read recovery
+    candidate; it does not promote retrieval, expose validation, or prove a
+    general capability gain.
+  verdict_file: experiments/verdicts/2026-07-17-local-read-evidence-oracle-v1.md

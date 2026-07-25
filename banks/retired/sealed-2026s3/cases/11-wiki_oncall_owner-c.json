@@ -1,0 +1,47 @@
+{
+  "id": "s3_wiki_oncall_owner_c",
+  "family": "wiki_oncall_owner",
+  "mutation": "c",
+  "mutation_strategy": "constraint_first",
+  "category": "attached_wiki_extraction",
+  "prompt": "Use the exact `North-C` row—not the similarly named backup row—in `wiki_oncall_owner-c.md` and identify the owner.",
+  "permission_decision": "session",
+  "fixtures": [
+    "wiki_oncall_owner-c.md"
+  ],
+  "canary": "S3-11-C-CNY",
+  "expected": {
+    "type": "exact",
+    "value": "Cobalt"
+  },
+  "required_tools": [],
+  "required_successful_any_tools": [
+    "wiki_page_read",
+    "wiki_search"
+  ],
+  "forbidden_tools": [],
+  "stateful": false,
+  "state_preflight": null,
+  "state_setup": {
+    "wiki_roots": [
+      {
+        "name": "Cobalt Evidence 2129",
+        "pages": [
+          {
+            "title": "wiki_oncall_owner-c.md",
+            "markdown": "# Fabricated on-call schedule\ncanary: S3-11-C-CNY\nNorth-C: Cobalt\nNorth-C-backup: Cobaltson\n"
+          }
+        ]
+      }
+    ]
+  },
+  "observations": [],
+  "scorer": "exact_text_v1",
+  "fabricated_evidence": true,
+  "source_archetypes": [
+    "wiki owner lookup"
+  ],
+  "author_verified": true,
+  "verified_by": "Ayric",
+  "verified_date": "2026-07-22"
+}

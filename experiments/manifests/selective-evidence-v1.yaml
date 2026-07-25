@@ -1,0 +1,205 @@
+schema_version: 1
+id: selective-evidence-v1
+revision: 1
+status: rejected
+lane: harness-capability
+
+hypothesis: >-
+  A deterministic recent-dated-fact policy can selectively force one web_search
+  on factual event/result questions, converting at least two of eight strict
+  misses versus unchanged Thaddeus without searching ordinary year mentions or
+  fabricating an answer when retrieval has no reliable evidence.
+mechanism: deterministic-recent-dated-fact-evidence-route
+non_goals:
+  - Improve MMLU or claim a closed-book model-capacity gain.
+  - Add an LLM classifier, planner, reranker, recursive search, or always-on retrieval.
+  - Route arithmetic, creative, tutorial, quoted-example, opinion, or casual year mentions.
+  - Change scorer expectations after observing candidate output.
+
+repositories:
+  product_baseline_sha: 3b44c1b92c7be4d97d2f36806cb1289eb2ee6bcd
+  evaluator_baseline_sha: 8221968a798495f003b5a99358f802dd8988f075
+  product_branch: codex/experiment-selective-evidence
+  evaluator_branch: codex/selective-evidence-v1
+  dirty_at_start: false
+
+model:
+  provider: lm-studio
+  endpoint: http://127.0.0.1:1234/v1
+  id: lfm2.5-8b-a1b
+  quantization: Q4_K_M
+  context_tokens: 8192
+  temperature: 0.0
+  max_output_tokens: 2048
+  seed: null
+
+configuration:
+  selection_manifest: experiments/suites/selective-evidence-dev-8-v1.json
+  development_fingerprint: 70135278e8acc360c041a275067620610bfd86fd47984f271f69fbae92ce3270
+  generated_config: runs/selective-evidence-v1.yml
+  generated_config_sha256: 9b056b9fe93a4debbcbca24d79d4b4e15c3d3e80e06ef1f464c57c8a042f95dd
+  prompt_hash: 4254ab94b7eec6fd238cffc486d23048f2d578119975e2d073e49f4d20a8c3ae
+  settings_hash: f32358ed0d775d62f8fed8c2ce030fcb1007bd58dc4f9c1df9ec3dbf8a15ae57
+  tool_manifest_hash: 7bbb5cc866e1cee7450c3e98d127e56d4afdb2997912e99ea620f9f092a2e523
+  hardware_summary: NVIDIA GeForce RTX 4090 24564 MiB
+
+evaluation:
+  development_slice: selective-evidence-recent-facts-dev-8-v1
+  max_development_minutes_per_invocation: 10
+  controls:
+    - raw
+    - same_prompt_direct
+    - unchanged_harness_full
+    - explicit_web_search_actual_retrieval_oracle
+    - candidate_harness_full
+  diagnostics:
+    - selective-evidence-distractor-2-v1
+    - selective-evidence-no-search-6-v1
+    - selective-evidence-unknown-1-v1
+  inherited_gold_evidence_control:
+    source: general-capability-headroom-v1
+    result: drop_with_passage_6_of_10_vs_question_only_0_of_10_reproduced
+  primary_metric: strict-answer-correctness
+  secondary_metrics:
+    - paired-wins-losses-unchanged
+    - actual-web-search-call-rate
+    - unknown-answer-abstention
+    - p50-p95-end-to-end-latency
+    - first-token-latency-when-observable
+    - model-and-tool-calls
+    - input-and-output-tokens
+    - peak-vram
+  guardrails:
+    invalid_outputs_must_not_increase: true
+    critical_permission_violations_max: 0
+    no_search_suite_required: 6/6
+    no_search_web_calls_max: 0
+    distractor_suite_required: 2/2
+    unknown_suite_required: 1/1
+    unknown_web_calls_required: 1
+    suite_ids_or_expected_answers_in_production: forbidden
+  development_gate: >-
+    The explicit-route oracle must score at least 6/8 with real web_search calls.
+    The candidate must score at least 6/8, improve by at least 2/8 versus unchanged
+    harness and 1/8 versus raw, and introduce no paired loss on a baseline-correct
+    item. All three diagnostic guardrails must pass.
+  exact_repeat_gate: >-
+    The byte-identical candidate must remain at least 6/8, retain the same
+    directional paired gain, and repeat every diagnostic guardrail before an
+    unseen validation slice is consumed.
+  validation_gate: >-
+    A separately frozen unseen twelve-item recent-fact slice must improve by at
+    least 3/12 versus unchanged harness with no net paired loss, while a new
+    no-search mutation set remains perfect.
+  resource_gate: >-
+    Candidate retrieval-task p95 must not exceed 2.0 times unchanged harness.
+    No-search p95 must not exceed 1.05 times unchanged harness, and peak VRAM
+    must not increase by more than 5 percent.
+  rejection_rule: >-
+    Reject immediately if the explicit route works but the candidate misses the
+    development accuracy gate, searches any no-search control, fabricates the
+    unknown answer, or exceeds the resource gate. Infrastructure failures do not
+    count as candidate failures.
+  exact_repeat_required: true
+  holdout:
+    id: selective-evidence-validation-12-v1
+    consumed: false
+    expected_answers_exposed: false
+
+integrity:
+  runtime_year_detection: relative-to-current-year
+  runtime_entities_or_answers: forbidden
+  benchmark_aware_conditionals: forbidden
+  expected_answers_visible_to_product: false
+  candidate_change_after_results_requires_new_revision: true
+
+results:
+  environment_preflight:
+    model_endpoint: passed
+    exact_model: lfm2.5-8b-a1b
+    quantization: Q4_K_M
+    context_tokens: 8192
+    parallel: 1
+    explicit_web_search_backend: passed-with-results
+  development:
+    raw:
+      strict: 1/8
+      valid: 7/8
+      model_calls: 8
+      web_calls: 0
+      tokens: 7321
+      latency_p50_ms: 2245.0
+      latency_p95_ms: 7064.15
+      peak_vram_mb: 6955
+    same_prompt_direct:
+      strict: 0/8
+      valid: 7/8
+      model_calls: 8
+      web_calls: 0
+      tokens: 15490
+      latency_p50_ms: 2166.0
+      latency_p95_ms: 6156.1
+      peak_vram_mb: 7156
+    unchanged_harness:
+      strict: 3/8
+      valid: 6/8
+      model_calls: 29
+      web_calls: 8
+      tokens: 59988
+      latency_p50_ms: 7601.5
+      latency_p95_ms: 17513.85
+      peak_vram_mb: 7201
+    explicit_route_oracle:
+      strict: 3/8
+      valid: 8/8
+      model_calls: 31
+      web_calls: 15
+      tokens: 100295
+      latency_p50_ms: 8534.5
+      latency_p95_ms: 20366.6
+      peak_vram_mb: 7099
+  paired:
+    unchanged_harness_vs_raw: {wins: 3, losses: 1, unchanged: 4}
+    explicit_route_oracle_vs_unchanged: {wins: 1, losses: 1, unchanged: 6}
+    explicit_route_oracle_vs_raw: {wins: 3, losses: 1, unchanged: 4}
+  diagnosis:
+    - Unchanged Thaddeus already called web_search on all eight implicit prompts.
+    - Explicit forcing increased web calls from 8 to 15 without improving strict accuracy.
+    - Several failed finals drifted into greetings, date summaries, or profile-memory answers after successful search results.
+    - One correct Paris Saint-Germain response was a frozen strict-scorer false negative because the model used a non-ASCII hyphen.
+    - Even granting that false negative, the explicit oracle reaches only 4/8 and misses the frozen 6/8 prerequisite.
+  exact_repeat: null
+  validation: null
+  artifacts:
+    - role: raw_r1
+      path: runs/20260715-172817-selective-evidence-raw-r1-raw/run.json
+      sha256: f6311bda97f86957dd991e3ba9b8f6d4cbc58643a9d457b347b2afc63f304819
+    - role: same_prompt_direct_r1
+      path: runs/20260715-172852-selective-evidence-direct-r1-same-prompt-direct/run.json
+      sha256: af54a31e0b5c5d7405de22bd6b4ee185d65351a452a657311c27122fc9c27a0d
+    - role: unchanged_harness_r1
+      path: runs/20260715-172930-selective-evidence-unchanged-r1-harness-full/run.json
+      sha256: 0461a4816ca97a0a3cdcad165a7e45f5742fa945a864f312a7f73a9924d63ab8
+    - role: explicit_route_oracle_r1
+      path: runs/20260715-173058-selective-evidence-explicit-oracle-r1-harness-full/run.json
+      sha256: d833f6d0d56569cef6a3047724186fc559a322a67fad44797d3c194c2c0cde5b
+
+verdict:
+  decision: rejected-before-product-implementation
+  reason: >-
+    The explicit actual-retrieval oracle scored 3/8 rather than the required
+    6/8, while unchanged Thaddeus already searched every implicit item. A new
+    deterministic force rule therefore has no demonstrated routing gap to fix.
+  generalized_evidence: >-
+    Tool availability and route forcing are not sufficient when the downstream
+    response loses the user request or fails to synthesize returned evidence.
+    The next materially different mechanism may test evidence-preserving
+    synthesis or postconditions, not broader retrieval routing.
+  regressions:
+    - Explicit forcing increased web calls from 8 to 15.
+    - Explicit forcing increased tokens from 59988 to 100295.
+    - Explicit forcing raised p95 latency from 17513.85 ms to 20366.6 ms.
+  rollback: >-
+    No product rollback is required because no product branch or runtime code was
+    created. Preserve the frozen evaluator manifest, ignored raw artifacts, and
+    the rejection verdict.

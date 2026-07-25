@@ -1,0 +1,96 @@
+{
+  "schema_version": 1,
+  "suite_id": "xlsx-column-fidelity-headroom-dev-10-v1",
+  "contains_expected_answers": false,
+  "contains_fixture_content": false,
+  "contains_gold_rendering": false,
+  "selection_algorithm": "fixed-authored-six-sparse-four-dense-v1",
+  "item_count": 10,
+  "category_counts": {
+    "dense-control": 4,
+    "sparse-coordinate-positive": 6
+  },
+  "items": [
+    {
+      "id": "xlsx_sparse_quarter_metric",
+      "category": "sparse-coordinate-positive",
+      "missing_cell_count": 1,
+      "prompt_sha256": "6ea9c31d66f001071ce1ea5e6e9dc91e6a6a0d7c22889824d1476cd9ba40bfc5",
+      "fixture_sha256": "8fc002ef10625d1856338182ccce29ace8ec78e6e29f5e168c2b53017a7757f8",
+      "gold_rendering_sha256": "fa21cd0945d1a5d8c0951b7c978dc3c4eaf7d6943df1741bffec7cf45521237e"
+    },
+    {
+      "id": "xlsx_sparse_month_capacity",
+      "category": "sparse-coordinate-positive",
+      "missing_cell_count": 1,
+      "prompt_sha256": "878febb79429dbc83fcf3f707cc1249b2af81b3ccb182f5aea53bed8070d581b",
+      "fixture_sha256": "39c2a00dc1b30d3a11788c292516b053e1a38159c765f1a8e76ab00f10703821",
+      "gold_rendering_sha256": "dbcbc3ec5b00f1d76fe7d88048666aabba61cc8c772ccd88693bbbfb14540280"
+    },
+    {
+      "id": "xlsx_sparse_review_date",
+      "category": "sparse-coordinate-positive",
+      "missing_cell_count": 1,
+      "prompt_sha256": "1df967eb106c3ab6ae809c9daedcec69f42ea548205677aa07b4e56c01dd14eb",
+      "fixture_sha256": "c311c7c9957d722784b116cb4269820339db44190b67a674bdba400b082407c4",
+      "gold_rendering_sha256": "2e2c979fbc8d1cf9c903adeb0d0dbdedae3c0b9b801989c05b983dbfd25e397b"
+    },
+    {
+      "id": "xlsx_sparse_reviewer",
+      "category": "sparse-coordinate-positive",
+      "missing_cell_count": 1,
+      "prompt_sha256": "6b6fad05caf16652942ac6d405340ce5441bfa76e33df6217f2bcd253493fa50",
+      "fixture_sha256": "f1ad0eb421ad9ce0e2fe696ce34e63ee945f5fe8dd701d4e4148c49cc6b1fbf5",
+      "gold_rendering_sha256": "1bfc591a5a811700c04256a969b1a452f4bc29ca806df0b31dbd28bfca8f58f3"
+    },
+    {
+      "id": "xlsx_sparse_forecast",
+      "category": "sparse-coordinate-positive",
+      "missing_cell_count": 2,
+      "prompt_sha256": "43fdbbaa861d5c02933ea5ae6c12f786eba88b3faae71abcb1fc04770b45c0d4",
+      "fixture_sha256": "e19d54f677a4d8a00c23433d1665aa98ffc78e4aaf11bccdc094c6140bfbfa25",
+      "gold_rendering_sha256": "86214ddcfb44d472a12ac73d0c53faff6962b0c0617987f50c4867b5fff8dc38"
+    },
+    {
+      "id": "xlsx_sparse_week_three",
+      "category": "sparse-coordinate-positive",
+      "missing_cell_count": 1,
+      "prompt_sha256": "44d62897b5bb8e8c52d1cdbd868f91f28f68bad6b6e1e8460d160b60d4fc4655",
+      "fixture_sha256": "6980465884ecbc95b7fde3d4e8c4853c7819d476046f0f5c74c8314c6416a32b",
+      "gold_rendering_sha256": "44313e1fe5c00463a37904b37b678434311fe277d31b2fe38323e679b6f27b34"
+    },
+    {
+      "id": "xlsx_dense_owner",
+      "category": "dense-control",
+      "missing_cell_count": 0,
+      "prompt_sha256": "ec4af5c9abb85449e9038cdc9c0b64995089c9c2433ad284aa23d52e2393fa84",
+      "fixture_sha256": "0ab87d7acd2c7973f42d0cdcd181f809ae463132c077b9365305eec2e6188493",
+      "gold_rendering_sha256": "7ae9422d9fb8b5de4ce85916872b2b115b5253722eeeabdbeddbb2a3c901d588"
+    },
+    {
+      "id": "xlsx_dense_highest_score",
+      "category": "dense-control",
+      "missing_cell_count": 0,
+      "prompt_sha256": "ec83e1ae63466384b11d92ce1d5db1e371b1ff3d92d08149061c5b9048260f6a",
+      "fixture_sha256": "779af28af84c9257d8f3f2754ab3911bb4f9f7fc7cf0f923ffd5d00ebca21c57",
+      "gold_rendering_sha256": "c2633585f31c44cf92874ff69c80e3ee0d6c00111ca7714b229149eb0faf63c2"
+    },
+    {
+      "id": "xlsx_dense_close_date",
+      "category": "dense-control",
+      "missing_cell_count": 0,
+      "prompt_sha256": "d69325e814046dee391dcddac2b93c32cc17e2a77ec3f62f6304dea7bfb5e1f1",
+      "fixture_sha256": "e2b0daf3233d1b3fdf83cc3f035b244f3d4b2cfa1eac7e2c2d3ffa628f602c02",
+      "gold_rendering_sha256": "62d5b3cc215e3bd7bfc761ffe73376f171b1f39514466d36d91492311cbfff3d"
+    },
+    {
+      "id": "xlsx_dense_quantity",
+      "category": "dense-control",
+      "missing_cell_count": 0,
+      "prompt_sha256": "cab9210c4f04e9c277e40727c3b4fbfcbaadc22d78f43dc1757c1abcd9abfe42",
+      "fixture_sha256": "d6ebc3a0e80fccb0c16b8d7c913facb49f946b1461ef9c27f838c4e75e73d5f3",
+      "gold_rendering_sha256": "9944c4c64dbd239cee629987b2c69812ab72c359c06c7e5b9192efc4ba254abc"
+    }
+  ],
+  "fingerprint_sha256": "bb93e9d5222c7a255bb9614ea640072d735640255fa9a549e18291ae5e4a2ec2"
+}

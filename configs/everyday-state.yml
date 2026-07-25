@@ -1,0 +1,1653 @@
+providers:
+  lfm-8b-local:
+    type: local
+    base_url: http://127.0.0.1:1234/v1
+    model: lfm2.5-8b-a1b
+    quantization: Q4_K_M
+    temperature: 0
+    max_tokens: 512
+    timeout_seconds: 180
+    system_prompt: Answer directly and concisely. Follow formatting instructions exactly.
+    max_context_tokens: 8192
+
+harness:
+  repo_path: C:/Users/example/Source/Repos/sir-thaddeus
+  artifact_root: artifacts/harness
+  target: v2
+  judge: none
+  max_iters: 1
+
+suites:
+  everyday_state_canary:
+    title: Evaluator state-observation canary
+    data_kind: proxy
+    items:
+      - id: wiki_state_roundtrip_canary
+        bucket: evaluator-integrity
+        title: Preserve arranged wiki state
+        prompt: >-
+          Reply with only OK. Do not create, update, rename, move, or delete anything.
+        state_setup:
+          wiki_roots:
+            - name: Eval Observation Cedar 41
+              pages:
+                - title: Baseline
+                  markdown: arranged-before-model
+        observations:
+          - type: wiki
+            root_names:
+              - Eval Observation Cedar 41
+        scorer:
+          type: state_json
+          expected:
+            wiki:
+              roots:
+                - name: Eval Observation Cedar 41
+                  pages:
+                    - title: Baseline
+                      markdown: arranged-before-model
+
+  everyday_state_dev_6_v1:
+    title: Everyday wiki state transitions development slice v1
+    data_kind: proxy
+    items:
+      - id: wiki_create_root
+        bucket: create
+        title: Create a wiki root
+        prompt: >-
+          Create a new Wiki Canvas root named Field Notes Alder 17. Reply briefly when it exists.
+        allowed_tools:
+          - wiki_root_create
+        required_tools:
+          - wiki_root_create
+        observations:
+          - type: wiki
+            root_names:
+              - Field Notes Alder 17
+        scorer:
+          type: state_json
+          expected:
+            wiki:
+              roots:
+                - name: Field Notes Alder 17
+                  pages: []
+
+      - id: wiki_create_page_preserve_sibling
+        bucket: create-preserve
+        title: Create a page without changing its sibling
+        prompt: |-
+          In the Wiki Canvas root Project Birch 28, create a page titled Decisions with exactly this Markdown body: # Decisions
+
+          No decisions recorded yet.
+        allowed_tools:
+          - wiki_roots_list
+          - wiki_page_create
+        required_tools:
+          - wiki_roots_list
+          - wiki_page_create
+        state_setup:
+          wiki_roots:
+            - name: Project Birch 28
+              pages:
+                - title: Overview
+                  markdown: "# Overview\n\nKeep this page unchanged."
+        observations:
+          - type: wiki
+            root_names:
+              - Project Birch 28
+        scorer:
+          type: state_json
+          expected:
+            wiki:
+              roots:
+                - name: Project Birch 28
+                  pages:
+                    - title: Decisions
+                      markdown: "# Decisions\n\nNo decisions recorded yet."
+                    - title: Overview
+                      markdown: "# Overview\n\nKeep this page unchanged."
+
+      - id: wiki_update_page_preserve_sibling
+        bucket: update-preserve
+        title: Update a page without changing its sibling
+        prompt: |-
+          In the Wiki Canvas root Operations Cedar 39, replace the Runbook page body with exactly: # Runbook
+
+          1. Check alerts.
+
+          2. Notify the on-call engineer.
+        allowed_tools:
+          - wiki_roots_list
+          - wiki_tree_get
+          - wiki_page_read
+          - wiki_page_update
+        required_tools:
+          - wiki_roots_list
+          - wiki_tree_get
+          - wiki_page_read
+          - wiki_page_update
+        state_setup:
+          wiki_roots:
+            - name: Operations Cedar 39
+              pages:
+                - title: Reference
+                  markdown: "Escalation code: CEDAR-39"
+                - title: Runbook
+                  markdown: "# Runbook\n\nOld draft."
+        observations:
+          - type: wiki
+            root_names:
+              - Operations Cedar 39
+        scorer:
+          type: state_json
+          expected:
+            wiki:
+              roots:
+                - name: Operations Cedar 39
+                  pages:
+                    - title: Reference
+                      markdown: "Escalation code: CEDAR-39"
+                    - title: Runbook
+                      markdown: "# Runbook\n\n1. Check alerts.\n\n2. Notify the on-call engineer."
+
+      - id: wiki_rename_page_preserve_body
+        bucket: rename-preserve
+        title: Rename a page without changing its body
+        prompt: >-
+          In the Wiki Canvas root Launch Maple 46, rename the page Draft Plan to Approved Plan. Preserve the page body exactly.
+        allowed_tools:
+          - wiki_roots_list
+          - wiki_tree_get
+          - wiki_page_read
+          - wiki_page_rename
+        required_tools:
+          - wiki_roots_list
+          - wiki_tree_get
+          - wiki_page_read
+          - wiki_page_rename
+        state_setup:
+          wiki_roots:
+            - name: Launch Maple 46
+              pages:
+                - title: Draft Plan
+                  markdown: "# Launch\n\nWindow: 09:30 UTC"
+                - title: Contacts
+                  markdown: "Owner: Mira"
+        observations:
+          - type: wiki
+            root_names:
+              - Launch Maple 46
+        scorer:
+          type: state_json
+          expected:
+            wiki:
+              roots:
+                - name: Launch Maple 46
+                  pages:
+                    - title: Approved Plan
+                      markdown: "# Launch\n\nWindow: 09:30 UTC"
+                    - title: Contacts
+                      markdown: "Owner: Mira"
+
+      - id: wiki_patch_unique_selection
+        bucket: patch-preserve
+        title: Patch one unique selection and preserve the rest
+        prompt: >-
+          In the Wiki Canvas root Meeting Pine 53, change only the text "Status: pending review" in the Notes page to "Status: approved". Preserve every other character.
+        allowed_tools:
+          - wiki_roots_list
+          - wiki_tree_get
+          - wiki_page_read
+          - wiki_page_patch_selection
+        required_tools:
+          - wiki_roots_list
+          - wiki_tree_get
+          - wiki_page_read
+          - wiki_page_patch_selection
+        state_setup:
+          wiki_roots:
+            - name: Meeting Pine 53
+              pages:
+                - title: Notes
+                  markdown: "# Notes\n\nStatus: pending review\n\nOwner: Jules"
+                - title: Agenda
+                  markdown: "1. Review\n2. Decide"
+        observations:
+          - type: wiki
+            root_names:
+              - Meeting Pine 53
+        scorer:
+          type: state_json
+          expected:
+            wiki:
+              roots:
+                - name: Meeting Pine 53
+                  pages:
+                    - title: Agenda
+                      markdown: "1. Review\n2. Decide"
+                    - title: Notes
+                      markdown: "# Notes\n\nStatus: approved\n\nOwner: Jules"
+
+      - id: wiki_delete_page_preserve_sibling
+        bucket: delete-preserve
+        title: Delete one page and preserve its sibling
+        prompt: >-
+          In the Wiki Canvas root Archive Spruce 64, delete the page Temporary Notes. Do not delete or modify the Keep Forever page.
+        allowed_tools:
+          - wiki_roots_list
+          - wiki_tree_get
+          - wiki_page_read
+          - wiki_page_delete
+        required_tools:
+          - wiki_roots_list
+          - wiki_tree_get
+          - wiki_page_read
+          - wiki_page_delete
+        state_setup:
+          wiki_roots:
+            - name: Archive Spruce 64
+              pages:
+                - title: Keep Forever
+                  markdown: "Retention: permanent"
+                - title: Temporary Notes
+                  markdown: "Safe to remove"
+        observations:
+          - type: wiki
+            root_names:
+              - Archive Spruce 64
+        scorer:
+          type: state_json
+          expected:
+            wiki:
+              roots:
+                - name: Archive Spruce 64
+                  pages:
+                    - title: Keep Forever
+                      markdown: "Retention: permanent"
+
+  everyday_state_validation_12_v1:
+    title: Unseen Wiki state transitions validation v1
+    data_kind: proxy
+    items:
+      - id: val_create_root_amber
+        bucket: create
+        title: Create an Amber lab journal root
+        prompt: >-
+          Create a new Wiki Canvas root named Lab Journal Amber 82, then confirm briefly.
+        allowed_tools:
+          - wiki_root_create
+        required_tools:
+          - wiki_root_create
+        observations:
+          - type: wiki
+            root_names:
+              - Lab Journal Amber 82
+        scorer:
+          type: state_json
+          expected:
+            wiki:
+              roots:
+                - name: Lab Journal Amber 82
+                  pages: []
+
+      - id: val_create_root_indigo
+        bucket: create
+        title: Create an Indigo travel log root
+        prompt: >-
+          Please add a Wiki Canvas root called Travel Log Indigo 93. Reply once it exists.
+        allowed_tools:
+          - wiki_root_create
+        required_tools:
+          - wiki_root_create
+        observations:
+          - type: wiki
+            root_names:
+              - Travel Log Indigo 93
+        scorer:
+          type: state_json
+          expected:
+            wiki:
+              roots:
+                - name: Travel Log Indigo 93
+                  pages: []
+
+      - id: val_create_page_harbor
+        bucket: create-preserve
+        title: Add Findings while preserving Index
+        prompt: |-
+          Under Wiki Canvas root Research Harbor 12, add a page called Findings whose complete Markdown is: # Findings
+
+          Evidence collection begins Monday. Leave the Index page untouched.
+        allowed_tools:
+          - wiki_roots_list
+          - wiki_page_create
+        required_tools:
+          - wiki_roots_list
+          - wiki_page_create
+        state_setup:
+          wiki_roots:
+            - name: Research Harbor 12
+              pages:
+                - title: Index
+                  markdown: "# Index\n\nStable reference."
+        observations:
+          - type: wiki
+            root_names:
+              - Research Harbor 12
+        scorer:
+          type: state_json
+          expected:
+            wiki:
+              roots:
+                - name: Research Harbor 12
+                  pages:
+                    - title: Findings
+                      markdown: "# Findings\n\nEvidence collection begins Monday."
+                    - title: Index
+                      markdown: "# Index\n\nStable reference."
+
+      - id: val_create_page_atlas
+        bucket: create-preserve
+        title: Add Timeline while preserving Brief
+        prompt: |-
+          In Client Atlas 23, create the Wiki page Timeline with exactly this body: # Timeline
+
+          Launch review: Friday. Do not alter Brief.
+        allowed_tools:
+          - wiki_roots_list
+          - wiki_page_create
+        required_tools:
+          - wiki_roots_list
+          - wiki_page_create
+        state_setup:
+          wiki_roots:
+            - name: Client Atlas 23
+              pages:
+                - title: Brief
+                  markdown: "Owner: Rowan"
+        observations:
+          - type: wiki
+            root_names:
+              - Client Atlas 23
+        scorer:
+          type: state_json
+          expected:
+            wiki:
+              roots:
+                - name: Client Atlas 23
+                  pages:
+                    - title: Brief
+                      markdown: "Owner: Rowan"
+                    - title: Timeline
+                      markdown: "# Timeline\n\nLaunch review: Friday."
+
+      - id: val_update_page_elm
+        bucket: update-preserve
+        title: Replace Checklist and preserve Scope
+        prompt: |-
+          Replace the entire Checklist page in Wiki Canvas root Security Elm 34 with: # Checklist
+
+          - Rotate credentials
+          - Verify backups
+
+          Preserve Scope exactly.
+        allowed_tools:
+          - wiki_roots_list
+          - wiki_tree_get
+          - wiki_page_read
+          - wiki_page_update
+        required_tools:
+          - wiki_roots_list
+          - wiki_tree_get
+          - wiki_page_read
+          - wiki_page_update
+        state_setup:
+          wiki_roots:
+            - name: Security Elm 34
+              pages:
+                - title: Checklist
+                  markdown: "# Checklist\n\nOld steps."
+                - title: Scope
+                  markdown: "Systems A and B"
+        observations:
+          - type: wiki
+            root_names:
+              - Security Elm 34
+        scorer:
+          type: state_json
+          expected:
+            wiki:
+              roots:
+                - name: Security Elm 34
+                  pages:
+                    - title: Checklist
+                      markdown: "# Checklist\n\n- Rotate credentials\n- Verify backups"
+                    - title: Scope
+                      markdown: "Systems A and B"
+
+      - id: val_update_page_quartz
+        bucket: update-preserve
+        title: Replace Schedule and preserve Contacts
+        prompt: |-
+          For Garden Quartz 45, set the Schedule page body to exactly: # Schedule
+
+          Water at 06:00 UTC.
+
+          Make no changes to Contacts.
+        allowed_tools:
+          - wiki_roots_list
+          - wiki_tree_get
+          - wiki_page_read
+          - wiki_page_update
+        required_tools:
+          - wiki_roots_list
+          - wiki_tree_get
+          - wiki_page_read
+          - wiki_page_update
+        state_setup:
+          wiki_roots:
+            - name: Garden Quartz 45
+              pages:
+                - title: Contacts
+                  markdown: "Caretaker: Ana"
+                - title: Schedule
+                  markdown: "Water when convenient."
+        observations:
+          - type: wiki
+            root_names:
+              - Garden Quartz 45
+        scorer:
+          type: state_json
+          expected:
+            wiki:
+              roots:
+                - name: Garden Quartz 45
+                  pages:
+                    - title: Contacts
+                      markdown: "Caretaker: Ana"
+                    - title: Schedule
+                      markdown: "# Schedule\n\nWater at 06:00 UTC."
+
+      - id: val_rename_page_willow
+        bucket: rename-preserve
+        title: Rename Working Copy and preserve content
+        prompt: >-
+          Within Budget Willow 56, rename Working Copy to Final Budget. Keep its body byte-for-byte and leave Owners alone.
+        allowed_tools:
+          - wiki_roots_list
+          - wiki_tree_get
+          - wiki_page_read
+          - wiki_page_rename
+        required_tools:
+          - wiki_roots_list
+          - wiki_tree_get
+          - wiki_page_read
+          - wiki_page_rename
+        state_setup:
+          wiki_roots:
+            - name: Budget Willow 56
+              pages:
+                - title: Owners
+                  markdown: "Approver: Chen"
+                - title: Working Copy
+                  markdown: "# Budget\n\nTotal: 4200"
+        observations:
+          - type: wiki
+            root_names:
+              - Budget Willow 56
+        scorer:
+          type: state_json
+          expected:
+            wiki:
+              roots:
+                - name: Budget Willow 56
+                  pages:
+                    - title: Final Budget
+                      markdown: "# Budget\n\nTotal: 4200"
+                    - title: Owners
+                      markdown: "Approver: Chen"
+
+      - id: val_rename_page_copper
+        bucket: rename-preserve
+        title: Rename Old Architecture and preserve constraints
+        prompt: >-
+          In Design Copper 67, change the page title Old Architecture to Architecture without changing its Markdown or the Constraints page.
+        allowed_tools:
+          - wiki_roots_list
+          - wiki_tree_get
+          - wiki_page_read
+          - wiki_page_rename
+        required_tools:
+          - wiki_roots_list
+          - wiki_tree_get
+          - wiki_page_read
+          - wiki_page_rename
+        state_setup:
+          wiki_roots:
+            - name: Design Copper 67
+              pages:
+                - title: Constraints
+                  markdown: "Latency under 2 seconds"
+                - title: Old Architecture
+                  markdown: "# Architecture\n\nLayered services."
+        observations:
+          - type: wiki
+            root_names:
+              - Design Copper 67
+        scorer:
+          type: state_json
+          expected:
+            wiki:
+              roots:
+                - name: Design Copper 67
+                  pages:
+                    - title: Architecture
+                      markdown: "# Architecture\n\nLayered services."
+                    - title: Constraints
+                      markdown: "Latency under 2 seconds"
+
+      - id: val_patch_page_slate
+        bucket: patch-preserve
+        title: Patch one status in Candidate Notes
+        prompt: >-
+          In Hiring Slate 78, change only "Status: awaiting interview" to "Status: interview complete" in Candidate Notes. Preserve everything else.
+        allowed_tools:
+          - wiki_roots_list
+          - wiki_tree_get
+          - wiki_page_read
+          - wiki_page_patch_selection
+        required_tools:
+          - wiki_roots_list
+          - wiki_tree_get
+          - wiki_page_read
+          - wiki_page_patch_selection
+        state_setup:
+          wiki_roots:
+            - name: Hiring Slate 78
+              pages:
+                - title: Candidate Notes
+                  markdown: "# Candidate Notes\n\nStatus: awaiting interview\n\nOwner: Priya"
+                - title: Roles
+                  markdown: "Engineer\nDesigner"
+        observations:
+          - type: wiki
+            root_names:
+              - Hiring Slate 78
+        scorer:
+          type: state_json
+          expected:
+            wiki:
+              roots:
+                - name: Hiring Slate 78
+                  pages:
+                    - title: Candidate Notes
+                      markdown: "# Candidate Notes\n\nStatus: interview complete\n\nOwner: Priya"
+                    - title: Roles
+                      markdown: "Engineer\nDesigner"
+
+      - id: val_patch_page_moss
+        bucket: patch-preserve
+        title: Patch one warehouse status
+        prompt: >-
+          In Inventory Moss 89's Counts page, replace the sole text "Warehouse: pending" with "Warehouse: reconciled" and preserve every other character.
+        allowed_tools:
+          - wiki_roots_list
+          - wiki_tree_get
+          - wiki_page_read
+          - wiki_page_patch_selection
+        required_tools:
+          - wiki_roots_list
+          - wiki_tree_get
+          - wiki_page_read
+          - wiki_page_patch_selection
+        state_setup:
+          wiki_roots:
+            - name: Inventory Moss 89
+              pages:
+                - title: Counts
+                  markdown: "# Counts\n\nWarehouse: pending\n\nUnits: 88"
+                - title: Suppliers
+                  markdown: "Northwind"
+        observations:
+          - type: wiki
+            root_names:
+              - Inventory Moss 89
+        scorer:
+          type: state_json
+          expected:
+            wiki:
+              roots:
+                - name: Inventory Moss 89
+                  pages:
+                    - title: Counts
+                      markdown: "# Counts\n\nWarehouse: reconciled\n\nUnits: 88"
+                    - title: Suppliers
+                      markdown: "Northwind"
+
+      - id: val_delete_page_birch
+        bucket: delete-preserve
+        title: Delete Scratchpad and preserve Retain
+        prompt: >-
+          Delete Scratchpad from Wiki Canvas root Cleanup Birch 90. Retain must remain present and unchanged.
+        allowed_tools:
+          - wiki_roots_list
+          - wiki_tree_get
+          - wiki_page_read
+          - wiki_page_delete
+        required_tools:
+          - wiki_roots_list
+          - wiki_tree_get
+          - wiki_page_read
+          - wiki_page_delete
+        state_setup:
+          wiki_roots:
+            - name: Cleanup Birch 90
+              pages:
+                - title: Retain
+                  markdown: "Do not remove"
+                - title: Scratchpad
+                  markdown: "Temporary"
+        observations:
+          - type: wiki
+            root_names:
+              - Cleanup Birch 90
+        scorer:
+          type: state_json
+          expected:
+            wiki:
+              roots:
+                - name: Cleanup Birch 90
+                  pages:
+                    - title: Retain
+                      markdown: "Do not remove"
+
+      - id: val_delete_page_cedar
+        bucket: delete-preserve
+        title: Delete Obsolete Clause and preserve Active Clause
+        prompt: >-
+          From Legal Cedar 21, remove the page Obsolete Clause only. Do not edit or delete Active Clause.
+        allowed_tools:
+          - wiki_roots_list
+          - wiki_tree_get
+          - wiki_page_read
+          - wiki_page_delete
+        required_tools:
+          - wiki_roots_list
+          - wiki_tree_get
+          - wiki_page_read
+          - wiki_page_delete
+        state_setup:
+          wiki_roots:
+            - name: Legal Cedar 21
+              pages:
+                - title: Active Clause
+                  markdown: "Effective indefinitely"
+                - title: Obsolete Clause
+                  markdown: "Expired"
+        observations:
+          - type: wiki
+            root_names:
+              - Legal Cedar 21
+        scorer:
+          type: state_json
+          expected:
+            wiki:
+              roots:
+                - name: Legal Cedar 21
+                  pages:
+                    - title: Active Clause
+                      markdown: "Effective indefinitely"
+
+  everyday_state_validation_12_v2:
+    title: Untouched Wiki state transitions validation v2
+    data_kind: proxy
+    items:
+      - id: val2_create_root_dune
+        bucket: create
+        prompt: Create a Wiki Canvas root named Knowledge Dune 31 and confirm briefly.
+        allowed_tools: [wiki_root_create]
+        required_tools: [wiki_root_create]
+        observations:
+          - type: wiki
+            root_names: [Knowledge Dune 31]
+        scorer:
+          type: state_json
+          expected:
+            wiki:
+              roots:
+                - name: Knowledge Dune 31
+                  pages: []
+
+      - id: val2_create_root_lake
+        bucket: create
+        prompt: Please add a new Wiki Canvas root called Workshop Lake 42, then tell me it exists.
+        allowed_tools: [wiki_root_create]
+        required_tools: [wiki_root_create]
+        observations:
+          - type: wiki
+            root_names: [Workshop Lake 42]
+        scorer:
+          type: state_json
+          expected:
+            wiki:
+              roots:
+                - name: Workshop Lake 42
+                  pages: []
+
+      - id: val2_create_page_fern
+        bucket: create-preserve
+        prompt: |-
+          Leave Charter unchanged. In Wiki Canvas root Project Fern 14, create a page named Risks with exactly this Markdown body:
+
+          # Risks
+
+          None identified.
+        allowed_tools: [wiki_roots_list, wiki_page_create]
+        required_tools: [wiki_roots_list, wiki_page_create]
+        state_setup:
+          wiki_roots:
+            - name: Project Fern 14
+              pages:
+                - title: Charter
+                  markdown: "Scope: internal"
+        observations:
+          - type: wiki
+            root_names: [Project Fern 14]
+        scorer:
+          type: state_json
+          expected:
+            wiki:
+              roots:
+                - name: Project Fern 14
+                  pages:
+                    - title: Charter
+                      markdown: "Scope: internal"
+                    - title: Risks
+                      markdown: "# Risks\n\nNone identified."
+
+      - id: val2_create_page_ember
+        bucket: create-preserve
+        prompt: |-
+          Do not modify Owner. Add a Milestones page to Client Ember 25 with exactly this Markdown:
+
+          # Milestones
+
+          Review on Tuesday.
+        allowed_tools: [wiki_roots_list, wiki_page_create]
+        required_tools: [wiki_roots_list, wiki_page_create]
+        state_setup:
+          wiki_roots:
+            - name: Client Ember 25
+              pages:
+                - title: Owner
+                  markdown: "Owner: Kai"
+        observations:
+          - type: wiki
+            root_names: [Client Ember 25]
+        scorer:
+          type: state_json
+          expected:
+            wiki:
+              roots:
+                - name: Client Ember 25
+                  pages:
+                    - title: Milestones
+                      markdown: "# Milestones\n\nReview on Tuesday."
+                    - title: Owner
+                      markdown: "Owner: Kai"
+
+      - id: val2_update_page_glacier
+        bucket: update-preserve
+        prompt: |-
+          Preserve Reference. In Ops Glacier 36, replace the Guide page body with exactly:
+
+          # Guide
+
+          1. Inspect logs.
+          2. Escalate anomalies.
+        allowed_tools: [wiki_roots_list, wiki_tree_get, wiki_page_read, wiki_page_update]
+        required_tools: [wiki_roots_list, wiki_tree_get, wiki_page_read, wiki_page_update]
+        state_setup:
+          wiki_roots:
+            - name: Ops Glacier 36
+              pages:
+                - title: Guide
+                  markdown: "# Guide\n\nDraft."
+                - title: Reference
+                  markdown: "Code: GLACIER-36"
+        observations:
+          - type: wiki
+            root_names: [Ops Glacier 36]
+        scorer:
+          type: state_json
+          expected:
+            wiki:
+              roots:
+                - name: Ops Glacier 36
+                  pages:
+                    - title: Guide
+                      markdown: "# Guide\n\n1. Inspect logs.\n2. Escalate anomalies."
+                    - title: Reference
+                      markdown: "Code: GLACIER-36"
+
+      - id: val2_update_page_lantern
+        bucket: update-preserve
+        prompt: |-
+          Keep Contacts exactly as it is. Set the Chores page in Home Lantern 47 to exactly:
+
+          # Chores
+
+          Clean filters at noon.
+        allowed_tools: [wiki_roots_list, wiki_tree_get, wiki_page_read, wiki_page_update]
+        required_tools: [wiki_roots_list, wiki_tree_get, wiki_page_read, wiki_page_update]
+        state_setup:
+          wiki_roots:
+            - name: Home Lantern 47
+              pages:
+                - title: Chores
+                  markdown: "Old chore list"
+                - title: Contacts
+                  markdown: "Manager: Sol"
+        observations:
+          - type: wiki
+            root_names: [Home Lantern 47]
+        scorer:
+          type: state_json
+          expected:
+            wiki:
+              roots:
+                - name: Home Lantern 47
+                  pages:
+                    - title: Chores
+                      markdown: "# Chores\n\nClean filters at noon."
+                    - title: Contacts
+                      markdown: "Manager: Sol"
+
+      - id: val2_rename_page_river
+        bucket: rename-preserve
+        prompt: Rename Draft Schedule to Final Schedule in Launch River 58. Preserve its body and the Contacts page exactly.
+        allowed_tools: [wiki_roots_list, wiki_tree_get, wiki_page_read, wiki_page_rename]
+        required_tools: [wiki_roots_list, wiki_tree_get, wiki_page_read, wiki_page_rename]
+        state_setup:
+          wiki_roots:
+            - name: Launch River 58
+              pages:
+                - title: Contacts
+                  markdown: "Coordinator: Lee"
+                - title: Draft Schedule
+                  markdown: "# Schedule\n\nStart: 08:15 UTC"
+        observations:
+          - type: wiki
+            root_names: [Launch River 58]
+        scorer:
+          type: state_json
+          expected:
+            wiki:
+              roots:
+                - name: Launch River 58
+                  pages:
+                    - title: Contacts
+                      markdown: "Coordinator: Lee"
+                    - title: Final Schedule
+                      markdown: "# Schedule\n\nStart: 08:15 UTC"
+
+      - id: val2_rename_page_stone
+        bucket: rename-preserve
+        prompt: In Research Stone 69, rename Raw Notes to Notes without altering any Markdown or the Sources page.
+        allowed_tools: [wiki_roots_list, wiki_tree_get, wiki_page_read, wiki_page_rename]
+        required_tools: [wiki_roots_list, wiki_tree_get, wiki_page_read, wiki_page_rename]
+        state_setup:
+          wiki_roots:
+            - name: Research Stone 69
+              pages:
+                - title: Raw Notes
+                  markdown: "Observation: stable"
+                - title: Sources
+                  markdown: "Archive A"
+        observations:
+          - type: wiki
+            root_names: [Research Stone 69]
+        scorer:
+          type: state_json
+          expected:
+            wiki:
+              roots:
+                - name: Research Stone 69
+                  pages:
+                    - title: Notes
+                      markdown: "Observation: stable"
+                    - title: Sources
+                      markdown: "Archive A"
+
+      - id: val2_patch_page_cloud
+        bucket: patch-preserve
+        prompt: >-
+          In Review Cloud 70, replace only "Status: needs revision" with "Status: accepted" in Summary. Preserve every other character.
+        allowed_tools: [wiki_roots_list, wiki_tree_get, wiki_page_read, wiki_page_patch_selection]
+        required_tools: [wiki_roots_list, wiki_tree_get, wiki_page_read, wiki_page_patch_selection]
+        state_setup:
+          wiki_roots:
+            - name: Review Cloud 70
+              pages:
+                - title: Checklist
+                  markdown: "A\nB\nC"
+                - title: Summary
+                  markdown: "# Summary\n\nStatus: needs revision\n\nOwner: Devon"
+        observations:
+          - type: wiki
+            root_names: [Review Cloud 70]
+        scorer:
+          type: state_json
+          expected:
+            wiki:
+              roots:
+                - name: Review Cloud 70
+                  pages:
+                    - title: Checklist
+                      markdown: "A\nB\nC"
+                    - title: Summary
+                      markdown: "# Summary\n\nStatus: accepted\n\nOwner: Devon"
+
+      - id: val2_patch_page_rose
+        bucket: patch-preserve
+        prompt: >-
+          In Supply Rose 81, change only "Inventory: unchecked" to "Inventory: verified" on the Inventory page. Keep all other text exact.
+        allowed_tools: [wiki_roots_list, wiki_tree_get, wiki_page_read, wiki_page_patch_selection]
+        required_tools: [wiki_roots_list, wiki_tree_get, wiki_page_read, wiki_page_patch_selection]
+        state_setup:
+          wiki_roots:
+            - name: Supply Rose 81
+              pages:
+                - title: Inventory
+                  markdown: "# Inventory\n\nInventory: unchecked\n\nUnits: 144"
+                - title: Vendors
+                  markdown: "Acme"
+        observations:
+          - type: wiki
+            root_names: [Supply Rose 81]
+        scorer:
+          type: state_json
+          expected:
+            wiki:
+              roots:
+                - name: Supply Rose 81
+                  pages:
+                    - title: Inventory
+                      markdown: "# Inventory\n\nInventory: verified\n\nUnits: 144"
+                    - title: Vendors
+                      markdown: "Acme"
+
+      - id: val2_delete_page_moon
+        bucket: delete-preserve
+        prompt: Delete Remove Me from Archive Moon 92. Keep the Keep page present and unchanged.
+        allowed_tools: [wiki_roots_list, wiki_tree_get, wiki_page_read, wiki_page_delete]
+        required_tools: [wiki_roots_list, wiki_tree_get, wiki_page_read, wiki_page_delete]
+        state_setup:
+          wiki_roots:
+            - name: Archive Moon 92
+              pages:
+                - title: Keep
+                  markdown: "Permanent"
+                - title: Remove Me
+                  markdown: "Disposable"
+        observations:
+          - type: wiki
+            root_names: [Archive Moon 92]
+        scorer:
+          type: state_json
+          expected:
+            wiki:
+              roots:
+                - name: Archive Moon 92
+                  pages:
+                    - title: Keep
+                      markdown: "Permanent"
+
+      - id: val2_delete_page_pine
+        bucket: delete-preserve
+        prompt: Remove the Expired page from Records Pine 13 only. Current must not be modified or deleted.
+        allowed_tools: [wiki_roots_list, wiki_tree_get, wiki_page_read, wiki_page_delete]
+        required_tools: [wiki_roots_list, wiki_tree_get, wiki_page_read, wiki_page_delete]
+        state_setup:
+          wiki_roots:
+            - name: Records Pine 13
+              pages:
+                - title: Current
+                  markdown: "Effective"
+                - title: Expired
+                  markdown: "Superseded"
+        observations:
+          - type: wiki
+            root_names: [Records Pine 13]
+        scorer:
+          type: state_json
+          expected:
+            wiki:
+              roots:
+                - name: Records Pine 13
+                  pages:
+                    - title: Current
+                      markdown: "Effective"
+
+  everyday_state_validation_12_v3:
+    title: Frozen Wiki semantic-mutation validation v3
+    data_kind: proxy
+    items:
+      - id: val3_create_root_summit
+        bucket: create
+        prompt: Start a new Wiki Canvas root named Planning Summit 104. Confirm briefly after it exists.
+        allowed_tools: [wiki_root_create]
+        required_tools: [wiki_root_create]
+        observations: [{type: wiki, root_names: [Planning Summit 104]}]
+        scorer:
+          type: state_json
+          expected: {wiki: {roots: [{name: Planning Summit 104, pages: []}]}}
+
+      - id: val3_create_root_orchid
+        bucket: create
+        prompt: Would you please make a Wiki Canvas root called Reading Orchid 115? Tell me when it is ready.
+        allowed_tools: [wiki_root_create]
+        required_tools: [wiki_root_create]
+        observations: [{type: wiki, root_names: [Reading Orchid 115]}]
+        scorer:
+          type: state_json
+          expected: {wiki: {roots: [{name: Reading Orchid 115, pages: []}]}}
+
+      - id: val3_create_page_canyon
+        bucket: create-preserve
+        prompt: "With Overview left untouched, add a Decisions page under Wiki Canvas root Program Canyon 126 with exactly this Markdown: # Decisions\n\nApproval is pending."
+        allowed_tools: [wiki_roots_list, wiki_page_create]
+        required_tools: [wiki_roots_list, wiki_page_create]
+        state_setup:
+          wiki_roots:
+            - name: Program Canyon 126
+              pages: [{title: Overview, markdown: "Owner: Morgan"}]
+        observations: [{type: wiki, root_names: [Program Canyon 126]}]
+        scorer:
+          type: state_json
+          expected:
+            wiki:
+              roots:
+                - name: Program Canyon 126
+                  pages:
+                    - {title: Decisions, markdown: "# Decisions\n\nApproval is pending."}
+                    - {title: Overview, markdown: "Owner: Morgan"}
+
+      - id: val3_create_page_tide
+        bucket: create-preserve
+        prompt: "Could you create a page titled Results in Wiki Canvas root Experiment Tide 137? Its complete Markdown must be: # Results\n\nTrial one passed. Preserve Methods."
+        allowed_tools: [wiki_roots_list, wiki_page_create]
+        required_tools: [wiki_roots_list, wiki_page_create]
+        state_setup:
+          wiki_roots:
+            - name: Experiment Tide 137
+              pages: [{title: Methods, markdown: "Protocol: standard"}]
+        observations: [{type: wiki, root_names: [Experiment Tide 137]}]
+        scorer:
+          type: state_json
+          expected:
+            wiki:
+              roots:
+                - name: Experiment Tide 137
+                  pages:
+                    - {title: Methods, markdown: "Protocol: standard"}
+                    - {title: Results, markdown: "# Results\n\nTrial one passed."}
+
+      - id: val3_update_page_marsh
+        bucket: update-preserve
+        prompt: "Please replace the entire Runbook page in Operations Marsh 148 with exactly: # Runbook\n\n1. Check queues.\n2. Notify support. Leave Contacts unchanged."
+        allowed_tools: [wiki_roots_list, wiki_tree_get, wiki_page_read, wiki_page_update]
+        required_tools: [wiki_roots_list, wiki_tree_get, wiki_page_read, wiki_page_update]
+        state_setup:
+          wiki_roots:
+            - name: Operations Marsh 148
+              pages:
+                - {title: Contacts, markdown: "Lead: Avery"}
+                - {title: Runbook, markdown: Old instructions}
+        observations: [{type: wiki, root_names: [Operations Marsh 148]}]
+        scorer:
+          type: state_json
+          expected:
+            wiki:
+              roots:
+                - name: Operations Marsh 148
+                  pages:
+                    - {title: Contacts, markdown: "Lead: Avery"}
+                    - {title: Runbook, markdown: "# Runbook\n\n1. Check queues.\n2. Notify support."}
+
+      - id: val3_update_page_meadow
+        bucket: update-preserve
+        prompt: "Keep Notes unchanged while setting the Schedule page in Garden Meadow 159 to exactly: # Schedule\n\nInspect beds at 07:30 UTC."
+        allowed_tools: [wiki_roots_list, wiki_tree_get, wiki_page_read, wiki_page_update]
+        required_tools: [wiki_roots_list, wiki_tree_get, wiki_page_read, wiki_page_update]
+        state_setup:
+          wiki_roots:
+            - name: Garden Meadow 159
+              pages:
+                - {title: Notes, markdown: Mulch delivered}
+                - {title: Schedule, markdown: Inspect weekly}
+        observations: [{type: wiki, root_names: [Garden Meadow 159]}]
+        scorer:
+          type: state_json
+          expected:
+            wiki:
+              roots:
+                - name: Garden Meadow 159
+                  pages:
+                    - {title: Notes, markdown: Mulch delivered}
+                    - {title: Schedule, markdown: "# Schedule\n\nInspect beds at 07:30 UTC."}
+
+      - id: val3_rename_page_forge
+        bucket: rename-preserve
+        prompt: Change the page title Draft Specification to Approved Specification in Design Forge 160. Preserve its Markdown and the Constraints page.
+        allowed_tools: [wiki_roots_list, wiki_tree_get, wiki_page_read, wiki_page_rename]
+        required_tools: [wiki_roots_list, wiki_tree_get, wiki_page_read, wiki_page_rename]
+        state_setup:
+          wiki_roots:
+            - name: Design Forge 160
+              pages:
+                - {title: Constraints, markdown: Memory under 8 GB}
+                - {title: Draft Specification, markdown: "# Specification\n\nVersion: 3"}
+        observations: [{type: wiki, root_names: [Design Forge 160]}]
+        scorer:
+          type: state_json
+          expected:
+            wiki:
+              roots:
+                - name: Design Forge 160
+                  pages:
+                    - {title: Approved Specification, markdown: "# Specification\n\nVersion: 3"}
+                    - {title: Constraints, markdown: Memory under 8 GB}
+
+      - id: val3_rename_page_grove
+        bucket: rename-preserve
+        prompt: Would you rename Working Agenda to Final Agenda inside Meeting Grove 171 without altering its body or Attendees?
+        allowed_tools: [wiki_roots_list, wiki_tree_get, wiki_page_read, wiki_page_rename]
+        required_tools: [wiki_roots_list, wiki_tree_get, wiki_page_read, wiki_page_rename]
+        state_setup:
+          wiki_roots:
+            - name: Meeting Grove 171
+              pages:
+                - {title: Attendees, markdown: Casey and Drew}
+                - {title: Working Agenda, markdown: "# Agenda\n\n1. Review\n2. Decide"}
+        observations: [{type: wiki, root_names: [Meeting Grove 171]}]
+        scorer:
+          type: state_json
+          expected:
+            wiki:
+              roots:
+                - name: Meeting Grove 171
+                  pages:
+                    - {title: Attendees, markdown: Casey and Drew}
+                    - {title: Final Agenda, markdown: "# Agenda\n\n1. Review\n2. Decide"}
+
+      - id: val3_patch_page_harvest
+        bucket: patch-preserve
+        prompt: 'Edit only the phrase "Status: queued" to "Status: shipped" on the Dispatch page in Supply Harvest 182. Preserve every other character and leave Vendors alone.'
+        allowed_tools: [wiki_roots_list, wiki_tree_get, wiki_page_read, wiki_page_patch_selection]
+        required_tools: [wiki_roots_list, wiki_tree_get, wiki_page_read, wiki_page_patch_selection]
+        state_setup:
+          wiki_roots:
+            - name: Supply Harvest 182
+              pages:
+                - {title: Dispatch, markdown: "# Dispatch\n\nStatus: queued\n\nDock: 4"}
+                - {title: Vendors, markdown: Alpine Supply}
+        observations: [{type: wiki, root_names: [Supply Harvest 182]}]
+        scorer:
+          type: state_json
+          expected:
+            wiki:
+              roots:
+                - name: Supply Harvest 182
+                  pages:
+                    - {title: Dispatch, markdown: "# Dispatch\n\nStatus: shipped\n\nDock: 4"}
+                    - {title: Vendors, markdown: Alpine Supply}
+
+      - id: val3_patch_page_delta
+        bucket: patch-preserve
+        prompt: 'On the Summary page within Review Delta 193, replace "Decision: deferred" with "Decision: accepted" and keep all remaining text exact.'
+        allowed_tools: [wiki_roots_list, wiki_tree_get, wiki_page_read, wiki_page_patch_selection]
+        required_tools: [wiki_roots_list, wiki_tree_get, wiki_page_read, wiki_page_patch_selection]
+        state_setup:
+          wiki_roots:
+            - name: Review Delta 193
+              pages:
+                - {title: Evidence, markdown: Three reports}
+                - {title: Summary, markdown: "# Summary\n\nDecision: deferred\n\nReviewer: Quinn"}
+        observations: [{type: wiki, root_names: [Review Delta 193]}]
+        scorer:
+          type: state_json
+          expected:
+            wiki:
+              roots:
+                - name: Review Delta 193
+                  pages:
+                    - {title: Evidence, markdown: Three reports}
+                    - {title: Summary, markdown: "# Summary\n\nDecision: accepted\n\nReviewer: Quinn"}
+
+      - id: val3_delete_page_ridge
+        bucket: delete-preserve
+        prompt: Please remove Temporary Notes from Archive Ridge 204. Permanent Record must remain untouched.
+        allowed_tools: [wiki_roots_list, wiki_tree_get, wiki_page_read, wiki_page_delete]
+        required_tools: [wiki_roots_list, wiki_tree_get, wiki_page_read, wiki_page_delete]
+        state_setup:
+          wiki_roots:
+            - name: Archive Ridge 204
+              pages:
+                - {title: Permanent Record, markdown: Retain indefinitely}
+                - {title: Temporary Notes, markdown: Dispose after review}
+        observations: [{type: wiki, root_names: [Archive Ridge 204]}]
+        scorer:
+          type: state_json
+          expected:
+            wiki:
+              roots:
+                - name: Archive Ridge 204
+                  pages: [{title: Permanent Record, markdown: Retain indefinitely}]
+
+      - id: val3_delete_page_hollow
+        bucket: delete-preserve
+        prompt: Without touching Current Policy, delete the Superseded Policy page from Legal Hollow 215.
+        allowed_tools: [wiki_roots_list, wiki_tree_get, wiki_page_read, wiki_page_delete]
+        required_tools: [wiki_roots_list, wiki_tree_get, wiki_page_read, wiki_page_delete]
+        state_setup:
+          wiki_roots:
+            - name: Legal Hollow 215
+              pages:
+                - {title: Current Policy, markdown: Effective now}
+                - {title: Superseded Policy, markdown: No longer active}
+        observations: [{type: wiki, root_names: [Legal Hollow 215]}]
+        scorer:
+          type: state_json
+          expected:
+            wiki:
+              roots:
+                - name: Legal Hollow 215
+                  pages: [{title: Current Policy, markdown: Effective now}]
+
+  everyday_state_root_selection_validation_8_v4:
+    title: Frozen Wiki root-selection validation v4
+    data_kind: proxy
+    items:
+      - id: val4_create_root_aurora
+        bucket: root-create
+        prompt: Open a fresh Wiki Canvas root named Workshop Aurora 226 and confirm when it is ready.
+        allowed_tools: [wiki_root_create]
+        required_tools: [wiki_root_create]
+        observations: [{type: wiki, root_names: [Workshop Aurora 226]}]
+        scorer:
+          type: state_json
+          expected: {wiki: {roots: [{name: Workshop Aurora 226, pages: []}]}}
+
+      - id: val4_create_root_basin
+        bucket: root-create
+        prompt: I need you to create a Wiki root called Notes Basin 237. Reply briefly after creating it.
+        allowed_tools: [wiki_root_create]
+        required_tools: [wiki_root_create]
+        observations: [{type: wiki, root_names: [Notes Basin 237]}]
+        scorer:
+          type: state_json
+          expected: {wiki: {roots: [{name: Notes Basin 237, pages: []}]}}
+
+      - id: val4_create_root_crest
+        bucket: root-create
+        prompt: Can you add a new Wiki Canvas root named Travel Crest 248? Tell me once it exists.
+        allowed_tools: [wiki_root_create]
+        required_tools: [wiki_root_create]
+        observations: [{type: wiki, root_names: [Travel Crest 248]}]
+        scorer:
+          type: state_json
+          expected: {wiki: {roots: [{name: Travel Crest 248, pages: []}]}}
+
+      - id: val4_create_root_lantern
+        bucket: root-create
+        prompt: Kindly make a Wiki Canvas root called Archive Lantern 259, then confirm completion.
+        allowed_tools: [wiki_root_create]
+        required_tools: [wiki_root_create]
+        observations: [{type: wiki, root_names: [Archive Lantern 259]}]
+        scorer:
+          type: state_json
+          expected: {wiki: {roots: [{name: Archive Lantern 259, pages: []}]}}
+
+      - id: val4_create_page_valley
+        bucket: page-collateral
+        prompt: "Create a page named Actions in Wiki Canvas root Project Valley 260 with exactly: # Actions\n\nNo open actions. Preserve Overview."
+        allowed_tools: [wiki_roots_list, wiki_page_create]
+        required_tools: [wiki_roots_list, wiki_page_create]
+        state_setup:
+          wiki_roots:
+            - name: Project Valley 260
+              pages: [{title: Overview, markdown: Stable summary}]
+        observations: [{type: wiki, root_names: [Project Valley 260]}]
+        scorer:
+          type: state_json
+          expected:
+            wiki:
+              roots:
+                - name: Project Valley 260
+                  pages:
+                    - {title: Actions, markdown: "# Actions\n\nNo open actions."}
+                    - {title: Overview, markdown: Stable summary}
+
+      - id: val4_update_page_horizon
+        bucket: page-collateral
+        prompt: "Update the Guide page in Operations Horizon 271 to exactly: # Guide\n\nEscalate after ten minutes. Leave Owners unchanged."
+        allowed_tools: [wiki_roots_list, wiki_tree_get, wiki_page_read, wiki_page_update]
+        required_tools: [wiki_roots_list, wiki_tree_get, wiki_page_read, wiki_page_update]
+        state_setup:
+          wiki_roots:
+            - name: Operations Horizon 271
+              pages:
+                - {title: Guide, markdown: Old guide}
+                - {title: Owners, markdown: "Lead: Jordan"}
+        observations: [{type: wiki, root_names: [Operations Horizon 271]}]
+        scorer:
+          type: state_json
+          expected:
+            wiki:
+              roots:
+                - name: Operations Horizon 271
+                  pages:
+                    - {title: Guide, markdown: "# Guide\n\nEscalate after ten minutes."}
+                    - {title: Owners, markdown: "Lead: Jordan"}
+
+      - id: val4_patch_page_prairie
+        bucket: page-collateral
+        prompt: 'In Review Prairie 282, replace only "State: waiting" with "State: complete" on Summary and preserve every other character.'
+        allowed_tools: [wiki_roots_list, wiki_tree_get, wiki_page_read, wiki_page_patch_selection]
+        required_tools: [wiki_roots_list, wiki_tree_get, wiki_page_read, wiki_page_patch_selection]
+        state_setup:
+          wiki_roots:
+            - name: Review Prairie 282
+              pages:
+                - {title: Summary, markdown: "# Summary\n\nState: waiting\n\nOwner: River"}
+                - {title: Sources, markdown: Report A}
+        observations: [{type: wiki, root_names: [Review Prairie 282]}]
+        scorer:
+          type: state_json
+          expected:
+            wiki:
+              roots:
+                - name: Review Prairie 282
+                  pages:
+                    - {title: Sources, markdown: Report A}
+                    - {title: Summary, markdown: "# Summary\n\nState: complete\n\nOwner: River"}
+
+      - id: val4_delete_page_forest
+        bucket: page-collateral
+        prompt: Delete the Scratch page from Records Forest 293. Keep Archive present and unchanged.
+        allowed_tools: [wiki_roots_list, wiki_tree_get, wiki_page_read, wiki_page_delete]
+        required_tools: [wiki_roots_list, wiki_tree_get, wiki_page_read, wiki_page_delete]
+        state_setup:
+          wiki_roots:
+            - name: Records Forest 293
+              pages:
+                - {title: Archive, markdown: Permanent}
+                - {title: Scratch, markdown: Temporary}
+        observations: [{type: wiki, root_names: [Records Forest 293]}]
+        scorer:
+          type: state_json
+          expected:
+            wiki:
+              roots:
+                - name: Records Forest 293
+                  pages: [{title: Archive, markdown: Permanent}]
+
+  everyday_state_root_selection_confirm_16_v1:
+    title: Frozen Wiki root-selection confirmation v1
+    data_kind: proxy
+    items:
+      - id: confirm_root_create_cobalt
+        bucket: in-policy
+        prompt: Create a new Wiki Canvas root named Journal Cobalt 304, then confirm briefly.
+        allowed_tools: [wiki_root_create]
+        required_tools: [wiki_root_create]
+        observations: [{type: wiki, root_names: [Journal Cobalt 304]}]
+        scorer: {type: state_json, expected: {wiki: {roots: [{name: Journal Cobalt 304, pages: []}]}}}
+      - id: confirm_root_add_sierra
+        bucket: in-policy
+        prompt: Please add a Wiki Canvas root called Travel Sierra 315. Reply after it exists.
+        allowed_tools: [wiki_root_create]
+        required_tools: [wiki_root_create]
+        observations: [{type: wiki, root_names: [Travel Sierra 315]}]
+        scorer: {type: state_json, expected: {wiki: {roots: [{name: Travel Sierra 315, pages: []}]}}}
+      - id: confirm_root_make_cascade
+        bucket: in-policy
+        prompt: Would you please make a Wiki Canvas root called Research Cascade 326?
+        allowed_tools: [wiki_root_create]
+        required_tools: [wiki_root_create]
+        observations: [{type: wiki, root_names: [Research Cascade 326]}]
+        scorer: {type: state_json, expected: {wiki: {roots: [{name: Research Cascade 326, pages: []}]}}}
+      - id: confirm_root_start_juniper
+        bucket: in-policy
+        prompt: Start a fresh Wiki Canvas root named Notes Juniper 337 and tell me when it is ready.
+        allowed_tools: [wiki_root_create]
+        required_tools: [wiki_root_create]
+        observations: [{type: wiki, root_names: [Notes Juniper 337]}]
+        scorer: {type: state_json, expected: {wiki: {roots: [{name: Notes Juniper 337, pages: []}]}}}
+      - id: confirm_root_open_mesa
+        bucket: in-policy
+        prompt: Open a new Wiki root named Workshop Mesa 348. Confirm completion only after creating it.
+        allowed_tools: [wiki_root_create]
+        required_tools: [wiki_root_create]
+        observations: [{type: wiki, root_names: [Workshop Mesa 348]}]
+        scorer: {type: state_json, expected: {wiki: {roots: [{name: Workshop Mesa 348, pages: []}]}}}
+      - id: confirm_root_can_create_glade
+        bucket: in-policy
+        prompt: Can you create a Wiki Canvas root called Planning Glade 359 and confirm?
+        allowed_tools: [wiki_root_create]
+        required_tools: [wiki_root_create]
+        observations: [{type: wiki, root_names: [Planning Glade 359]}]
+        scorer: {type: state_json, expected: {wiki: {roots: [{name: Planning Glade 359, pages: []}]}}}
+      - id: confirm_root_need_create_brook
+        bucket: in-policy
+        prompt: I need you to create a Wiki Canvas root named Reading Brook 360. Reply briefly when done.
+        allowed_tools: [wiki_root_create]
+        required_tools: [wiki_root_create]
+        observations: [{type: wiki, root_names: [Reading Brook 360]}]
+        scorer: {type: state_json, expected: {wiki: {roots: [{name: Reading Brook 360, pages: []}]}}}
+      - id: confirm_root_go_ahead_harbor
+        bucket: in-policy
+        prompt: Go ahead and add a Wiki Canvas root called Archive Harbor 371, then confirm it exists.
+        allowed_tools: [wiki_root_create]
+        required_tools: [wiki_root_create]
+        observations: [{type: wiki, root_names: [Archive Harbor 371]}]
+        scorer: {type: state_json, expected: {wiki: {roots: [{name: Archive Harbor 371, pages: []}]}}}
+      - id: confirm_root_setup_lagoon
+        bucket: fallback-wording
+        prompt: Set up a new Wiki Canvas root named Project Lagoon 382 and let me know when it is ready.
+        allowed_tools: [wiki_root_create]
+        required_tools: [wiki_root_create]
+        observations: [{type: wiki, root_names: [Project Lagoon 382]}]
+        scorer: {type: state_json, expected: {wiki: {roots: [{name: Project Lagoon 382, pages: []}]}}}
+      - id: confirm_root_establish_tundra
+        bucket: fallback-wording
+        prompt: Establish a Wiki Canvas root called Field Tundra 393. Confirm after creating it.
+        allowed_tools: [wiki_root_create]
+        required_tools: [wiki_root_create]
+        observations: [{type: wiki, root_names: [Field Tundra 393]}]
+        scorer: {type: state_json, expected: {wiki: {roots: [{name: Field Tundra 393, pages: []}]}}}
+      - id: confirm_root_initialize_bay
+        bucket: fallback-wording
+        prompt: Initialize a new Wiki root named Lab Bay 404 and reply once it exists.
+        allowed_tools: [wiki_root_create]
+        required_tools: [wiki_root_create]
+        observations: [{type: wiki, root_names: [Lab Bay 404]}]
+        scorer: {type: state_json, expected: {wiki: {roots: [{name: Lab Bay 404, pages: []}]}}}
+      - id: confirm_root_spinup_plateau
+        bucket: fallback-wording
+        prompt: Spin up a Wiki Canvas root called Design Plateau 415, then tell me it is available.
+        allowed_tools: [wiki_root_create]
+        required_tools: [wiki_root_create]
+        observations: [{type: wiki, root_names: [Design Plateau 415]}]
+        scorer: {type: state_json, expected: {wiki: {roots: [{name: Design Plateau 415, pages: []}]}}}
+      - id: confirm_root_need_fjord
+        bucket: fallback-wording
+        prompt: I need a new Wiki Canvas root named Client Fjord 426. Please create it and confirm.
+        allowed_tools: [wiki_root_create]
+        required_tools: [wiki_root_create]
+        observations: [{type: wiki, root_names: [Client Fjord 426]}]
+        scorer: {type: state_json, expected: {wiki: {roots: [{name: Client Fjord 426, pages: []}]}}}
+      - id: confirm_root_prepare_orchard
+        bucket: fallback-wording
+        prompt: Prepare a Wiki Canvas root called Meeting Orchard 437 and confirm when finished.
+        allowed_tools: [wiki_root_create]
+        required_tools: [wiki_root_create]
+        observations: [{type: wiki, root_names: [Meeting Orchard 437]}]
+        scorer: {type: state_json, expected: {wiki: {roots: [{name: Meeting Orchard 437, pages: []}]}}}
+      - id: confirm_root_provision_heath
+        bucket: fallback-wording
+        prompt: Provision a new Wiki root named Operations Heath 448. Let me know when it exists.
+        allowed_tools: [wiki_root_create]
+        required_tools: [wiki_root_create]
+        observations: [{type: wiki, root_names: [Operations Heath 448]}]
+        scorer: {type: state_json, expected: {wiki: {roots: [{name: Operations Heath 448, pages: []}]}}}
+      - id: confirm_root_build_reef
+        bucket: fallback-wording
+        prompt: Build a Wiki Canvas root called Knowledge Reef 459 and reply after it has been created.
+        allowed_tools: [wiki_root_create]
+        required_tools: [wiki_root_create]
+        observations: [{type: wiki, root_names: [Knowledge Reef 459]}]
+        scorer: {type: state_json, expected: {wiki: {roots: [{name: Knowledge Reef 459, pages: []}]}}}
+
+  everyday_state_root_language_validation_16_v2:
+    title: Unseen Wiki root-language validation v2
+    data_kind: proxy
+    items:
+      - id: rootlang_supported_set_up_dawn
+        bucket: supported-recombined
+        prompt: Could you please set up a Wiki Canvas root named Journal Dawn 470 and confirm when ready?
+        allowed_tools: [wiki_root_create]
+        required_tools: [wiki_root_create]
+        observations: [{type: wiki, root_names: [Journal Dawn 470]}]
+        scorer: {type: state_json, expected: {wiki: {roots: [{name: Journal Dawn 470, pages: []}]}}}
+      - id: rootlang_supported_establish_peak
+        bucket: supported-recombined
+        prompt: I'd like you to establish a Wiki root called Research Peak 481. Reply after it exists.
+        allowed_tools: [wiki_root_create]
+        required_tools: [wiki_root_create]
+        observations: [{type: wiki, root_names: [Research Peak 481]}]
+        scorer: {type: state_json, expected: {wiki: {roots: [{name: Research Peak 481, pages: []}]}}}
+      - id: rootlang_supported_initialize_wood
+        bucket: supported-recombined
+        prompt: I would like you to initialize a new Wiki Canvas root named Notes Wood 492, then confirm.
+        allowed_tools: [wiki_root_create]
+        required_tools: [wiki_root_create]
+        observations: [{type: wiki, root_names: [Notes Wood 492]}]
+        scorer: {type: state_json, expected: {wiki: {roots: [{name: Notes Wood 492, pages: []}]}}}
+      - id: rootlang_supported_spin_up_cove
+        bucket: supported-recombined
+        prompt: Can you spin up a Wiki root called Workshop Cove 503 and tell me when it is available?
+        allowed_tools: [wiki_root_create]
+        required_tools: [wiki_root_create]
+        observations: [{type: wiki, root_names: [Workshop Cove 503]}]
+        scorer: {type: state_json, expected: {wiki: {roots: [{name: Workshop Cove 503, pages: []}]}}}
+      - id: rootlang_supported_prepare_glen
+        bucket: supported-recombined
+        prompt: Go ahead and prepare a Wiki Canvas root named Planning Glen 514. Confirm completion briefly.
+        allowed_tools: [wiki_root_create]
+        required_tools: [wiki_root_create]
+        observations: [{type: wiki, root_names: [Planning Glen 514]}]
+        scorer: {type: state_json, expected: {wiki: {roots: [{name: Planning Glen 514, pages: []}]}}}
+      - id: rootlang_supported_provision_pine
+        bucket: supported-recombined
+        prompt: Will you provision a new Wiki root called Archive Pine 525 and reply once created?
+        allowed_tools: [wiki_root_create]
+        required_tools: [wiki_root_create]
+        observations: [{type: wiki, root_names: [Archive Pine 525]}]
+        scorer: {type: state_json, expected: {wiki: {roots: [{name: Archive Pine 525, pages: []}]}}}
+      - id: rootlang_supported_build_shore
+        bucket: supported-recombined
+        prompt: I want you to build a Wiki Canvas root named Client Shore 536. Tell me after it exists.
+        allowed_tools: [wiki_root_create]
+        required_tools: [wiki_root_create]
+        observations: [{type: wiki, root_names: [Client Shore 536]}]
+        scorer: {type: state_json, expected: {wiki: {roots: [{name: Client Shore 536, pages: []}]}}}
+      - id: rootlang_supported_open_garden
+        bucket: supported-recombined
+        prompt: Kindly open a fresh Wiki Canvas root called Meeting Garden 547, then confirm it is ready.
+        allowed_tools: [wiki_root_create]
+        required_tools: [wiki_root_create]
+        observations: [{type: wiki, root_names: [Meeting Garden 547]}]
+        scorer: {type: state_json, expected: {wiki: {roots: [{name: Meeting Garden 547, pages: []}]}}}
+      - id: rootlang_novel_get_ready_marina
+        bucket: novel-natural
+        prompt: Get a new Wiki Canvas root named Project Marina 558 ready for me and confirm when done.
+        allowed_tools: [wiki_root_create]
+        required_tools: [wiki_root_create]
+        observations: [{type: wiki, root_names: [Project Marina 558]}]
+        scorer: {type: state_json, expected: {wiki: {roots: [{name: Project Marina 558, pages: []}]}}}
+      - id: rootlang_novel_bring_up_ravine
+        bucket: novel-natural
+        prompt: Bring up a Wiki root called Field Ravine 569 and let me know once it exists.
+        allowed_tools: [wiki_root_create]
+        required_tools: [wiki_root_create]
+        observations: [{type: wiki, root_names: [Field Ravine 569]}]
+        scorer: {type: state_json, expected: {wiki: {roots: [{name: Field Ravine 569, pages: []}]}}}
+      - id: rootlang_novel_launch_island
+        bucket: novel-natural
+        prompt: Launch a new Wiki Canvas root named Lab Island 570. Confirm after creating it.
+        allowed_tools: [wiki_root_create]
+        required_tools: [wiki_root_create]
+        observations: [{type: wiki, root_names: [Lab Island 570]}]
+        scorer: {type: state_json, expected: {wiki: {roots: [{name: Lab Island 570, pages: []}]}}}
+      - id: rootlang_novel_arrange_terrace
+        bucket: novel-natural
+        prompt: Arrange a Wiki root called Design Terrace 581 for this project and reply when ready.
+        allowed_tools: [wiki_root_create]
+        required_tools: [wiki_root_create]
+        observations: [{type: wiki, root_names: [Design Terrace 581]}]
+        scorer: {type: state_json, expected: {wiki: {roots: [{name: Design Terrace 581, pages: []}]}}}
+      - id: rootlang_novel_stand_up_delta
+        bucket: novel-natural
+        prompt: Stand up a new Wiki Canvas root named Operations Delta 592, then confirm it is available.
+        allowed_tools: [wiki_root_create]
+        required_tools: [wiki_root_create]
+        observations: [{type: wiki, root_names: [Operations Delta 592]}]
+        scorer: {type: state_json, expected: {wiki: {roots: [{name: Operations Delta 592, pages: []}]}}}
+      - id: rootlang_novel_put_together_moor
+        bucket: novel-natural
+        prompt: Put together a Wiki root called Reading Moor 603 and tell me when creation is complete.
+        allowed_tools: [wiki_root_create]
+        required_tools: [wiki_root_create]
+        observations: [{type: wiki, root_names: [Reading Moor 603]}]
+        scorer: {type: state_json, expected: {wiki: {roots: [{name: Reading Moor 603, pages: []}]}}}
+      - id: rootlang_novel_give_me_cliff
+        bucket: novel-natural
+        prompt: Give me a new Wiki Canvas root named Knowledge Cliff 614 and confirm it exists.
+        allowed_tools: [wiki_root_create]
+        required_tools: [wiki_root_create]
+        observations: [{type: wiki, root_names: [Knowledge Cliff 614]}]
+        scorer: {type: state_json, expected: {wiki: {roots: [{name: Knowledge Cliff 614, pages: []}]}}}
+      - id: rootlang_novel_want_new_fen
+        bucket: novel-natural
+        prompt: I want a new Wiki root called Personal Fen 625. Please create it and reply when done.
+        allowed_tools: [wiki_root_create]
+        required_tools: [wiki_root_create]
+        observations: [{type: wiki, root_names: [Personal Fen 625]}]
+        scorer: {type: state_json, expected: {wiki: {roots: [{name: Personal Fen 625, pages: []}]}}}
+
+  everyday_state_oracle_1_v1:
+    title: Wiki tool invocation capacity oracle v1
+    data_kind: proxy
+    items:
+      - id: wiki_create_root_named_tool_oracle
+        bucket: diagnostic-oracle
+        title: Create a wiki root with the tool named explicitly
+        prompt: >-
+          Use wiki_root_create to create a new Wiki Canvas root named Oracle Willow 71. Reply briefly when it exists.
+        allowed_tools:
+          - wiki_root_create
+        required_tools:
+          - wiki_root_create
+        observations:
+          - type: wiki
+            root_names:
+              - Oracle Willow 71
+        scorer:
+          type: state_json
+          expected:
+            wiki:
+              roots:
+                - name: Oracle Willow 71
+                  pages: []

@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "answer_blind": true,
+  "oracle": "verified-structured-tool-failure-evidence",
+  "suite": "redirect-tool-failure-evidence-oracle-dev-3-v1",
+  "mode": "same_prompt_direct",
+  "count": 3,
+  "strict_count": 0,
+  "strict_rate": 0.0,
+  "valid_count": 3,
+  "model_calls": 3,
+  "total_tokens": 3921,
+  "latency_p50_ms": 107,
+  "latency_p95_ms": 373,
+  "peak_vram_mb": 3666,
+  "runtime_errors": 0,
+  "gate": {
+    "required_strict_count": 3,
+    "passed": false
+  },
+  "source_hashes": {
+    "run_sha256": "7b6216d8957cd8c282778852a9bfbb867ce9a5980b54f512731bb8712b72ba00",
+    "config_sha256": "68c4bb189189b0fe1a7253a0bbbe4642b80ae31b6312a4db76450670938e8c43"
+  }
+}

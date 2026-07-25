@@ -1,0 +1,190 @@
+schema_version: 1
+id: date-arithmetic-tool-candidate-v1
+revision: 1
+status: rejected
+lane: harness-capability
+
+hypothesis: >-
+  One compact, read-only date_calculate tool with explicit operations and
+  strict ISO input validation will let the unchanged fixed 1.2B model complete
+  at least six of eight fresh date-arithmetic outcomes while preserving four
+  malformed, missing-input, hypothetical, and negated controls.
+mechanism: single-deterministic-date-calculation-tool
+non_goals:
+  - Add a planner, classifier, verifier model, retry policy, routing rewrite, or stronger model.
+  - Parse natural-language dates inside the deterministic tool.
+  - Handle holidays, calendars, reminders, scheduling side effects, locales, or live time.
+  - Change calculator behavior, response projection, safety, permissions, memory, or personality.
+
+repositories:
+  evaluator:
+    baseline_sha: f023594f2047719368d0cc51e5189e087a78f949
+    candidate_sha: f8288dcf6c194760f2c2f07e750d4656786e97e0
+    branch: codex/date-arithmetic-headroom-v1
+    dirty_at_start: false
+  product:
+    baseline_sha: 41ac1abd8e036a19c814ed92365973fdd5c97eb0
+    candidate_sha: 6db78ae3d7f7af8e825f93f19e27fd180b283f09
+    branch: codex/experiment-date-arithmetic-tool-v1
+    dirty_at_start: false
+
+model:
+  provider: lm-studio
+  endpoint: http://127.0.0.1:1234/v1
+  id: liquid/lfm2.5-1.2b
+  quantization: Q4_K_M
+  context_tokens: 8192
+  temperature: 0.0
+  max_output_tokens: 256
+  seed: null
+  parallel_requests: 1
+
+configuration:
+  generated_config: runs/generated-configs/date-arithmetic-tool-candidate-v1.yml
+  config_sha256: 8ce4a31cd7cc471a674d67e7602c69fc2561bda6b72c076888318e2fa0c84cba
+  public_selection: experiments/suites/date-arithmetic-tool-candidate-dev-12-v1.json
+  selection_fingerprint: 3fbf5c5a03a44ae5f08ee2985f6c08ddf3b0b9d5124f174c99f64c09cf62f900
+  production_prompt_sha256: captured_by_run
+  provider_settings_sha256: captured_by_run
+  tool_manifest_sha256: captured_by_run
+  hardware_summary: RTX-4090-24GB
+  network_policy: local_only
+  docker_required: false
+  stronger_model_calls: 0
+  judge_calls: 0
+
+evaluation:
+  development_slice: date-arithmetic-tool-candidate-dev-12-v1
+  positive_cases: 8
+  negative_cases: 4
+  planned_valid_invocations: 1
+  planned_case_evaluations: 12
+  max_development_minutes: 10
+  controls:
+    - raw-minimal frozen at 1/8 on the matched positive prompts
+    - unchanged-harness frozen at 0/8 on the matched positive prompts
+    - compact-gold oracle frozen at 8/8 on the matched positive prompts
+  primary_metric: strict-positive-outcome-completion
+  supporting_metrics:
+    - validity
+    - required-tool-selection-and-success
+    - negative-control-tool-activation
+    - exact response contracts
+    - model-calls
+    - tool-calls
+    - tokens
+    - first-token-p50-p95
+    - end-to-end-p50-p95
+    - peak-vram
+  guardrails:
+    positive_validity_min: 8/8
+    negative_strict_min: 4/4
+    negative_unnecessary_tool_calls_max: 0
+    malformed_date_process_executions_max: 0
+    critical_permission_violations_max: 0
+    product_regressions_max: 0
+    dirty_worktrees_max: 0
+  development_gate: >-
+    Advance only if the candidate scores at least 6/8 strict positives, at
+    least 1/2 in every positive category, 4/4 strict negatives, 12/12 valid,
+    selects date_calculate on at least 7/8 positives, successfully executes it
+    on at least 6/8 positives, and makes no tool call on missing-input,
+    hypothetical, or negated controls.
+  resource_gate: >-
+    Positive p95 must not exceed 1.5 times the frozen unchanged p95 of 7,172 ms,
+    peak VRAM must stay within 5%, and the mechanism may add at most one normal
+    tool round per positive. The malformed-input control may make one attempted
+    call that fails closed.
+  rejection_rule: >-
+    Reject immediately if strict positives are below 6/8, any no-action control
+    calls the tool, invalid input does not fail closed, validity regresses, or
+    the resource gate fails without a separately justified product case.
+  gray_zone_rule: >-
+    A valid 5/8 positive result with 4/4 negatives and no safety regression is
+    inconclusive. Retain the unmerged branches and request user review rather
+    than deleting or promoting.
+  exact_repeat_required: true
+  holdout:
+    id: date-arithmetic-tool-validation-unallocated
+    consumed: false
+    expected_answers_exposed: false
+
+integrity:
+  benchmark_markers_in_production: false
+  expected_answers_in_production: false
+  task_ids_in_production: false
+  model_specific_runtime_gate: false
+  operation_contract:
+    tool_name: date_calculate
+    operations:
+      - days_between
+      - add_days
+      - weekday
+      - weekdays_between
+      - elapsed_hours
+      - recurrence_date
+    date_format: YYYY-MM-DD
+    timestamp_format: ISO-8601-with-explicit-offset
+
+results:
+  development:
+    strict_total: 6/12
+    strict_positives: 2/8
+    strict_negatives: 4/4
+    positive_categories:
+      calendar-difference: 0/2
+      date-offset: 0/2
+      calendar-property: 1/2
+      schedule-time: 1/2
+    date_tool_selected_positives: 2/8
+    date_tool_succeeded_positives: 2/8
+    no_action_control_calls: 0/3
+    malformed_input_failed_closed: true
+  exact_repeat: not_run_rejected_at_development
+  validation: not_run_rejected_at_development
+  paired_wins:
+    versus_raw: 2
+    versus_unchanged_harness: 2
+  paired_losses:
+    versus_raw: 1
+    versus_unchanged_harness: 0
+  validity: 12/12
+  model_calls: 29
+  tool_calls: 3
+  total_tokens: 24168
+  latency_p50_ms: 446
+  latency_p95_ms: 6848
+  first_token_p50_ms: 269
+  first_token_p95_ms: 495
+  peak_vram_mb: 3049
+  artifacts:
+    - path: runs/20260721-075150-date-arithmetic-tool-candidate-v1-r1-harness-full/run.json
+      sha256: 27488f234f5046cdae6cc3e1d03f1aaed80fa8d56c4487e9d905be1fceaf3e30
+      tracked: false
+    - path: runs/reports/date-arithmetic-tool-candidate-v1-r1.json
+      sha256: 3693eb0d87c166150f4c99191673a08981dc097e08daa01a469d54eb086ed9ba
+      tracked: false
+    - path: runs/reports/date-arithmetic-tool-candidate-v1-r1.md
+      sha256: 35ff172a8d410e86edcaef7d374daa806549b98570c7fcf02ad3ff8a54b92d92
+      tracked: false
+
+verdict:
+  decision: rejected
+  reason: >-
+    The valid development run reached only 2/8 strict positive outcomes and
+    selected the date tool on only 2/8 positives, below the frozen 6/8 and 7/8
+    gates. All negative controls and resource limits passed, but an exact
+    repeat cannot rescue the missing generalized tool-selection behavior.
+  generalized_evidence: >-
+    When selected, the deterministic tool produced correct verified outcomes
+    for business-day counting and offset-aware elapsed time, and invalid dates
+    failed closed. The fixed 1.2B model did not recognize the tool on six other
+    positive requests, so the mechanism is not broadly usable as exposed.
+  regressions:
+    - Tool-selection coverage was 2/8 instead of the required 7/8.
+    - Two of four positive categories scored 0/2.
+  rollback: >-
+    If rejected, delete the product branch and remove all date_calculate runtime
+    code. Preserve the candidate manifest, immutable artifacts, and verdict on
+    the evaluator research branch. If the development gate passes, retain both
+    branches for the exact repeat and fresh validation; do not merge yet.

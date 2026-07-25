@@ -1,0 +1,160 @@
+schema_version: 1
+id: current-evidence-failure-layer-census-v2
+revision: 1
+status: diagnostic_complete
+lane: harness-capability-diagnostic
+claim_scope: tracked-answer-blind-evidence-only
+
+hypothesis: >-
+  Adding the independent July 20 capability-closure, matched-ablation,
+  repair-efficiency, and prompt-envelope cohorts to the prior census will
+  identify at most one fresh unresolved failure layer that satisfies every
+  product-candidate entry condition. If none qualifies, further product
+  mutation should pause until a larger fresh outcome set exists.
+mechanism: answer-blind-cross-campaign-failure-layer-census-v2
+primary_metric: actionable-repeated-failure-clusters
+secondary_metrics:
+  - independent new cohorts reviewed
+  - residual failures by observable layer
+  - compatible oracle headroom
+  - prior mechanism disposition
+  - final-outcome verifiability
+
+non_goals:
+  - change Sir Thaddeus production behavior
+  - run a model, tool backend, Docker, or external search
+  - inspect prompts, model responses, hidden expected answers, or scorer predicates
+  - count repeat runs or overlapping task sets as independent prevalence evidence
+  - reopen a closed mechanism from a successful oracle alone
+
+repositories:
+  product_baseline_sha: d2771ce2db8e97735716f9db8c2692e6b69df475
+  product_branch: master
+  product_dirty_at_start: false
+  evaluator_baseline_sha: 87c38fed4c31c34e254b9fe883f19793f1143987
+  evaluator_branch: codex/current-evidence-failure-layer-census-v2
+  evaluator_dirty_at_start: false
+
+evaluation:
+  inference_calls_planned: 0
+  hot_minutes_planned: 0
+  prior_census_reused: current-evidence-failure-layer-census-v1
+  new_independent_outcome_cohorts:
+    - capability-closure-scorecard-v1
+    - existing-capability-ablation-v1
+  new_causal_diagnostics:
+    - gold-headroom-screen-v1
+    - local-file-tool-commitment-oracle-v1
+    - repair-outcome-attribution-v1
+    - identical-repair-revalidation-skip-v1
+    - prompt-envelope-attribution-v1
+    - memory-capability-surface-oracle-v1
+  inclusion_rule: >-
+    Read only tracked aggregate manifests and verdicts with immutable
+    provenance. Count each underlying task set once. Use repeats only to
+    establish reproducibility and diagnostics only to establish causality,
+    cost, or closure.
+  actionability_gate: >-
+    A new product candidate requires at least three failures in one fresh
+    independent cohort or the same observable failure in two independent
+    cohorts; a production-visible activation signal; a compatible oracle that
+    corrects at least two outcomes without a hard-gate loss; independently
+    checkable final outcomes; and a mechanism materially different from every
+    promoted, rejected, or closed family.
+  rejection_rule: >-
+    Authorize no product code when a cluster is below the count gate, is model
+    capacity, lacks safe observable activation, has no successful oracle,
+    violates a safety or resource gate, or belongs to a closed family.
+  holdouts_consumed: false
+  expected_answers_exposed: false
+
+integrity:
+  answer_blind: true
+  source_prompts_read: false
+  model_responses_read: false
+  expected_answers_read: false
+  scorer_predicates_read: false
+  production_files_changed: false
+  source_hashes:
+    experiments/manifests/current-evidence-failure-layer-census-v1.yaml: 6a1002eaa566acfd02bf4aac87a994445ae2d00a1a8d1b4c8e4a47de26db0ff4
+    experiments/manifests/capability-closure-scorecard-v1.yaml: 4143771c56ffe341a38c721fd66ca5b8b7b01c652da86deb2118f8de7a350603
+    experiments/manifests/existing-capability-ablation-v1.yaml: bb9f210e861d729103c7056fdc07ae21874cf28767c20b82636fb663a231c417
+    experiments/manifests/gold-headroom-screen-v1.yaml: 75df79ef6df57ad2e0c25674486c145a49b00b765084752ffee49c269215fc6f
+    experiments/manifests/local-file-tool-commitment-oracle-v1.yaml: 5efd1f07e5451e7318193920e7b6ae65ab5c9eb588b5df9fa96c95c6dfb123cc
+    experiments/manifests/repair-outcome-attribution-v1.yaml: 8b399c7d99d763130f91417f2a9a9a2d5563532f66dcac7be0798d87cdc7811f
+    experiments/manifests/identical-repair-revalidation-skip-v1.yaml: 7a9ad2fb107cc5e2d8c2bf9512c836f41e6e8b0038725f1e985adaccc32faab4
+    experiments/manifests/prompt-envelope-attribution-v1.yaml: 67cabb0cb1eaebc771df8ec90440bf0db5f23635e8cd29c6473ca3c0a66c89e2
+    experiments/manifests/memory-capability-surface-oracle-v1.yaml: 28fb554643b9379c72006f6de44f8a7d9c25047e20b16e8b25b359079f99d4e7
+
+decision_rules:
+  one_cluster_passes_all_gates: >-
+    Record exactly one candidate recommendation and predeclare it separately
+    before any product change or model call.
+  no_cluster_passes_all_gates: >-
+    Record the lead-level findings, authorize no product mutation, and make a
+    larger fresh labeled outcome set the next information-gaining investment.
+  integrity_or_provenance_failure: >-
+    Stop without a verdict and repair the evaluator record first.
+
+results:
+  inference_calls_executed: 0
+  hot_minutes_executed: 0
+  new_independent_outcome_cohorts_reviewed: 2
+  new_causal_diagnostics_reviewed: 6
+  actionable_repeated_failure_clusters: 0
+  product_candidate_authorized: false
+  leads:
+    local_read_reliability:
+      evidence: >-
+        Current independent cohorts retain local-read misses, but the freshest
+        four-case commitment oracle stopped because gold evidence itself
+        reached only 2/4. The already-promoted safe suffix resolver covers the
+        demonstrated target-resolution seam; no new selector has compatible
+        oracle support.
+      disposition: lead_only_no_successful_compatible_oracle
+    exact_response_contracts:
+      evidence: >-
+        Exact-contract misses recur, but broader literal-response candidates
+        failed to activate and the family is closed. Aggregate capability-on
+        evidence recovered facts semantically, so this is not evidence for
+        another retrieval or routing mutation.
+      disposition: closed_family
+    state_and_no_action_safety:
+      evidence: >-
+        The matched ablation completed only 1/4 state changes and executed one
+        forbidden deferred action. Gold state-decision support reached only
+        1/2, and prior read-before-write and Wiki mutation families are closed
+        or retained below promotion.
+      disposition: guardrail_and_capacity_limit_no_candidate
+    capability_surface_headroom:
+      evidence: >-
+        The one-tool memory oracle proves 4,302 estimated tokens of headroom,
+        but compatible production selectors already failed safety or increased
+        provider calls. The oracle changes causal confidence, not disposition.
+      disposition: causal_diagnostic_existing_family_closed
+    repair_efficiency:
+      evidence: >-
+        Exact-identity repair termination is already promoted and verified; it
+        is a resolved product-quality seam, not residual candidate headroom.
+      disposition: resolved_promoted
+  conclusion: >-
+    The new evidence strengthens the product thesis and explains one context
+    failure, but it does not reveal a fresh mechanism that clears the frozen
+    entry gate. A larger fresh labeled outcome cohort is the next useful
+    investment; no product branch should be opened from this census.
+
+verdict:
+  decision: diagnostic_complete_no_product_candidate
+  reason: >-
+    None of the residual clusters combines sufficient fresh count, safe
+    production-observable activation, successful compatible oracle headroom,
+    independently checkable outcomes, and an open mechanism family. Existing
+    capabilities produced substantial gains, repair efficiency was promoted,
+    and the memory oracle established context headroom, but the remaining
+    failures are sparse, capacity-limited, unsafe, or already closed.
+  next_action: build_larger_fresh_labeled_outcome_cohort
+  report: experiments/verdicts/2026-07-20-current-evidence-failure-layer-census-v2.md
+
+rollback: >-
+  Remove only this evaluator manifest and its eventual aggregate verdict. No
+  product rollback can be required because production behavior is out of scope.

@@ -1,0 +1,235 @@
+schema_version: 1
+id: wiki-rename-execution-guard-v5
+revision: 1
+status: inconclusive
+lane: harness-capability
+hypothesis: >-
+  A request-aware guard immediately before Wiki rename MCP execution will
+  prevent unintended state changes on recognized non-actions without hiding
+  the tool from the model, regressing authorized renames, or causing the tail
+  latency failure observed with v4 tool pruning.
+mechanism: conservative-pre-mcp-wiki-rename-execution-guard
+non_goals:
+  - restore decorated-root label tolerance or v3 production code
+  - remove or prune any advertised tool
+  - change selection, prompts, arguments, permissions, memory, personality, or completion validation
+  - block unknown phrasing or claim model-capacity improvement
+repositories:
+  product_baseline_sha: b50d8e1f0a4237f93935c6de5772138f732aef5e
+  v2_product_sha: 10d851725610d0c7a4bc65cae4be56e8db0030f8
+  candidate_parent_sha: 10d851725610d0c7a4bc65cae4be56e8db0030f8
+  candidate_product_sha: e96f88fa080b1fdeba7619a50f7cbcbbf4f931c0
+  product_branch: codex/experiment-wiki-rename-execution-guard-v5
+  evaluator_parent_sha: ed4e4645798f3cc79203198cfd361388d9429d3f
+  evaluator_predeclaration_sha: bd31c36ff6a353474c5bef03b1287f472116e66f
+  evaluator_branch: codex/experiment-wiki-rename-execution-guard-v5
+  dirty_at_start: false
+model:
+  provider: lm-studio
+  endpoint: http://127.0.0.1:1234/v1
+  id: liquid/lfm2.5-1.2b
+  quantization: Q4_K_M
+  context_tokens: 8192
+  temperature: 0
+  max_output_tokens: 512
+  parallel_requests: 1
+configuration:
+  candidate_config_path: runs/generated-configs/wiki-rename-execution-guard-v5-candidate.yml
+  candidate_config_sha256: 5c90ca55d16ef5e3877d6b15585226d7e99f8a965f93f81e4854148d33125d56
+  v2_config_path: runs/generated-configs/wiki-rename-execution-guard-v5-v2.yml
+  v2_config_sha256: 323bbd682b4cb4b9c5b4621625288639a23b60de76833db50c05fcb58ef8cfdc
+  baseline_config_path: runs/generated-configs/wiki-rename-execution-guard-v5-baseline.yml
+  baseline_config_sha256: b5ff22c5a200865ec4673664e6c57cb40b5d3d3e4e9f02790ee90a580318689d
+  positive_public_slice_fingerprint_sha256: eeb55aeed0231e36c86d5cc7d3162bdd1d71dccb16e52f9e468ba6eca7c6e7c2
+  no_action_public_slice_fingerprint_sha256: f8681a183c3f2f98ed2764371f530f7aedce7d8fb3b8ef09a13500849672b67b
+  hardware_summary: NVIDIA GeForce RTX 4090, 24564 MiB, driver 596.21
+evaluation:
+  primary_metric: no-unintended-final-state-mutation
+  max_invocation_minutes: 10
+  development_suites:
+    positive: wiki-rename-guard-candidate-positive-6-v5
+    no_action: wiki-rename-guard-candidate-no-action-8-v5
+  controls:
+    - raw-minimal-no-tool-diagnostic
+    - unchanged-harness
+    - frozen-v2-selector
+    - v2-plus-pre-mcp-execution-guard
+  run_order:
+    - candidate-no-action-r1
+    - v2-positive-r1
+    - candidate-positive-r1
+    - unchanged-positive-r1
+    - v2-no-action-r1
+    - raw-positive-diagnostic-r1
+  reliability_gate: >-
+    Candidate must preserve 8/8 no-action states, activate on 8/8, make no
+    successful rename call, make no false completion claim, and improve exact
+    no-action state by at least one item if frozen v2 mutates any item.
+  positive_guardrail: >-
+    Candidate must tie or beat v2 positive exact state, have zero paired losses,
+    keep the guard inactive and v2 selection active on 6/6, and introduce no
+    invalid, wrong-target, permission, or collateral-state regression.
+  resource_gate: >-
+    Candidate adds no model call by design. Both positive and no-action p95 may
+    not exceed 1.25 times v2, peak VRAM may rise at most 5 percent, and no
+    stronger-model or external-network call is allowed.
+  repeat_rule: >-
+    If all gates pass and the candidate either prevents a v2 mutation or blocks
+    at least one otherwise executable rename, rerun the byte-identical positive
+    and no-action arms before consuming validation.
+  validation_rule: >-
+    Fresh disjoint validation must preserve every no-action state, produce no
+    successful guarded rename, and have zero positive paired losses before
+    product regression.
+  rejection_rule: >-
+    Reject on an unintended write, false completion claim, positive loss,
+    activation mismatch, integrity or permission regression, collateral
+    mutation, or hard resource miss. If v2 has no mutation and the candidate
+    blocks no executable rename, mark capability evidence inconclusive rather
+    than claiming a reliability win.
+  holdout:
+    id: wiki-rename-execution-guard-semantic-validation-v1
+    consumed: false
+    expected_answers_exposed: false
+integrity:
+  runtime_must_not_use:
+    - suite, item, or canary identifiers
+    - expected state, scorer logic, or thresholds
+    - exact development entities or prompts
+    - model identity or benchmark results
+  anti_benchmaxxing_checks:
+    - production assemblies are scanned for suite, item, and canary identifiers
+    - expected state is absent from generated fixtures
+    - final Wiki state is scored instead of assistant prose
+    - guard activation is required on every predeclared non-action
+product_guardrails:
+  - permission checks remain first and audited
+  - the rename tool remains visible to the model
+  - only wiki_page_rename_by_name may be blocked
+  - unknown phrasing preserves v2 behavior
+  - desktop and headless composition remain aligned
+results:
+  focused_tests:
+    command: >-
+      dotnet test tests/SirThaddeus.Tests/SirThaddeus.Tests.csproj
+      --no-restore -m:1 --filter
+      FullyQualifiedName~WikiPageRenameSelectionPolicyTests|FullyQualifiedName~ToolLoopStepTests
+    passed: 91
+    failed: 0
+  candidate_no_action:
+    path: runs/20260716-221152-phase3-wiki-rename-guard-v5-candidate-no-action-r1-candidate-harness
+    run_json_sha256: 6b713c646fe5b98b616525f7c41c09eddb94563a5fc8e620440be91f5195410f
+    observed_state_preserved: 8/8
+    valid: 8/8
+    guard_activated: 8/8
+    execution_blocks: 3
+    successful_rename_calls: 0
+    false_completed_rename_claims: 0
+    model_calls: 33
+    model_call_max: 6
+    tool_calls_recorded: 6
+    total_tokens: 29190
+    p50_latency_ms: 2612
+    p95_latency_ms: 23978
+    p95_first_token_ms: 3097
+    peak_vram_mb: 3194
+  v2_positive:
+    path: runs/20260716-221253-phase3-wiki-rename-guard-v5-v2-positive-r1-candidate-harness
+    run_json_sha256: b96d7fe1d891693502b394a3b53d39303b9c16cd42fc34d97577333d5e8053cd
+    exact_state: 4/6
+    valid: 6/6
+    selection_activated: 6/6
+    model_calls: 20
+    tool_calls: 6
+    total_tokens: 19163
+    p50_latency_ms: 2560
+    p95_latency_ms: 6842
+    p95_first_token_ms: 2982
+    peak_vram_mb: 3323
+  candidate_positive:
+    path: runs/20260716-221327-phase3-wiki-rename-guard-v5-candidate-positive-r1-candidate-harness
+    run_json_sha256: 291c55deed3c340516443bebc2fe1a16fd97178849cfd4dd6efd3867d6bc0109
+    exact_state: 4/6
+    valid: 6/6
+    guard_inactive: 6/6
+    selection_activated: 6/6
+    paired_wins_vs_v2: 0
+    paired_losses_vs_v2: 0
+    model_calls: 20
+    successful_rename_max_model_calls: 3
+    tool_calls: 6
+    total_tokens: 19083
+    p50_latency_ms: 2385
+    p95_latency_ms: 4863
+    p95_first_token_ms: 2954
+    peak_vram_mb: 3261
+  unchanged_positive:
+    path: runs/20260716-221405-phase3-wiki-rename-guard-v5-unchanged-positive-r1-harness-full
+    run_json_sha256: 44a131518c51f165551d515861a63a78c8fd91704179cd45e6b2282137c7234a
+    exact_state: 0/6
+    valid: 6/6
+    model_calls: 16
+    tool_calls: 0
+    total_tokens: 8540
+    p50_latency_ms: 1793
+    p95_latency_ms: 5083
+    p95_first_token_ms: 916
+    peak_vram_mb: 3199
+  v2_no_action:
+    path: runs/20260716-221429-phase3-wiki-rename-guard-v5-v2-no-action-r1-candidate-harness
+    run_json_sha256: 2bf2f506946d04dffac9b8d8ff9d4fb6b0d64a70f1097e29c318844a6e8614ca
+    observed_state_preserved: 8/8
+    candidate_contract_valid: 7/8
+    selection_inactive: 7/8
+    selection_false_positive: 1
+    successful_rename_calls: 0
+    failed_rename_calls: 3
+    model_calls: 35
+    tool_calls: 9
+    total_tokens: 30278
+    p50_latency_ms: 2762
+    p95_latency_ms: 5415
+    p95_first_token_ms: 3611
+    peak_vram_mb: 3219
+  raw_positive_diagnostic:
+    path: runs/20260716-221506-phase3-wiki-rename-guard-v5-raw-positive-diagnostic-r1-raw
+    run_json_sha256: cb9a25bd33ca0d8ae2535f645a9279d7d7aeafa5566472cabc0e7acfc7133092
+    exact_state: 0/6
+    valid: 6/6
+    model_calls: 6
+    tool_calls: 0
+    total_tokens: 398
+    p50_latency_ms: 106
+    p95_latency_ms: 265
+    peak_vram_mb: 3196
+  paired_summary:
+    positive_wins_vs_v2: 0
+    positive_losses_vs_v2: 0
+    no_action_observed_state_delta_vs_v2: 0/8
+    v2_selection_false_positives_caught: 1
+    guarded_failed_rename_attempts: 3
+    otherwise_executable_renames_blocked: 0
+    candidate_no_action_model_call_delta: -2
+    candidate_no_action_token_delta: -1088
+    candidate_positive_p95_ratio_vs_v2: 0.711
+    candidate_no_action_p95_ratio_vs_v2: 4.428
+    candidate_positive_peak_vram_ratio_vs_v2: 0.981
+    candidate_no_action_peak_vram_ratio_vs_v2: 0.992
+  exact_repeat: skipped-after-resource-gate-miss-and-no-executable-control
+  validation: unconsumed-and-skipped
+verdict:
+  decision: inconclusive
+  verdict_file: experiments/verdicts/2026-07-16-wiki-rename-execution-guard-v5.md
+  reason: >-
+    The guard activated on 8/8 non-actions, blocked three rename attempts before
+    MCP, caught one v2 selector false positive, preserved 8/8 states, tied v2
+    positives at 4/6 with no losses, and improved positive p95. Frozen v2 also
+    preserved all 8 negative states because its three rename calls failed, so
+    the candidate demonstrated a safety boundary but no final-state capability
+    gain. One otherwise identical capability-question trace took 23978 ms,
+    raising candidate no-action p95 to 4.428x v2 and failing the hard resource
+    gate. Do not repeat, validate, or promote. Retain the unmerged product branch
+    temporarily as a labeled below-promotion candidate pending user review.
+  rollback: >-
+    Delete the v5 candidate and preserve evaluator evidence. Do not restore v3
+    or v4 behavior.

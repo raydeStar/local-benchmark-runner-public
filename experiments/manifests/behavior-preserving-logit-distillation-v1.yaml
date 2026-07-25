@@ -1,0 +1,209 @@
+schema_version: 1
+id: behavior-preserving-logit-distillation-v1
+revision: 6
+status: rejected
+lane: model-capacity
+claim_scope: adapted-model-development-only
+
+hypothesis: >-
+  Pairing science SFT with token-level KL distillation to the adapter-disabled
+  base model on diverse rehearsal responses can retain at least a three-item
+  OpenBookQA development gain while producing zero paired losses on the frozen
+  ten-item mixed-capability guardrail.
+mechanism: learning-without-forgetting-response-logit-preservation
+primary_claim: >-
+  This measures an adapted LFM2.5 1.2B model. It is not a fixed-base harness
+  improvement, a runtime model swap, or a production-routing result.
+research_basis:
+  - https://arxiv.org/abs/1606.09282
+  - https://arxiv.org/abs/1802.01483
+  - https://arxiv.org/abs/2008.03156
+non_goals:
+  - change the model, data records, LoRA rank, steps, seed, or evaluation prompts
+  - add supervised gold loss to general rehearsal rows
+  - modify Sir Thaddeus production behavior, memory, tools, routing, or scoring
+  - inspect item-level development outputs while tuning the candidate
+  - publish, quantize, deploy, or promote a development-only adapter
+
+repositories:
+  product_sha: 88e994d6256a18863c1b627f68c88d958bfe5fdf
+  product_dirty_at_predeclaration: false
+  evaluator_baseline_sha: 8dadfcdb49beb35acecfe4203551ea0d224e4b13
+  evaluator_candidate_sha: 1f4d70e3a447a1b6237d4c89e1f5e2550e1c39c9
+  evaluator_branch: codex/experiment-behavior-preserving-logit-distillation
+  evaluator_dirty_at_predeclaration: false
+
+student_and_reference:
+  provider: huggingface-transformers-via-unsloth
+  id: LiquidAI/LFM2.5-1.2B-Instruct
+  revision: 868df74dd56ff8a0c2ac5dbf281690c2dbebe4c9
+  student: base-plus-trainable-lora
+  reference: same-loaded-model-with-adapter-disabled
+  reference_trainable: false
+  stronger_model_calls: 0
+  load_in_4bit: true
+  compute_dtype: bfloat16
+  context_tokens: 512
+  seed: 3407
+
+dataset:
+  source_artifact: runs/multi-domain-capability-rehearsal-v1/prepared-data.json
+  source_sha256: 4e4829d96fa708936a9baa804aef1a902c1a7f1aadda6ae363ae18db045f84be
+  source_records_fingerprint: e4ff8c9054eae3461be90596a4512a156b8a6dcb003f4252880bff06477deef5
+  records: 64
+  supervised_science_records: 32
+  preservation_records: 32
+  preservation_sources: {gsm8k: 16, dolly: 16}
+  pairing: >-
+    For each of two epochs, independently seed-shuffle the 32 science and 32
+    preservation indices and pair one of each in every batch. Every record is
+    seen exactly twice; no record is selected or dropped after model output.
+  candidate_artifact: runs/behavior-preserving-logit-distillation-v1/prepared-data.json
+  candidate_sha256: 3220ac715c182fa71ac8cb2f37f2865787fd444908a79b4993f7263c1567ffe3
+
+training:
+  framework_image: unsloth-studio-local:2026.6.6
+  framework_image_sha256: 276535bf3ca6589347b233b277eec9b63e8739800acfb62057add2fe0ac2ec25
+  method: qlora-science-sft-plus-base-logit-kl
+  lora:
+    rank: 16
+    alpha: 32
+    dropout: 0
+    target_modules: [q_proj, k_proj, v_proj, o_proj, gate_proj, up_proj, down_proj]
+    gradient_checkpointing: unsloth
+  optimizer: adamw_8bit
+  learning_rate: 0.0002
+  batch_size: 2
+  gradient_accumulation_steps: 1
+  steps: 64
+  epochs: 2
+  warmup_steps: 4
+  scheduler: linear
+  loss:
+    science: next-token-cross-entropy-on-assistant-response
+    preservation: forward-kl-student-to-adapter-disabled-base-on-assistant-response
+    kl_weight: 1.0
+    temperature: 1.0
+    prompt_tokens_masked: true
+    supervised_loss_on_preservation_rows: false
+    kl_loss_on_science_rows: false
+  activation_requirements:
+    - 64 science supervised batches
+    - 64 adapter-disabled reference forwards
+    - finite positive KL after adapter movement
+    - nonzero LoRA gradients and changed adapter weights
+    - fresh base-plus-adapter reload before scoring
+
+evaluation:
+  max_wall_minutes_per_hot_invocation: 10
+  temperature: 0
+  openbookqa_max_output_tokens: 64
+  primary_metric: paired_strict_openbookqa_development_delta
+  known_development_screen:
+    id: openbookqa-development-12-existing-v1
+    status: previously_used-development-not-validation
+    base_control: native-base-in-same-invocation
+    planned_generation_cases: 24
+    gate: >-
+      Fresh-reloaded adapter improves by at least three of twelve strict items,
+      has no lower validity, produces at least three wins and no more than one
+      loss, and finishes within ten minutes.
+  exact_repeat:
+    required: true
+    planned_generation_cases: 24
+    gate: same-direction-and-still-at-least-plus-three
+  known_mixed_guardrail:
+    runtime_image: benchrun-unsloth-eval:2026.6.6-lm-eval-0.4.12
+    runtime_image_sha256: 89e951837756dfcc7da871ae6db37a90857b488dace32598f7cb2516f099e35a
+    config: runs/current-fixed-model-failure-map-v1-r2.yml
+    config_sha256: d3acf1aa129962c7d66b33aacc9ccbde2d94888a9dd3bb159c309701a3c4d9b4
+    suite: general-capability-dev-50-v1
+    max_items: 10
+    selection_fingerprint: 7038cb79656a7df63449ab1ac6e5c9b3550c5a0ecbe05d218ef8bb65a75be52f
+    status: previously_used-development-guardrail
+    planned_generation_cases: 20
+    gate: >-
+      Adapted strict is at least native-base strict, validity does not regress,
+      and there are zero paired strict losses across all ten items.
+  fresh_validation:
+    id: behavior-preservation-validation-40-v1
+    status: unconsumed
+    expected_answers_exposed: false
+    construction_authorized_only_after_repeat_and_mixed_guardrail_pass: true
+    gate: >-
+      A new manifest revision must freeze the disjoint selection and numeric
+      promotion threshold before any validation generation.
+  rejection_rule: >-
+    Reject after a completed development miss, exact-repeat miss, or mixed
+    guardrail loss. Do not tune again against these known development slices.
+  large_campaign_authorized: false
+
+resources:
+  maximum_peak_vram_mb: 5000
+  maximum_training_and_openbookqa_wall_seconds: 600
+  maximum_mixed_guardrail_wall_seconds: 600
+  production_latency_claim_authorized: false
+
+integrity:
+  production_assemblies_changed: false
+  development_answers_available_to_training: false
+  benchmark_identifiers_in_runtime_code_forbidden: true
+  outputs_root: runs/behavior-preserving-logit-distillation-v1
+  outputs_gitignored: true
+  adapter_remote_publish_forbidden: true
+  fixed-base_harness_claim_forbidden: true
+
+execution_notes:
+  - >-
+    The first attempted invocation was stopped before scoring because the runner
+    did not enforce the predeclared VRAM gate and imported Unsloth after patched
+    libraries. Its partial artifact is retained under aborted-r1-evaluator-defect;
+    it is not evidence and does not count as a candidate failure.
+  - >-
+    The first mixed-guardrail attempt stopped during base-arm DROP scoring because
+    the training image lacks lm_eval. It produced no aggregate or adapter-arm
+    output and is not evidence. The unchanged guardrail will use the frozen
+    evaluation image recorded above.
+
+rollback: >-
+  Delete ignored relabeled data, adapter, and training artifacts and delete the
+  branch after recording a rejection. Sir Thaddeus remains unchanged.
+
+results:
+  development:
+    r1_summary_sha256: 6ffe1f8f4d4c027027e8cd3bf172a93d9449ba6aa0b7bb39b1fa8db4dc181c94
+    r2_summary_sha256: db7bd7db8ef0776091a799b80eca88643e305ec0d51f77319aa07d0b16502828
+    repeated_adapter_model_sha256: 3844776c46eabd48fd3d2ef5987144e1e575bf741d544e938bbe810f8ccdf9f8
+    base_strict: 2/12
+    adapted_strict: 8/12
+    strict_delta: +6/12
+    paired_wins: 6
+    paired_losses: 0
+    validity: {r1: 10/12, r2: 11/12, base: 6/12}
+    wall_seconds: {r1: 134.35, r2: 133.86}
+    peak_reserved_mb: 2064
+    exact_repeat_passed: true
+  mixed_guardrail:
+    execution_evaluator_sha: 955e06c69fb957ffbdabe1c05b81f341139f9848
+    artifact: runs/behavior-preserving-logit-distillation-v1/mixed-guardrail/summary.json
+    artifact_sha256: dd4093070a93dc312ceae40ada82ff65262e6cb4d20788482bb34cdc31c72d73
+    passed: false
+    base_strict: 8/10
+    adapted_strict: 6/10
+    strict_delta: -2/10
+    validity: {base: 10/10, adapted: 10/10}
+    paired_wins: 1
+    paired_losses: 3
+    bucket_deltas: {mmlu_pro: +1, gsm1k: -2, arc_challenge: -1, drop: 0, ifeval: 0}
+    wall_seconds: 127.07
+    peak_reserved_mb: 2122
+verdict:
+  decision: rejected_mixed_capability_regression
+  reason: >-
+    Explicit base-logit preservation reproduced a large OpenBookQA development
+    gain twice, but the frozen mixed guardrail fell from 8/10 to 6/10 with two
+    GSM losses and one ARC loss. One MMLU-Pro win does not compensate for three
+    paired losses under the predeclared zero-loss gate. Fresh validation is not
+    authorized, and the adapter must not be deployed or represented as a win.
+  failure_counter_fresh_campaign: 1
+  verdict_file: experiments/verdicts/2026-07-18-behavior-preserving-logit-distillation-v1.md

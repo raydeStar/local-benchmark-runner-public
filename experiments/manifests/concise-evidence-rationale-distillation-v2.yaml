@@ -1,0 +1,265 @@
+schema_version: 1
+id: concise-evidence-rationale-distillation-v2
+revision: 5
+status: rejected
+lane: model-capacity
+claim_scope: adapted-model-development-only
+
+hypothesis: >-
+  On the same frozen 64 SciQ examples and QLoRA budget, replacing each full
+  support-paragraph rationale target with one deterministically selected,
+  question-relevant evidence sentence will raise format-independent MMLU-Pro
+  science selection from the frozen 8/30 base and answer-only controls to at
+  least 11/30, without falling below the full-support v1 result or reducing
+  answer-text rotation invariance below 5/6.
+mechanism: answer-blind-concise-evidence-rationale-supervision
+primary_claim: >-
+  This measures a new adapted LFM2.5 1.2B model variant. It is not a fixed-base
+  harness improvement, production route, stronger-model substitution, or
+  generated-format score.
+research_basis:
+  - https://aclanthology.org/2025.findings-emnlp.413/
+  - https://aclanthology.org/2024.findings-acl.464/
+  - https://aclanthology.org/W17-4413/
+research_caveat: >-
+  The cited work supports rationale quality, relevance, and factual support as
+  important variables, but does not prove this deterministic sentence selector
+  will help this model. This is a cheap falsifiable approximation, not an
+  implementation of a published algorithm.
+non_goals:
+  - tune against item-level MMLU-Pro outcomes from v1
+  - change the frozen SciQ example selection, answer exposure, or optimizer budget
+  - use the correct answer index to choose an evidence sentence
+  - generate rationales with a stronger model or the current LM Studio model
+  - train on MMLU, MMLU-Pro, OpenBookQA, or any evaluation answer
+  - use option letters, generated answer syntax, or parsing as the primary metric
+  - change Sir Thaddeus production code, prompts, routing, memory, tools, or providers
+  - publish SciQ-derived data or any adapter
+
+repositories:
+  product_sha: 840c6bf280be2b95c4e39a9a28800ac13cfc2df9
+  product_dirty_at_predeclaration: false
+  evaluator_baseline_sha: bc0d29d73a126ca98200f9acaad3ac968031944e
+  evaluator_branch: codex/experiment-concise-evidence-rationale-v2
+  evaluator_dirty_at_predeclaration: false
+  parent_research_pr: https://github.com/raydeStar/local-benchmark-runner/pull/74
+
+model:
+  provider: huggingface-transformers-via-unsloth
+  id: LiquidAI/LFM2.5-1.2B-Instruct
+  revision: 868df74dd56ff8a0c2ac5dbf281690c2dbebe4c9
+  load_in_4bit: true
+  compute_dtype: bfloat16
+  training_context_tokens: 512
+  evaluation_context_tokens: 8192
+  seed: 3407
+
+source_training_data:
+  artifact: runs/support-rationale-distillation-v1/training-data.json
+  artifact_sha256: f3848868cbaaaaa25b55a451490eaa2f2b358c6f0399631457954885ce138f01
+  selection_fingerprint: b29291900afc0b53d7adbea4cfef89a7f6e8636079641af188d6647e79c81eeb
+  dataset_id: allenai/sciq
+  dataset_revision: 2c94ad3e1aafab77146f384e23536f97a4849815
+  split: train
+  license: CC-BY-NC-3.0
+  use: local_noncommercial_research_only
+  selected_examples: 64
+  expected_answers_exposed_to_evaluation_models: false
+
+concise_evidence_data:
+  selection: >-
+    Split support into sentences, then rank sentences by deterministic
+    inverse-document-frequency-weighted lexical overlap with the question and
+    every visible option. The correct answer index is unavailable to the
+    selector. Break ties by shorter normalized sentence and source order.
+  minimum_selected_examples: 64
+  minimum_changed_from_full_support: 48
+  minimum_median_character_reduction_fraction: 0.40
+  artifact: runs/concise-evidence-rationale-distillation-v2/training-data.json
+  artifact_sha256: 64e121274d7d23496183de3eaaa862fd1f92630f49cd9f753d1b41bacf36c393
+  selection_fingerprint: 11da1ae30e0e52cc9ca8a257a681a7f65400efecf9fa08c3ac57d231ace4f288
+  changed_from_full_support: 55/64
+  median_character_reduction_fraction: 0.7465084937002445
+  reproducibility_check: identical_sha256_on_two_independent_builder_invocations
+  remote_publish_authorized: false
+
+frozen_controls:
+  native_base:
+    prior_strict_reference: 8/30
+  answer_only_v1:
+    adapter: runs/support-rationale-distillation-v1/r2/answer_only/adapter
+    adapter_model_sha256: ad278457d698743c203220d20b617ed8307ea77539fb643a2791abca625c60b5
+    prior_strict_reference: 8/30
+  full_support_rationale_v1:
+    adapter: runs/support-rationale-distillation-v1/r2/support_rationale/adapter
+    adapter_model_sha256: 45920765587535f0aa022ede215b78d4b47dd24db56ac26a9b5fb099402e942f
+    prior_summary: runs/support-rationale-distillation-v1/r2/summary.json
+    prior_summary_sha256: 2c27bf3a6668760f56d2bb37d82f872fbf8f141a60bb5a77fe33457ecfdb1b6e
+    prior_strict_reference: 10/30
+    prior_verdict: mixed-not-promoted
+  reuse_policy: >-
+    Re-score native base and both frozen v1 adapters in the v2 invocation with
+    the identical prompt and content-likelihood scorer. Do not reuse only their
+    prior outcome counts.
+
+candidate_training:
+  records: 128
+  construction: >-
+    One unchanged exact-answer-content task and one concise-evidence rationale
+    task per frozen SciQ example.
+  rationale_target: selected_evidence_sentence_followed_by_exact_answer_content
+  answer_target: exact_correct_option_text_without_label
+  prompt_options: unlabeled_deterministically_shuffled_bullets
+  record_order: deterministic_seed_shuffle
+  records_sha256: 1e90af190c362d8442a0e1394d67606a5bae3ebe134174c7909fb52317d3022b
+  lora_rank: 16
+  lora_alpha: 32
+  lora_dropout: 0
+  target_modules: [q_proj, k_proj, v_proj, o_proj, gate_proj, up_proj, down_proj]
+  optimizer: adamw_8bit
+  learning_rate: 0.0002
+  max_steps: 64
+  batch_size: 2
+  gradient_accumulation_steps: 1
+  warmup_steps: 4
+  scheduler: linear
+  max_sequence_tokens: 512
+  prompt_tokens_masked: true
+  fresh_base_load: true
+
+evaluation:
+  runner: scripts/run_concise_evidence_rationale_distillation.py
+  runner_sha256: 126cbaf1a8017ee5811071fc16a3efab35771fa2a09388daf6a0dc18f99b2f3f
+  prompt_scoring_spec_sha256: b31864920104081bfcbaa84ae69e382ab54d869eb4062bf58fbdc333e2f8d369
+  context_tokens: 8192
+  activation_slice:
+    source: eight_frozen_v1_training_examples
+    primary_metric: format_independent_correct_answer_margin
+    gate: >-
+      The adapter saves and reloads with changed trainable weights, finite loss,
+      a lower mean loss over the final eight steps than the first eight, no
+      strict activation loss versus native base, and a changed option-score
+      vector on at least six of eight held-in examples.
+  development:
+    source_artifact: runs/selective-science-adapter-cross-benchmark-v1/validation.json
+    source_artifact_sha256: 0393c8ecd46f39fc98ea6a83b2722353318983872cff55604bc855a1849ad1ce
+    status: consumed-development-no-new-holdout-spend
+    science_items: 30
+    mutation_items: 6
+    arms:
+      - native_base
+      - answer_only_v1
+      - full_support_rationale_v1
+      - concise_evidence_rationale_v2
+    scoring_order:
+      - native_base
+      - concise_evidence_rationale_v2
+      - answer_only_v1
+      - full_support_rationale_v1
+    planned_model_forwards: 176
+    planned_option_sequences_max: 1600
+    generation_calls: 0
+    primary_metric: paired_format_independent_content_ranked_strict_delta
+    positive_gate: >-
+      Candidate reaches at least 11/30, improves by at least 3/30 over native
+      base and answer-only, is no worse than full-support v1, produces at least
+      four wins and no more than two losses versus base and answer-only, loses
+      no more than one item versus full-support v1, remains answer-text invariant
+      on at least five of six rotations and no less invariant than every
+      control, passes activation, and stays within resource limits.
+    rejection_rule: >-
+      Reject when candidate is no better than native base or answer-only, is
+      strictly worse than full-support v1, or has paired losses at least equal
+      to paired wins versus answer-only. Otherwise classify a below-gate result
+      as mixed.
+  exact_repeat:
+    authorized_only_after_positive_gate: true
+    repeats_training_and_scoring_from_fresh_base: true
+  disjoint_validation_authorized: false
+  stronger_model_calls: 0
+
+resources:
+  runtime_image: benchrun-unsloth-eval:2026.6.6-lm-eval-0.4.12
+  runtime_image_sha256: 89e951837756dfcc7da871ae6db37a90857b488dace32598f7cb2516f099e35a
+  max_wall_seconds_per_invocation: 600
+  max_peak_reserved_vram_mb: 5000
+  production_latency_claim_authorized: false
+
+integrity:
+  production_assemblies_changed: false
+  correct_answer_index_available_to_evidence_selector: false
+  expected_answers_available_to_candidate_training: true
+  expected_answers_available_to_evaluation_model_prompts: false
+  benchmark_aware_production_code_forbidden: true
+  outputs_root: runs/concise-evidence-rationale-distillation-v2
+  outputs_gitignored: true
+  training_artifacts_remote_publish_forbidden: true
+  item_outputs_may_not_influence_candidate_revision: true
+
+decision_contract:
+  on_positive: >-
+    Repeat the exact frozen training and scoring invocation. Do not run a
+    disjoint suite until the repeat passes.
+  on_mixed: >-
+    Preserve evidence and request review without consuming more benchmark data.
+  on_rejection: >-
+    Record the verdict, delete the candidate adapter and implementation branch,
+    increment the consecutive candidate rejection counter to three, and pause
+    the MMLU campaign for recalibration.
+  failure_counter_before_run: 2
+
+results:
+  development:
+    runner_sha: 3ae37fa
+    artifact: runs/concise-evidence-rationale-distillation-v2/r2/summary.json
+    artifact_sha256: fda23eba03e3deff9544576e330a2e0b91b753a8bfa5be2d89c700dc1b103dae
+    signal: rejected
+    strict:
+      native_base: 8/30
+      answer_only_v1: 8/30
+      full_support_rationale_v1: 10/30
+      concise_evidence_rationale_v2: 9/30
+    concise_vs_native_base:
+      strict_delta: 1
+      paired_wins: 2
+      paired_losses: 1
+    concise_vs_answer_only:
+      strict_delta: 1
+      paired_wins: 2
+      paired_losses: 1
+    concise_vs_full_support:
+      strict_delta: -1
+      paired_wins: 0
+      paired_losses: 1
+    invariance:
+      native_base: 5/6
+      answer_only_v1: 5/6
+      full_support_rationale_v1: 4/6
+      concise_evidence_rationale_v2: 5/6
+    activation:
+      gate_passed: true
+      changed_option_score_vectors: 8/8
+      native_base_strict: 7/8
+      candidate_strict: 7/8
+    training_gate_passed: true
+    resource_gate_passed: true
+    wall_seconds: 132.32688724799664
+    peak_reserved_mb: 3108
+  exact_repeat: null
+  validation: null
+  infrastructure_attempts:
+    - invocation: r1
+      disposition: not_a_model_result
+      reason: trl_imported_before_unsloth_left_placeholder_eos_token
+      stopped_before_training: true
+
+verdict:
+  decision: rejected
+  reason: >-
+    The candidate activated and restored 5/6 rotation invariance, but reached
+    only 9/30: +1 over native base and answer-only and -1 versus full-support
+    v1. It failed the frozen strict gate and the explicit worse-than-v1
+    rejection rule.
+  failure_counter_after_run: 3
+  campaign_status: paused_for_recalibration
+  verdict_file: experiments/verdicts/2026-07-18-concise-evidence-rationale-distillation-v2.md

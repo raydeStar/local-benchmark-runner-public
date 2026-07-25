@@ -1,0 +1,56 @@
+schema_version: 1
+id: baseline-mmlu-answer-blind-v1
+revision: 1
+status: completed
+lane: model-capacity
+hypothesis: >-
+  Aggregate correctness, validity, response-shape, agreement, and repeat signals
+  from the frozen attribution runs can identify a generalized next mechanism
+  without exposing item identities, prompts, expected answers, answer values,
+  or response text.
+mechanism: offline-answer-blind-attribution
+non_goals:
+  - candidate product behavior
+  - reading validation or confirmation outcomes
+  - item-level optimization
+  - automatic promotion decisions
+repositories:
+  evaluator_base_sha: 1d0caac6658b96ac5313b63957ec11f8d6eee89a
+  product_control_sha: 860aa14dfe7739548251673b91d7fade404a115e
+source:
+  manifest: baseline-mmlu-attribution-v1
+  suite: mmlu-dev-20-v1
+  run_count: 24
+  repeats_per_arm: 2
+  controls:
+    - raw
+    - same_prompt_direct
+    - harness_full
+integrity:
+  answer_blind: true
+  emits_item_identifiers: false
+  emits_prompts: false
+  emits_expected_answers: false
+  emits_parsed_answer_values: false
+  emits_model_response_text: false
+  validation_consumed: false
+  confirmation_consumed: false
+artifacts:
+  - location: src/benchrun/answer_blind_attribution.py
+    sha256: 53233f2889054e75975fe9aeac326d830ae8dfaab937037eb1ad1b71b0df3fa0
+  - location: runs/reports/mmlu-attribution-baseline-v1/answer-blind-attribution.json
+    sha256: cca983cad2dc9f17de42a1060ba61b17d960711795fcbc4c0646a74135698e28
+  - location: runs/reports/mmlu-attribution-baseline-v1/answer-blind-attribution.md
+    sha256: d8027a898a5a2be9b7d810d8a71c7d23aaa23fa484cbbd21c8cd297b170970d2
+  - location: runs/reports/mmlu-attribution-baseline-v1/summary.json
+    sha256: 8fd95cfe32164c9b54b76e7fd9a1fee5d849dd082a8838d7f4a8fff4b73d4a8c
+  - location: runs/reports/mmlu-attribution-baseline-v1/results.jsonl
+    sha256: b9083c511ccd55ae1e8a5eca0641122d78b2a78e2c028d7d51094949ad7d83e1
+verdict:
+  decision: completed
+  reason: >-
+    The compact model's reproducible shared-answer failures were all shared by
+    the upper reference, while the practical sparse model exposed a distinct
+    reproducible response-contract failure region suitable for one controlled
+    generalized candidate.
+  rollback: No production behavior was changed.

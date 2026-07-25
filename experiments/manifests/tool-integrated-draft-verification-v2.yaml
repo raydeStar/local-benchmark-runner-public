@@ -1,0 +1,127 @@
+schema_version: 1
+id: tool-integrated-draft-verification-v2
+revision: 3
+status: rejected
+lane: harness-capability
+
+lineage:
+  predecessor: tool-integrated-draft-verification-v1
+  predecessor_verdict: rejected-no-op
+  sole_material_mutation: >-
+    Expand answer-blind activation from an exact bare numeric last line to a
+    last line containing exactly one numeric token and a generalized result cue
+    such as answer, result, value, total, therefore, or so.
+
+hypothesis: >-
+  The generalized one-number result-line detector will activate draft-first
+  python verification on at least six of ten fresh arithmetic prompts and
+  improve LFM 1.2B strict correctness by at least two items over unchanged
+  Thaddeus without using another model.
+mechanism: same-model-draft-first-tool-integrated-arithmetic-verification-v2
+primary_metric: lfm-strict-correctness
+
+controls:
+  product_baseline_sha: 8fc24ea6c3a9aae628368d9868a95eb398d98e21
+  predecessor_candidate_sha: 71b4af0d38bb0166696a73d99fab9877950e6b5d
+  product_candidate_sha: cf9bdcb5bb6397313dfead83d67a045d6d514b5b
+  product_candidate_branch: codex/experiment-tool-integrated-draft-verification-v2
+  evaluator_sha_before_v2: 438a6dc
+  evaluator_execution_sha: bb3e8186464a3b18809511b910adbd6bd076fe7e
+  suite: tool-integrated-verification-dev-10-v1
+  suite_fingerprint: a2924fc47d65204150eebffc1aacda355c375fa486ed59dfae934b168b43a732
+  consumed_raw_control: runs/20260716-124409-tool-verification-v1-lfm12-raw-r1-raw/run.json
+  consumed_unchanged_control: runs/20260716-124417-tool-verification-v1-lfm12-unchanged-r1-harness-full/run.json
+  candidate_config: runs/tool-integrated-draft-verification-v1/lfm-1.2b-candidate.yml
+  candidate_config_sha256: 38a6f130544ff6ebbc759154c0b4c67382507c52c77808f888374b99d1504754
+
+model:
+  role: primary-subject
+  id: liquid/lfm2.5-1.2b
+  variant: liquid/lfm2.5-1.2b@q4_k_m
+  quantization: Q4_K_M
+  temperature: 0
+  context_tokens: 8192
+  max_output_tokens: 2048
+
+activation_contract:
+  require_all:
+    - explicit numeric-only response contract
+    - python_eval advertised
+    - no prior tool call
+    - last nonblank draft line contains exactly one numeric token
+    - non-bare result lines contain a generalized result cue
+    - no file, URL, live-data, memory, action, or high-stakes signal
+  accepted_semantic_mutations:
+    - "70"
+    - "Final answer: 70"
+    - "The answer is 70."
+    - "Therefore, 70"
+    - "Total: 70"
+    - "The final numeric value is 70."
+  rejected_semantic_mutations:
+    - "The choices are 60 and 70."
+    - "I cannot determine the answer."
+    - "Read report.csv and return only a number."
+    - "Calculate my medication dose and return only a number."
+
+behavior:
+  - preserve the original LFM draft
+  - force exactly one same-LFM python_eval call with a self-contained recomputation
+  - deterministically adopt one successful bare-numeric executable result
+  - retain the original draft on failed or empty execution
+  - preserve permissions, audit, sanitization, completion validation, and UI contracts
+
+gates:
+  max_minutes_per_invocation: 10
+  activation_minimum: 6/10
+  development: >-
+    Candidate must score at least 8/10, beating unchanged LFM by at least two
+    and raw LFM by at least one, with 10/10 validity and no critical regression.
+  exact_repeat: >-
+    Byte-identical candidate must remain at least 8/10 and in the same paired
+    direction after reversing run order with a fresh unchanged repeat.
+  qwen_transfer: >-
+    Run only after the LFM repeat passes. Qwen is a transfer control and does
+    not count as the improvement.
+  resource: >-
+    Record all costs. Accuracy success with p95 above two times unchanged is
+    retained for latency optimization but is not production-promotable.
+
+integrity:
+  expected_answers_visible_to_runtime: false
+  expected_answers_visible_to_agent: false
+  benchmark_ids_in_runtime: forbidden
+  exact_model_ids_in_runtime: forbidden
+  stronger_model_calls: forbidden
+  holdouts_touched: false
+
+rollback: >-
+  Reject and delete a clear loss or second no-op after recording evidence.
+  Retain unmerged only if it reaches exact repeat or wins accuracy while
+  missing solely the resource gate.
+
+results:
+  candidate_run: runs/20260716-125142-tool-verification-v2-lfm12-candidate-r1-harness-full/run.json
+  candidate_run_sha256: 53b41e900c919988e1796fc6e220c9c74e75b2dace640325facbbe11b394fd21
+  raw_strict: 0/10
+  unchanged_strict: 6/10
+  candidate_strict: 6/10
+  validity: 10/10
+  paired_vs_unchanged:
+    wins: 2
+    losses: 2
+    unchanged: 6
+  model_calls: 20
+  tool_calls: 0
+  activation_rate: 0/10
+  total_tokens: 18276
+  p50_latency_ms: 1283.5
+  p95_latency_ms: 15742
+  peak_memory_mb: 2789
+  suite_disposition: consumed
+  suite_disposition_reason: >-
+    The evaluator run JSON stores expected answers alongside provenance. One
+    development answer became visible during a provenance inspection after the
+    run. The slice is retired from all future candidate optimization; this
+    rejection depends only on aggregate scores and the zero-activation count.
+verdict: rejected-no-op

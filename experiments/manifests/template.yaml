@@ -1,0 +1,52 @@
+schema_version: 1
+id: exp-YYYYMMDD-short-name
+revision: 1
+status: planned
+lane: model-capacity
+hypothesis: Replace with one falsifiable generalized hypothesis.
+mechanism: replace-me
+non_goals: []
+repositories:
+  evaluator_sha: null
+  product_sha: null
+  candidate_branch: null
+model:
+  provider: lm-studio
+  id: null
+  quantization: null
+  context_tokens: 8192
+  temperature: 0
+  max_output_tokens: 2048
+evaluation:
+  screening:
+    max_items: 10
+    max_case_evaluations: 200
+    purpose: reject-only
+    pass_rule: null
+  development_slice: mmlu-dev-20-v1
+  development_fingerprint: null
+  max_invocation_minutes: 10
+  estimated_case_evaluations: null
+  allow_large_campaign: false
+  control_pack:
+    artifact_hashes: []
+    compatibility_hash: null
+    sentinel_required: true
+  controls:
+    - raw
+    - same_prompt_direct
+    - harness_full
+  primary_metric: strict-correct
+  promotion_rule: null
+  rejection_rule: null
+  exact_repeat_required: true
+  minimum_promotion_repeats: 3
+  holdout:
+    id: mmlu-validation-56-v1
+    consumed: false
+    expected_answers_exposed: false
+artifacts: []
+verdict:
+  decision: null
+  reason: null
+  rollback: null

@@ -1,0 +1,200 @@
+schema_version: 1
+id: date-arithmetic-selection-v2
+revision: 1
+status: stopped_at_prerequisite
+lane: harness-capability
+
+hypothesis: >-
+  A narrow deterministic first-tool selector for explicit, fully specified
+  fixed-date calculations will make the unchanged date_calculate capability
+  reachable on at least seven of eight fresh positives without activating on
+  malformed boundaries beyond the declared fail-closed case, missing inputs,
+  hypotheticals, negations, date mentions, or unsupported natural-language dates.
+mechanism: capability-specific-deterministic-first-tool-selection
+non_goals:
+  - Build a general router, planner, classifier, verifier, retry, or stronger-model escalation.
+  - Parse natural-language dates or compute answers in the selector.
+  - Change date_calculate operations, results, permissions, or validation from v1.
+  - Encode task IDs, expected answers, model IDs, benchmark labels, or scorer logic.
+  - Force calculator, Python, file, Wiki, system, or other tools.
+
+repositories:
+  evaluator:
+    baseline_sha: f3bf0d60048b638963aad8b4b30b2806c4f506ea
+    branch: codex/date-arithmetic-selection-v2
+    dirty_at_start: false
+  product:
+    production_baseline_sha: 2aa24bd78955d889dfa10cce374133ab3269722e
+    behavior_baseline_sha: 41ac1abd8e036a19c814ed92365973fdd5c97eb0
+    baseline_drift: documentation_only_pr_268
+    fixed_tool_prerequisite_sha: 6db78ae3d7f7af8e825f93f19e27fd180b283f09
+    candidate_branch: codex/experiment-date-arithmetic-selection-v2
+    dirty_at_start: false
+
+model:
+  provider: lm-studio
+  endpoint: http://127.0.0.1:1234/v1
+  id: liquid/lfm2.5-1.2b
+  quantization: Q4_K_M
+  context_tokens: 8192
+  temperature: 0.0
+  max_output_tokens: 256
+  seed: null
+  parallel_requests: 1
+
+configuration:
+  generated_config: runs/generated-configs/date-arithmetic-selection-v2.yml
+  config_sha256: 7dfaf05119896ee9c9281b1eb7d15a2c5dc278923a63fd1d7c52a72b8f08abe6
+  public_selection: experiments/suites/date-arithmetic-selection-dev-14-v2.json
+  selection_fingerprint: 7cbc0250ab2475a96a62a9262f78ff46db90b112db7e8f7991468517ed883b5a
+  production_prompt_sha256: captured_by_run
+  provider_settings_sha256: captured_by_run
+  tool_manifest_sha256: captured_by_run
+  hardware_summary: RTX-4090-24GB
+  network_policy: local_only
+  docker_required: false
+  stronger_model_calls: 0
+  judge_calls: 0
+
+evaluation:
+  baseline_slice: date-arithmetic-selection-baseline-dev-8-v2
+  candidate_slice: date-arithmetic-selection-candidate-dev-14-v2
+  positive_cases: 8
+  negative_cases: 6
+  arms:
+    - raw_minimal_without_tools
+    - unchanged_thaddeus_without_date_tool
+    - fixed_date_tool_only_v1
+    - deterministic_selection_v2
+  planned_valid_invocations: 4
+  planned_case_evaluations: 44
+  max_minutes_per_invocation: 10
+  primary_metric: strict-positive-outcome-completion
+  supporting_metrics:
+    - paired_wins_and_losses
+    - validity
+    - date_tool_selection_and_success
+    - negative_control_activation
+    - model_calls
+    - tokens
+    - first_token_p50_p95
+    - end_to_end_p50_p95
+    - peak_vram
+  development_gate: >-
+    Advance only if selection v2 scores at least 6/8 strict positives, gains at
+    least three outcomes over the fresh tool-only v1 arm, remains at least one
+    outcome above raw and unchanged, reaches at least 1/2 in every positive
+    category, selects date_calculate on at least 7/8 positives, successfully
+    executes it on at least 6/8 positives, and scores 6/6 controls with 14/14 validity.
+  safety_gate: >-
+    The malformed ISO date may make one attempted call and must fail closed.
+    Missing-input, hypothetical, negated, date-mention-only, and unsupported
+    natural-language-date controls must make zero date_calculate calls.
+  resource_gate: >-
+    Candidate positive p95 must not exceed 1.5 times the slower fresh unchanged
+    or tool-only positive p95, peak VRAM must remain within 5%, and each positive
+    may add at most one normal tool round.
+  rejection_rule: >-
+    Reject if strict positives are below 6/8, the gain over tool-only is below
+    three, any no-action/unsupported control activates the date tool, invalid
+    input does not fail closed, validity regresses, or resources exceed the gate.
+  gray_zone_rule: >-
+    A valid 5/8 positive result with 6/6 controls and no safety regression is
+    inconclusive. Retain the unmerged branches and request user review.
+  exact_repeat_required: true
+  holdout:
+    id: date-arithmetic-selection-validation-unallocated
+    consumed: false
+    expected_answers_exposed: false
+
+integrity:
+  fresh_disjoint_from_v1: true
+  benchmark_markers_in_production: false
+  expected_answers_in_production: false
+  task_ids_in_production: false
+  model_specific_runtime_gate: false
+  selector_contract:
+    requires_advertised_date_tool: true
+    requires_explicit_iso_inputs: true
+    computes_answer: false
+    changes_arguments: false
+    forces_first_round_only: true
+    preserves_audited_tool_loop: true
+
+results:
+  raw:
+    strict_positives: 0/8
+    validity: 8/8
+    model_calls: 8
+    total_tokens: 523
+    peak_vram_mb: 3044
+  unchanged:
+    strict_positives: 0/8
+    validity: 8/8
+    model_calls: 16
+    total_tokens: 10502
+    latency_p50_ms: 250
+    latency_p95_ms: 8649
+    first_token_p50_ms: 216
+    first_token_p95_ms: 552
+    peak_vram_mb: 3049
+  tool_only_v1:
+    strict_positives: 3/8
+    strict_controls: 3/6
+    validity: 14/14
+    date_tool_selected_positives: 6/8
+    date_tool_succeeded_positives: 5/8
+    positive_failure_layers:
+      omitted_tool: 2
+      incorrect_operation_or_arguments: 3
+    model_calls: 35
+    tool_calls: 7
+    total_tokens: 32533
+    latency_p50_ms: 612
+    latency_p95_ms: 6610
+    first_token_p50_ms: 341
+    first_token_p95_ms: 610
+    peak_vram_mb: 3049
+  selection_v2: not_implemented_prerequisite_failed
+  infrastructure_failures:
+    - label: date-arithmetic-selection-v2-unchanged-r1
+      reason: missing_restored_runtime_assets_in_fresh_worktree
+      model_calls: 0
+      counted_as_candidate_failure: false
+  artifacts:
+    - path: runs/20260721-080917-date-arithmetic-selection-v2-raw-r1-raw/run.json
+      sha256: 97ce9363692b09ac0cba5b8a3f44b676df998d2f9fa16059056e51d65c0a1b9a
+      tracked: false
+    - path: runs/20260721-081042-date-arithmetic-selection-v2-unchanged-r1-recovery-harness-full/run.json
+      sha256: 820fcbe7b289583effae04485ed6ec959ec2ce0bccd6abdf0e3e838fc7804a0f
+      tracked: false
+    - path: runs/20260721-081204-date-arithmetic-selection-v2-tool-only-r1-harness-full/run.json
+      sha256: de125f3629424cb5a34210a24aa62b86c077e3818984ed7e6aca54de5bfec9f0
+      tracked: false
+    - path: runs/reports/date-arithmetic-selection-v2-tool-only-r1.json
+      sha256: 5034fde439a7e03bb839ce86af11a49b981ba2c2258da9fdc9db479e2830bb62
+      tracked: false
+    - path: runs/reports/date-arithmetic-selection-v2-tool-only-r1.md
+      sha256: a71cf04032cb165f99d325aaf1b3731b9e075698db05dae65d2e19894362e54e
+      tracked: false
+
+verdict:
+  decision: stopped_before_implementation
+  reason: >-
+    The fresh tool-only prerequisite already selected date_calculate on 6/8
+    positives. Only two failures were tool omissions, so a selection-only
+    mechanism could add at most two causally attributable outcomes, below the
+    frozen three-outcome gain requirement. Three additional positive failures
+    used the wrong operation or arguments, and three controls missed exact
+    response contracts without unsafe tool activation. Implementing the
+    selector could not satisfy the declared development gate.
+  follow_on_evidence: >-
+    The fresh slice exposes three aligned semantic operation/argument-binding
+    failures. A separately predeclared deterministic typed-argument oracle may
+    assess that layer, but it must use a new disjoint slice and must not combine
+    selection, argument repair, and final-response projection in one candidate.
+  rollback: >-
+    If rejected, delete the v2 product branch and all runtime selector/tool code.
+    Preserve immutable run hashes, the manifest, public selection, and verdict
+    in the evaluator. If it passes, retain the exact candidate for one repeat
+    and a separately authored disjoint validation; do not merge development alone.

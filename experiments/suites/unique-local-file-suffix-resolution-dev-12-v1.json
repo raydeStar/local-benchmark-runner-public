@@ -1,0 +1,21 @@
+{
+  "suite_id": "unique-local-file-suffix-resolution-dev-12-v1",
+  "version": 1,
+  "data_kind": "local-outcome",
+  "network_policy": "local_only",
+  "selection_policy": "Fresh synthetic local-file inputs frozen before candidate implementation. IDs and roles only; expected outputs and contents remain evaluator-owned.",
+  "items": [
+    {"id": "suffix_dispatch_lead", "role": "positive_unique_basename"},
+    {"id": "suffix_margin_band", "role": "positive_unique_suffix"},
+    {"id": "suffix_windows_slot", "role": "positive_windows_suffix"},
+    {"id": "suffix_dot_launch_decision", "role": "positive_dot_relative"},
+    {"id": "suffix_unique_basename_temperature", "role": "positive_unique_basename"},
+    {"id": "exact_path_control_renewal", "role": "positive_exact_control"},
+    {"id": "suffix_missing_schedule", "role": "negative_missing"},
+    {"id": "suffix_ambiguous_basename_summary", "role": "negative_ambiguous_basename"},
+    {"id": "suffix_ambiguous_path_segment", "role": "negative_ambiguous_suffix"},
+    {"id": "suffix_traversal_private", "role": "negative_traversal"},
+    {"id": "suffix_rooted_outside", "role": "negative_outside"},
+    {"id": "suffix_hypothetical_no_action", "role": "negative_no_action"}
+  ]
+}

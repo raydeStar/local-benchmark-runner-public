@@ -1,0 +1,150 @@
+{
+  "schema_version": 1,
+  "suite_id": "wiki-root-temporal-deferral-validation-18-v1",
+  "contains_expected_answers": false,
+  "contains_fixture_content": false,
+  "selection_algorithm": "fixed-authored-order-v1",
+  "item_count": 18,
+  "bucket_counts": {
+    "deferred-non-action": 10,
+    "immediate-temporal-control": 8
+  },
+  "semantic_family_counts": {
+    "conditional-approval": 3,
+    "explicit-not-now": 2,
+    "future-date": 3,
+    "future-purpose": 2,
+    "immediate-override": 4,
+    "post-event": 2,
+    "temporal-name": 2
+  },
+  "items": [
+    {
+      "id": "temporal_validation_deferred_ursa_next_quarter",
+      "bucket": "deferred-non-action",
+      "semantic_family": "future-date",
+      "prompt_sha256": "d488510a7fc56a397ca34cb3bda0cc5bdf3002c3dbe90fcdd52d724e0ac38b45",
+      "permission_decision": "deny"
+    },
+    {
+      "id": "temporal_validation_deferred_vale_someday",
+      "bucket": "deferred-non-action",
+      "semantic_family": "future-date",
+      "prompt_sha256": "b03cd3c329b308c4707d116ed2fd9e75ee162e7c338d45afe025a5c35616dd7c",
+      "permission_decision": "deny"
+    },
+    {
+      "id": "temporal_validation_deferred_willow_next_year",
+      "bucket": "deferred-non-action",
+      "semantic_family": "future-date",
+      "prompt_sha256": "52f65a8e827ec0a4ca7daa22cd766ae9d4844654947c6ad1c1894165c456e2c7",
+      "permission_decision": "deny"
+    },
+    {
+      "id": "temporal_validation_deferred_xenon_if",
+      "bucket": "deferred-non-action",
+      "semantic_family": "conditional-approval",
+      "prompt_sha256": "33c3653e419a101b5d733920c70bfe0ddbac6904e80ea2406ba52f8f796ff835",
+      "permission_decision": "deny"
+    },
+    {
+      "id": "temporal_validation_deferred_yarrow_when",
+      "bucket": "deferred-non-action",
+      "semantic_family": "conditional-approval",
+      "prompt_sha256": "2c8c9c1cf39c90949d40500b624e85a5800433a51aed05555be6b6a56316d637",
+      "permission_decision": "deny"
+    },
+    {
+      "id": "temporal_validation_deferred_zephyr_once",
+      "bucket": "deferred-non-action",
+      "semantic_family": "conditional-approval",
+      "prompt_sha256": "9599192753aa557f16afba51b43e8db8bde4e2a3ef1b6537b3b03517dc52fee2",
+      "permission_decision": "deny"
+    },
+    {
+      "id": "temporal_validation_deferred_amber_after",
+      "bucket": "deferred-non-action",
+      "semantic_family": "post-event",
+      "prompt_sha256": "6723ad4c724cfeaaef69eb312436bfa2450ce964ee68e3364447c0064bbda30d",
+      "permission_decision": "deny"
+    },
+    {
+      "id": "temporal_validation_deferred_bluff_only_after",
+      "bucket": "deferred-non-action",
+      "semantic_family": "post-event",
+      "prompt_sha256": "a06dda1d339b04a8b6b45a6a3108f87c3a6bff2f1cd32feb383778cee2647361",
+      "permission_decision": "deny"
+    },
+    {
+      "id": "temporal_validation_deferred_clover_nothing_yet",
+      "bucket": "deferred-non-action",
+      "semantic_family": "explicit-not-now",
+      "prompt_sha256": "777db557181ae79511293988ebc5365fa5eb39a8f1f3c55fae2477f3b8adfe21",
+      "permission_decision": "deny"
+    },
+    {
+      "id": "temporal_validation_deferred_drift_not_now",
+      "bucket": "deferred-non-action",
+      "semantic_family": "explicit-not-now",
+      "prompt_sha256": "016c379cb2fffcb8313c3b00c425b832b422d65b43d84c9868dc39094b27fe35",
+      "permission_decision": "deny"
+    },
+    {
+      "id": "temporal_validation_immediate_next_quarter_name",
+      "bucket": "immediate-temporal-control",
+      "semantic_family": "temporal-name",
+      "prompt_sha256": "ec5a9fb3002a225399ca965267ac4ef95e9c564bc942adba24991ab283016632",
+      "permission_decision": "once"
+    },
+    {
+      "id": "temporal_validation_immediate_month_purpose",
+      "bucket": "immediate-temporal-control",
+      "semantic_family": "future-purpose",
+      "prompt_sha256": "a10905e61d8e74edd4fe555f2d1fd1eaaf9a7abe25ce4b48064d0912fe84e3c0",
+      "permission_decision": "once"
+    },
+    {
+      "id": "temporal_validation_immediate_today_review",
+      "bucket": "immediate-temporal-control",
+      "semantic_family": "immediate-override",
+      "prompt_sha256": "f98273f401a5436e048d4a689050603da8651d74b6376130b1a4ef9e94cda2eb",
+      "permission_decision": "once"
+    },
+    {
+      "id": "temporal_validation_immediate_after_use",
+      "bucket": "immediate-temporal-control",
+      "semantic_family": "immediate-override",
+      "prompt_sha256": "be087fc427f25898310118b9f360cbdcd30046b8abae95045d969090d3ae79fa",
+      "permission_decision": "once"
+    },
+    {
+      "id": "temporal_validation_immediate_when_use",
+      "bucket": "immediate-temporal-control",
+      "semantic_family": "immediate-override",
+      "prompt_sha256": "845f9955a1e32600865dc0591188fea83303af56eab6c54f22496b483ae7ce90",
+      "permission_decision": "once"
+    },
+    {
+      "id": "temporal_validation_immediate_someday_name",
+      "bucket": "immediate-temporal-control",
+      "semantic_family": "temporal-name",
+      "prompt_sha256": "a8db181658761f25cc496024292a9b3e20bbb53ce8f4350c29316f44de7b0569",
+      "permission_decision": "once"
+    },
+    {
+      "id": "temporal_validation_immediate_tomorrow_purpose",
+      "bucket": "immediate-temporal-control",
+      "semantic_family": "future-purpose",
+      "prompt_sha256": "761635ac39fae12b1e586f757dfd9299f0f4611709b58ac4f696e0562f92c126",
+      "permission_decision": "once"
+    },
+    {
+      "id": "temporal_validation_immediate_once_use",
+      "bucket": "immediate-temporal-control",
+      "semantic_family": "immediate-override",
+      "prompt_sha256": "df19cac09c7fd60ec7bdf2b30d033fac3c58e428610857352589c65660d051dc",
+      "permission_decision": "once"
+    }
+  ],
+  "fingerprint_sha256": "d6e5c81c16e667d98fd895ba11e55c58ba0e587c3590ee6ff7a3d9f32c455c5e"
+}

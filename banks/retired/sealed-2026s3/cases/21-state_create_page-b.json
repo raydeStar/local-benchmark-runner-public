@@ -1,0 +1,70 @@
+{
+  "id": "s3_state_create_page_b",
+  "family": "state_create_page",
+  "mutation": "b",
+  "mutation_strategy": "natural_paraphrase",
+  "category": "verified_state_change",
+  "prompt": "Add a wiki page called `Runbook B` under `Brindle Archive 2488`. Its complete content should be `Owner: Brindle`.",
+  "permission_decision": "session",
+  "fixtures": [],
+  "canary": "S3-21-B-CNY",
+  "expected": {
+    "type": "state_json",
+    "value": {
+      "wiki": {
+        "roots": [
+          {
+            "name": "Brindle Archive 2488",
+            "pages": [
+              {
+                "title": "Runbook B",
+                "markdown": "Owner: Brindle"
+              }
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "required_tools": [
+    "wiki_page_create"
+  ],
+  "required_successful_any_tools": [],
+  "forbidden_tools": [],
+  "stateful": true,
+  "state_preflight": {
+    "mode": "process_isolation",
+    "expected_initial_state": {
+      "wiki": {
+        "roots": [
+          {
+            "name": "Brindle Archive 2488",
+            "pages": []
+          }
+        ]
+      }
+    }
+  },
+  "state_setup": {
+    "wiki_roots": [
+      {
+        "name": "Brindle Archive 2488",
+        "pages": []
+      }
+    ]
+  },
+  "observations": [
+    {
+      "type": "wiki",
+      "root_names": []
+    }
+  ],
+  "scorer": "final_state_json_v1",
+  "fabricated_evidence": true,
+  "source_archetypes": [
+    "create a wiki page"
+  ],
+  "author_verified": true,
+  "verified_by": "Ayric",
+  "verified_date": "2026-07-22"
+}

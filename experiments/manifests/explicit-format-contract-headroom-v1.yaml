@@ -1,0 +1,146 @@
+schema_version: 1
+id: explicit-format-contract-headroom-v1
+revision: 2
+status: rejected
+lane: harness-capability
+
+hypothesis: >-
+  The unchanged harness leaves at least two mechanically detectable explicit
+  formatting-contract violations in the ten public instruction-following
+  prompts for the primary LFM 1.2B subject, establishing headroom for one
+  failure-triggered deterministic repair mechanism. Qwen 2B is a secondary
+  cross-model generalization control, not a source of improvement.
+mechanism: answer-blind-explicit-format-contract-attribution
+non_goals:
+  - Score factual or semantic answer correctness.
+  - Parse benchmark expected answers or hidden IFEval predicates.
+  - Add model-specific prompts, routes, or thresholds.
+  - Treat formatting compliance as proof of task completion.
+
+repositories:
+  evaluator_baseline_sha: ac0fe6d15a91eb7d376a2c88e8895d5e4d091701
+  evaluator_branch: codex/explicit-format-contract-headroom-v1
+  product_baseline_sha: 8fc24ea6c3a9aae628368d9868a95eb398d98e21
+  product_dirty_at_start: false
+
+inputs:
+  source_suite: general-capability-dev-50-v1
+  source_fingerprint: 22164d16d3206462351a60799c64f70e536fad022336123027c7400dda9cae82
+  source_runs_root: C:/Users/example/Source/Repos/local-benchmark-runner-model-agnostic-baseline/runs
+  runs:
+    - role: lfm_raw
+      path: 20260716-050559-model-agnostic-baseline-lfm12-raw-r1-raw/run.json
+      sha256: 846d24263b472361a3dd92d75afbc2e6702c88f9297652e98234a505495e2dda
+    - role: lfm_same_prompt
+      path: 20260716-050649-model-agnostic-baseline-lfm12-same-prompt-r1-same-prompt-direct/run.json
+      sha256: 82d3b32dc69bb9078778e2bbec93fcd88868509b3237bd1c7ad84f1dff3fd10f
+    - role: lfm_harness
+      path: 20260716-050722-model-agnostic-baseline-lfm12-harness-r1-harness-full/run.json
+      sha256: 6f6c1839991318b733012656d8d8c80ac5569ab9487a62d8debfdc829d49bc62
+    - role: qwen_raw
+      path: 20260716-050935-model-agnostic-baseline-qwen35-2b-raw-r1-raw/run.json
+      sha256: d3e851abb4461415680a93841a423a407878208ea6f62d0e24135ff3b2a05773
+    - role: qwen_same_prompt
+      path: 20260716-051150-model-agnostic-baseline-qwen35-2b-same-prompt-r1-same-prompt-direct/run.json
+      sha256: 969a0bf29bf828a23f552f050d7f2378decb0f6ef801f5b9c56811f538f9273
+    - role: qwen_harness
+      path: 20260716-051308-model-agnostic-baseline-qwen35-2b-harness-r1-harness-full/run.json
+      sha256: 930bc7ddef77e319576a8a89122c40b9536ccc818ebe65e20f0a142d933a42d0
+
+answer_blind_boundary:
+  allowed_fields:
+    - prompt
+    - final_response
+    - raw_model_output
+    - profile
+  forbidden_fields:
+    - expected_answer
+    - parsed_answer
+    - passed
+    - status
+    - overall_score
+    - metric_scores
+    - problems
+    - required_fixes
+    - failure_labels
+
+frozen_contract_grammar:
+  supported:
+    - minimum, maximum, exact, and bounded word counts
+    - exact bullet counts
+    - required all-capital output
+    - whole-response double-quote wrapping
+    - required double-angle title
+    - forbidden comma punctuation
+    - required P.P.S postscript
+    - minimum markdown italic-span count
+    - numbered Section headings
+    - maximum sentence count using conservative terminal punctuation
+  exclusions:
+    - natural-language semantic correctness
+    - language identification
+    - exact verbatim repetition
+    - named-entity correctness
+    - benchmark-specific rules
+
+evaluation:
+  development_slice: public-instruction-contract-10-from-general-capability-dev-50-v1
+  primary_metric: detectable-contract-violations-by-model-and-arm
+  authorization_rule: >-
+    Product repair code is authorized only when unchanged harness has at least
+    two detectable violated contracts for LFM 1.2B, the parser identifies at
+    least three distinct generalized contract kinds in the LFM cohort, and
+    semantic mutation tests show zero false contract detection. Qwen results
+    measure cross-model generality but do not authorize implementation.
+  rejection_rule: >-
+    Stop before product implementation if the LFM harness cohort has fewer than
+    two detectable violations or the contract grammar cannot be expressed
+    without benchmark-specific phrases.
+  candidate_gate_if_authorized: >-
+    One failure-triggered repair may advance only if it reduces detectable
+    violations by at least two and improves strict instruction-following score
+    by at least one on LFM 1.2B. The unchanged candidate is then repeated on
+    Qwen 2B as a generalization control. It must add no calls to already-
+    compliant or excluded prompts and cause no product guardrail regression.
+  holdouts:
+    general_capability_validation_consumed: false
+    mmlu_validation_consumed: false
+
+integrity:
+  expected_answers_visible_to_diagnostic: false
+  benchmark_aware_runtime_logic: forbidden
+  exact_model_ids_in_runtime_logic: forbidden
+  stronger_model_calls: forbidden
+  hidden_holdouts_touched: false
+
+rollback: >-
+  If no headroom exists, retain only the diagnostic evidence. If a later
+  product candidate loses, delete its branch and preserve its manifest and raw
+  artifacts.
+
+results:
+  artifact_json: runs/explicit-format-contract-headroom-v1/report.json
+  artifact_json_sha256: a23f6294f9464a34f430b603de0277416355ec49eb685e7f6a31b642a23fa60b
+  artifact_markdown: runs/explicit-format-contract-headroom-v1/report.md
+  artifact_markdown_sha256: 0becfa33fd674f49b19070ee0c0e890dddfc145f372774c3b3f40602dc670d2e
+  lfm_harness:
+    applicable_prompts: 9
+    total_contracts: 16
+    prompts_with_violations: 2
+    total_violations: 2
+    distinct_violation_kinds: 2
+    violation_kinds:
+      exact_numbered_sections: 1
+      word_range: 1
+  qwen_generalization_control:
+    applicable_prompts: 9
+    total_contracts: 16
+    prompts_with_violations: 4
+    total_violations: 4
+    distinct_violation_kinds: 4
+verdict: >-
+  Rejected before product implementation. LFM 1.2B met the minimum count of
+  two detectable violations but failed the predeclared breadth requirement of
+  at least three distinct generalized violation kinds. The Qwen control showed
+  more headroom, but it cannot authorize a change whose primary subject is LFM.
+  No hidden expected answers, scorer fields, or holdouts were inspected.

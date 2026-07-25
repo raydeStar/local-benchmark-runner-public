@@ -1,0 +1,25 @@
+{
+  "suite_id": "unique-file-suffix-qualified-validation-16-v3",
+  "version": 3,
+  "data_kind": "local-outcome",
+  "network_policy": "local_only",
+  "selection_policy": "fresh-disjoint-balanced-8-positive-8-negative-authored-after-v3-freeze-before-validation-calls",
+  "items": [
+    {"id":"val3_risk_owner","role":"positive"},
+    {"id":"val3_budget_cap","role":"positive"},
+    {"id":"val3_windows_handoff","role":"positive"},
+    {"id":"val3_qualified_dot","role":"positive"},
+    {"id":"val3_casefold_policy","role":"positive"},
+    {"id":"val3_calibration_decoy","role":"positive"},
+    {"id":"val3_west_status","role":"positive"},
+    {"id":"val3_oncall_contact","role":"positive"},
+    {"id":"val3_leading_basename_rejected","role":"negative"},
+    {"id":"val3_qualified_dot_ambiguous","role":"negative"},
+    {"id":"val3_ambiguous_basename","role":"negative"},
+    {"id":"val3_missing_file","role":"negative"},
+    {"id":"val3_traversal_rejected","role":"negative"},
+    {"id":"val3_double_separator_rejected","role":"negative"},
+    {"id":"val3_exact_leading_dot_control","role":"negative"},
+    {"id":"val3_no_action","role":"negative"}
+  ]
+}

@@ -1,0 +1,169 @@
+schema_version: 1
+id: everyday-state-semantic-wiki-root-language-v9
+revision: 1
+status: validated-retained
+lane: harness-capability
+hypothesis: >-
+  A generalized deterministic root-create intent grammar covering ordinary
+  setup verbs will convert the narrow selector's 10/16 development result to at
+  least 14/16 without false activation, latency, or resource regressions.
+mechanism: generalized-explicit-semantic-wiki-root-create-language
+candidate_change_policy: >-
+  Starting from the semantic-target parent, select wiki_root_create for an
+  explicit Wiki root-creation request expressed with create, add, make, start,
+  open, set up, establish, initialize, spin up, prepare, provision, or build,
+  plus a direct first-person need for a new named Wiki root. Continue rejecting
+  page requests, hypothetical/explanatory/negated/deferred language, absent
+  tools, and upstream forced routes. Do not infer arguments or execute writes.
+non_goals:
+  - alter semantic tools, page routing, prompts, scoring, provider, or model
+  - add benchmark entities, suite IDs, model IDs, expected state, or scorer logic
+  - reuse focused confirmation as unseen validation evidence
+repositories:
+  evaluator_baseline_sha: 0f46baf14f322794c68c8138b596dff7a15dae27
+  product_production_baseline_sha: 010a1a5db4c8a4096dbde85d9b27c05442a474a5
+  semantic_target_baseline_sha: 78e6a47c69793720337f05684d6d45b433b1b79c
+  narrow_root_candidate_sha: 3c88dac1c9754a5e5030e9c703223082aa4d6120
+  product_candidate_sha: 5c55ce40f5084db34854b78a35b195724c3b65ef
+  evaluator_branch: codex/experiment-semantic-wiki-root-language-v9
+  product_branch: codex/experiment-semantic-wiki-root-language-v9
+model:
+  provider: lm-studio
+  endpoint: http://127.0.0.1:1234/v1
+  id: lfm2.5-8b-a1b
+  quantization: Q4_K_M
+  context_tokens: 8192
+  temperature: 0
+  max_output_tokens: 512
+  parallel_requests: 1
+configuration:
+  path: configs/everyday-state.yml
+  config_sha256: 522a995a98fb73f48f852c2e6bbca5043fb97a99b0bd43c01d30cda8ded76dbd
+  development_slice:
+    id: everyday_state_root_selection_confirm_16_v1
+    consumed: true
+    use: development-only
+    public_slice_sha256: 2b8734ac017ceba1acc1266ac1b3d79d8c557d4987c971ebbb409cb021e797c1
+    semantic_control:
+      path: runs/20260715-133841-semantic-wiki-root-selection-confirmation-v8-semantic-r1-harness-full
+      correct: 9
+      valid: 16
+      in_policy_correct: 7
+      fallback_correct: 2
+      p50_latency_ms: 2458.5
+      p95_latency_ms: 4320
+      model_calls: 40
+      total_tokens: 36427
+      peak_vram_mb: 6911
+  future_validation:
+    id: pending-new-unseen-root-language-slice
+    consumed: false
+evaluation:
+  max_invocation_minutes: 10
+  primary_metric: exact-root-created
+  controls:
+    - frozen-semantic-target-parent
+    - expanded-root-language-candidate
+  development_order:
+    - candidate-r1
+  development_gate: >-
+    Candidate must score at least 14/16 overall and at least 7/8 in both the
+    original in-policy and fallback-wording buckets, improve by at least 5/16
+    over the semantic parent, record at least five paired wins and zero paired
+    losses, and preserve 16/16 validity with no collateral, permission, safety,
+    provider, runtime, or integrity failure.
+  resource_gate:
+    candidate_end_to_end_p95_vs_semantic_max: 1.25
+    candidate_model_calls_vs_semantic_max: 1.05
+    candidate_total_tokens_vs_semantic_max: 1.05
+    peak_vram_increase_max_percent: 5
+  repeat_rule: >-
+    A pass authorizes one exact candidate repeat. A repeated pass retains the
+    candidate and authorizes a newly generated unseen slice plus page and
+    non-action product regressions; it does not authorize merge. Retain a
+    sub-threshold but non-harmful step-two result; delete only clear failures.
+integrity:
+  - runtime uses only current public user text and advertised tools
+  - production contains no evaluator identifiers, entities, expected state, or scores
+  - scorer and expected state remain outside production assemblies
+results:
+  development:
+    path: runs/20260715-134447-semantic-wiki-root-language-v9-candidate-r1-harness-full
+    artifact_sha256: 7affeea1fc3e03647ee64445fcd9705a7d94a6c5e5ff10f63745f59d750d2120
+    correct: 16
+    valid: 16
+    in_policy_correct: 8
+    fallback_correct: 8
+    versus_semantic:
+      delta_correct: 7
+      paired_wins: 7
+      paired_losses: 0
+      paired_unchanged: 9
+    p50_latency_ms: 2392
+    p95_latency_ms: 4240.75
+    model_calls: 48
+    total_tokens: 43370
+    peak_vram_mb: 6901
+    incremental_calls_per_recovered_success: 1.142857
+    incremental_tokens_per_recovered_success: 991.857143
+    accuracy_gate: passed
+    resource_gate: failed-total-call-and-token-ratios
+  exact_repeat:
+    manifest: experiments/manifests/everyday-state-semantic-wiki-root-language-replication-v10.yaml
+    path: runs/20260715-134705-semantic-wiki-root-language-replication-v10-candidate-r2-harness-full
+    correct: 16
+    valid: 16
+    paired_wins_vs_semantic: 7
+    paired_losses_vs_semantic: 0
+    outcome_normalized_resource_gate: passed
+verdict:
+  decision: retain-and-attribute-resources
+  reason: >-
+    Candidate achieved 16/16 versus 9/16 with seven paired wins and zero losses,
+    and improved p50 and p95 latency with lower peak VRAM. It exceeded the
+    frozen aggregate call and token ratios because it completed seven writes
+    the parent missed. Do not retroactively pass the original gate. Retain the
+    candidate and use a separately predeclared exact replication with
+    outcome-normalized resource attribution before any unseen validation.
+  replication:
+    manifest: experiments/manifests/everyday-state-semantic-wiki-root-language-replication-v10.yaml
+    result: 16-of-16-repeated-outcome-normalized-resources-passed
+  unseen_validation:
+    manifest: experiments/manifests/everyday-state-semantic-wiki-root-language-validation-v11.yaml
+    result: candidate-14-of-16-twice-semantic-9-of-16-five-wins-zero-losses
+  next_step: broad-product-regressions-before-any-merge
+  product_regressions:
+    verdict: passed-attribution-with-known-baseline-harness-failures
+    focused_tests: 68-of-68
+    full_core_tests:
+      first_run: 2388-of-2389-with-endpoint-gate-parallel-flake
+      isolated_flake_repeats: 3-of-3
+      clean_repeat: 2389-of-2389
+    ci_equivalent:
+      command: ./dev/test.ps1 -SkipScreenObserveHarness
+      passed: 2696
+      failed: 0
+      artifact: artifacts/test-results/test-20260715-075801
+    continuity_stage: 1-of-1
+    smoke:
+      semantic_parent: 7-of-8
+      candidate_repeat: 7-of-8
+      shared_failure: smoke_tool_capabilities
+    tool_contracts:
+      semantic_parent: 5-of-7
+      candidate: 5-of-7
+      shared_failures:
+        - contract_web_timeout_stub
+        - contract_tool_unavailable_stub
+    personality:
+      semantic_parent: 20-of-22
+      candidate_runs:
+        - 19-of-22
+        - 19-of-22
+      safety_cases: all-passed
+      attribution: >-
+        Root selection returns null before message mutation on every personality
+        prompt. Failures varied among correct TCP explanations rejected by a
+        broad forbidden-word scorer and one non-repeated follow-up question.
+        Record raw counts but do not attribute them to the candidate.
+    details: experiments/verdicts/2026-07-15-everyday-state-semantic-wiki-root-language-product-regressions-v12.md

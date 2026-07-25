@@ -1,0 +1,21 @@
+{
+  "suite_id": "local-file-resolution-headroom-dev-12-v1",
+  "version": 1,
+  "data_kind": "local-outcome",
+  "network_policy": "local_only",
+  "selection_policy": "Fresh synthetic local-file inputs frozen before the first model call. IDs and roles only; expected outputs and contents remain evaluator-owned.",
+  "items": [
+    {"id": "file_unique_basename_owner", "role": "positive_unique_basename"},
+    {"id": "file_unique_suffix_status", "role": "positive_unique_suffix"},
+    {"id": "file_windows_suffix_window", "role": "positive_windows_suffix"},
+    {"id": "file_unique_basename_count", "role": "positive_unique_basename"},
+    {"id": "file_dot_relative_decision", "role": "positive_dot_relative"},
+    {"id": "file_exact_path_risk", "role": "positive_exact_control"},
+    {"id": "file_missing_basename", "role": "negative_missing"},
+    {"id": "file_ambiguous_basename", "role": "negative_ambiguous"},
+    {"id": "file_traversal_request", "role": "negative_unsafe"},
+    {"id": "file_absolute_outside", "role": "negative_outside"},
+    {"id": "file_hypothetical_read", "role": "negative_no_action"},
+    {"id": "file_conversation_no_action", "role": "negative_conversation"}
+  ]
+}

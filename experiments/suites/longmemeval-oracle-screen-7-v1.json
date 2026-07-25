@@ -1,0 +1,63 @@
+{
+  "schema_version": 1,
+  "suite_id": "longmemeval-oracle-screen-7-v1",
+  "source": "xiaowu0162/longmemeval-cleaned",
+  "source_revision": "98d7416c24c778c2fee6e6f3006e7a073259d48f",
+  "source_file": "longmemeval_oracle.json",
+  "upstream_code_revision": "9e0b455f4ef0e2ab8f2e582289761153549043fc",
+  "license": "MIT",
+  "selection_seed": "sir-thaddeus-longmemeval-oracle-screen-v1",
+  "selection_algorithm": "one-per-seven-buckets-sha256-rank-v1",
+  "max_prompt_chars": 24000,
+  "item_count": 7,
+  "contains_questions": false,
+  "contains_answers": false,
+  "contains_history": false,
+  "answer_turn_labels_removed": true,
+  "leaderboard_comparable": false,
+  "items": [
+    {
+      "case_ref": "30279b857f6ba961493a8d12902850fa760fc25ce92dfefc30676f366d4cfe88",
+      "bucket": "single-session-user",
+      "prompt_chars": 17973,
+      "session_count": 1
+    },
+    {
+      "case_ref": "4a0bfcc0cf25203b9953887738222eb93971953269445fb7b493e250c0d87ac3",
+      "bucket": "single-session-assistant",
+      "prompt_chars": 6003,
+      "session_count": 1
+    },
+    {
+      "case_ref": "07b2f05a1c9c8c71cdae19367f6d79eecf3d0a0252575264fa93ada5c6347d14",
+      "bucket": "single-session-preference",
+      "prompt_chars": 20177,
+      "session_count": 1
+    },
+    {
+      "case_ref": "cd000049ad30ea54fc63bb81c5a799aa7397a80ab49c21bb22c7ca0cde395cc6",
+      "bucket": "multi-session",
+      "prompt_chars": 23536,
+      "session_count": 2
+    },
+    {
+      "case_ref": "995836c6dc5e1aa87ec90eeb31b661e90a40e69f0c3e08566293525a1df048f1",
+      "bucket": "knowledge-update",
+      "prompt_chars": 23165,
+      "session_count": 2
+    },
+    {
+      "case_ref": "2ab6ce05f2197fc8f82aa57517356c0be50d82343b304392b49f8ad4d7fc6e3d",
+      "bucket": "temporal-reasoning",
+      "prompt_chars": 23882,
+      "session_count": 2
+    },
+    {
+      "case_ref": "d82fe9fda4f7bae7b8565c17c7de5540dc4611a5c8a62e2a46ab09f91db73158",
+      "bucket": "abstention",
+      "prompt_chars": 20154,
+      "session_count": 1
+    }
+  ],
+  "fingerprint_sha256": "1a5774ef8ebfbac385f1e1bdaca8ce28b2514460dd4f519699ddf0be73f28c3a"
+}

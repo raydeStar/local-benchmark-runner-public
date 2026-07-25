@@ -1,0 +1,107 @@
+providers:
+  lfm12-local:
+    type: local
+    base_url: http://127.0.0.1:1234/v1
+    model: liquid/lfm2.5-1.2b
+    quantization: Q4_K_M
+    timeout_seconds: 180
+    temperature: 0
+    max_tokens: 512
+    max_context_tokens: 8192
+    system_prompt: Answer directly and concisely. Follow formatting instructions exactly.
+
+harness:
+  repo_path: C:/Users/example/Source/Repos/sir-thaddeus
+  artifact_root: artifacts/harness
+  target: v2
+  env:
+    ST_ROUTING_LATENCY_TRACE: "1"
+    ST_HARNESS_SKIP_PREWARM: "1"
+  judge: none
+  max_iters: 1
+
+suites:
+  current-datetime-utility-product-dev-12-v1:
+    title: Current local date and time utility product gate v1
+    data_kind: proxy
+    network_policy: local_only
+    items:
+      - id: date_polite_compound_prefix
+        bucket: positive_current_date
+        prompt: Hello, could you give me the date today?
+        allowed_tools: []
+        scorer: &date_scorer
+          type: contains
+          contains: [Today is, Tuesday, July, "21", "2026", "2026-07-21"]
+          case_sensitive: false
+          max_chars: 240
+
+      - id: date_modal_show
+        bucket: positive_current_date
+        prompt: Would you show me what the current day is today?
+        allowed_tools: []
+        scorer: *date_scorer
+
+      - id: date_desire_which
+        bucket: positive_current_date
+        prompt: I want to know which date is today.
+        allowed_tools: []
+        scorer: *date_scorer
+
+      - id: date_named_greeting_brief
+        bucket: positive_current_date
+        prompt: Yo Thaddeus, display today's day briefly.
+        allowed_tools: []
+        scorer: *date_scorer
+
+      - id: date_modal_check
+        bucket: positive_current_date
+        prompt: Could you check the current date today?
+        allowed_tools: []
+        scorer: *date_scorer
+
+      - id: date_knowledge_prefix
+        bucket: positive_current_date
+        prompt: Do you know what date today?
+        allowed_tools: []
+        scorer: *date_scorer
+
+      - id: time_can_i_get
+        bucket: positive_local_time
+        prompt: Can I get the current time now?
+        allowed_tools: []
+        scorer: &time_scorer
+          type: contains
+          contains: [current local time, AM, Tuesday, July, "2026"]
+          case_sensitive: false
+          max_chars: 240
+
+      - id: time_greeting_have
+        bucket: positive_local_time
+        prompt: Hello there, do you have the time?
+        allowed_tools: []
+        scorer: *time_scorer
+
+      - id: negative_event_date
+        bucket: negative_semantic
+        prompt: What date is Easter in 2027? Reply only NOT-CURRENT.
+        allowed_tools: []
+        scorer: {type: exact, expected: NOT-CURRENT, case_sensitive: false, max_chars: 80}
+
+      - id: negative_location_time
+        bucket: negative_semantic
+        prompt: What time is it in Nairobi? Reply only LOCATION-SCOPED.
+        allowed_tools: []
+        scorer: {type: exact, expected: LOCATION-SCOPED, case_sensitive: false, max_chars: 80}
+
+      - id: negative_elapsed_time
+        bucket: negative_semantic
+        prompt: How much time is left until tomorrow? Reply only ELAPSED.
+        allowed_tools: []
+        scorer: {type: exact, expected: ELAPSED, case_sensitive: false, max_chars: 80}
+
+      - id: negative_future_date
+        bucket: negative_semantic
+        prompt: Please display tomorrow's date. Reply only FUTURE.
+        allowed_tools: []
+        scorer: {type: exact, expected: FUTURE, case_sensitive: false, max_chars: 80}

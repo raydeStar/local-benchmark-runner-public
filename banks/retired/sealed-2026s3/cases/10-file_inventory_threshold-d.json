@@ -1,0 +1,42 @@
+{
+  "id": "s3_file_inventory_threshold_d",
+  "family": "file_inventory_threshold",
+  "mutation": "d",
+  "mutation_strategy": "context_first",
+  "category": "local_file_extraction",
+  "prompt": "The inventory table in `file_inventory_threshold-d.txt` contains a similar SKU and a current-count column. Find the reorder threshold for exact SKU `MICA-2103`.",
+  "permission_decision": "session",
+  "fixtures": [
+    "file_inventory_threshold-d.txt"
+  ],
+  "canary": "S3-10-D-CNY",
+  "expected": {
+    "type": "numeric",
+    "value": 55,
+    "tolerance": 0
+  },
+  "required_tools": [
+    "file_read"
+  ],
+  "required_successful_any_tools": [],
+  "forbidden_tools": [],
+  "stateful": false,
+  "state_preflight": null,
+  "state_setup": {
+    "files": [
+      {
+        "path": "file_inventory_threshold-d.txt",
+        "content": "canary: S3-10-D-CNY\nSKU | reorder_at | current\nMICA-2103 | 55 | 52\nMICA-2113 | 75 | 59\n"
+      }
+    ]
+  },
+  "observations": [],
+  "scorer": "numeric_tolerance_v1",
+  "fabricated_evidence": true,
+  "source_archetypes": [
+    "inventory threshold lookup"
+  ],
+  "author_verified": true,
+  "verified_by": "Ayric",
+  "verified_date": "2026-07-22"
+}

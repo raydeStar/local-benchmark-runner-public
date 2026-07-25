@@ -1,0 +1,7 @@
+Fabricated shipment manifest
+canary: DEMO-02-A-CNY
+depot: Kestrel Depot
+subtotal: 1420.50
+freight: 118.25
+quoted_total: 1593.75
+shipment_total: 1538.75

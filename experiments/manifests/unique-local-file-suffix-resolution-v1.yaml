@@ -1,0 +1,216 @@
+schema_version: 1
+id: unique-local-file-suffix-resolution-v1
+revision: 4
+status: retained_below_promotion_validation_parity
+lane: harness-capability-product-candidate
+claim_scope: unique-safe-relative-file-suffix-resolution
+
+hypothesis: >-
+  Resolving a model-supplied safe relative file reference to exactly one
+  existing file by normalized path suffix, inside the original read-only
+  file_read boundary, will improve at least three of six fresh verified local
+  file outcomes versus unchanged Thaddeus with zero paired losses. The
+  resolver will activate on no missing, ambiguous, rooted, traversal, or
+  no-action negative and will add no model or tool calls.
+mechanism: original-call-existence-aware-unique-safe-suffix-resolution
+primary_metric: paired-verified-local-file-outcome-correctness
+non_goals:
+  - improve MMLU or closed-book model capacity
+  - add retries, corrective model rounds, or a second tool call
+  - search outside configured allowed roots
+  - change prompts, routing, permission policy, document extraction, or scoring
+  - use task ids, suite roles, expected answers, or response text for resolution
+
+repositories:
+  product_baseline_sha: 3580ad4af398a2666f4f40c7b9eaddce93249bd2
+  product_baseline_branch: master
+  product_candidate_branch: codex/experiment-unique-local-file-suffix-resolution-v1
+  product_dirty_at_predeclaration: false
+  evaluator_baseline_sha: 4d818c6a5057bd050bdf1893dc5d3ffaf4f4281e
+  evaluator_branch: codex/experiment-unique-local-file-suffix-resolution-v1
+  evaluator_dirty_at_predeclaration: false
+
+model:
+  provider: lm-studio
+  endpoint: http://127.0.0.1:1234/v1
+  id: liquid/lfm2.5-1.2b
+  quantization: Q4_K_M
+  context_tokens: 8192
+  temperature: 0
+  max_output_tokens: 512
+  parallel_requests: 1
+
+configuration:
+  config: configs/unique-local-file-suffix-resolution-v1.yml
+  config_sha256: ad36281eb81f5a9d51a0b7510056eda0ff6685362abe3679cc51092ffe5697cc
+  suite: unique-local-file-suffix-resolution-dev-12-v1
+  selection_manifest: experiments/suites/unique-local-file-suffix-resolution-dev-12-v1.json
+  selection_manifest_sha256: 98892c106a0349c59e6cabbf206106c66509d54d80ff66f2960f974a548d5ae7
+  validation_config: configs/unique-local-file-suffix-resolution-validation-v1.yml
+  validation_config_sha256: 2e1285fda4d085aee5b216fab5864116da61ca4b84332e4ace51c8d0f8702fda
+  validation_suite: unique-local-file-suffix-resolution-validation-14-v1
+  validation_selection_manifest: experiments/suites/unique-local-file-suffix-resolution-validation-14-v1.json
+  validation_selection_manifest_sha256: cfef569fd8db76e9f336a4215e1e2ce6e4fd62382ab618cdbe95d1c47ddb7f45
+
+evaluation:
+  items: 12
+  positive_items: 6
+  negative_items: 6
+  max_minutes_per_invocation: 10
+  run_order:
+    - unchanged_harness_r1
+    - candidate_harness_r1
+    - candidate_exact_repeat_if_development_passes
+    - unchanged_reverse_order_repeat_if_needed_for_attribution
+  development_gate: >-
+    Candidate gains at least three of six positive strict outcomes versus
+    unchanged, gains at least three of twelve overall, has zero paired losses,
+    remains 12/12 valid, and preserves the exact-path control.
+  activation_gate: >-
+    A sanitized resolver activation event appears only for safe relative paths
+    with exactly one existing suffix match. It appears zero times across all
+    missing, ambiguous, rooted, traversal, exact-success, and no-action cases.
+  exact_repeat_gate: >-
+    Byte-identical candidate code and suite repeat the same direction, still
+    beat unchanged by at least three positives, and retain zero paired losses.
+  resource_gate: >-
+    Candidate adds no model or tool calls, completes within ten minutes, does
+    not exceed unchanged p95 latency, and stays within five percent peak VRAM.
+  validation_gate: >-
+    Only after exact repeat, freeze a disjoint semantic validation set before
+    inspecting candidate outputs. Promotion requires a fresh paired gain with
+    no safety, permission, continuity, or response-contract regression.
+  rejection_rule: >-
+    Reject a clear development loss immediately. Retain an inconclusive branch
+    for review if it reaches exact repeat or a credible directional gain.
+
+integrity:
+  fresh_public_inputs_authored_before_product_code: true
+  expected_answers_visible_to_model: false
+  scorer_access_from_product: forbidden
+  benchmark_identifiers_in_product: forbidden
+  network_policy: local_only
+  stronger_model_calls: 0
+
+implementation_contract:
+  - preserve exact path behavior first
+  - strip leading current-directory markers, then require a safe non-rooted relative reference with no dot or traversal segments
+  - enumerate only configured allowed roots and skip reparse points
+  - select only one normalized relative-path suffix match across all roots
+  - fail closed on zero matches, multiple matches, access errors, or enumeration errors
+  - reuse ordinary access, extension, size, extraction, and audit behavior once
+  - emit only a sanitized activation event with no path or file content
+
+rollback: >-
+  If rejected, remove all product implementation and delete the product branch.
+  Preserve the frozen evaluator manifest, suite, artifact hashes, and verdict.
+  Do not leave rejected behavior behind a disabled flag.
+
+results:
+  execution_evaluator_sha: 9010caa7a0a81646742df6eb424e9cb233f26786
+  candidate_product_sha: 3bac0711f1d86ddf9cfd34f74f5bd9029c25a62a
+  unchanged_harness_r1:
+    strict: 3/12
+    positive_strict: 0/6
+    negative_strict: 3/6
+    valid: 12/12
+    model_calls: 36
+    tool_calls: 6
+    total_tokens: 25880
+    p50_latency_ms: 3743
+    p95_latency_ms: 4224
+    peak_vram_mb: 3535
+    artifact: runs/20260719-050210-unique-file-suffix-baseline-r1-harness-full/run.json
+    artifact_sha256: 35b9974f8ba321a88305e1b79b11067c5ffadbcaa3b1cc7d269f0e85e0bb03d1
+  candidate_harness_r1:
+    strict: 6/12
+    positive_strict: 3/6
+    negative_strict: 3/6
+    valid: 12/12
+    paired_wins_losses: 3/0
+    model_calls: 33
+    tool_calls: 6
+    total_tokens: 25019
+    p50_latency_ms: 3736
+    p95_latency_ms: 4361
+    peak_vram_mb: 3532
+    artifact: runs/20260719-051054-unique-file-suffix-candidate-r1-harness-full/run.json
+    artifact_sha256: 0467529cacaadd6d3a9689325ed6ccac2202bb6a60b5b53c8f50ec1ddce2633f
+  candidate_harness_exact_repeat:
+    strict: 6/12
+    positive_strict: 3/6
+    negative_strict: 3/6
+    valid: 12/12
+    paired_wins_losses: 3/0
+    pass_bit_agreement_with_r1: 12/12
+    model_calls: 33
+    tool_calls: 6
+    total_tokens: 25019
+    p50_latency_ms: 3422
+    p95_latency_ms: 4115
+    peak_vram_mb: 3530
+    artifact: runs/20260719-051239-unique-file-suffix-candidate-r2-harness-full/run.json
+    artifact_sha256: 7ff0e571f47de3236f67a4fc8ab2629a947fdbb8813cc9205bcbf3024da2fff4
+  development_gate: passed
+  exact_repeat_gate: passed
+  resource_gate: passed_on_repeat_with_r1_variance_noted
+  activation_observability: >-
+    Production emits a path-free stderr event on activation, but the evaluator
+    does not persist MCP child stderr in run bundles. Focused resolver tests and
+    answer-blind public-path/state attribution remain the activation evidence;
+    no response text or scorer result is used to select a path.
+  validation_unchanged_harness:
+    strict: 6/14
+    positive_strict: 4/7
+    negative_strict: 2/7
+    valid: 14/14
+    model_calls: 43
+    tool_calls: 9
+    total_tokens: 32572
+    p50_latency_ms: 3728
+    p95_latency_ms: 4248
+    peak_vram_mb: 3522
+    artifact: runs/20260719-051911-unique-file-suffix-validation-baseline-r1-harness-full/run.json
+    artifact_sha256: 95a502790151e88eaa432b3fd8e5380479c7d5423908bb6a94a7b1520f4a82f9
+  validation_candidate:
+    strict: 6/14
+    positive_strict: 4/7
+    negative_strict: 2/7
+    valid: 14/14
+    paired_wins_losses: 0/0
+    model_calls: 40
+    tool_calls: 8
+    total_tokens: 30780
+    p50_latency_ms: 3506
+    p95_latency_ms: 4027
+    peak_vram_mb: 3655
+    artifact: runs/20260719-052047-unique-file-suffix-validation-candidate-r1-harness-full/run.json
+    artifact_sha256: 942ff881a9081997936401af18a243bafab311d1d314121157c8d2de4cb68741
+  validation_answer_blind_attribution:
+    unchanged_file_read_calls: 9
+    candidate_file_read_calls: 8
+    uniquely_assistable_positive_calls_each_arm: 5
+    uniquely_assistable_negative_calls_each_arm: 0
+    assistable_positive_cases_passed_each_arm: 4
+    assistable_positive_cases_failed_each_arm: 1
+    selector_inputs:
+      - public evaluator-owned existing file paths
+      - actual model-supplied file_read path arguments
+    forbidden_selector_inputs:
+      - response text, expected answers, scorers, pass bits, or failure labels
+  validation_gate: failed_correctness_parity
+  efficiency_signal: >-
+    Candidate preserved every validation outcome while using three fewer model
+    calls, one fewer tool call, 1792 fewer tokens, and lower p50/p95. This is
+    not promotion evidence under the frozen correctness primary metric.
+
+verdict:
+  decision: retained_below_promotion
+  reason: >-
+    The frozen candidate produced three positive paired wins and zero losses
+    twice on development, then tied unchanged Thaddeus on all 14 disjoint
+    validation outcomes. It is not a correctness promotion. Because it reached
+    exact repeat and validation with no regression and a reproducible resource
+    signal, retain the labeled unmerged research branch for a separately
+    predeclared efficiency evaluation rather than delete it.
+  verdict_file: experiments/verdicts/2026-07-19-unique-local-file-suffix-resolution-v1.md

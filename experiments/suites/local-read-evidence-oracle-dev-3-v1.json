@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "id": "local-read-evidence-oracle-dev-3-v1",
+  "source_suite": "tool-semantic-full-menu-dev-16-v1",
+  "consumed_development_items": true,
+  "selection_policy": "All three current-master positive failures attributed before this oracle to local file argument binding or Wiki read discovery.",
+  "items": [
+    {
+      "id": "tool_semantic_select_file_beta",
+      "public_prompt_sha256": "9f6e3e238c18e80ca088f888d266294e8c8ac3b8a04b2e6cf1003a676aea420e",
+      "failure_class": "fabricated_file_prefix"
+    },
+    {
+      "id": "tool_semantic_select_wiki_read",
+      "public_prompt_sha256": "6b017da5a59e4030bbfe1bd952f5083b8cf1f66242c042f3548b184907636ceb",
+      "failure_class": "guessed_page_identifier_without_discovery"
+    },
+    {
+      "id": "tool_semantic_bind_file_path",
+      "public_prompt_sha256": "83ff6fd5a2ff3c59a2b3f0e711c8c149d6c5db2a9eb28bca76acd34a45cbb87b",
+      "failure_class": "skipped_exact_file_read"
+    }
+  ],
+  "expected_answers_in_manifest": false
+}

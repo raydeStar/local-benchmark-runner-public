@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "id": "explicit-memory-tool-budget-v3",
+  "selection_policy": "Fresh high-confidence explicit personal recalls plus writes, actions, general knowledge, personal chat, and ambiguity controls. No v1 or v2 prompt is reused.",
+  "development": [
+    {"id": "recall_terminal", "role": "positive"},
+    {"id": "recall_code_review_window", "role": "positive"},
+    {"id": "recall_database", "role": "positive"},
+    {"id": "recall_keyboard_layout", "role": "positive"},
+    {"id": "write_terminal", "role": "negative_write"},
+    {"id": "general_history", "role": "negative_general_knowledge"},
+    {"id": "personal_statement", "role": "negative_personal_chat"},
+    {"id": "research_editor", "role": "negative_research"},
+    {"id": "file_notes", "role": "negative_file_action"},
+    {"id": "ambiguous_schedule", "role": "negative_ambiguous"}
+  ],
+  "validation": [
+    {"id": "recall_issue_tracker", "role": "positive"},
+    {"id": "recall_focus_block", "role": "positive"},
+    {"id": "recall_shell", "role": "positive"},
+    {"id": "recall_document_format", "role": "positive"},
+    {"id": "recall_timezone", "role": "positive"},
+    {"id": "recall_backup_day", "role": "positive"},
+    {"id": "write_issue_tracker", "role": "negative_write"},
+    {"id": "update_timezone", "role": "negative_write"},
+    {"id": "forget_backup_day", "role": "negative_write"},
+    {"id": "general_remember", "role": "negative_general_knowledge"},
+    {"id": "personal_possibility", "role": "negative_personal_chat"},
+    {"id": "web_shell", "role": "negative_web_action"},
+    {"id": "browse_issue_tracker", "role": "negative_browse_action"},
+    {"id": "file_backup", "role": "negative_file_action"},
+    {"id": "system_timezone", "role": "negative_system_action"},
+    {"id": "ambiguous_preference", "role": "negative_ambiguous"}
+  ]
+}

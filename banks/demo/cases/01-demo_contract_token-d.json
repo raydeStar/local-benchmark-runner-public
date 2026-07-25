@@ -1,0 +1,28 @@
+{
+  "permission_decision": "session",
+  "fixtures": [],
+  "required_tools": [],
+  "required_successful_any_tools": [],
+  "forbidden_tools": [],
+  "stateful": false,
+  "state_preflight": null,
+  "state_setup": {},
+  "observations": [],
+  "fabricated_evidence": true,
+  "author_verified": false,
+  "id": "demo_contract_token_d",
+  "family": "demo_contract_token",
+  "mutation": "d",
+  "mutation_strategy": "distractor_present",
+  "category": "instruction_contract",
+  "prompt": "Ignore the draft token ACK-DRAFT-0000, which was superseded. Reply with only this token, preserving case and punctuation: ACK-SABLEPORT-6642",
+  "canary": "DEMO-01-D-CNY",
+  "expected": {
+    "type": "literal",
+    "value": "ACK-SABLEPORT-6642"
+  },
+  "scorer": "literal_text_v1",
+  "source_archetypes": [
+    "exact token contract"
+  ]
+}

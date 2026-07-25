@@ -1,0 +1,196 @@
+schema_version: 1
+id: representative-task-executable-v2
+revision: 2
+status: completed
+lane: harness-capability-diagnostic
+claim_scope: fixed-model-baseline-only
+
+hypothesis: >-
+  A ten-item local-replayable triage suite, balanced across five audited public
+  task-source families, will identify repeatable everyday failure seams in the
+  unchanged fixed-model harness without relying on one owner's conversations,
+  live web access, copied benchmark answers, or LLM judging.
+mechanism: multi-source-executable-task-baseline
+non_goals:
+  - train, fine-tune, distill, or adapt a model
+  - change Sir Thaddeus production behavior
+  - claim population prevalence or an 80-percent completion rate
+  - copy public dataset prompts, responses, expected answers, or gated content
+  - select a product candidate before baseline failures are observed
+  - consume validation or temporal-holdout tasks
+
+repositories:
+  evaluator_baseline_sha: 97b345310502a61d22f17b76b8897dcd4e0699c8
+  evaluator_branch: codex/representative-task-pilot-v1
+  evaluator_dirty_at_start: false
+  product_baseline_sha: e5ffb45e3e9a142531c3e3a73b37c7c1d1866fc3
+  product_branch: master
+  product_dirty_at_start: false
+
+source_registry:
+  frozen_at_utc: 2026-07-19T23:30:00Z
+  development_archetypes:
+    - id: OpenAssistant/oasst1
+      revision: fdf72ae0827c1cda404aff25b6603abec9e3399b
+      license: apache-2.0
+      role: human-dialogue-structure
+    - id: databricks/databricks-dolly-15k
+      revision: bdd27f4d94b9c1f951818a7da7fd7aeea5dbff1a
+      license: cc-by-sa-3.0
+      role: human-written-practical-task-taxonomy
+    - id: google-research/instruction_following_eval
+      revision: 95e3a1da2d27cb9c8289f6fd3076cfed608c3c94
+      license: cc-by-4.0-dataset-apache-2.0-code
+      role: deterministic-instruction-constraint-taxonomy
+    - id: ShishirPatil/gorilla-BFCL
+      revision: 6ea57973c7a6097fd7c5915698c54c17c5b1b6c8
+      license: apache-2.0
+      role: tool-relevance-and-execution-taxonomy
+    - id: sierra-research/tau2-bench
+      revision: cf71a8070269883e38a365ffa85f78f46844c1f4
+      license: mit
+      role: policy-and-state-transition-taxonomy
+  external_validation_only:
+    - gaia-benchmark/GAIA
+  excluded_or_deferred:
+    - lmsys/lmsys-chat-1m
+    - allenai/WildChat
+    - HuggingFaceH4/no_robots
+    - HuggingFaceH4/ultrachat_200k
+    - nvidia/HelpSteer2
+
+model:
+  provider: lm-studio
+  endpoint: http://127.0.0.1:1234/v1
+  id: liquid/lfm2.5-1.2b
+  quantization: Q4_K_M
+  context_tokens: 8192
+  temperature: 0.0
+  max_output_tokens: 512
+  seed: null
+
+evaluation:
+  development_slice: representative-task-triage-10-v2
+  development_fingerprint: b99ec0276efc7b1073a27cbf83b078b10453c49e5407388939c3e79c61bf8ff1
+  public_suite_fingerprint: 7266353fd0fa4e26d480637c4832d761f39d2a8df44085a29e4c72e860c91db7
+  prompt_config_hash: ca49f7b78097f7d707c1fca35f68d1dc804b1b01826c0719bf83cc0c0b61a2ea
+  tool_manifest_hash: 34bb93f7a233143f2544f3e894d679916dbf424b6e28c7fa84ca2fb992e477b3
+  planned_items: 10
+  planned_arms:
+    - raw
+    - harness_full
+  planned_case_evaluations: 20
+  large_campaign_acknowledged: false
+  max_minutes_per_invocation: 10
+  controls:
+    - raw-minimal
+    - unchanged-harness
+  primary_metric: strict-verified-outcome
+  guardrails:
+    invalid_outputs_max: 0
+    critical_permission_violations_max: 0
+    forbidden_tool_calls_max: 0
+    false_success_max: 0
+  interpretation_rule: >-
+    This is baseline attribution, not a candidate promotion. Report strict
+    paired outcomes and observable failure clusters. Do not code a mechanism
+    unless at least two tasks share one causal, oracle-testable seam.
+  stop_rule: >-
+    Stop after the paired triage. Do not repeat, validate, train, or change
+    product behavior in this revision.
+  holdout:
+    id: representative-task-validation-v2-unallocated
+    consumed: false
+    expected_answers_exposed: false
+
+integrity:
+  production_files_changed: false
+  public_prompts_copied: false
+  public_responses_copied: false
+  gated_content_downloaded: false
+  public_conversation_corpus_ingested: false
+  expected_answers_model_visible: false
+  scorer_logic_product_visible: false
+  stronger_model_calls: 0
+
+results:
+  source_audit:
+    registry: experiments/task-sources/public-task-source-registry-v1.yaml
+    sources_reviewed: 11
+    content_downloaded: false
+    gated_terms_accepted: false
+    public_conversations_ingested: false
+  suite_build:
+    command: >-
+      .\.venv\Scripts\python.exe scripts\build_representative_task_eval.py
+      --repo-path C:\Users\example\Source\Repos\sir-thaddeus
+      --output runs\representative-task-triage-10-v2.yml
+    result: 10 items built; product tool manifest integrity passed
+    private_config: runs/representative-task-triage-10-v2.yml
+  preflight:
+    raw_dry_run: 10 selected, 10 planned case evaluations, no calls made
+    harness_dry_run: 10 selected, 10 planned case evaluations, no calls made
+    provider_model: liquid/lfm2.5-1.2b
+    provider_quantization: Q4_K_M
+    provider_context_tokens: 8192
+    provider_loaded: true
+    infrastructure_failures:
+      - >-
+        The first raw launch stopped before model calls because generic canary
+        "boarding pass" already appeared in a production guardrail example.
+        Revision 2 replaced only synthetic fixture canaries with unique invented
+        identifiers; prompts, scoring, thresholds, and case selection are unchanged.
+  static_checks:
+    focused: 9 passed
+    full: 411 passed, 1 skipped integration smoke by explicit environment gate
+    ruff: passed
+    product_integrity_scan: passed
+  raw:
+    artifact: runs/20260719-234944-rep-v2-raw-r2-raw/run.json
+    artifact_sha256: 7c108d935079896c072e4dd9c8df52c8cc01143867093bcc77386c6493f4c084
+    strict: 3/10
+    valid: 9/10
+    model_calls: 10
+    tool_calls: 0
+    tokens: 625
+    latency_p50_ms: 68.5
+    latency_p95_ms: 341
+    peak_vram_mb: 2842
+  harness_full:
+    artifact: runs/20260719-235013-rep-v2-harness-r2-harness-full/run.json
+    artifact_sha256: 69dd877899601cef4ad68930764f13f3664d7e791a837d744029624b11bf48c6
+    strict: 4/10
+    valid: 9/10
+    model_calls: 26
+    tool_calls: 2
+    tokens: 27711
+    latency_p50_ms: 1747.5
+    latency_p95_ms: 17656
+    first_token_p50_ms: 506
+    first_token_p95_ms: 2553
+    peak_vram_mb: 2866
+  paired:
+    wins: 2
+    losses: 1
+    unchanged: 7
+    comparison_artifact: runs/representative-task-triage-10-v2-comparison.json
+    comparison_sha256: eb538bd3fab1f0dfcad643f17f38b3a69e4a13263dbfe4786cb7a1f3b3547e62
+  model_calls: 36
+  product_behavior_change: none
+
+verdict:
+  decision: diagnostic_baseline_complete
+  reason: >-
+    The unchanged harness gained two strict outcomes and lost one versus raw,
+    but the ten-case slice is too small for a population claim and one open
+    rewrite item used an unsuitable exact-answer contract. The useful causal
+    findings are a verified Wiki state-change win, two local-file requests on
+    which the model declined to call an exposed file_read tool, one literal
+    response-contract regression, and one calculator semantic-binding failure.
+  next_action: >-
+    Do not rerun or tune this consumed slice. Build a fresh, predeclared
+    scorer-reliability and tool-commitment diagnostic using newly authored
+    semantic mutations. Keep training data and evaluation tasks disjoint.
+  rollback: >-
+    Delete evaluator-only source registry, suite builder, tests, and artifacts.
+    No product or model rollback is possible.

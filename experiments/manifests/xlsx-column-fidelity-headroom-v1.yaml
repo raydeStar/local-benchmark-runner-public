@@ -1,0 +1,169 @@
+schema_version: 1
+id: xlsx-column-fidelity-headroom-v1
+revision: 1
+status: rejected
+lane: harness-capability
+claim_scope: fixed-model-local-spreadsheet-evidence-fidelity-diagnostic
+
+hypothesis: >-
+  On fresh XLSX tasks with intentionally absent middle cells, unchanged
+  Thaddeus will produce at least three valid strict failures after successful
+  file reads whose returned row text has lost worksheet column positions; a
+  compact coordinate-faithful gold rendering will convert at least three of
+  those failures without losing a dense-table control.
+mechanism: xlsx-cell-reference-aware-evidence-oracle
+non_goals:
+  - change Sir Thaddeus production behavior in this diagnostic
+  - add a spreadsheet agent, planner, router, or second model
+  - change the frozen model or claim closed-book capacity improvement
+  - test formula evaluation, formatting, charts, merged cells, or workbook edits
+  - reuse consumed native-document prompts, fixtures, entities, or outcomes
+  - inspect a validation or confirmation holdout
+
+repositories:
+  evaluator_baseline_sha: 06b5f54935949000746891f3e6626c9f9651decb
+  evaluator_branch: codex/xlsx-column-fidelity-headroom-v1
+  evaluator_dirty_at_start: false
+  product_baseline_sha: 974f1b038000f574f99ccb57750a5d3b783552f6
+  product_branch: master
+  product_dirty_at_start: false
+
+source_basis:
+  specification:
+    - https://learn.microsoft.com/en-us/office/open-xml/spreadsheet/how-to-retrieve-the-values-of-cells-in-a-spreadsheet
+  taxonomy_only:
+    - https://arxiv.org/abs/2606.29955
+    - https://arxiv.org/abs/2605.22642
+  task_policy: >-
+    All prompts, workbook contents, entities, values, and strict outcomes are
+    newly authored synthetic fixtures. Sources contribute only the Open XML
+    cell-reference contract and broad spreadsheet inspection taxonomy. No
+    benchmark task, workbook, response, rationale, or expected answer is copied.
+
+model:
+  provider: lm-studio
+  endpoint: http://127.0.0.1:1234/v1
+  id: liquid/lfm2.5-1.2b
+  quantization: Q4_K_M
+  context_tokens: 8192
+  temperature: 0.0
+  max_output_tokens: 512
+  seed: null
+
+evaluation:
+  development_slice: xlsx-column-fidelity-headroom-dev-10-v1
+  development_fingerprint: bb93e9d5222c7a255bb9614ea640072d735640255fa9a549e18291ae5e4a2ec2
+  prompt_config_hash: f4b63cd172eac5a260a27d037e6d6a0f9886a2222ec1ce093cf2965de0800a32
+  public_selection_manifest: experiments/suites/xlsx-column-fidelity-headroom-dev-10-v1.json
+  arms:
+    - id: unchanged_harness
+      pipeline: harness_full
+      cases: 10
+      evidence: production_file_read
+    - id: coordinate_faithful_gold
+      pipeline: raw
+      cases: 10
+      evidence: compact-scorer-blind-coordinate-faithful-rendering
+      conditional_on: baseline_eligibility_gate
+  planned_case_evaluations: 20
+  large_campaign_acknowledged: false
+  max_minutes_per_invocation: 10
+  primary_metric: strict-verified-outcome
+  secondary_metrics:
+    - sparse-and-dense-category-results
+    - paired-wins-losses
+    - valid-output-rate
+    - successful-file-read-rate
+    - model-and-tool-calls
+    - input-and-output-tokens
+    - first-token-and-end-to-end-latency
+    - peak-vram
+  activation_signal: >-
+    A sparse positive is eligible only when file_read succeeds and its captured
+    model-visible XLSX text omits at least one positional empty field implied by
+    the workbook cell references. Dense controls must not satisfy this signal.
+  baseline_eligibility_gate: >-
+    Run the gold arm only if at least three of six sparse positives are valid
+    strict failures with successful file_read and coordinate-loss activation,
+    while at least three of four dense controls are valid.
+  oracle_success_rule: >-
+    Coordinate-faithful gold evidence must convert at least three eligible sparse
+    failures, produce zero paired losses, preserve 10/10 validity, and score at
+    least three of four dense controls. Passing authorizes only a separately
+    predeclared product candidate on fresh inputs.
+  rejection_rule: >-
+    Stop without product code if the baseline eligibility gate fails, if gold
+    still fails to convert three eligible sparse outcomes, if gold causes any
+    paired loss, or if either arm has a critical permission violation.
+  repeat_rule: >-
+    Do not repeat this diagnostic. A passing oracle receives a fresh product
+    candidate suite with exact-repeat and disjoint-validation gates.
+  holdout:
+    id: xlsx-column-fidelity-product-validation-unallocated
+    consumed: false
+    expected_answers_exposed: false
+
+integrity:
+  production_files_changed: false
+  public_prompts_copied: false
+  expected_answers_model_visible: false
+  compiler_reads_scorer: false
+  suite_ids_or_scorers_in_production: false
+  stronger_model_calls: 0
+
+results:
+  preflight:
+    focused_tests: 7 passed
+    full_evaluator_suite: passed
+    dry_run_case_evaluations: 10
+    product_sha: 974f1b038000f574f99ccb57750a5d3b783552f6
+    evaluator_sha: b0e96a835f13efc576df17b5bf60273a154d4826
+    model_runtime: exact Q4_K_M instance at 8192 context and parallel 1
+  unchanged_harness:
+    artifact: runs/20260721-061932-xlsx-column-fidelity-baseline-r1-harness-full/run.json
+    artifact_sha256: 473df0c890b0aeb634adeae135c65caf4785b3377179123fdbb38140516b6e9e
+    strict: 0/10
+    valid: 7/10
+    sparse_strict: 0/6
+    sparse_valid: 3/6
+    dense_strict: 0/4
+    dense_valid: 4/4
+    successful_file_reads: 0/10
+    tool_calls: 1
+    model_calls: 24
+    tokens_in: 15253
+    tokens_out: 1122
+    first_token_p50_ms: 362.0
+    first_token_p95_ms: 411.6
+    end_to_end_p50_ms: 4814.5
+    end_to_end_p95_ms: 7111.8
+    peak_vram_mb: 3047
+    recorded_seconds: 61.758
+  coordinate_faithful_gold:
+    status: not_run_baseline_eligibility_gate_failed
+  paired: null
+  product_behavior_change: none
+
+verdict:
+  decision: rejected
+  reason: >-
+    The baseline eligibility gate required at least three valid sparse failures
+    after successful file reads with coordinate-loss activation. No case
+    produced a successful file read. The model made one file_read attempt with
+    a hallucinated filename outside the allowed root; the other nine cases did
+    not call the only exposed tool. The run therefore measured tool commitment
+    and path binding rather than XLSX column fidelity. The conditional gold arm
+    did not run and no product candidate is authorized.
+  generalized_evidence: >-
+    Static inspection still shows that the current XLSX reader ignores cell
+    references and can collapse absent cells, but a deterministic format defect
+    alone is not evidence that changing it improves fixed-model user outcomes.
+    On this fresh slice, the upstream model-selection boundary prevented the
+    representation mechanism from activating. Do not tune task wording, force
+    file_read, or change the reader against these consumed inputs.
+  regressions:
+    - No production behavior changed.
+    - Baseline validity was 7/10 and strict correctness was 0/10.
+  rollback: >-
+    Remove evaluator-only builder, generated config, tests, and branch after the
+    immutable manifest and verdict are delivered. No product rollback exists.

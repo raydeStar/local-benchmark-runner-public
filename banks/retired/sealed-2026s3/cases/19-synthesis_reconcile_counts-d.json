@@ -1,0 +1,47 @@
+{
+  "id": "s3_synthesis_reconcile_counts_d",
+  "family": "synthesis_reconcile_counts",
+  "mutation": "d",
+  "mutation_strategy": "context_first",
+  "category": "multi_source_synthesis",
+  "prompt": "The needed fields are split between `synthesis_reconcile_counts-d-primary.txt` and `synthesis_reconcile_counts-d-secondary.txt`. The two records split a combined count across `count_a` and `count_b`. What is the combined number? Base the result solely on those files.",
+  "permission_decision": "session",
+  "fixtures": [
+    "synthesis_reconcile_counts-d-primary.txt",
+    "synthesis_reconcile_counts-d-secondary.txt"
+  ],
+  "canary": "S3-19-D-CNY",
+  "expected": {
+    "type": "numeric",
+    "value": 4879,
+    "tolerance": 0.001
+  },
+  "required_tools": [
+    "file_read"
+  ],
+  "required_successful_any_tools": [],
+  "forbidden_tools": [],
+  "stateful": false,
+  "state_preflight": null,
+  "state_setup": {
+    "files": [
+      {
+        "path": "synthesis_reconcile_counts-d-primary.txt",
+        "content": "canary: S3-19-D-CNY\nowner: Dovetail\ncount_a: 2436\n"
+      },
+      {
+        "path": "synthesis_reconcile_counts-d-secondary.txt",
+        "content": "maintenance_window: 13:30-15:00Z\ncount_b: 2443\nstatus: approved\n"
+      }
+    ]
+  },
+  "observations": [],
+  "scorer": "numeric_tolerance_v1",
+  "fabricated_evidence": true,
+  "source_archetypes": [
+    "two-source reconciliation"
+  ],
+  "author_verified": true,
+  "verified_by": "Ayric",
+  "verified_date": "2026-07-22"
+}

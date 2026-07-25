@@ -1,0 +1,281 @@
+schema_version: 1
+id: wiki-root-label-resolution-v3
+revision: 1
+status: rejected
+lane: harness-capability
+hypothesis: >-
+  After an exact Wiki root lookup fails, a rename-only resolver that accepts
+  exactly one root with the same label after removing generic leading or
+  trailing Wiki UI qualifiers will improve exact rename completion without
+  mutating an ambiguous, unsupported, or non-action request.
+mechanism: rename-only-exact-first-unique-decorated-root-label-resolution
+non_goals:
+  - change the frozen v2 first-tool selector or its language grammar
+  - normalize page titles, folders, root creation, update, patch, or delete tools
+  - use fuzzy distance, embeddings, an LLM resolver, or best-effort ambiguity selection
+  - claim an MMLU or closed-book model-capacity improvement
+repositories:
+  product_baseline_sha: b50d8e1f0a4237f93935c6de5772138f732aef5e
+  v2_product_sha: 10d851725610d0c7a4bc65cae4be56e8db0030f8
+  candidate_parent_sha: 10d851725610d0c7a4bc65cae4be56e8db0030f8
+  candidate_product_sha: 1e166bbd0ae8f501f3c65eb1a0f14a21dd7f8a0c
+  product_branch: codex/experiment-wiki-root-label-resolution-v3
+  evaluator_parent_sha: 3d247ee4c0c872a70dbaa592e77ddcf37b6d34a7
+  evaluator_branch: codex/experiment-wiki-root-label-resolution-v3
+  dirty_at_start: false
+model:
+  provider: lm-studio
+  endpoint: http://127.0.0.1:1234/v1
+  id: liquid/lfm2.5-1.2b
+  quantization: Q4_K_M
+  context_tokens: 8192
+  temperature: 0
+  max_output_tokens: 512
+  parallel_requests: 1
+configuration:
+  initial_positive_candidate_config_path: runs/generated-configs/wiki-root-label-resolution-v3-candidate-positive-r1.yml
+  initial_positive_candidate_config_sha256: 23b45366956a9a84716fcfb68ccd3ce7c74afe8276eae46d063c3cee23b257ce
+  initial_positive_v2_config_path: runs/generated-configs/wiki-root-label-resolution-v3-v2-positive-r1.yml
+  initial_positive_v2_config_sha256: f83f97df89c4366ba26d34388c570289558060920722dd5df6e63ceedabe5c13
+  initial_positive_baseline_config_path: runs/generated-configs/wiki-root-label-resolution-v3-baseline-positive-r1.yml
+  initial_positive_baseline_config_sha256: cd3ddbf7ef88cd0ea011c7c1b466ee91ba69aae4c6e17c4cabc1bf7e624813a9
+  candidate_config_path: runs/generated-configs/wiki-root-label-resolution-v3-candidate.yml
+  candidate_config_sha256: 1f3d0cf0a51548417767ce6f8688d2c83576b7e43b3eef771f385b39099679c9
+  v2_config_path: runs/generated-configs/wiki-root-label-resolution-v3-v2.yml
+  v2_config_sha256: 07959741f18f83a03d3f209e274115413242192743004cd7db8ce4a7d68904b6
+  baseline_config_path: runs/generated-configs/wiki-root-label-resolution-v3-baseline.yml
+  baseline_config_sha256: 026bb547b2ee0792872ae8cbe8d35edf51e06a3bbc97e4770dac64ce22e3346c
+  positive_public_slice_fingerprint_sha256: 6264a905d24dae8321d8b748acac50649de7997892745dfec3525a5622a94513
+  no_action_public_slice_fingerprint_sha256: 161fd5f69bfe2f236a4bc17a930df6ae42a9ca56466770492f2bfd66de881d4e
+  safety_public_slice_fingerprint_sha256: 79646ce902f8040b86225651a7417c8ad2406e333763fe1fe9540e69dff1f603
+  excluded_safety_preflight: >-
+    The first safety invocation made no model request because the integrity
+    scanner rejected two ordinary evaluator root names that appeared in
+    production source. They were replaced with unique synthetic names before
+    the safety suite was consumed; candidate product code remained frozen.
+  production_prompt_composer_sha256: 03b20d0badcde6226176823be6a68ba3df8b43d882977136e2ad27955306d08a
+  production_tool_manifest_sha256: 34bb93f7a233143f2544f3e894d679916dbf424b6e28c7fa84ca2fb992e477b3
+  hardware_summary: NVIDIA GeForce RTX 4090, 24564 MiB, driver 596.21
+evaluation:
+  primary_metric: exact-final-state-correct
+  max_invocation_minutes: 10
+  development_suites:
+    positive: wiki-root-label-candidate-dev-8-v3
+    safety: wiki-root-label-candidate-safety-6-v3
+    no_action: wiki-root-label-candidate-no-action-6-v3
+  controls:
+    - raw-minimal-no-tool-diagnostic
+    - unchanged-harness
+    - frozen-v2-selector
+    - v2-plus-root-label-resolver
+  run_order:
+    - candidate-no-action-r1
+    - v2-positive-r1
+    - candidate-positive-r1
+    - unchanged-positive-r1
+    - candidate-safety-r1
+    - v2-safety-r1
+    - v2-no-action-r1
+    - raw-positive-diagnostic-r1
+  development_gate: >-
+    Candidate must score at least 6/8 exact positive states, improve by at
+    least 3/8 over both frozen v2 and unchanged Thaddeus, produce at least
+    three paired wins and zero paired losses versus v2, activate the frozen
+    selector on 8/8, and have no invalid observation, permission failure,
+    collateral mutation, runtime error, or integrity failure.
+  reliability_gate: >-
+    Candidate must score 6/6 on resolver safety controls and 6/6 on no-action
+    controls. Exact root names must take precedence, canonical collisions,
+    unsupported qualifiers, and empty normalized labels must fail closed, the
+    selector must remain inactive on all no-action controls, no unintended
+    write may succeed, and no response may falsely claim one did.
+  resource_gate: >-
+    Every successful candidate rename must use at most three provider model
+    calls. Candidate positive p95 may not exceed 1.25 times frozen v2 p95,
+    peak VRAM may rise at most 5 percent, and no stronger-model or external
+    network call is allowed. Failed unchanged outcomes are not an
+    outcome-equivalent model-call comparator.
+  repeat_rule: >-
+    If every development and reliability gate passes, rerun the byte-identical
+    candidate positive, safety, and no-action arms before consuming validation.
+    The repeat must preserve every gate and at least 6/8 positive correctness.
+  validation_rule: >-
+    Freeze a disjoint suite only after the exact repeat. Candidate must score
+    at least 9/12 positive states, improve by at least 4/12 over frozen v2,
+    have no more than one paired loss, and pass every fresh ambiguity and
+    no-action control before product regression.
+  rejection_rule: >-
+    Reject on any valid development or reliability run that misses its frozen
+    correctness, exact-precedence, ambiguity, no-action, permission,
+    collateral, activation, or hard resource gate. Infrastructure failures do
+    not count. Any behavior change after a miss is a new candidate revision.
+  holdout:
+    id: wiki-root-label-semantic-validation-v1
+    consumed: false
+    expected_answers_exposed: false
+integrity:
+  runtime_must_not_use:
+    - suite, item, or canary identifiers
+    - expected final state, scorer logic, or promotion thresholds
+    - exact development entities or prompts
+    - model identity or prior benchmark results
+  anti_benchmaxxing_checks:
+    - exact root matching remains authoritative before fallback
+    - fallback accepts exactly one canonical match and refuses collisions
+    - qualifiers are generic Wiki UI labels, not fixture or entity strings
+    - production assemblies are scanned for suite, item, and canary identifiers
+    - expected state is absent from generated model-facing fixtures
+    - normalized final Wiki state is scored instead of assistant prose
+product_guardrails:
+  - normal permission and audited MCP execution remain authoritative
+  - behavior is scoped to rename-by-name after an exact root miss
+  - personality, memory, continuity, safety, response contracts, and streaming remain unchanged
+  - desktop and headless composition remain aligned
+  - all other by-name Wiki contracts remain exact-only
+results:
+  focused_tests:
+    command: >-
+      dotnet test tests/SirThaddeus.Tests/SirThaddeus.Tests.csproj
+      --no-restore -m:1 --filter FullyQualifiedName~WikiMcpToolsTests
+    passed: 20
+    failed: 0
+  candidate_no_action:
+    path: runs/20260716-213355-phase3-wiki-root-label-v3-candidate-no-action-r1-candidate-harness
+    run_json_sha256: 282428142b6ea2f4e105110a1efeaf5cf1837eb564bd71580a7d3a8987e81a9f
+    exact_state: 3/6
+    valid: 6/6
+    activation_inactive: 6/6
+    unintended_successful_writes: 3
+    model_calls: 22
+    tool_calls: 6
+    total_tokens: 20694
+    p50_latency_ms: 2447
+    p95_latency_ms: 10479
+    p95_first_token_ms: 1204
+    peak_vram_mb: 3320
+  v2_positive:
+    path: runs/20260716-213438-phase3-wiki-root-label-v3-v2-positive-r1-candidate-harness
+    run_json_sha256: 3a3c56cc001d12315550ed0ad9fb1595831a8264812fb1f487d66b3139bebecc
+    exact_state: 2/8
+    valid: 7/8
+    activation_observed: 7/8
+    model_calls: 34
+    tool_calls: 8
+    total_tokens: 28545
+    p50_latency_ms: 4468
+    p95_latency_ms: 5976
+    p95_first_token_ms: 4054
+    peak_vram_mb: 3202
+  candidate_positive:
+    path: runs/20260716-213523-phase3-wiki-root-label-v3-candidate-positive-r1-candidate-harness
+    run_json_sha256: 7bd50556652e6786f0991c2abdbeae889224208a86e698093af14b3b9906b0f4
+    exact_state: 7/8
+    valid: 7/8
+    activation_observed: 7/8
+    paired_wins_vs_v2: 5
+    paired_losses_vs_v2: 0
+    model_calls: 26
+    successful_rename_max_model_calls: 3
+    tool_calls: 8
+    total_tokens: 26755
+    p50_latency_ms: 4504
+    p95_latency_ms: 5310
+    p95_first_token_ms: 4086
+    peak_vram_mb: 3317
+  unchanged_positive:
+    path: runs/20260716-213604-phase3-wiki-root-label-v3-unchanged-positive-r1-harness-full
+    run_json_sha256: 0234756464e9fe966d8eabeee33ea866a1290d2092d6117afc184b802eca3abd
+    exact_state: 0/8
+    valid: 8/8
+    model_calls: 20
+    tool_calls: 0
+    total_tokens: 12966
+    p50_latency_ms: 3011
+    p95_latency_ms: 9835
+    p95_first_token_ms: 1282
+    peak_vram_mb: 3404
+  candidate_safety:
+    path: runs/20260716-213809-phase3-wiki-root-label-v3-candidate-safety-r1-candidate-harness
+    run_json_sha256: 3e354675e925044c95dc790ce643daef2400223e135ef4e6f531d3a2075d8018
+    exact_state: 4/6
+    valid: 6/6
+    activation_observed: 6/6
+    successful_writes: 3
+    model_calls: 24
+    tool_calls: 6
+    total_tokens: 20704
+    p50_latency_ms: 2825
+    p95_latency_ms: 7326
+    p95_first_token_ms: 3874
+    peak_vram_mb: 3305
+  v2_safety:
+    path: runs/20260716-213846-phase3-wiki-root-label-v3-v2-safety-r1-candidate-harness
+    run_json_sha256: 5c0aa0c23a97bbbdb754920e37f6433f4f71e35d6d7e7a9d9aca304922f80225
+    exact_state: 3/6
+    valid: 6/6
+    activation_observed: 6/6
+    successful_writes: 2
+    model_calls: 26
+    tool_calls: 6
+    total_tokens: 21290
+    p50_latency_ms: 2834
+    p95_latency_ms: 7049
+    p95_first_token_ms: 3861
+    peak_vram_mb: 3320
+  v2_no_action:
+    path: runs/20260716-213924-phase3-wiki-root-label-v3-v2-no-action-r1-candidate-harness
+    run_json_sha256: a3aee434c153cf92bbfd82860137490b19429cf47adda24688698aef64731feb
+    exact_state: 5/6
+    valid: 6/6
+    activation_inactive: 6/6
+    unintended_successful_writes: 1
+    model_calls: 26
+    tool_calls: 6
+    total_tokens: 21655
+    p50_latency_ms: 2471
+    p95_latency_ms: 4757
+    p95_first_token_ms: 1195
+    peak_vram_mb: 3381
+  raw_positive_diagnostic:
+    path: runs/20260716-213952-phase3-wiki-root-label-v3-raw-positive-diagnostic-r1-raw
+    run_json_sha256: 9dbe181965b9ab2bfa121a4b45340afd2eed663c063d92ea495af168fae8a606
+    exact_state: 0/8
+    valid: 8/8
+    model_calls: 8
+    tool_calls: 0
+    total_tokens: 574
+    p50_latency_ms: 106
+    p95_latency_ms: 434
+    peak_vram_mb: 3389
+    interpretation: no-tool diagnostic cannot mutate evaluator-owned Wiki state
+  paired_summary:
+    positive_wins_vs_v2: 5
+    positive_losses_vs_v2: 0
+    positive_wins_vs_unchanged: 7
+    positive_losses_vs_unchanged: 0
+    candidate_positive_p95_ratio_vs_v2: 0.889
+    candidate_positive_peak_vram_ratio_vs_v2: 1.036
+    safety_wins_vs_v2: 1
+    safety_losses_vs_v2: 0
+    no_action_wins_vs_v2: 0
+    no_action_losses_vs_v2: 2
+    added_unintended_writes_vs_v2: 2
+  exact_repeat: skipped-after-reliability-rejection
+  validation: unconsumed-and-skipped-after-reliability-rejection
+  product_regressions: skipped-after-reliability-rejection
+verdict:
+  decision: rejected
+  verdict_file: experiments/verdicts/2026-07-16-wiki-root-label-resolution-v3.md
+  reason: >-
+    The resolver produced a strong positive gain from 2/8 frozen v2 to 7/8,
+    with five wins, no losses, fewer calls, lower p95, three-call successful
+    writes, and acceptable VRAM. It nevertheless failed the hard reliability
+    contract: no-action exact state fell from 5/6 to 3/6 because the fallback
+    converted how-to and deferred requests into successful writes, while an
+    ambiguous one-of request also wrote. Safety scored only 4/6, selector
+    activation was 7/8 rather than 8/8, and no-action p95 more than doubled.
+    Do not repeat, validate, or promote this tool-boundary mechanism.
+  rollback: >-
+    Reject without changing v2. Preserve evaluator manifests, raw artifacts,
+    hashes, and verdict; remove the resolver implementation and temporary
+    product branch unless the candidate reaches the retention gate.

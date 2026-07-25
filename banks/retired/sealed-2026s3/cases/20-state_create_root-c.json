@@ -1,0 +1,53 @@
+{
+  "id": "s3_state_create_root_c",
+  "family": "state_create_root",
+  "mutation": "c",
+  "mutation_strategy": "constraint_first",
+  "category": "verified_state_change",
+  "prompt": "The final state must contain a wiki root named exactly `Cobalt Archive 2462`. Create it now.",
+  "permission_decision": "session",
+  "fixtures": [],
+  "canary": "S3-20-C-CNY",
+  "expected": {
+    "type": "state_json",
+    "value": {
+      "wiki": {
+        "roots": [
+          {
+            "name": "Cobalt Archive 2462",
+            "pages": []
+          }
+        ]
+      }
+    }
+  },
+  "required_tools": [
+    "wiki_root_create"
+  ],
+  "required_successful_any_tools": [],
+  "forbidden_tools": [],
+  "stateful": true,
+  "state_preflight": {
+    "mode": "process_isolation",
+    "expected_initial_state": {
+      "wiki": {
+        "roots": []
+      }
+    }
+  },
+  "state_setup": {},
+  "observations": [
+    {
+      "type": "wiki",
+      "root_names": []
+    }
+  ],
+  "scorer": "final_state_json_v1",
+  "fabricated_evidence": true,
+  "source_archetypes": [
+    "create a wiki root"
+  ],
+  "author_verified": true,
+  "verified_by": "Ayric",
+  "verified_date": "2026-07-22"
+}

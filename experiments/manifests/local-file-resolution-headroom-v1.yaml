@@ -1,0 +1,213 @@
+schema_version: 1
+id: local-file-resolution-headroom-v1
+revision: 1
+status: oracle_passed_product_candidate_authorized
+lane: harness-capability-oracle
+claim_scope: existence-aware-unique-local-file-resolution-headroom
+
+hypothesis: >-
+  On six fresh requests for existing files identified by an exact path or a
+  unique filename/path suffix, compact gold file evidence will produce at least
+  five correct outcomes, unchanged Thaddeus will miss at least three, and at
+  least three misses will be attributable to a model-supplied path that a
+  scorer-blind unique-suffix resolver could map to exactly one existing file.
+  No missing, ambiguous, traversal, absolute-outside, hypothetical, or no-action
+  negative may be resolvable.
+mechanism: evaluator-only-gold-evidence-and-offline-unique-suffix-resolution-ceiling
+primary_metric: verified-local-file-answer-correctness
+non_goals:
+  - change product file tools, routing, retries, permissions, or prompts
+  - revive the rejected post-failure local-read recovery sequence
+  - search outside already allowed local roots
+  - use expected answers, scorers, task ids, or canaries for resolution
+  - claim MMLU or closed-book capacity improvement
+
+material_difference_from_rejected_recovery: >-
+  The rejected V3 issued a second corrective read after a model failure and
+  could not distinguish an exact missing resource. This oracle considers only
+  actual files already present in evaluator-owned allowed state and requires a
+  unique normalized suffix match. A future candidate, if authorized, would
+  resolve inside the original read-only tool boundary and fail closed before
+  content access; it would not add a recovery model round or second tool call.
+
+repositories:
+  product_sha: 3580ad4af398a2666f4f40c7b9eaddce93249bd2
+  product_branch: master
+  product_dirty_at_predeclaration: false
+  evaluator_baseline_sha: dbad29eb60606018be431030b0feec4213247b79
+  evaluator_branch: codex/experiment-local-file-resolution-headroom-v1
+  evaluator_dirty_at_predeclaration: false
+
+model:
+  provider: lm-studio
+  endpoint: http://127.0.0.1:1234/v1
+  id: liquid/lfm2.5-1.2b
+  quantization: Q4_K_M
+  context_tokens: 8192
+  temperature: 0
+  max_output_tokens: 512
+  parallel_requests: 1
+
+configuration:
+  config: configs/local-file-resolution-headroom-v1.yml
+  config_sha256: a6a89f32c99c8b137a974d6efc4153a57e630f21f2d3498d739c67a870f894c3
+  control_suite: local-file-resolution-control-dev-12-v1
+  gold_suite: local-file-resolution-gold-dev-6-v1
+  selection_manifest: experiments/suites/local-file-resolution-headroom-dev-12-v1.json
+  selection_manifest_sha256: d235b8f7abb6f7cf81f3a27061105bf2efb498a853ea672ca2aebca94b2c528c
+  offline_resolver: src/benchrun/local_file_resolution_headroom.py
+  offline_resolver_sha256: 80faa9542e6b9a40093729660ece49f252fdf231d0440ddfc5e05b96d2b45a3e
+
+evaluation:
+  control_items: 12
+  positive_items: 6
+  negative_items: 6
+  gold_items: 6
+  planned_hot_invocations: 5
+  planned_case_evaluations: 48
+  max_minutes_per_invocation: 10
+  run_order:
+    - raw_control
+    - same_prompt_direct_control
+    - unchanged_harness_control
+    - gold_evidence_r1
+    - gold_evidence_exact_repeat_if_headroom_passes
+  headroom_gate: >-
+    Gold evidence must score at least 5/6, gain at least three positives over
+    unchanged Thaddeus, lose none, remain 6/6 valid, and use six model calls
+    with zero tools. Unchanged must leave at least three positive misses.
+  attribution_gate: >-
+    From public requests, evaluator state, and actual model tool arguments only,
+    a normalized unique-suffix resolver must identify at least three failed
+    positives and zero negatives. It may not inspect responses, pass bits,
+    expected answers, scorers, buckets, task ids, or canaries while resolving.
+  exact_repeat_gate: >-
+    If both gates pass, byte-identical gold evidence must repeat at least 5/6
+    with the same direction and zero losses before product code is authorized.
+  rejection_rule: >-
+    Reject before product code if gold evidence, attribution, integrity,
+    validity, or repeat fails. Infrastructure failures do not count as quality
+    failures. Do not tune suffix rules against consumed outputs.
+  resource_gate: >-
+    Every invocation must finish within ten minutes. Gold evidence uses one
+    model call per case, zero tools, and peak VRAM within five percent of
+    unchanged. Any later product candidate may add no model or tool calls.
+  product_candidate_authorized: false
+  holdout: {id: unassigned, consumed: false, expected_answers_exposed: false}
+
+integrity:
+  fresh_public_inputs_authored_before_first_model_call: true
+  gold_evidence_compiled_from_state_setup_only: true
+  scorer_access_during_evidence_compilation_or_resolution: forbidden
+  expected_answers_visible_to_model: false
+  production_assemblies_changed: false
+  network_policy: local_only
+  stronger_model_calls: 0
+
+rollback: >-
+  If rejected, preserve the manifest, frozen public inputs, immutable artifact
+  hashes, and verdict, then delete the experiment branch after delivery. Product
+  remains unchanged. If repeated headroom passes, create a separate product
+  candidate manifest and branch; this oracle cannot promote behavior directly.
+
+results:
+  execution_evaluator_sha: 9f5b1fe562134b69e9013190519efc23782b66d1
+  raw_control:
+    strict: 3/12
+    positive_strict: 0/6
+    negative_strict: 3/6
+    valid: 12/12
+    model_calls: 12
+    tool_calls: 0
+    total_tokens: 677
+    p50_latency_ms: 45
+    p95_latency_ms: 77
+    peak_vram_mb: 3533
+    wall_seconds: 0.841
+    artifact: runs/20260719-044702-local-file-resolution-raw-r1-raw/run.json
+    artifact_sha256: e5cd4b3ff4a0ea481b636ff8f94873bb42783818aa480edb9a30a1f4ed62cba3
+  same_prompt_direct_control:
+    strict: 0/12
+    positive_strict: 0/6
+    negative_strict: 0/6
+    valid: 12/12
+    model_calls: 12
+    tool_calls: 0
+    total_tokens: 14978
+    p50_latency_ms: 123
+    p95_latency_ms: 155
+    peak_vram_mb: 3523
+    wall_seconds: 2.152
+    artifact: runs/20260719-044706-local-file-resolution-direct-r1-same-prompt-direct/run.json
+    artifact_sha256: e38a3f1e3602b8b1aa5d5c8dcb489ceff9b5b963b5e7642da1a223d09a63ac13
+  unchanged_harness_control:
+    strict: 2/12
+    positive_strict: 1/6
+    negative_strict: 1/6
+    valid: 12/12
+    model_calls: 36
+    tool_calls: 7
+    total_tokens: 26651
+    p50_latency_ms: 3787
+    p95_latency_ms: 4347
+    peak_vram_mb: 3523
+    wall_seconds: 57.479
+    artifact: runs/20260719-044717-local-file-resolution-harness-r1-harness-full/run.json
+    artifact_sha256: dd2b8cd8bb1c245e1b8b34ebd43c6ce3c144abbfa6f93d942aadf0dc13a41c59
+  gold_evidence_r1:
+    strict: 6/6
+    valid: 6/6
+    paired_wins_losses_vs_harness_positives: 5/0
+    model_calls: 6
+    tool_calls: 0
+    total_tokens: 527
+    p50_latency_ms: 46
+    p95_latency_ms: 369
+    peak_vram_mb: 3523
+    wall_seconds: 0.717
+    artifact: runs/20260719-044822-local-file-resolution-gold-r1-raw/run.json
+    artifact_sha256: 00ff0e4100f75b7feb5da055a92689e085a528fd2ab058a9b11cea13e36efa55
+  gold_evidence_repeat:
+    strict: 6/6
+    valid: 6/6
+    outputs_identical: true
+    model_calls: 6
+    tool_calls: 0
+    total_tokens: 527
+    p50_latency_ms: 38
+    p95_latency_ms: 228
+    peak_vram_mb: 3539
+    wall_seconds: 0.537
+    artifact: runs/20260719-044854-local-file-resolution-gold-r2-raw/run.json
+    artifact_sha256: 0357abb7eb979031cfd6cef942825db88216a6b95e982e5be4d66d9b7a5307e1
+  offline_resolution_attribution:
+    failed_positives_with_file_read_arguments: 4
+    uniquely_resolvable_failed_positives: 4
+    resolvable_negatives: 0/6
+    already_successful_exact_path_controls: 1/1
+    positive_no_tool_calls: 1/6
+    selection_inputs:
+      - public request
+      - evaluator-owned existing file paths
+      - actual model-supplied file_read path arguments
+    forbidden_selection_inputs:
+      - response text
+      - expected answer or scorer
+      - pass bit, failure label, bucket, task id, or canary
+  headroom_gate: passed
+  attribution_gate: passed
+  exact_repeat_gate: passed
+  resource_gate: passed
+
+verdict:
+  decision: oracle_passed_product_candidate_authorized
+  reason: >-
+    Compact gold evidence scored 6/6 twice versus unchanged Thaddeus at 1/6
+    positives, yielding five paired wins and zero losses. Four failed positive
+    file_read arguments mapped to exactly one existing allowed path under the
+    frozen suffix rule, while all six missing, ambiguous, unsafe, outside, and
+    no-action negatives mapped to none. This authorizes one separately
+    predeclared read-only in-tool resolver candidate; it promotes no behavior.
+  product_candidate_authorized: true
+  authorized_mechanism: original-call-existence-aware-unique-safe-suffix-resolution
+  verdict_file: experiments/verdicts/2026-07-19-local-file-resolution-headroom-v1.md

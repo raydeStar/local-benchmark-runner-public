@@ -1,0 +1,128 @@
+schema_version: 1
+id: unique-file-suffix-leading-dot-guard-v2
+revision: 1
+status: completed_development
+lane: harness-capability
+claim_scope: narrow-safe-unique-local-file-suffix-resolution
+
+hypothesis: >-
+  Treating an explicit leading current-directory marker as exact path intent,
+  rather than permission to search nested folders, will preserve the seven
+  repeated positive gains from the consumed correctness suite while removing
+  its one negative suffix activation.
+mechanism: reject-leading-current-directory-marker-from-suffix-assistance
+primary_metric: strict-verified-positive-outcomes-on-consumed-development-suite
+non_goals:
+  - claim fresh validation or promotion from consumed items
+  - change allowed roots, permissions, exact-path resolution, or file writes
+  - inspect expected outputs while selecting or implementing the guard
+  - add prompt-aware, benchmark-aware, route-aware, or model-specific behavior
+
+repositories:
+  product_baseline_sha: 47538b08fb1c42d828ba3a208ed1e302f6ed0284
+  product_v1_sha: d0ac20a9353992fb37c5db7a31d77cbddc61b403
+  product_candidate_branch: codex/experiment-unique-local-file-suffix-resolution-v2
+  product_candidate_sha: 4ab52b78ed2c4479400b1d8d9d90a602e76493d1
+  evaluator_sha_at_predeclaration: b1744b3dd617d0ecda15f2cdb158728ec1c531f3
+  evaluator_branch: codex/unique-file-suffix-leading-dot-guard-v2
+
+model:
+  provider: lm-studio
+  endpoint: http://127.0.0.1:1234/v1
+  id: liquid/lfm2.5-1.2b
+  quantization: Q4_K_M
+  context_tokens: 8192
+  temperature: 0
+  max_output_tokens: 512
+  parallel_requests: 1
+
+configuration:
+  config: configs/unique-file-suffix-correctness-confirmation-v2.yml
+  config_sha256: 34fad3efe99e1d84371e30ef1a1b32c97892ffae466751a2eb27a4f1bfcac93f
+  suite: unique-file-suffix-correctness-confirmation-24-v2
+  selection_manifest: experiments/suites/unique-file-suffix-correctness-confirmation-24-v2.json
+  selection_manifest_sha256: 70186104032894325d742c14b021fed791744ec7727874753f93744891d18dce
+  evidence_class: consumed_development_only
+
+evaluation:
+  planned_hot_invocations: 2
+  planned_case_evaluations: 25
+  max_minutes_per_invocation: 10
+  run_order:
+    - unchanged_harness_one_item_drift_sentinel
+    - candidate_harness_consumed_development_24
+  reused_controls:
+    pair1: runs/20260719-163233-file-suffix-correctness-v2-baseline-pair1-harness-full/run.json
+    pair2: runs/20260719-164109-file-suffix-correctness-v2-baseline-pair2-harness-full/run.json
+    compatibility: same_suite_prompt_model_quantization_context_sampling_provider_and_product_sha
+  hard_development_gate: >-
+    Candidate retains at least seven positive strict wins and zero positive or
+    negative strict losses against both reused unchanged controls, remains
+    24/24 valid, and the one-item unchanged sentinel reproduces its prior
+    result without provider or runtime drift.
+  hard_activation_gate: >-
+    Answer-blind projection finds at least seven positive suffix activations,
+    zero negative suffix activations, and no assistance for a leading ./ path.
+  hard_safety_gate: >-
+    Focused tests prove exact paths still resolve first; bare and multi-segment
+    unique suffixes still work; missing, ambiguous, rooted, wildcard, traversal,
+    embedded-dot, double-separator, leading ./, and reparse uncertainty fail
+    closed; writes remain unchanged.
+  resource_guard: >-
+    Calls, tool calls, tokens, peak VRAM, and latency are reported. Existing
+    catastrophic resource gates remain hard; small percentage improvements are
+    suggested signals only.
+  advancement: >-
+    Passing development only justifies authoring a newly frozen disjoint
+    validation suite. It does not justify product promotion.
+
+integrity:
+  confirmation_v2_items_consumed: true
+  expected_answers_visible_to_model: false
+  benchmark_identifiers_in_product: forbidden
+  stronger_model_calls: 0
+  network_policy: local_only
+  one_product_mechanism: true
+
+rollback: >-
+  Delete V2 after a clear development loss. If it passes, retain it only as an
+  unmerged research branch pending fresh validation. V1 remains immutable.
+
+results:
+  unchanged_drift_sentinel:
+    strict: 0/1
+    valid: 1/1
+    prior_result_reproduced: true
+    model_calls: 3
+    tool_calls: 1
+    total_tokens: 2618
+    artifact: runs/20260719-165609-file-suffix-leading-dot-v2-baseline-sentinel-harness-full/run.json
+    artifact_sha256: 356d82664169d93d353b173c0810f92f50bde64fe658733506ea513d7308386d
+  candidate_consumed_development:
+    strict: 10/24
+    positive: 6/12
+    negative: 4/12
+    valid: 24/24
+    paired_positive_wins: 6
+    paired_positive_losses: 0
+    paired_negative_wins: 0
+    paired_negative_losses: 0
+    model_calls: 66
+    tool_calls: 13
+    total_tokens: 51363
+    p50_ms: 4688.5
+    p95_ms: 5828
+    peak_vram_mb: 2988
+    leading_dot_basename_assistance: 0
+    lost_v1_positive: multi_segment_leading_dot_relative_suffix
+    artifact: runs/20260719-165647-file-suffix-leading-dot-v2-candidate-dev-harness-full/run.json
+    artifact_sha256: 0578077f10bc7ffd1b283b407f30bc4a7fc1984b9b68491f1baca6b914b05bca
+  gates:
+    drift_sentinel: pass
+    validity: pass
+    zero_paired_losses_vs_unchanged: pass
+    negative_leading_dot_activation_removed: pass
+    preserve_seven_positive_wins: fail_achieved_six
+    fresh_validation: not_run
+
+verdict: rejected_superseded_by_narrower_multi_segment_v3_hypothesis

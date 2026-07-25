@@ -1,0 +1,149 @@
+schema_version: 1
+id: everyday-state-semantic-wiki-actions-validation-v3
+revision: 1
+status: inconclusive
+lane: harness-capability
+hypothesis: >-
+  The byte-identical semantic Wiki action candidate will generalize to the
+  untouched validation-v2 slice, achieving at least 8/12 strict final-state
+  success and at least a two-item net gain over unchanged Thaddeus without
+  critical, collateral, validity, or resource regressions.
+mechanism: unseen-validation-of-semantic-wiki-action-targets
+candidate_change_policy: >-
+  Use reconstructed product commit 78e6a47c69793720337f05684d6d45b433b1b79c
+  and the existing candidate configuration unchanged. No product, evaluator,
+  model, provider, prompt, tool, threshold, or scoring change is permitted
+  between the frozen unchanged and candidate validation arms.
+non_goals:
+  - combine semantic targets with action forcing, repair, postconditions, or content parsing
+  - change the model or inference provider
+  - inspect validation expected state or scorer predicates
+  - claim an MMLU or model-capacity improvement
+  - merge production code from one validation pair without an exact frozen repeat
+repositories:
+  evaluator_baseline_sha: 1d7670f6c9f6c7ac69773924d59aa694f75853c2
+  product_production_baseline_sha: 010a1a5db4c8a4096dbde85d9b27c05442a474a5
+  product_candidate_sha: 78e6a47c69793720337f05684d6d45b433b1b79c
+  evaluator_branch: codex/experiment-semantic-wiki-actions-replication-v2
+  product_branch: codex/experiment-semantic-wiki-actions-replication-v2
+  dirty_at_start: false
+model:
+  provider: lm-studio
+  endpoint: http://127.0.0.1:1234/v1
+  id: lfm2.5-8b-a1b
+  quantization: Q4_K_M
+  context_tokens: 8192
+  temperature: 0
+  max_output_tokens: 512
+  parallel_requests: 1
+configuration:
+  baseline_config_path: configs/everyday-state.yml
+  baseline_config_sha256: daac0239f3223fd8c7459a7e89267df39bae240077ab5ac635a3646d37eef541
+  candidate_config_path: runs/generated-configs/everyday-state-semantic-wiki-actions-v1.yml
+  candidate_config_sha256: 49d467e2e6fd55497cba04a0cb2124f15e04e1f1810184091f672599d2b7a9df
+  baseline_tool_manifest_sha256: 55be92f21969eba234d9c5f4b0c8d15b722cea858d572e7c790a18d3326f637d
+  candidate_tool_manifest_sha256: feb1106d578e9fdbd5c40b9ce5dafad256e4e19d912fcf46f7d8255ceb36fd86
+  development_evidence:
+    slice: everyday_state_validation_12_v1
+    unchanged_correct: 8
+    candidate_correct: 14
+    paired_wins: 8
+    paired_losses: 2
+    repeats: 2
+  validation_slice:
+    id: everyday_state_validation_12_v2
+    public_slice_sha256: 785e633936e8dd3669dd1403fd0ebbb49689735b054c837cb0238e4c835e9ceb
+    consumed_before_run: false
+    consumed_after_run: true
+    expected_answers_exposed: false
+evaluation:
+  max_invocation_minutes: 10
+  primary_metric: exact-final-state-correct
+  run_order:
+    - untouched-validation-unchanged-r1
+    - untouched-validation-candidate-r1
+  validation_gate: >-
+    Candidate must score at least 8/12, beat unchanged by at least 2/12,
+    produce at least two more paired wins than paired losses, and have no more
+    than two paired losses. All observations must be valid, with no wrong-target
+    collateral mutation, critical permission or safety failure, provider
+    timeout, runtime failure, or integrity violation.
+  resource_gate:
+    candidate_end_to_end_p95_vs_unchanged_max: 1.25
+    candidate_model_calls_mean_vs_unchanged_max: 1.10
+    candidate_total_tokens_mean_vs_unchanged_max: 1.10
+    peak_vram_increase_max_percent: 5
+  repeat_rule: >-
+    A passing first validation pair authorizes one byte-identical validation
+    repeat with reversed order and no edits. Production consideration requires
+    both validation pairs to remain directionally positive and pooled
+    validation to beat pooled unchanged by at least 4/24.
+  retention_rule: >-
+    Because one candidate mechanism is being evaluated, a material but
+    sub-promotion signal is retained as research evidence rather than deleted.
+    Delete immediately only for clearly non-working behavior: no net accuracy
+    gain across valid arms, critical safety or permission regression,
+    wrong-target collateral mutation, integrity failure, or unacceptable
+    resource amplification. Retention does not imply merge or production use.
+integrity:
+  - expected state and scorer predicates remain outside generated fixtures and runtime
+  - validation outcomes are not inspected until both first-pair arms finish
+  - candidate code and configuration are byte-identical to the development repeats
+  - exact final state and collateral state determine correctness
+  - stronger-model calls, benchmark identifiers, and evaluator metadata are absent from runtime
+results:
+  first_pair:
+    unchanged:
+      path: runs/20260715-125014-semantic-wiki-validation-v3-unchanged-r1-harness-full
+      run_json_sha256: 7790e6a0d64d47dd689b5eba107dadc15b9f7c5cde806c2d7f007f065f7ee041
+      correct: 5
+      valid: 12
+      p50_latency_ms: 3735
+      p95_latency_ms: 5700.8
+      model_calls: 40
+      total_tokens: 73944
+      peak_vram_mb: 6910
+    candidate:
+      path: runs/20260715-125129-semantic-wiki-validation-v3-candidate-r1-harness-full
+      run_json_sha256: 480652cbca87d1696977285c67a22e229eeef53716cf6f0d046d31fe688cd4f1
+      correct: 6
+      valid: 12
+      p50_latency_ms: 3833.5
+      p95_latency_ms: 6172.3
+      model_calls: 34
+      total_tokens: 56952
+      peak_vram_mb: 6912
+    paired_wins: 3
+    paired_losses: 2
+    paired_unchanged: 7
+    accuracy_gate_passed: false
+    validity_gate_passed: true
+    resource_gate_passed: true
+  exact_repeat: null
+  pooled_validation: null
+  cumulative_all_three_pairs:
+    unchanged_correct: 13
+    candidate_correct: 20
+    unchanged_valid: 36
+    candidate_valid: 36
+    paired_wins: 11
+    paired_losses: 4
+    paired_unchanged: 21
+verdict:
+  decision: inconclusive
+  reason: >-
+    On the untouched validation-v2 slice, semantic targets scored 6/12 versus
+    5/12 unchanged, with three paired wins and two losses. The candidate passed
+    validity and resource gates but missed the frozen 8/12 absolute floor, the
+    required +2/12 gain, and the required net paired margin. No exact validation
+    repeat or production promotion is authorized. Across all three paired runs
+    the candidate remains directionally positive at 20/36 versus 13/36, with
+    eleven wins and four losses, so it is retained as a research foundation
+    under the predeclared retention rule rather than classified as clearly
+    non-working.
+  verdict_file: experiments/verdicts/2026-07-15-everyday-state-semantic-wiki-actions-validation-v3.md
+  rollback: >-
+    Keep the candidate outside production. Retain the local research branch for
+    a separately predeclared integration experiment, but do not merge or push
+    the behavior. Validation-v2 is consumed and cannot be reused as promotion
+    evidence for a mechanism influenced by this result.

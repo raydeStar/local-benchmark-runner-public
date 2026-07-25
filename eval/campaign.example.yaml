@@ -1,0 +1,59 @@
+schema_version: 1
+id: sealed-2026s3-confirmation-v1
+status: planned
+bank_id: sealed-2026s3
+bank_sha256: 0000000000000000000000000000000000000000000000000000000000000000
+harness_commit: 0000000000000000000000000000000000000000
+evaluator_commit: 0000000000000000000000000000000000000000
+arms:
+  - raw
+  - production_prompt_no_tools
+  - same_prompt_tools_direct
+  - harness_full
+models:
+  - key: lfm-1.2b
+    provider: lmstudio
+    model_id: replace-with-exact-provider-id
+    quantization: replace-with-exact-quantization
+    context_tokens: 8192
+    temperature: 0
+    max_output_tokens: 2048
+    seed: 7
+    reasoning_effort: null
+  - key: lfm-8b-a1b
+    provider: lmstudio
+    model_id: replace-with-exact-provider-id
+    quantization: replace-with-exact-quantization
+    context_tokens: 8192
+    temperature: 0
+    max_output_tokens: 2048
+    seed: 7
+    reasoning_effort: null
+  - key: gemma-4-26b-a4b
+    provider: lmstudio
+    model_id: replace-with-exact-provider-id
+    quantization: replace-with-exact-quantization
+    context_tokens: 8192
+    temperature: 0
+    max_output_tokens: 2048
+    seed: 7
+    reasoning_effort: null
+  - key: luna-high
+    provider: codex_cli
+    model_id: replace-with-exact-luna-id
+    quantization: null
+    context_tokens: 8192
+    temperature: 0
+    max_output_tokens: 2048
+    seed: null
+    reasoning_effort: high
+repeats_per_accepted_arm: 2
+strict_family_threshold: 4
+lenient_family_threshold: 3
+bootstrap_samples: 10000
+bootstrap_seed: 20260722
+no_changes_after_first_scored_run: true
+# Set true only after the user explicitly acknowledges the full case-evaluation count.
+large_campaign_acknowledged: false
+expected_outcomes_hidden_from_models: true
+failure_autopsy_required: true

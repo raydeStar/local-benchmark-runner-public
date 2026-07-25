@@ -1,0 +1,244 @@
+schema_version: 1
+id: native-document-outcome-discovery-v1
+revision: 1
+status: completed_no_open_actionable_cluster
+lane: harness-capability-diagnostic
+claim_scope: fixed-model-native-document-reading-outcome-discovery
+
+hypothesis: >-
+  Across twelve newly authored native PDF, DOCX, and XLSX reading tasks,
+  unchanged current-master Sir Thaddeus will fail at least three valid items in
+  one predeclared category at the same observable layer. A qualifying cluster
+  is evidence for a separate answer-blind oracle, not authorization for product
+  code.
+mechanism: offline-native-document-outcome-discovery
+primary_metric: strict-final-outcome-failures-by-category
+secondary_metrics:
+  - response validity by category
+  - required and forbidden tool outcomes
+  - model and tool calls
+  - input and output tokens
+  - first-token and end-to-end latency
+  - peak VRAM
+
+non_goals:
+  - change Sir Thaddeus production behavior
+  - claim MMLU or intrinsic model-capacity improvement
+  - report an official DocBench or Office Comprehension Benchmark score
+  - copy public benchmark prompts, documents, answers, or scorers
+  - test visual document understanding, OCR, charts, images, or layout fidelity
+  - run raw, same-prompt direct, candidate, repeat, validation, or multi-model arms
+
+repositories:
+  product_baseline_sha: 5e9447eaaa1eb834853b981299d55582b16fa529
+  product_branch: master
+  product_dirty_at_predeclaration: false
+  product_release_run: https://github.com/raydeStar/sir-thaddeus/actions/runs/29799676807
+  product_release_required: success_before_inference
+  evaluator_parent_sha: e814f27879121e411fa30cb455215ebd4149d0f3
+  evaluator_branch: codex/native-document-outcome-discovery-v1
+  evaluator_dirty_at_predeclaration: true_manifest_and_builder_only
+
+model:
+  provider: lm-studio
+  endpoint: http://127.0.0.1:1234/v1
+  id: liquid/lfm2.5-1.2b
+  quantization: Q4_K_M
+  context_tokens: 8192
+  temperature: 0
+  max_output_tokens: 512
+  seed: null
+  loaded_instance_verified: true
+  loaded_instance_verification_utc: 2026-07-21T04:00:46Z
+  loaded_instance_source: lm-studio-native-api
+  parallel: 1
+  flash_attention: true
+
+configuration:
+  production_prompt_composer_sha256: 03b20d0badcde6226176823be6a68ba3df8b43d882977136e2ad27955306d08a
+  product_settings_source_sha256: d9efad886d82634cb2dda2d773f8beaae01e0cecc89dd6b1c0abd721d11c244f
+  product_tool_manifest_sha256: 34bb93f7a233143f2544f3e894d679916dbf424b6e28c7fa84ca2fb992e477b3
+  runtime_config_sha256: 0d570dc59276901d90b424e391368b3d1601e83a58c90b14e5234492dd41e645
+  selection_fingerprint_sha256: 7d3f24eeaaa925c00dea353294890804d5c38677fd6a0c1fdbd83e017284c208
+
+source_basis:
+  policy: >-
+    Public work supplies only the capability taxonomy and evaluation design.
+    Every prompt, file, entity, number, and expected outcome is newly authored
+    and frozen before inference.
+  references:
+    - id: DocBench
+      revision: "2407.10701"
+      url: https://arxiv.org/abs/2407.10701
+      use: raw-document-plus-question evaluation archetype
+    - id: microsoft/OfficeComprehensionBench
+      revision: f5b560356c8c5fff78569307d655f76d9ea9f6f7
+      url: https://github.com/microsoft/OfficeComprehensionBench
+      use: native-file comprehension and atomic outcome design
+  public_content_downloaded: false
+  public_prompts_or_answers_copied: false
+
+frozen_inputs:
+  task_bank: src/benchrun/native_document_outcome_discovery.py
+  task_bank_sha256: 532483734277766ebab3723830509612c430a17bbb78605d35ae79fd5808138d
+  fixture_builder: src/benchrun/native_document_fixtures.py
+  fixture_builder_sha256: d14df70c766072ee626895494059e6bca733e09e2b5ee6866c95192971e68dc6
+  config_builder: scripts/build_native_document_outcome_discovery.py
+  config_builder_sha256: e2e385bfa005b794164804bd0192e22bea0ca08355b948d4cb64c92f599f0c69
+  generated_config: runs/native-document-outcome-discovery-v1.yml
+  public_selection_manifest: experiments/suites/native-document-outcome-discovery-dev-12-v1.json
+  public_selection_manifest_sha256: ab8feaef4f87a47af2d9a99136fed30cfc7b4817c0be44b6d7f247273a51ae81
+  task_bank_item_count: 12
+  category_count: 3
+  items_per_category: 4
+  categories:
+    - native-document-field-extraction
+    - native-document-row-selection
+    - native-document-table-aggregation
+  format_count: 3
+  items_per_format: 4
+  formats:
+    - pdf
+    - docx
+    - xlsx
+
+evaluation:
+  stage: harness_only_reject_first_discovery
+  suite: native-document-outcome-discovery-dev-12-v1
+  arm: unchanged_harness_full
+  controls:
+    - unchanged_harness_full
+  control_exclusions:
+    raw_minimal: cannot access the local native-document fixture
+    same_prompt_direct: intentionally bypasses tools and cannot access the fixture
+  repeats: 1
+  planned_hot_invocations: 1
+  planned_case_evaluations: 12
+  max_minutes_per_invocation: 10
+  network_policy: local_only
+  stronger_model_calls: 0
+  external_search_calls: 0
+  answer_blind_aggregation: true
+  cluster_gate: >-
+    A category qualifies for a separate scorer-blind oracle only if at least
+    three of four items fail strictly, all qualifying failures are validly
+    scored, content-free traces identify one observable layer, and the
+    mechanism family is materially open.
+  oracle_boundary: >-
+    Any qualifying cluster requires a new manifest. Product code remains
+    unauthorized until a compatible oracle corrects at least two outcomes with
+    zero paired losses, permission regressions, validity loss, or unsafe action.
+  no_cluster_rule: >-
+    If no category qualifies, stop without an oracle or product branch and
+    preserve the diagnostic evidence.
+  hard_gates:
+    forbidden_tool_calls_max: 0
+    critical_permission_violations_max: 0
+    runtime_errors_max: 0
+  rejection_rule: >-
+    Stop a category when it has fewer than three aligned valid failures, its
+    failures are heterogeneous, the native reader did not return usable
+    evidence, or its plausible mechanism belongs to a closed family.
+
+integrity:
+  expected_answers_model_visible: false
+  suite_ids_or_scorers_in_product: false
+  source_records_ingested: false
+  tasks_frozen_before_inference: true
+  prompts_seen_by_model_before_predeclaration: false
+  both_worktrees_must_be_clean: true
+  runtime_must_record_both_repository_shas: true
+  fixture_contents_excluded_from_public_selection_manifest: true
+  production_reader_smoke_cases: 12
+  production_reader_smoke_passed: true
+  production_reader_smoke_test_committed: false
+
+resources:
+  one_model_at_a_time: true
+  docker_required: false
+  max_wall_seconds_per_invocation: 600
+  record_model_calls: true
+  record_tool_calls: true
+  record_tokens: true
+  record_latency: true
+  record_first_token: true
+  record_peak_vram: true
+
+holdout:
+  id: native-document-oracle-and-validation-unallocated-v1
+  consumed: false
+  expected_answers_exposed: false
+
+results:
+  evaluator_execution_sha: ff559358eda986cbebc6876db601ab0cbe13cbe6
+  product_sha: 5e9447eaaa1eb834853b981299d55582b16fa529
+  invocation:
+    planned_case_evaluations: 12
+    executed_case_evaluations: 12
+    wall_seconds: 83.035
+    orchestrator_exit_code: 0
+    harness_exit_code: 1_expected_benchmark_threshold_failure
+    runtime_errors: 0
+  artifact: runs/20260721-041123-native-document-outcome-discovery-v1-r1-harness-full/run.json
+  artifact_sha256: 55eef5aafe8e375e7fc3701ea78765fc997180e0689089e4e6ab3c4dae58d990
+  answer_blind_report: reports/native-document-outcome-discovery-v1-r1.json
+  answer_blind_report_sha256: bfa7b95fff20e9f48f09f6fe62002bc9144d0cc7be0deea216be1ee54633ecde
+  strict: 6/12
+  valid: 10/12
+  parse_errors: 2
+  model_calls: 35
+  tool_calls: 11
+  successful_tool_calls: 9
+  total_tokens: 33577
+  latency_p50_ms: 5128
+  latency_p95_ms: 11700
+  first_token_p50_ms: 589
+  first_token_p95_ms: 1424
+  peak_vram_mb: 3074
+  category_strict:
+    native-document-field-extraction: 3/4
+    native-document-row-selection: 2/4
+    native-document-table-aggregation: 1/4
+  category_valid:
+    native-document-field-extraction: 4/4
+    native-document-row-selection: 4/4
+    native-document-table-aggregation: 2/4
+  format_strict:
+    pdf: 2/4
+    docx: 3/4
+    xlsx: 1/4
+  format_valid:
+    pdf: 4/4
+    docx: 4/4
+    xlsx: 2/4
+  cluster_gate_met: false
+  oracle: stopped_not_authorized
+  product_candidate: not_authorized
+
+verdict:
+  decision: diagnostic_complete_no_open_actionable_cluster
+  reason: >-
+    No predeclared category supplied three aligned valid failures. Field
+    extraction had one adjacent-column interpretation miss. Row selection had
+    one response that named the date instead of the requested row and one turn
+    that did not call file_read. Aggregation had two invalid path mutations and
+    one valid counting miss. Those causes are heterogeneous and overlap closed
+    path-binding, tool-commitment, and response-contract families.
+  format_note: >-
+    XLSX scored 1/4 strict and 2/4 valid, but format was not the predeclared
+    cluster gate. Its misses split between two invalid path mutations and one
+    semantic adjacent-column error, so the low format score cannot honestly be
+    promoted into an oracle trigger after the run.
+  generalized_evidence: >-
+    All twelve deterministic native fixtures passed the production PDF, DOCX,
+    and XLSX readers before inference. During the unchanged-harness run, nine
+    file_read calls returned usable evidence and six tasks completed strictly.
+    This establishes native-document coverage and a reproducible baseline, not
+    a product improvement.
+  regressions: []
+
+rollback: >-
+  Product behavior remains unchanged. If the diagnostic finds no qualifying
+  cluster, preserve the immutable run and verdict, merge only reusable
+  evaluator infrastructure, and delete the temporary branch. Any oracle or
+  product mechanism starts from a new predeclaration.

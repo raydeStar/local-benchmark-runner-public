@@ -1,0 +1,20 @@
+schema_version: 1
+id: everyday-user-dev-40-v1
+population: >-
+  Non-coding, local-replayable everyday assistant requests manually exported
+  and reviewed by the product owner.
+initial_scope: local-replayable-non-coding-everyday-development
+split: development
+target_items: 40
+source_window:
+  start: 2026-01-01
+  end: 2026-01-31
+sampling:
+  method: chronological_consecutive
+  reviewed_candidates: 40
+  exclusions: []
+owner_attestation:
+  manually_exported: true
+  owner_reviewed: true
+  no_background_telemetry: true
+  no_automatic_chat_log_reading: true

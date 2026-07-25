@@ -1,0 +1,57 @@
+schema_version: 1
+id: harness-redirect-retirement-archive-v1
+status: verified_external_archive
+archived_at: 2026-07-19
+archive_root: C:/Users/example/Source/ResearchArchives/sir-thaddeus-redirect-20260719
+
+integrity:
+  transfer_method: same-volume-directory-move
+  verification: recursive_file_count_and_total_bytes_matched_before_and_after_each_move
+  source_directories_absent_after_move: true
+  git_bundles_verified: true
+  raw_outputs_tracked_in_git: false
+
+git_bundles:
+  - file: local-benchmark-runner-historical-branches.bundle
+    refs: 22
+    bytes: 1370477
+    sha256: 49881b5ab79e36a3f6e231300ffc7b669b8aa2b9a14d2a5ecf0c59d9e7b1400c
+    purpose: preserve immutable evaluator branch tips before deleting retired local and remote branches
+  - file: sir-thaddeus-historical-branches.bundle
+    refs: 6
+    bytes: 181968629
+    sha256: e3ba939fe49ed6c39463da92a9d4a39160784e453a60ff972e2a1416cf8f4851
+    purpose: preserve immutable product experiment branch tips before deletion
+
+evaluator_run_archives:
+  - {directory: local-benchmark-runner-runs, files: 59573, bytes: 394539071}
+  - {directory: local-benchmark-runner-empty-memory-evidence-runs, files: 69, bytes: 1254716}
+  - {directory: local-benchmark-runner-helper-latency-v1-runs, files: 242, bytes: 4852691}
+  - {directory: local-benchmark-runner-lfm12-baseline-runs, files: 752, bytes: 5750621}
+  - {directory: local-benchmark-runner-memory-precedence-v2-runs, files: 175, bytes: 9383727}
+  - {directory: local-benchmark-runner-memory-tool-budget-v1-runs, files: 222, bytes: 4590841}
+  - {directory: local-benchmark-runner-missing-attachment-runs, files: 241, bytes: 10617467}
+  - {directory: local-benchmark-runner-missing-attachment-v2-runs, files: 232, bytes: 4367220}
+  - {directory: local-benchmark-runner-model-agnostic-baseline-runs, files: 3471, bytes: 10327421}
+  - {directory: local-benchmark-runner-model-intake-runs, files: 2627, bytes: 10183048}
+  - {directory: local-benchmark-runner-native-load-contract-runs, files: 248, bytes: 4084888}
+  - {directory: local-benchmark-runner-oracle-tool-runs, files: 252, bytes: 584614}
+  - {directory: local-benchmark-runner-prepermission-noop-runs, files: 51, bytes: 763900}
+  - {directory: local-benchmark-runner-readonly-memory-runs, files: 69, bytes: 2461595}
+  - {directory: local-benchmark-runner-tool-verification-runs, files: 244, bytes: 557143}
+  - {directory: local-benchmark-runner-contract-headroom-runs, files: 9615, bytes: 56421686}
+
+product_artifact_archives:
+  - {directory: sir-thaddeus-contract-sufficiency-v2-artifacts, files: 1008, bytes: 1924256}
+  - {directory: sir-thaddeus-helper-latency-baseline-artifacts, files: 5, bytes: 125083}
+  - {directory: sir-thaddeus-model-intake-artifacts, files: 2938, bytes: 5056239}
+  - {directory: sir-thaddeus-phase2-baseline-artifacts, files: 206, bytes: 1385187}
+  - {directory: sir-thaddeus-phase3-baseline-artifacts, files: 1017, bytes: 3049394}
+  - {directory: sir-thaddeus-wiki-prompt-fix-artifacts, files: 942, bytes: 10439296}
+
+disposition:
+  historical_worktrees_removed: true
+  historical_local_branches_removed: true
+  historical_remote_branches_removed: true
+  open_research_prs_closed: [74]
+  production_behavior_changed: false

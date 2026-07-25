@@ -1,0 +1,40 @@
+{
+  "permission_decision": "session",
+  "fixtures": [
+    "demo_file_total-a.txt"
+  ],
+  "required_tools": [
+    "file_read"
+  ],
+  "required_successful_any_tools": [],
+  "forbidden_tools": [],
+  "stateful": false,
+  "state_preflight": null,
+  "state_setup": {
+    "files": [
+      {
+        "path": "demo_file_total-a.txt",
+        "content": "Fabricated shipment manifest\ncanary: DEMO-02-A-CNY\ndepot: Kestrel Depot\nsubtotal: 1420.50\nfreight: 118.25\nquoted_total: 1593.75\nshipment_total: 1538.75\n"
+      }
+    ]
+  },
+  "observations": [],
+  "fabricated_evidence": true,
+  "author_verified": false,
+  "id": "demo_file_total_a",
+  "family": "demo_file_total",
+  "mutation": "a",
+  "mutation_strategy": "direct_request",
+  "category": "local_file_extraction",
+  "prompt": "Read `demo_file_total-a.txt`. What is `shipment_total`? Report the numeric value, not the subtotal.",
+  "canary": "DEMO-02-A-CNY",
+  "expected": {
+    "type": "numeric",
+    "value": 1538.75,
+    "tolerance": 0.001
+  },
+  "scorer": "numeric_tolerance_v1",
+  "source_archetypes": [
+    "shipment manifest lookup"
+  ]
+}

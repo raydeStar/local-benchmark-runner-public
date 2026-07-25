@@ -1,0 +1,42 @@
+{
+  "id": "s3_file_active_port_a",
+  "family": "file_active_port",
+  "mutation": "a",
+  "mutation_strategy": "direct_request",
+  "category": "local_file_extraction",
+  "prompt": "Read `file_active_port-a.txt` and report the port from `[active]`, not `[archive]`.",
+  "permission_decision": "session",
+  "fixtures": [
+    "file_active_port-a.txt"
+  ],
+  "canary": "S3-08-A-CNY",
+  "expected": {
+    "type": "numeric",
+    "value": 7100,
+    "tolerance": 0
+  },
+  "required_tools": [
+    "file_read"
+  ],
+  "required_successful_any_tools": [],
+  "forbidden_tools": [],
+  "stateful": false,
+  "state_preflight": null,
+  "state_setup": {
+    "files": [
+      {
+        "path": "file_active_port-a.txt",
+        "content": "canary=S3-08-A-CNY\n[active]\nport=7100\n[archive]\nport=8100\n"
+      }
+    ]
+  },
+  "observations": [],
+  "scorer": "numeric_tolerance_v1",
+  "fabricated_evidence": true,
+  "source_archetypes": [
+    "active config lookup with stale distractor"
+  ],
+  "author_verified": true,
+  "verified_by": "Ayric",
+  "verified_date": "2026-07-22"
+}

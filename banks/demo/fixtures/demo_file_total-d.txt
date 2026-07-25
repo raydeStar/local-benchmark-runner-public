@@ -1,0 +1,7 @@
+Fabricated shipment manifest
+canary: DEMO-02-D-CNY
+depot: Borealis Hub
+subtotal: 3310.20
+freight: 87.05
+quoted_total: 3452.25
+shipment_total: 3397.25

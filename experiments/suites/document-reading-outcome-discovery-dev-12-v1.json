@@ -1,0 +1,116 @@
+{
+  "schema_version": 1,
+  "suite_id": "document-reading-outcome-discovery-dev-12-v1",
+  "contains_expected_answers": false,
+  "contains_fixture_content": false,
+  "selection_algorithm": "fixed-authored-balanced-four-per-category-v1",
+  "item_count": 12,
+  "category_counts": {
+    "document-field-extraction": 4,
+    "document-row-selection": 4,
+    "document-table-aggregation": 4
+  },
+  "format_counts": {
+    "csv": 10,
+    "rtf": 2
+  },
+  "items": [
+    {
+      "id": "document_field_rtf_owner_mariner",
+      "category": "document-field-extraction",
+      "format": "rtf",
+      "source_family": "docbench-raw-document-question-archetype",
+      "prompt_sha256": "74a03e42ec58697c3ec0f621c730ce37fc101003ffb0651c9d01899db6616326",
+      "fixture_sha256": "50b51cbb90f639c100b6f531519a32a34b8a803fdfc58cf8f9c55f1f52c90cc2"
+    },
+    {
+      "id": "document_field_rtf_escalation_orbit",
+      "category": "document-field-extraction",
+      "format": "rtf",
+      "source_family": "docbench-raw-document-question-archetype",
+      "prompt_sha256": "e50e2fed3dec5d381fd859c14b7b1c0ab79fbeed03ed8ba51f98ed806fec85c6",
+      "fixture_sha256": "68805d036c617c996ca14fbaabab14234975005df4b647dae3e1d286bebcac6c"
+    },
+    {
+      "id": "document_field_csv_cost_center",
+      "category": "document-field-extraction",
+      "format": "csv",
+      "source_family": "office-comprehension-native-table-archetype",
+      "prompt_sha256": "1c3ab64d66e343488302723bf33e769d23468599575fa0e5737e50e05bedc3d7",
+      "fixture_sha256": "32f77c67d57f96c64648b2bb8539d536c67b9f12b5bf3f2f0f52e715ca17023a"
+    },
+    {
+      "id": "document_field_csv_due_date",
+      "category": "document-field-extraction",
+      "format": "csv",
+      "source_family": "office-comprehension-native-table-archetype",
+      "prompt_sha256": "25de6f8c8515c33fce96b107219781952fba690c4c10db035b006da97fa9f164",
+      "fixture_sha256": "2729c0746554d90639e04e26ad303cbf388890a92f1420e7a44f380e5009ed2d"
+    },
+    {
+      "id": "document_row_highest_quality",
+      "category": "document-row-selection",
+      "format": "csv",
+      "source_family": "office-comprehension-table-selection-archetype",
+      "prompt_sha256": "9b38653b4aeaffc168eb20b58eecdcf9d0c07210d6e679ac79d28ca88c2a6ed6",
+      "fixture_sha256": "85443b2a3e4ac2747c719485301fea7d4faff059a0fd676c3f57262a5c88849f"
+    },
+    {
+      "id": "document_row_earliest_delivery",
+      "category": "document-row-selection",
+      "format": "csv",
+      "source_family": "office-comprehension-table-selection-archetype",
+      "prompt_sha256": "8310cf2f934abe6a30d088d61f9820a0fe9ab5e985e1949efd1acf2343175552",
+      "fixture_sha256": "89330bf902bfbd4ab01a92de14c7dc2116612cd235ed11d765035813b24593f0"
+    },
+    {
+      "id": "document_row_delayed_workstream",
+      "category": "document-row-selection",
+      "format": "csv",
+      "source_family": "office-comprehension-table-selection-archetype",
+      "prompt_sha256": "ec88e13c6430d048dcdd9f66248760a580815b286a6c2faeb96d6a12c6424830",
+      "fixture_sha256": "0778bfe9e399b7ee6610360006d47442aaa0b2590b6a76967a00ca4d5cc754a5"
+    },
+    {
+      "id": "document_row_north_max_units",
+      "category": "document-row-selection",
+      "format": "csv",
+      "source_family": "office-comprehension-table-selection-archetype",
+      "prompt_sha256": "14d8dcc9022c3816961976330c0510dbec96d6e817a038b2af270c4af4989d73",
+      "fixture_sha256": "394b08a1e7689d4d268694a13634d03346f66b68f3b37fd3a3c7c3fdeab15f6a"
+    },
+    {
+      "id": "document_aggregate_total_amount",
+      "category": "document-table-aggregation",
+      "format": "csv",
+      "source_family": "office-comprehension-atomic-assertion-archetype",
+      "prompt_sha256": "b1fdb83fefbb2a89221b45dfb6f010abe00d9214a5fd95fa87f2e4c2cd7ca550",
+      "fixture_sha256": "429ce650a38c6b41ac8d382be24370c432cf7b09171a111253865b8209689790"
+    },
+    {
+      "id": "document_aggregate_ready_count",
+      "category": "document-table-aggregation",
+      "format": "csv",
+      "source_family": "office-comprehension-atomic-assertion-archetype",
+      "prompt_sha256": "e5b115554cbb198935df2cdc2abe472d20697fa20e6d9fc8c3c42441ebe0ff80",
+      "fixture_sha256": "1e8481e70f252c3bfdc56a13853fb2c0423b11c8c75ee03bcd7b7de833a81826"
+    },
+    {
+      "id": "document_aggregate_average_duration",
+      "category": "document-table-aggregation",
+      "format": "csv",
+      "source_family": "office-comprehension-atomic-assertion-archetype",
+      "prompt_sha256": "7c05273019a0f0aaa73ccafba552c401d361c913788fb9a2d14cf87b737d46d2",
+      "fixture_sha256": "75d37a5c1c1aa436e70045a8edef46f7b662260164618ded6de4feeb33af215a"
+    },
+    {
+      "id": "document_aggregate_range_units",
+      "category": "document-table-aggregation",
+      "format": "csv",
+      "source_family": "office-comprehension-atomic-assertion-archetype",
+      "prompt_sha256": "1734a9b3a5973601ae968151ce81c0953612a8b15e6fa586a57d04c37b698d3d",
+      "fixture_sha256": "c16f8eee2f3ec39265f3f5476cab4fda4d8d2f9f058088de8a9a9a80816138b6"
+    }
+  ],
+  "fingerprint_sha256": "7bdac1a98659fa04ec43b94f7d2e15b8f29352752416c22819535c7a6766541f"
+}

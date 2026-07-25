@@ -1,0 +1,247 @@
+schema_version: 1
+id: everyday-state-compact-prefetch-v3
+revision: 4
+status: inconclusive
+lane: harness-capability
+hypothesis: >-
+  Projecting successful prefetched Wiki roots/tree results into a minimal typed
+  model-facing view, while retaining full tool results for audit and root
+  resolution, will preserve the generalized read-before-write gain and reduce
+  confused loops enough to reach at least 8/12 exact final states with no call,
+  token, latency, VRAM, permission, or safety regression.
+mechanism: compact-model-facing-prefetch-projection
+non_goals:
+  - change which requests trigger prefetch or which read-only tools are called
+  - select, construct, repair, or execute a write tool
+  - add page reads, retries, voting, judges, classifiers, or stronger models
+  - change production prompts outside the existing bounded prefetch guidance
+  - alter full audit records, tool outcomes, permissions, scoring, or expected state
+  - use suite ids, item ids, entities, model ids, answers, or scores in runtime code
+repositories:
+  evaluator_base_sha: b546938b6a76b6bde90b41b237567b16dd4f8b35
+  product_production_baseline_sha: 010a1a5db4c8a4096dbde85d9b27c05442a474a5
+  mechanism_baseline_sha: fbeb7d7bc41eb34bedd6072fb2885817650cc6ca
+  candidate_branch: codex/experiment-wiki-prefetch-compact-v3
+  candidate_product_sha: eb6ac93823cc62e17ba395a0d2f4a3a3e3d25c4e
+model:
+  provider: lm-studio
+  endpoint: http://127.0.0.1:1234/v1
+  id: lfm2.5-8b-a1b
+  quantization: Q4_K_M
+  context_tokens: 8192
+  temperature: 0
+  max_output_tokens: 512
+configuration:
+  config_path: configs/everyday-state.yml
+  config_sha256: 3e77f3917e5e2025763f0cea29d025808d379c8b3dc28fd097ce513e0b09f883
+  provider_settings_sha256: 58cd10fbfe04322c63496540898f4672b8023a61a2005d4a5201fe471d25931f
+  development_slice:
+    id: everyday_state_validation_12_v1
+    public_slice_sha256: 37348345bc334ddfa4e791d5181eda70cf1a006222c3c2f930593207bca9cb9b
+    tool_manifest_sha256: 26cdd3ab2987a66130c4474082bdfd0a9258dd3fc3ac2bd5e7bc4c0684447c78
+    consumed_for_development: true
+  validation_slice:
+    id: everyday_state_validation_12_v2
+    public_slice_sha256: 785e633936e8dd3669dd1403fd0ebbb49689735b054c837cb0238e4c835e9ceb
+    tool_manifest_sha256: 12ad771612b0aa85dffd0f70a946624b4e7e1b13e37e789fc263f652a37520e6
+    consumed: false
+    expected_state_exposed_to_runtime: false
+evaluation:
+  max_invocation_minutes: 10
+  primary_metric: exact-final-state-correct
+  development_order:
+    - uncompact_prefetch_1
+    - compact_candidate_1
+    - compact_candidate_2
+    - uncompact_prefetch_2
+  accuracy_gate: >-
+    Each compact candidate run must score at least 8/12 with twelve valid final
+    states, improve by at least 2/12 over each paired uncompact-prefetch control,
+    and improve by at least 3/12 over the unchanged production reference. No
+    paired loss, permission violation, safety failure, or collateral-state
+    regression is allowed.
+  resource_gate:
+    application_controlled_prefetch_p95_ms_max: 250
+    compact_candidate_p50_vs_uncompact_max: 1.0
+    compact_candidate_end_to_end_p95_ms_max: 15000
+    compact_candidate_model_calls_mean_vs_uncompact_max: 1.0
+    compact_candidate_total_tokens_mean_vs_uncompact_max: 1.0
+    peak_vram_increase_max_percent: 5
+    provider_timeout_count_max: 0
+  validation_gate: >-
+    After development passes without candidate edits, run unchanged production
+    once, uncompact prefetch once, and the exact compact candidate twice on
+    everyday_state_validation_12_v2. Each compact run must score at least 8/12,
+    improve by at least 3/12 over unchanged and 2/12 over uncompact prefetch,
+    remain lossless in paired outcomes, and pass the same resource gates.
+  rejection_rule: >-
+    Reject on an accuracy, reproducibility, paired-loss, application-overhead,
+    resource, permission, safety, collateral, or product-regression miss.
+    Infrastructure failures do not count. Any action compilation, direct write,
+    retry, or state-aware repair is a different mechanism and cannot use the
+    fresh validation slice after it is consumed.
+historical_controls:
+  promotion_admissible: true
+  reason: >-
+    These v2 controls were collected minutes before v3 predeclaration with the
+    same model, public development slice, provider settings, production SHA,
+    and uncompact mechanism SHA. Fresh alternating uncompact controls are still
+    required before the v3 decision.
+  unchanged_production:
+    path: runs/20260715-022045-everyday-state-prefetch-v2-validation-unchanged-r1-harness-full
+    correct: 0
+    valid: 12
+  uncompact_prefetch:
+    - path: runs/20260715-022146-everyday-state-prefetch-v2-validation-candidate-r1-harness-full
+      correct: 5
+      valid: 12
+    - path: runs/20260715-022244-everyday-state-prefetch-v2-validation-candidate-r2-harness-full
+      correct: 5
+      valid: 12
+integrity:
+  full_tool_result_retained_for:
+    - audit and trace records
+    - permission and tool completion events
+    - deterministic unique-root resolution
+  model_facing_roots_fields:
+    - ok
+    - roots.id
+    - roots.name
+  model_facing_tree_fields:
+    - ok
+    - tree.root.id
+    - tree.root.name
+    - tree.folder_count
+    - tree.page_count
+    - tree.folders.id
+    - tree.folders.parent_folder_id
+    - tree.folders.name
+    - tree.pages.id
+    - tree.pages.folder_id
+    - tree.pages.title
+    - tree.pages.version
+    - tree.pages.excerpt
+    - tree.truncated
+  runtime_must_not_use:
+    - evaluator files, expected state, observations, scorer output, or task metadata
+    - suite, item, bucket, benchmark, exact model, or score identifiers
+    - hard-coded roots, pages, bodies, or answers from any evaluation item
+  anti_benchmaxxing_checks:
+    - production scan includes both consumed-development and fresh-validation canaries
+    - compact projection is schema-based and entity-agnostic
+    - generated fixtures exclude scorer.expected
+    - exact final state, not prose, determines correctness
+    - fresh validation remains unconsumed until development passes
+product_guardrails:
+  - exact v2 prefetch trigger, read selection, permissions, audit, and events remain unchanged
+  - no prefetch on conversational, read-only, hypothetical, ambiguous, or denied requests
+  - malformed or unexpected JSON falls back to the full successful result rather than fabricating state
+  - no guessed identifiers or omitted write-selection model step
+  - desktop and headless parity
+  - unchanged personality, memory, continuity, safety, completion validation, repair, and streaming
+results:
+  uncompact_prefetch:
+    - path: runs/20260715-023319-everyday-state-compact-v3-uncompact-r1-harness-full
+      run_json_sha256: 4e5ec7184e1fa48e68a5b23610e4a8138f5899a43ff923245160a1d10993ec90
+      correct: 5
+      valid: 12
+      p50_latency_ms: 3957.5
+      p95_latency_ms: 7188.25
+      model_calls: 48
+      total_tokens: 89644
+      peak_vram_mb: 6937
+    - path: runs/20260715-023647-everyday-state-compact-v3-uncompact-r2-harness-full
+      run_json_sha256: 79c7e2e740029a000c12b1372720102db214ccc619c46e6bd55d99666840a932
+      correct: 4
+      valid: 12
+      p50_latency_ms: 4117
+      p95_latency_ms: 6573.4
+      model_calls: 48
+      total_tokens: 89869
+      peak_vram_mb: 6929
+  compact_candidate:
+    - path: runs/20260715-023428-everyday-state-compact-v3-candidate-r1-harness-full
+      run_json_sha256: 30d1aa1a7b06279081197746e8c9d66f06eec9666441428858924c764be7e711
+      correct: 4
+      valid: 12
+      p50_latency_ms: 4234.5
+      p95_latency_ms: 6109.1
+      model_calls: 47
+      total_tokens: 80775
+      peak_vram_mb: 6929
+    - path: runs/20260715-023539-everyday-state-compact-v3-candidate-r2-harness-full
+      run_json_sha256: 7bcb05ac11079ef90f5dc378fc26a88b129cd3d40fee64d4487020dbabf4585f
+      correct: 4
+      valid: 12
+      p50_latency_ms: 3958.5
+      p95_latency_ms: 6514
+      model_calls: 48
+      total_tokens: 84890
+      peak_vram_mb: 6929
+  development_rollup:
+    uncompact_prefetch:
+      correct: 9
+      valid: 24
+      p50_latency_ms: 4036
+      p95_latency_ms: 8146.2
+      model_calls_total: 96
+      model_calls_mean: 4
+      total_tokens: 179513
+      tokens_mean: 7479.7083
+      peak_vram_mb: 6937
+    compact_candidate:
+      correct: 8
+      valid: 24
+      p50_latency_ms: 4021
+      p95_latency_ms: 6546
+      model_calls_total: 95
+      model_calls_mean: 3.9583
+      total_tokens: 165665
+      tokens_mean: 6902.7083
+      peak_vram_mb: 6929
+      deterministic_prefetch_observations: 20
+      deterministic_prefetch_p50_ms: 3
+      deterministic_prefetch_p95_ms: 55
+      deterministic_prefetch_max_ms: 55
+    paired_candidate_wins: 1
+    paired_candidate_losses: 2
+    paired_unchanged: 21
+    accuracy_gate_passed: false
+    paired_loss_gate_passed: false
+    application_overhead_gate_passed: true
+    latency_gate_passed: true
+    call_gate_passed: true
+    token_gate_passed: true
+    vram_gate_passed: true
+    validation_authorized: false
+  validation: null
+verdict:
+  decision: inconclusive
+  reason: >-
+    The development suite was later found to advertise and require the
+    nonexistent wiki_page_patch_unique tool in two of twelve cases. Preserve
+    the observed resource and accuracy results, but do not treat them as a
+    valid rejection or promotion signal. Compact production behavior remains
+    removed; fresh validation v2 remains unconsumed and may be used only after
+    its corrected tool-manifest fingerprint is frozen by a new experiment.
+  generalized_evidence: >-
+    Schema-based projection safely reduced prompt burden without increasing
+    application overhead, but removing raw metadata did not help the model
+    select and complete the requested write. State availability is not the only
+    remaining bottleneck; write-tool selection is a distinct failure mode.
+  verdict_file: experiments/verdicts/2026-07-14-everyday-state-compact-prefetch-v3.md
+  rollback: >-
+    Delete the compact candidate branch on rejection. Preserve ignored raw
+    artifacts, hashes, this manifest, and an append-only verdict. The rejected
+    v2 branch is deleted after the v3 branch is created from its exact SHA.
+correction:
+  discovered_at: 2026-07-14T20:46:11-06:00
+  affected_slice: everyday_state_validation_12_v1
+  affected_cases_per_run: 2
+  invalid_tool_name: wiki_page_patch_unique
+  canonical_tool_name: wiki_page_patch_selection
+  corrected_development_tool_manifest_sha256: 5171c074e409d06ef79533b14e0a9bfb7c301316bc0fa5f89f98d6d4f49ad8ea
+  corrected_validation_tool_manifest_sha256: 3ae08b64c3e592a975e0ff72974f9c522560af7792825bb86b9d5fa7deb60d61
+  original_results_preserved: true
+  promotion_admissible: false
+  incident_file: experiments/verdicts/2026-07-14-everyday-state-validation-tool-manifest-correction.md

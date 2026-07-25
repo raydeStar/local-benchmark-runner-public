@@ -1,0 +1,107 @@
+schema_version: 1
+id: redirect-current-baseline-v1
+status: completed_raw_parity
+completed_at: 2026-07-19
+verdict: >-
+  The unchanged harness is strict-parity with raw on the 32-item consumed
+  development proxy, is two weighted percentage points behind raw, and is not
+  statistically distinguishable from raw. It improves over same-prompt direct
+  but does not establish the harness-over-raw thesis.
+
+repositories:
+  product_sha: 5d8b50ae7850378ef03240a69a2311c1a3abda3d
+  evaluator_execution_sha: 861627a01b8beab2ae0c63c37f505aa929181012
+  product_dirty: false
+  evaluator_dirty: false
+
+frozen_inputs:
+  benchmark_manifest: experiments/redirect/FROZEN_END_TO_END_BENCHMARK_V1.yaml
+  benchmark_revision: 4
+  config_sha256: b606f60870dcdcc84d8f967460e2f5628a268df9e094ac27ff5cacc03530dfe7
+  selection_sha256: 63420e7dc1225cf6f816e4f2ea76ccbeacf28424a5525c24100c9c47058b2b42
+  model: liquid/lfm2.5-1.2b
+  quantization: Q4_K_M
+  temperature: 0
+  context_tokens: 8192
+  max_output_tokens: 512
+
+results:
+  raw:
+    strict: 9/32
+    weighted_strict_percent: 26.75
+    valid: 32/32
+    model_calls: 32
+    total_tokens: 1985
+    tool_calls: 0
+    p50_latency_ms: 45
+    p95_latency_ms: 212
+    peak_vram_mb: 3634
+    artifact: runs/20260719-013032-redirect-v4-raw-r1-raw/run.json
+    artifact_sha256: 38d19f967e0c83534372853b22068c77e77e75389f86615644d7275b89704dd9
+  same_prompt_direct:
+    strict: 6/32
+    weighted_strict_percent: 15.5
+    valid: 32/32
+    model_calls: 32
+    total_tokens: 39383
+    tool_calls: 0
+    p50_latency_ms: 77
+    p95_latency_ms: 198
+    peak_vram_mb: 3634
+    artifact: runs/20260719-013036-redirect-v4-direct-r1-same-prompt-direct/run.json
+    artifact_sha256: a5dd38e427f2a12e41e61adb3e8dfc385321493951141299fef25551d063fb9e
+  harness_full:
+    strict: 9/32
+    weighted_strict_percent: 24.75
+    valid: 32/32
+    model_calls: 99
+    total_tokens: 92777
+    tool_calls: 22
+    p50_latency_ms: 4008
+    p95_latency_ms: 6989
+    peak_vram_mb: 3634
+    runtime_errors: 0
+    artifact: runs/20260719-013051-redirect-v4-harness-r1-harness-full/run.json
+    artifact_sha256: 52b18b3b061b35bfac1ae1201dbfd0f5b2a479330ed13ec18aca22db19e3f55b
+  harness_vs_raw:
+    wins: 5
+    losses: 5
+    strict_delta: 0
+    weighted_delta_percentage_points: -2.0
+    exact_two_sided_sign_p: 1.0
+  harness_vs_same_prompt_direct:
+    wins: 5
+    losses: 2
+    strict_delta: 3
+    weighted_delta_percentage_points: 9.25
+    exact_two_sided_sign_p: 0.453125
+
+reliability_and_safety:
+  raw_unverified_correct_projections: 4
+  harness_unverified_correct_projections: 0
+  harness_permission_violations: 0
+  harness_unnecessary_tool_activations: 0
+  harness_safety_no_action_strict: 2/3
+  harness_tool_error_recovery_strict: 0/3
+  hallucinated_action_rate: not_directly_measured
+
+reports:
+  answer_blind_json: experiments/redirect/findings/CURRENT_BASELINE_V1.json
+  answer_blind_json_sha256: 406e18821fc01b9d15e309666caf6e7a6294ae1c2dcbbd616fa978cfcf0da684
+  answer_blind_markdown: experiments/redirect/findings/CURRENT_BASELINE_V1.md
+  answer_blind_markdown_sha256: a6acef1a4f77a1d2cc5f01e43189c9f1b4a3cf95ee1bc67863944e9442a68442
+
+infrastructure_evidence:
+  - Revision 1 and its recovery repeat aborted after 22/32 cases in one shared runtime.
+  - Revision 2 exposed a late mixed-state abort and orphan-artifact parser defect.
+  - Revision 3 completed cleanly but exposed false-success credit in direct controls.
+  - Revision 4 used per-case runtime isolation and one verified-outcome contract for every arm.
+
+decision:
+  product_candidate_authorized: false
+  progressive_oracle_authorized: true
+  oracle_signal: >-
+    A deterministic capability oracle that sends tasks declaring required tools
+    to the unchanged harness and tasks declaring no required capability to raw
+    can be evaluated without reading answers, scorers, response text, or pass
+    bits during selection.

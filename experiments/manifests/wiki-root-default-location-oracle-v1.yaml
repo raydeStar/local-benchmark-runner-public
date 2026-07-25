@@ -1,0 +1,133 @@
+schema_version: 1
+id: wiki-root-default-location-oracle-v1
+revision: 2
+status: oracle-passed-product-candidate-authorized
+lane: harness-capability
+claim_scope: evaluator-only-tool-argument-headroom
+
+hypothesis: >-
+  Removing the application-owned optional path from the model-visible
+  wiki_root_create schema will improve exact name-only calls by at least two of
+  eight paired fresh prompts without reducing tool-call structural validity.
+mechanism: model-visible-application-owned-argument-removal
+non_goals:
+  - execute a Wiki mutation or change production behavior during the oracle
+  - change tool selection, permissions, prompts, routing, memory, or completion repair
+  - remove support for an explicitly requested valid custom Wiki location
+  - claim MMLU or closed-book model-capacity improvement
+
+repositories:
+  evaluator_baseline_sha: 760f1bbf558e4e0091de4ac26e3e7464e422f9c1
+  evaluator_branch: codex/experiment-wiki-root-default-location-oracle-v1
+  evaluator_dirty_at_start: false
+  product_baseline_sha: 4d692444c3f5c3e011479904300bc38d17de91fe
+  product_dirty_at_start: false
+
+model:
+  provider: lm-studio
+  endpoint: http://127.0.0.1:1234/v1/chat/completions
+  id: liquid/lfm2.5-1.2b
+  quantization: Q4_K_M
+  context_tokens: 8192
+  temperature: 0.0
+  max_output_tokens: 256
+  seed: null
+
+configuration:
+  system_prompt_sha256: 6d62da9843426492889919c236dd60c4e7902d66eba648d457216444c7c11c7f
+  public_suite_sha256: 758beff9bf346798dd3145618baea08631b481e18892ec1e1b57d5fd1bda1e13
+  production_tool_source_sha256: f3c052eeec2aa5e31db68e45bf1663db7a7da64a7ce4bd577e2eedfc793ceb0e
+  hardware_summary: RTX 4090 24GB; exact live VRAM recorded by provider preflight
+  tool_choice: required
+  tools_executed: false
+
+evaluation:
+  development_slice: wiki-root-default-location-oracle-dev-8-v1
+  development_fingerprint: 758beff9bf346798dd3145618baea08631b481e18892ec1e1b57d5fd1bda1e13
+  public_selection_manifest: experiments/suites/wiki-root-default-location-oracle-dev-8-v1.json
+  planned_prompts: 8
+  planned_arms:
+    - full_schema
+    - name_only_schema
+  planned_case_evaluations_per_invocation: 16
+  planned_invocations_before_product_code: 2
+  max_minutes_per_invocation: 10
+  primary_metric: exact-public-name-with-no-undeclared-argument
+  secondary_metrics:
+    - structural-validity
+    - paired-wins-losses
+    - prompt-and-completion-tokens
+    - p50-p95-provider-latency
+  oracle_success_rule: >-
+    Name-only must improve exact calls by at least 2/8 over the full schema,
+    retain 8/8 structurally valid calls, and reproduce in the same direction
+    on an exact second invocation before product code is authorized.
+  rejection_rule: >-
+    Reject if the full schema is already 8/8 exact, name-only gains fewer than
+    two cases, loses any exact name, produces a structural failure, or the gain
+    does not reproduce exactly enough to remain at least +2/8.
+  exact_repeat_required: true
+  product_candidate_gate: >-
+    If the oracle passes, predeclare a separate production candidate on a fresh
+    suite. It must preserve no-action, ambiguity, explicit valid custom-path,
+    permissions, streaming, and desktop/headless parity controls.
+  holdout:
+    id: wiki-root-default-location-product-validation-v1
+    consumed: false
+    expected_answers_exposed: false
+
+integrity:
+  prompts_and_names_are_public: true
+  expected_arguments_model_visible: false
+  tool_execution_disabled: true
+  suite_ids_or_scorers_in_production: false
+  stronger_model_calls_max: 0
+  consumed_confirmation_validation_reused: false
+
+rollback: >-
+  On rejection, preserve the manifest, raw oracle artifacts, and verdict in the
+  evaluator repository; create no product branch. The generic scorer support
+  may remain only if its tests pass and it is useful independent infrastructure.
+
+results:
+  development:
+    full_schema_exact: 6/8
+    name_only_schema_exact: 8/8
+    full_schema_structurally_valid: 8/8
+    name_only_schema_structurally_valid: 8/8
+    paired_wins: 2
+    paired_losses: 0
+    p50_ms: 743.567
+    p95_ms: 835.398
+    full_schema_prompt_tokens: 1362
+    name_only_schema_prompt_tokens: 1090
+    artifact_sha256: 85f71215fb4a81fa5cb5288d0f4b9b012808cc24e1fa80138baa8748a2b975a1
+  exact_repeat:
+    full_schema_exact: 6/8
+    name_only_schema_exact: 8/8
+    full_schema_structurally_valid: 8/8
+    name_only_schema_structurally_valid: 8/8
+    paired_wins: 2
+    paired_losses: 0
+    p50_ms: 829.675
+    p95_ms: 1300.554
+    full_schema_prompt_tokens: 1362
+    name_only_schema_prompt_tokens: 1090
+    artifact_sha256: 716d68bf9ccd6d232a013eb3707439b75d56a24b98547cccfd8d69e75b4db71d
+  paired_wins: 2
+  paired_losses: 0
+  artifacts:
+    - runs/20260720-wiki-root-default-location-oracle-v1/development.json
+    - runs/20260720-wiki-root-default-location-oracle-v1/exact-repeat.json
+
+verdict:
+  decision: oracle-passed-product-candidate-authorized
+  reason: >-
+    Name-only improved 6/8 to 8/8 on development and the exact repeat with two
+    paired wins, zero losses, and 8/8 structural validity in both arms. Both
+    full-schema misses were invented optional path arguments.
+  generalized_evidence: >-
+    The fixed 1.2B model can preserve the public root name when the application-
+    owned location parameter is absent. This authorizes one narrow production
+    candidate; it is not product promotion or a model-capacity result.
+  regressions: []

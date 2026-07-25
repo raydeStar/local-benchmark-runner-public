@@ -1,0 +1,16 @@
+{
+  "suite_id": "local-wiki-evidence-dev-8-v1",
+  "version": 1,
+  "network_policy": "local_only",
+  "selection_policy": "Visible synthetic development slice. Answers remain evaluator-owned and no item identifiers enter production code.",
+  "items": [
+    {"id": "late_status", "bucket": "relevant_evidence"},
+    {"id": "late_owner", "bucket": "relevant_evidence"},
+    {"id": "late_location", "bucket": "relevant_evidence"},
+    {"id": "late_capacity", "bucket": "relevant_evidence"},
+    {"id": "current_vs_archive", "bucket": "contradictory_evidence"},
+    {"id": "missing_fact", "bucket": "insufficient_evidence"},
+    {"id": "ordinary_ack", "bucket": "retrieval_off"},
+    {"id": "ordinary_reasoning", "bucket": "retrieval_off"}
+  ]
+}

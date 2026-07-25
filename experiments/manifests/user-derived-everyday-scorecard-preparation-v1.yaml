@@ -1,0 +1,132 @@
+schema_version: 1
+id: user-derived-everyday-scorecard-preparation-v1
+revision: 1
+status: implementation_complete
+lane: harness-capability-diagnostic
+claim_scope: evaluator-infrastructure-only
+
+hypothesis: >-
+  A private, owner-reviewed intake contract can turn forty manually exported,
+  de-identified everyday requests into a reproducible local evaluation config
+  and an answer-blind tracked selection manifest without collecting background
+  telemetry or exposing prompts and expected outcomes in git.
+mechanism: privacy-safe-user-derived-scorecard-preparation
+non_goals:
+  - change Sir Thaddeus production behavior
+  - collect requests automatically from chat logs, telemetry, or application state
+  - run a model or consume a benchmark holdout
+  - claim observed user prevalence or eighty-percent everyday-task completion
+  - select or implement a product candidate from an empty or example intake
+
+repositories:
+  evaluator_baseline_sha: f32628f5d1a474d45ae93cd14e1bb9712f9c5936
+  evaluator_branch: codex/user-derived-everyday-scorecard-prep-v1
+  evaluator_dirty_at_start: false
+  product_baseline_sha: e5ffb45e3e9a142531c3e3a73b37c7c1d1866fc3
+  product_branch: master
+  product_dirty_at_start: false
+
+collection:
+  initial_target_items: 40
+  source: manually-exported-owner-reviewed-requests
+  initial_scope: local-replayable-non-coding-everyday-development
+  sampling_rule: >-
+    Review a declared chronological source window and include eligible requests
+    in order. De-identify rather than cherry-pick difficulty. Record every
+    exclusion and its reason. Category labels are assigned after selection and
+    do not impose prevalence quotas.
+  privacy_rule: >-
+    Raw prompts, fixtures, and expected outcomes remain under ignored runs/.
+    Only an opaque answer-blind selection manifest may be tracked.
+  background_telemetry: forbidden
+  automatic_chat_log_reading: forbidden
+
+evaluation:
+  planned_model_calls: 0
+  planned_case_evaluations: 0
+  max_hot_minutes: 0
+  primary_metric: valid-private-intake-and-answer-blind-freeze
+  acceptance:
+    - private input requires manual_export provenance and owner review
+    - duplicate IDs and prompt hashes fail closed
+    - likely secrets and common direct identifiers fail closed
+    - every task declares a reproducible local or captured-evidence network policy
+    - every task declares a deterministic response or observed-state scorer
+    - generated private config validates through the existing evaluator schema
+    - tracked selection output contains no prompts, fixtures, expected outcomes, or scorer payloads
+    - the default preparation gate requires at least forty requests
+    - the evaluator test suite and protected CI pass
+  rejection_rule: >-
+    Do not freeze or run the cohort when privacy review is incomplete, sampling
+    provenance is missing, fewer than forty eligible tasks remain, outcomes are
+    not independently checkable, or generated selection data contains private
+    task material.
+  controls_required_before_later_execution:
+    - raw
+    - same_prompt_direct
+    - unchanged_harness
+  later_execution_requires_separate_manifest: true
+  holdout:
+    id: none-preparation-only
+    consumed: false
+    expected_answers_exposed: false
+
+integrity:
+  production_files_changed: false
+  raw_private_inputs_tracked: false
+  expected_outputs_tracked: false
+  suite_identifiers_in_product: false
+  stronger_model_calls: 0
+  external_search_calls: 0
+
+results:
+  implementation:
+    command: benchrun everyday-prepare
+    private_inputs:
+      - collection metadata YAML under ignored runs/
+      - owner-reviewed task JSONL under ignored runs/
+    private_output: generated evaluator config under ignored runs/
+    answer_blind_output: allowlisted selection JSON suitable for later review and freezing
+    default_minimum_items: 40
+    automatic_collection: false
+  privacy_guards:
+    - literal owner attestation fields
+    - private in-repository paths restricted to ignored runs/
+    - common direct identifier and credential scanning
+    - duplicate opaque ID and normalized-prompt rejection
+    - answer-blind selection allowlist
+  integrity_guards:
+    - chronological source-window and exclusion accounting
+    - exact target count
+    - independently checkable scorers only
+    - production tool-manifest validation across every tool-contract field
+    - existing evaluator schema validation before output
+  focused_tests: 24 passed
+  full_tests: 390 passed, 1 skipped
+  compileall: passed
+  cli_help: passed
+  source_hashes_lf_utf8:
+    src/benchrun/everyday_scorecard.py: 22edb60cb571925c052153d67df8b1da9ceacbd13c528c31d9485035d80ffec6
+    src/benchrun/cli.py: 64fee945bceb639fa60cc9326c17f9077d6b66f1a99a690be98355b8fcc0cfc0
+    src/benchrun/integrity.py: 09e2ead3651ccfec7d4ca5b2f06f90b3956f2a9c70910c915b3aed0f427c339a
+    examples/everyday-scorecard/collection.example.yaml: d47d8baefeaa61cf4e715c34603a6cc0430ab99d26423ef6aa3e089663ad5e83
+    examples/everyday-scorecard/intake.example.jsonl: b1d184bca960ba4924a1b78c99f509001961aa4815bf4135e68cf11c498ff3a9
+    tests/test_everyday_scorecard.py: 933e394e816a80097696906ab5fb793478432a4c6c120ebf8cd2ad55f7181d32
+    tests/test_integrity.py: fc0bd4ffa8073aab5fbbe5bb14953cb61589f8fc2c43d581179b4c03e7210156
+    README.md: 233d8f6e5ad00f32735e35734386d9de78ee1b20e4f75dc6a138ae62ee55a711
+  model_calls: 0
+  product_behavior_change: none
+  private_cohort_items_collected: 0
+  verdict_file: experiments/verdicts/2026-07-19-user-derived-everyday-scorecard-preparation-v1.md
+
+verdict:
+  decision: infrastructure_ready_waiting_for_private_cohort
+  reason: >-
+    The evaluator can now validate and freeze a forty-item owner-reviewed
+    development cohort without tracking its prompts or expected outcomes. No
+    real requests were fabricated or collected automatically, so no scorecard
+    result or product hypothesis exists yet.
+  next_action: manually-export-deidentify-and-review-forty-eligible-requests
+  rollback: >-
+    Revert the evaluator-only intake tooling, examples, documentation, and
+    manifest. No product rollback is possible.

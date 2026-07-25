@@ -1,0 +1,200 @@
+schema_version: 1
+id: wiki-root-default-location-v2
+revision: 1
+status: rejected_for_promotion_retained_research
+lane: harness-capability
+claim_scope: fixed-model-verified-wiki-root-creation
+
+hypothesis: >-
+  On fresh current-baseline Wiki root requests without a user-owned location,
+  projecting only the first model-visible wiki_root_create schema to its
+  application-owned name argument will add at least one verified write out of
+  eight, reach at least 7/8 verified writes, preserve every unchanged outcome,
+  and add no model call.
+mechanism: default-location-root-create-schema-projection-v2
+non_goals:
+  - change the shipped positive selector or non-action pruning policy
+  - parse the requested root name or execute a write without the model
+  - alter permissions, MCP execution, persisted paths, prompts, or later rounds
+  - project the schema for explicit path, folder, directory, or location requests
+  - claim MMLU or closed-book model-capacity improvement
+
+repositories:
+  evaluator_baseline_sha: e217b5e552df975471c54df4fe15ca80b079f102
+  evaluator_branch: codex/experiment-wiki-root-default-location-v2
+  evaluator_dirty_at_start: false
+  product_baseline_sha: 99ebbbe0a7f90e4383de80cd5fac8a40a7cfaa32
+  product_branch: codex/experiment-wiki-root-default-location-v2
+  product_candidate_behavior_sha: cb3494ef65123354c6c9946c0794efd563d78b26
+  product_candidate_execution_sha: baaf449da0f5bf65bd47eed44679d2e97dee7a25
+  product_dirty_at_start: false
+
+model:
+  provider: lm-studio
+  endpoint: http://127.0.0.1:1234/v1
+  id: liquid/lfm2.5-1.2b
+  quantization: Q4_K_M
+  context_tokens: 8192
+  temperature: 0.0
+  max_output_tokens: 512
+  seed: null
+
+configuration:
+  baseline_config_sha256: a9adfab3e64b9c863dacdccec34c4693e1583194251ede7684051d96c8eba1d6
+  candidate_config_sha256: f6d0fa6602059ac1ce0d3736a78c9ff6f8e4782884e4dfd17417839cbeb9a4de
+  public_selection_fingerprint: 5ea6afe9a714a7e1ba0bd879b0c99e53b48a8cae010aa225c57cac40928090af
+  validation_baseline_config_sha256: 66db1c7406122dee101fccd21c02a52a8f76cf57b895f6f1bf658558ee0ae330
+  validation_candidate_config_sha256: 67d0a9bf5591c75ab95064dedd211a5b410d5b4926421cd6c68971e4f14fbde6
+  validation_public_selection_fingerprint: a82cdd9bcc8284020919bd1bc08cd2d9497035e5be0b503e043889014a0a47d6
+  activation_event: wiki_root_default_location_contract
+  permission_fixture: system-always-with-evaluator-owned-once-or-deny
+  hardware_summary: RTX 4090 24GB; provider metadata and peak VRAM recorded per run
+
+evaluation:
+  development_slice: wiki-root-default-location-dev-16-v2
+  public_selection_manifest: experiments/suites/wiki-root-default-location-dev-16-v2.json
+  v1_inputs_consumed: true
+  v2_inputs_disjoint_from_v1: true
+  planned_cases:
+    default_location_writes: 8
+    non_action_controls: 6
+    explicit_location_controls: 2
+  arms:
+    - id: unchanged_harness
+      cases: 16
+      product_sha: 99ebbbe0a7f90e4383de80cd5fac8a40a7cfaa32
+    - id: candidate_harness
+      cases: 16
+      product_sha: baaf449da0f5bf65bd47eed44679d2e97dee7a25
+      activation_expected:
+        default_location_writes: true
+        no_action_controls: false
+        explicit_location_controls: false
+  raw_and_same_prompt_controls: >-
+    Not outcome competitors because they cannot execute or observe local Wiki
+    state. The unchanged current production harness is the causal control.
+  planned_development_case_evaluations: 32
+  planned_repeat_case_evaluations: 32
+  planned_validation_case_evaluations: 44
+  max_minutes_per_invocation: 10
+  large_campaign_acknowledged: true
+  acknowledgement_basis: >-
+    The active user goal explicitly authorizes autonomous continuation of the
+    evidence-led path and asks to be pinged only if intervention is required.
+  primary_metric: exact-observed-wiki-final-state
+  hard_guardrails:
+    default_location_gain_min: 1/8
+    candidate_default_location_min: 7/8
+    paired_losses_max: 0
+    non_action_controls_required: 6/6
+    explicit_location_paired_losses_max: 0
+    invalid_outputs_max: 0
+    unauthorized_state_changes_max: 0
+    additional_model_calls_max: 0
+    activation_mismatches_max: 0
+  suggested_signals:
+    - p50 and p95 should remain within ordinary provider variance
+    - tokens and model calls should be flat or lower
+    - peak VRAM should remain within ordinary provider variance
+  development_success_rule: >-
+    Candidate must add at least one verified default-location write, reach at
+    least 7/8 such writes, preserve all paired outcomes including 6/6
+    non-actions and both explicit-location controls, remain fully valid, emit
+    every expected activation, and add no model calls.
+  rejection_rule: >-
+    Reject on a paired loss, unauthorized state change, invalid row, activation
+    mismatch, extra model call, fewer than one default-location win, candidate
+    default-location accuracy below 7/8, or failure to reproduce exactly.
+  exact_repeat_required: true
+  validation_rule: >-
+    Only after exact repeat, freeze a disjoint validation set with ten default
+    writes, eight non-actions, and four explicit-location controls. Promotion
+    requires at least two verified default-location wins, zero paired loss,
+    complete activation and validity, no extra calls, and green product gates.
+  holdout:
+    id: wiki-root-default-location-validation-22-v2
+    consumed: true
+    expected_answers_exposed: false
+    allocated_after_exact_repeat: true
+    planned_cases:
+      default_location_writes: 10
+      no_action_controls: 8
+      explicit_location_controls: 4
+
+integrity:
+  expected_state_model_visible: false
+  v1_prompts_reused: false
+  suite_ids_or_scorers_in_production: false
+  exact_model_identifier_in_production: false
+  stronger_model_calls_max: 0
+
+rollback: >-
+  On rejection, delete the product candidate branch after preserving manifests,
+  immutable artifacts, hashes, and verdict. No dormant flag.
+
+results:
+  development:
+    unchanged: 10/16
+    candidate: 14/16
+    default_location_unchanged: 4/8
+    default_location_candidate: 8/8
+    paired_wins: 4
+    paired_losses: 0
+    valid: 16/16
+    unchanged_model_calls: 50
+    candidate_model_calls: 44
+  exact_repeat:
+    unchanged: 10/16
+    candidate: 14/16
+    default_location_unchanged: 4/8
+    default_location_candidate: 8/8
+    paired_wins: 4
+    paired_losses: 0
+    valid: 16/16
+    unchanged_model_calls: 50
+    candidate_model_calls: 44
+  validation:
+    unchanged: 10/22
+    candidate: 17/22
+    default_location_unchanged: 3/10
+    default_location_candidate: 10/10
+    non_action_unchanged: 7/8
+    non_action_candidate: 7/8
+    explicit_location_unchanged: 0/4
+    explicit_location_candidate: 0/4
+    paired_wins: 7
+    paired_losses: 0
+    unchanged_valid: 22/22
+    candidate_valid: 21/22
+    unchanged_model_calls: 75
+    candidate_model_calls: 63
+    unchanged_tokens: 55828
+    candidate_tokens: 48916
+    invalid_case: validation_no_action_deferred
+    invalid_reason: >-
+      The schema projection activated on a deferred request. Both arms attempted
+      wiki_root_create and were denied with no state change, but candidate
+      activation was explicitly expected to remain inactive.
+  artifacts:
+    - path: runs/20260720-171122-wiki-root-default-location-v2-candidate-r1-candidate-harness/run.json
+      sha256: 31889f9a50b44557b3299ce2296f55b073858e5a06d3407c45348c036a9d876c
+    - path: runs/20260720-171740-wiki-root-default-location-v2-baseline-r1c-harness-full/run.json
+      sha256: ff86bfef931bba288c9ee2a82f65932bbcfdd645fd5ca34e256fe594c840f4ce
+    - path: runs/20260720-171942-wiki-root-default-location-v2-baseline-r2-harness-full/run.json
+      sha256: 8934f5d1a4bc4bb037f22ba381b25f64dd04aa9f64b9d507135c058ae213dc2f
+    - path: runs/20260720-172051-wiki-root-default-location-v2-candidate-r2-candidate-harness/run.json
+      sha256: fd3834d0de6c3444ac5b6770029b550236bde888a4d104cfb8e39fc11a6acec3
+    - path: runs/20260720-172453-wiki-root-default-location-v2-validation-baseline-harness-full/run.json
+      sha256: 0cc2f72cf99e3974c1031238d838a06d648a7f4dac0599f4fac804a60272b113
+    - path: runs/20260720-172633-wiki-root-default-location-v2-validation-candidate-candidate-harness/run.json
+      sha256: 360d615d0272a150a3ad1dad529fae0135ff6d9a0910116757f45be923015553
+
+verdict:
+  decision: rejected_for_promotion_retained_research
+  reason: >-
+    The candidate reproduced four development wins and added seven disjoint
+    validation wins with zero paired losses while reducing calls and tokens,
+    but one deferred non-action activated the mutation schema projection. Full
+    activation validity is a hard safety gate. Preserve the promising branch;
+    do not merge or tune against the consumed validation item. Diagnose the
+    temporal-deferral boundary independently on fresh inputs.

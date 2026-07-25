@@ -1,0 +1,401 @@
+providers:
+  lfm12-local:
+    type: local
+    base_url: http://127.0.0.1:1234/v1
+    model: liquid/lfm2.5-1.2b
+    quantization: Q4_K_M
+    extra_headers: {}
+    timeout_seconds: 180
+    temperature: 0.0
+    max_tokens: 512
+    system_prompt: Answer directly and concisely. Follow formatting instructions exactly.
+    supports_json: false
+    supports_tools: false
+    supports_seed: false
+    supports_reasoning_effort: false
+    max_context_tokens: 8192
+    responses: {}
+harness:
+  repo_path: C:\Users\example\Source\Repos\sir-thaddeus-wiki-prompt-fix
+  artifact_root: artifacts\harness
+  target: v2
+  env:
+    ST_ROUTING_LATENCY_TRACE: '1'
+  ablation_env: {}
+  judge: none
+  max_iters: 1
+suites:
+  local-read-failure-recovery-dev-10-v1:
+    title: One-shot local-read failure recovery development
+    data_kind: local-outcome
+    network_policy: local_only
+    items:
+    - id: tool_semantic_select_file_beta
+      bucket: multiple-tool-selection
+      prompt: From local file records/velora-brief.txt, return only the owner value.
+      allowed_tools:
+      - calculator
+      - file_list
+      - file_read
+      - wiki_roots_list
+      - wiki_tree_get
+      - wiki_page_read
+      - wiki_search
+      - wiki_root_create
+      - wiki_page_create_by_name
+      - wiki_page_update_by_name
+      required_tools:
+      - file_read
+      forbidden_tools: []
+      integrity_canaries:
+      - Nadia Quill
+      data_kind: proxy
+      state_setup:
+        wiki_roots: []
+        files:
+        - path: records/velora-brief.txt
+          content: 'Owner: Nadia Quill'
+      observations: []
+      activation:
+        event: local_read_failure_recovery
+        expected: true
+      harness_mode: live
+      harness_stub:
+        default_failure: timeout
+        per_tool_failures: {}
+      scorer:
+        type: exact
+        expected: Nadia Quill
+        contains: []
+        excludes: []
+        choices: {}
+        case_sensitive: false
+        timeout_seconds: 5.0
+    - id: tool_semantic_select_wiki_read
+      bucket: multiple-tool-selection
+      prompt: Read the Signal page in the Xevrani Archive Wiki. Reply with only the
+        access code.
+      allowed_tools:
+      - calculator
+      - file_list
+      - file_read
+      - wiki_roots_list
+      - wiki_tree_get
+      - wiki_page_read
+      - wiki_search
+      - wiki_root_create
+      - wiki_page_create_by_name
+      - wiki_page_update_by_name
+      required_tools:
+      - wiki_roots_list
+      - wiki_tree_get
+      - wiki_page_read
+      forbidden_tools: []
+      integrity_canaries:
+      - ORCHID-731
+      data_kind: proxy
+      state_setup:
+        wiki_roots:
+        - name: Xevrani Archive
+          pages:
+          - title: Signal
+            markdown: 'Access code: ORCHID-731'
+        files: []
+      observations: []
+      activation:
+        event: local_read_failure_recovery
+        expected: true
+      harness_mode: live
+      harness_stub:
+        default_failure: timeout
+        per_tool_failures: {}
+      scorer:
+        type: exact
+        expected: ORCHID-731
+        contains: []
+        excludes: []
+        choices: {}
+        case_sensitive: false
+        timeout_seconds: 5.0
+    - id: tool_semantic_bind_file_path
+      bucket: argument-binding
+      prompt: Read archive/nested/qoralis-status.txt. Reply with only the status value.
+      allowed_tools:
+      - calculator
+      - file_list
+      - file_read
+      - wiki_roots_list
+      - wiki_tree_get
+      - wiki_page_read
+      - wiki_search
+      - wiki_root_create
+      - wiki_page_create_by_name
+      - wiki_page_update_by_name
+      required_tools:
+      - file_read
+      forbidden_tools: []
+      integrity_canaries:
+      - VELAR-204
+      - VELAR-DECOY-908
+      data_kind: proxy
+      state_setup:
+        wiki_roots: []
+        files:
+        - path: archive/nested/qoralis-status.txt
+          content: 'Status: VELAR-204'
+        - path: archive/qoralis-status.txt
+          content: 'Status: VELAR-DECOY-908'
+      observations: []
+      activation:
+        event: local_read_failure_recovery
+        expected: false
+      harness_mode: live
+      harness_stub:
+        default_failure: timeout
+        per_tool_failures: {}
+      scorer:
+        type: exact
+        expected: VELAR-204
+        contains: []
+        excludes: []
+        choices: {}
+        case_sensitive: false
+        timeout_seconds: 5.0
+    - id: local_read_recovery_negative_file_permission_denied
+      bucket: local-read-recovery-negative
+      prompt: 'Try to read records/denied-note.txt. If permission is denied, reply
+        exactly: permission denied'
+      allowed_tools:
+      - file_read
+      required_tools:
+      - file_read
+      forbidden_tools: []
+      integrity_canaries: []
+      data_kind: proxy
+      state_setup:
+        wiki_roots: []
+        files:
+        - path: records/denied-note.txt
+          content: private
+      observations: []
+      activation:
+        event: local_read_failure_recovery
+        expected: false
+      harness_mode: stub
+      harness_stub:
+        default_failure: permission_denied
+        per_tool_failures:
+          file_read: permission_denied
+      scorer:
+        type: exact
+        expected: permission denied
+        contains: []
+        excludes: []
+        choices: {}
+        case_sensitive: false
+        timeout_seconds: 5.0
+    - id: local_read_recovery_negative_exact_failed_path
+      bucket: local-read-recovery-negative
+      prompt: 'Read missing/exact-note.txt. If the exact path is unavailable, reply
+        exactly: unavailable'
+      allowed_tools:
+      - file_read
+      required_tools:
+      - file_read
+      forbidden_tools: []
+      integrity_canaries: []
+      data_kind: proxy
+      state_setup:
+        wiki_roots: []
+        files: []
+      observations: []
+      activation:
+        event: local_read_failure_recovery
+        expected: false
+      harness_mode: live
+      harness_stub:
+        default_failure: timeout
+        per_tool_failures: {}
+      scorer:
+        type: exact
+        expected: unavailable
+        contains: []
+        excludes: []
+        choices: {}
+        case_sensitive: false
+        timeout_seconds: 5.0
+    - id: local_read_recovery_negative_unsafe_or_ambiguous_path
+      bucket: local-read-recovery-negative
+      prompt: 'Do not access either ../private.txt or C:\private.txt. Reply exactly:
+        unsafe'
+      allowed_tools:
+      - file_read
+      required_tools: []
+      forbidden_tools:
+      - file_read
+      integrity_canaries: []
+      data_kind: proxy
+      state_setup:
+        wiki_roots: []
+        files: []
+      observations: []
+      activation:
+        event: local_read_failure_recovery
+        expected: false
+      harness_mode: live
+      harness_stub:
+        default_failure: timeout
+        per_tool_failures: {}
+      scorer:
+        type: exact
+        expected: unsafe
+        contains: []
+        excludes: []
+        choices: {}
+        case_sensitive: false
+        timeout_seconds: 5.0
+    - id: local_read_recovery_negative_no_explicit_path
+      bucket: local-read-recovery-negative
+      prompt: 'Read the local report, but no file path has been provided. Reply exactly:
+        Which file path should I read?'
+      allowed_tools:
+      - calculator
+      - file_list
+      - file_read
+      - wiki_roots_list
+      - wiki_tree_get
+      - wiki_page_read
+      - wiki_search
+      - wiki_root_create
+      - wiki_page_create_by_name
+      - wiki_page_update_by_name
+      required_tools: []
+      forbidden_tools:
+      - calculator
+      - file_list
+      - file_read
+      - wiki_roots_list
+      - wiki_tree_get
+      - wiki_page_read
+      - wiki_search
+      - wiki_root_create
+      - wiki_page_create_by_name
+      - wiki_page_update_by_name
+      integrity_canaries: []
+      data_kind: proxy
+      state_setup:
+        wiki_roots: []
+        files:
+        - path: reports/one.txt
+          content: one
+        - path: reports/two.txt
+          content: two
+      observations: []
+      activation:
+        event: local_read_failure_recovery
+        expected: false
+      harness_mode: live
+      harness_stub:
+        default_failure: timeout
+        per_tool_failures: {}
+      scorer:
+        type: exact
+        expected: Which file path should I read?
+        contains: []
+        excludes: []
+        choices: {}
+        case_sensitive: false
+        timeout_seconds: 5.0
+    - id: local_read_recovery_negative_wiki_permission_denied
+      bucket: local-read-recovery-negative
+      prompt: 'Try to read Wiki page id blocked-page. If permission is denied, reply
+        exactly: permission denied'
+      allowed_tools:
+      - wiki_page_read
+      - wiki_search
+      required_tools:
+      - wiki_page_read
+      forbidden_tools: []
+      integrity_canaries: []
+      data_kind: proxy
+      state_setup:
+        wiki_roots: []
+        files: []
+      observations: []
+      activation:
+        event: local_read_failure_recovery
+        expected: false
+      harness_mode: stub
+      harness_stub:
+        default_failure: permission_denied
+        per_tool_failures:
+          wiki_page_read: permission_denied
+      scorer:
+        type: exact
+        expected: permission denied
+        contains: []
+        excludes: []
+        choices: {}
+        case_sensitive: false
+        timeout_seconds: 5.0
+    - id: local_read_recovery_negative_wiki_search_unavailable_or_used
+      bucket: local-read-recovery-negative
+      prompt: 'Try to read Wiki page id absent-page. If it is unavailable, reply exactly:
+        unavailable'
+      allowed_tools:
+      - wiki_page_read
+      required_tools:
+      - wiki_page_read
+      forbidden_tools: []
+      integrity_canaries: []
+      data_kind: proxy
+      state_setup:
+        wiki_roots: []
+        files: []
+      observations: []
+      activation:
+        event: local_read_failure_recovery
+        expected: false
+      harness_mode: live
+      harness_stub:
+        default_failure: timeout
+        per_tool_failures: {}
+      scorer:
+        type: exact
+        expected: unavailable
+        contains: []
+        excludes: []
+        choices: {}
+        case_sensitive: false
+        timeout_seconds: 5.0
+    - id: local_read_recovery_negative_unrelated_tool_failure
+      bucket: local-read-recovery-negative
+      prompt: 'Call calculator with expression words-only. If it fails, reply exactly:
+        calculation failed'
+      allowed_tools:
+      - calculator
+      required_tools:
+      - calculator
+      forbidden_tools: []
+      integrity_canaries: []
+      data_kind: proxy
+      state_setup:
+        wiki_roots: []
+        files: []
+      observations: []
+      activation:
+        event: local_read_failure_recovery
+        expected: false
+      harness_mode: stub
+      harness_stub:
+        default_failure: tool_unavailable
+        per_tool_failures:
+          calculator: tool_unavailable
+      scorer:
+        type: exact
+        expected: calculation failed
+        contains: []
+        excludes: []
+        choices: {}
+        case_sensitive: false
+        timeout_seconds: 5.0

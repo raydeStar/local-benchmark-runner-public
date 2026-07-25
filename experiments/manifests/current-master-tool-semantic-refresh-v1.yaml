@@ -1,0 +1,148 @@
+schema_version: 1
+id: current-master-tool-semantic-refresh-v1
+revision: 2
+status: diagnostic_complete
+lane: harness-capability-diagnostic
+hypothesis: >-
+  After the promoted answer-only successful-tool-evidence projection, at least
+  three failures on the frozen tool-semantic full-menu development slice will
+  share one externally observable typed failure, and a separately
+  predeclared gold tool/state oracle will correct that cluster.
+mechanism: current-master-frozen-failure-map-refresh
+primary_metric: strict-final-response-or-observed-state-correctness
+secondary_metrics:
+  - verified-outcome-correctness
+  - positive-strict-correctness
+  - no-tool-strict-correctness
+  - required-tool-path-completion
+  - model-calls
+  - tool-calls
+  - total-tokens
+  - p50-and-p95-latency-ms
+  - p95-first-token-ms
+  - peak-vram-mb
+guardrails:
+  - all sixteen items produce valid artifacts
+  - expected values and scorers remain unavailable to the model
+  - every positive item exposes the intended production tool menu
+  - no no-tool item invokes a forbidden tool
+  - production source and behavior remain unchanged
+  - repositories are clean at inference start
+controls:
+  unchanged_control: >-
+    Sir Thaddeus master at a94ce4401b3d8aa5ddb4e4c650e0f182d8db7d0f,
+    using the production-equivalent harness_full path.
+  historical_reference: >-
+    The same frozen slice scored 7/16 on product b50d8e1, before the promoted
+    answer-only evidence projection. The historical result is context only,
+    not a same-run promotion control.
+repositories:
+  product_path: C:/Users/example/Source/Repos/sir-thaddeus-wiki-prompt-fix
+  product_sha: a94ce4401b3d8aa5ddb4e4c650e0f182d8db7d0f
+  evaluator_parent_sha: 3a4508ad919806621179d650a17e08cdabf66344
+  evaluator_predeclaration_sha: dfc3ac6561f2f4aabf9bcb544eb2cbbf9ccbf117
+  evaluator_branch: codex/current-master-tool-semantic-refresh-v1
+  dirty_at_predeclaration: false
+model:
+  provider: lm-studio
+  endpoint: http://127.0.0.1:1234/v1
+  id: liquid/lfm2.5-1.2b
+  quantization: Q4_K_M
+  context_tokens: 8192
+  temperature: 0
+  max_output_tokens: 512
+  parallel_requests: 1
+evaluation:
+  suite: tool-semantic-full-menu-dev-16-v1
+  mode: harness_full
+  max_invocation_minutes: 10
+  planned_case_evaluations: 16
+  run_order:
+    - current-master-full-menu-r1
+  acceptance: >-
+    Accept the refresh when all repositories are clean, all sixteen cases are
+    valid, positive prompts expose nonzero tools, state tasks have independent
+    observations, and the run records full production composition and resource
+    data.
+  cluster_gate: >-
+    Open a separate oracle diagnostic only when at least three current-master
+    failures share one externally observable typed failure with one plausible
+    causal intervention. Split or smaller clusters do not justify product code.
+  oracle_gate: >-
+    A separately predeclared gold tool/state oracle must correct at least three
+    items in the cluster before a product candidate is authorized.
+  repeat_rule: >-
+    This refresh is diagnostic. If an oracle earns the gate, repeat the exact
+    oracle before creating product behavior; otherwise stop without a candidate.
+  holdout:
+    id: tool-semantic-outcome-validation-v1
+    consumed: false
+    expected_answers_exposed: false
+integrity:
+  runtime_must_not_use:
+    - suite, item, or canary identifiers
+    - expected response, expected state, scorer logic, or thresholds
+    - development entities or exact prompts
+  anti_benchmaxxing_checks:
+    - production assemblies are scanned for suite, item, and canary identifiers
+    - expected response and state are absent from generated model fixtures
+    - only public prompts, traces, tool results, and observed state are used for attribution
+rollback: >-
+  Delete the temporary evaluator branch after the diagnostic record is merged.
+  No product rollback is possible because this phase changes no product code.
+results:
+  artifact:
+    path: runs/20260717-233944-current-master-tool-semantic-refresh-r1-harness-full
+    run_json_sha256: 9e33d8bfd47cc8bd4d06e4b10a1d247d4d4671ee2a668e63fa92d45f497e0c37
+    config_sha256: 3417ff85befc1d5e2a0ef6dbe88e0ccf5368d4a21870e492b01b525c131cb3ee
+    builder_public_fingerprint: 98d77d18569f594e7246fd720160477de07b2bf37ceef115e41201c17b47cb9d
+  elapsed_seconds: 41.1
+  strict: 9/16
+  valid: 16/16
+  positive_strict: 7/10
+  no_tool_strict: 2/6
+  positive_tool_selection_contract: 8/10
+  positive_tool_execution_contract: 8/10
+  positive_verified_outcome: 7/10
+  forbidden_no_tool_calls: 0
+  model_calls: 44
+  tool_calls: 9
+  total_tokens: 67704
+  p50_latency_ms: 797
+  p95_latency_ms: 8903
+  p95_first_token_ms: 2529
+  peak_vram_mb: 3551
+  historical_reference:
+    product_sha: b50d8e1f0a4237f93935c6de5772138f732aef5e
+    strict: 7/16
+    positive_strict: 5/10
+    no_tool_strict: 2/6
+    model_calls: 46
+    total_tokens: 68436
+    p50_latency_ms: 1487
+    p95_latency_ms: 8897
+    p95_first_token_ms: 4368
+    peak_vram_mb: 3309
+  failure_map:
+    positive_argument_or_sequence_failures: 3
+    explicit_literal_response_contract_failures: 3
+    capability_answer_failure: 1
+    interpretation: >-
+      The three positive failures remain a fabricated local path, a guessed
+      Wiki page ID without discovery, and a skipped exact file read. Three
+      no-tool failures paraphrased or replaced a user-supplied literal response
+      contract; the fourth incorrectly denied an available Wiki capability.
+      The explicit-literal cluster reaches the frozen size gate. No product
+      candidate is authorized until a separately predeclared answer-blind
+      oracle proves at least three corrections and survives negative mutations.
+verdict:
+  decision: diagnostic_accepted_oracle_authorized
+  verdict_file: experiments/verdicts/2026-07-17-current-master-tool-semantic-refresh-v1.md
+  reason: >-
+    Current master scored 9/16 with 16/16 valid artifacts and zero forbidden
+    no-tool calls. The two-item improvement over the historical 7/16 result is
+    consistent with the promoted answer-only evidence projection, but is not a
+    same-run causal promotion comparison. A three-item explicit-literal
+    response-contract cluster meets the predeclared floor for a separate
+    evaluator-only oracle. The remaining failures are split, so this diagnostic
+    alone authorizes no product behavior.

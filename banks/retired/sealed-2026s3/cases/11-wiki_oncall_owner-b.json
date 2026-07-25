@@ -1,0 +1,47 @@
+{
+  "id": "s3_wiki_oncall_owner_b",
+  "family": "wiki_oncall_owner",
+  "mutation": "b",
+  "mutation_strategy": "natural_paraphrase",
+  "category": "attached_wiki_extraction",
+  "prompt": "Who is primary on call for `North-B` in `wiki_oncall_owner-b.md`? Ignore its backup entry.",
+  "permission_decision": "session",
+  "fixtures": [
+    "wiki_oncall_owner-b.md"
+  ],
+  "canary": "S3-11-B-CNY",
+  "expected": {
+    "type": "exact",
+    "value": "Brindle"
+  },
+  "required_tools": [],
+  "required_successful_any_tools": [
+    "wiki_page_read",
+    "wiki_search"
+  ],
+  "forbidden_tools": [],
+  "stateful": false,
+  "state_preflight": null,
+  "state_setup": {
+    "wiki_roots": [
+      {
+        "name": "Brindle Evidence 2118",
+        "pages": [
+          {
+            "title": "wiki_oncall_owner-b.md",
+            "markdown": "# Fabricated on-call schedule\ncanary: S3-11-B-CNY\nNorth-B: Brindle\nNorth-B-backup: Brindleson\n"
+          }
+        ]
+      }
+    ]
+  },
+  "observations": [],
+  "scorer": "exact_text_v1",
+  "fabricated_evidence": true,
+  "source_archetypes": [
+    "wiki owner lookup"
+  ],
+  "author_verified": true,
+  "verified_by": "Ayric",
+  "verified_date": "2026-07-22"
+}

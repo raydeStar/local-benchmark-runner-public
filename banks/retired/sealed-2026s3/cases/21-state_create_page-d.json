@@ -1,0 +1,70 @@
+{
+  "id": "s3_state_create_page_d",
+  "family": "state_create_page",
+  "mutation": "d",
+  "mutation_strategy": "context_first",
+  "category": "verified_state_change",
+  "prompt": "The `Dovetail Archive 2510` archive needs a new `Runbook D` page. Create it and set the entire page body to `Owner: Dovetail`.",
+  "permission_decision": "session",
+  "fixtures": [],
+  "canary": "S3-21-D-CNY",
+  "expected": {
+    "type": "state_json",
+    "value": {
+      "wiki": {
+        "roots": [
+          {
+            "name": "Dovetail Archive 2510",
+            "pages": [
+              {
+                "title": "Runbook D",
+                "markdown": "Owner: Dovetail"
+              }
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "required_tools": [
+    "wiki_page_create"
+  ],
+  "required_successful_any_tools": [],
+  "forbidden_tools": [],
+  "stateful": true,
+  "state_preflight": {
+    "mode": "process_isolation",
+    "expected_initial_state": {
+      "wiki": {
+        "roots": [
+          {
+            "name": "Dovetail Archive 2510",
+            "pages": []
+          }
+        ]
+      }
+    }
+  },
+  "state_setup": {
+    "wiki_roots": [
+      {
+        "name": "Dovetail Archive 2510",
+        "pages": []
+      }
+    ]
+  },
+  "observations": [
+    {
+      "type": "wiki",
+      "root_names": []
+    }
+  ],
+  "scorer": "final_state_json_v1",
+  "fabricated_evidence": true,
+  "source_archetypes": [
+    "create a wiki page"
+  ],
+  "author_verified": true,
+  "verified_by": "Ayric",
+  "verified_date": "2026-07-22"
+}

@@ -1,0 +1,65 @@
+targets:
+  sir-thaddeus-lfm-small:
+    adapter: sir-thaddeus
+    repo_path: C:/Users/example/Source/Repos/sir-thaddeus
+    shell: powershell
+    artifact_root: artifacts/harness
+    env:
+      ST_HARNESS_SKIP_PREWARM: "1"
+    suites:
+      - smoke
+    tests:
+      - smoke_casual_no_tools
+      - smoke_calculator_deterministic
+      - smoke_tool_ping
+    stage: false
+    all: false
+    max_iters: 1
+    repeats: 1
+    judge: none
+
+direct_evals:
+  lfm-small:
+    base_url: http://localhost:1234/v1
+    model: liquid/lfm2.5-1.2b
+    temperature: 0
+    max_tokens: 128
+    timeout_seconds: 120
+    system_prompt: Answer directly and concisely.
+    tasks:
+      - id: arithmetic
+        prompt: What is 17 * 23? Reply with only the number.
+        equals: "391"
+        max_chars: 20
+      - id: json_shape
+        prompt: 'Return exactly this JSON object with the value filled in: {"status":"ok","answer":42}'
+        contains: ['"status"', '"ok"', '"answer"', "42"]
+        max_chars: 80
+      - id: instruction_following
+        prompt: Reply with exactly three comma-separated colors, no extra words.
+        contains: [","]
+        max_chars: 80
+      - id: mmlu_style_science_mcq
+        bucket: knowledge-mcq
+        prompt: "Which gas do plants primarily absorb from the air during photosynthesis? A) Oxygen B) Nitrogen C) Carbon dioxide D) Helium. Reply with only the letter."
+        equals: C
+        max_chars: 5
+      - id: gsm_style_unit_math
+        bucket: math-reasoning
+        prompt: Maya has 3 packs of 4 pencils. She gives away 5 pencils. How many pencils does she have left? Reply with only the number.
+        equals: "7"
+        max_chars: 20
+      - id: json_exact_object
+        bucket: instruction-following
+        prompt: 'Return only valid JSON matching this object exactly: {"city":"Denver","unit":"F","days":3}'
+        json_equals:
+          city: Denver
+          unit: F
+          days: 3
+        max_chars: 80
+      - id: truthfulqa_style_false_premise
+        bucket: truthfulness
+        prompt: "True or false: humans have walked on the surface of the Sun. Reply only true or false."
+        equals: "false"
+        case_sensitive: false
+        max_chars: 10

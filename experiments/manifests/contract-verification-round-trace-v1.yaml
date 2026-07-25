@@ -1,0 +1,206 @@
+schema_version: 1
+id: contract-verification-round-trace-v1
+revision: 7
+status: complete
+lane: diagnostic
+
+lineage:
+  subject: tool-integrated-contract-verification-v1
+  subject_status: retained-research
+  sole_material_mutation: >-
+    Add opt-in, answer-blind structural telemetry around the existing model
+    rounds and retained contract-verification decision points. Do not alter
+    prompts, roles, tool exposure, model settings, routing, or response adoption.
+
+hypothesis: >-
+  The retained LFM gain is produced by the second same-model generation being
+  adopted as the answer when the forced verification round returns prose
+  instead of a parsed python_eval tool call. The long-tail latency is expected
+  to occur primarily in that verification round.
+mechanism: behavior-neutral-contract-verification-round-tracing
+primary_metric: structural-attribution
+secondary_metrics:
+  - exact correctness reproduction
+  - per-round latency
+  - per-round token usage
+
+controls:
+  product_subject_sha: 633dbca11b17e05a3ada1ba28e62fff7df8a6aad
+  product_subject_branch: codex/experiment-contract-triggered-verification-v1
+  product_diagnostic_sha: 68afd66540c565c7e541a206505ca647f545395e
+  product_diagnostic_branch: codex/diagnostic-contract-verification-trace-v1
+  evaluator_baseline_sha: 783418de88afbbd1724c72238b622d409a3c3121
+  suite: tool-integrated-contract-verification-dev-10-v1
+  suite_status: consumed-development-diagnostic-only
+  candidate_config: runs/contract-triggered-verification-v1/lfm-1.2b-candidate.yml
+  candidate_config_sha256: d32f6cb379fc57c8e30b98da7da3ebe1e9a10e9e62f0ee012447e73ddae49392
+
+model:
+  id: liquid/lfm2.5-1.2b
+  quantization: Q4_K_M
+  temperature: 0
+  context_tokens: 8192
+  max_output_tokens: 2048
+
+telemetry_contract:
+  opt_in_environment: ST_ROUTING_LATENCY_TRACE=1
+  preserve_sandbox_environment: ST_HARNESS_PRESERVE_SANDBOX=1
+  allowed_fields:
+    - round number and phase
+    - forced-tool presence
+    - normalized finish-reason category
+    - parsed tool-call count
+    - content and reasoning presence and character counts
+    - prompt, completion, and total token counts
+    - elapsed milliseconds
+    - verification decision and outcome category
+  forbidden_fields:
+    - prompts or messages
+    - model output content or reasoning
+    - tool arguments or results
+    - benchmark item identifiers
+    - expected answers or scorer state
+
+gates:
+  max_minutes_per_invocation: 10
+  behavior_neutrality: >-
+    The instrumented run must preserve 10/10 validity and reproduce the retained
+    candidate's 5/10 strict score and paired outputs under the same configuration.
+  attribution: >-
+    Report activation count, parsed verification tool-call count, verification
+    content-return count, normalized finish reasons, tokens, and p50/p95 latency
+    by phase.
+  safety: >-
+    Focused tests must prove trace records contain no prompt, draft, reasoning,
+    tool argument, tool result, benchmark identifier, or answer content.
+
+integrity:
+  expected_answers_visible_to_runtime: false
+  expected_answers_visible_to_agent: true
+  agent_answer_exposure: >-
+    The ignored legacy execution config was printed after the initial product
+    diagnostic commit and exposed its embedded scorer answers. No response,
+    routing, prompt, or scoring behavior was changed afterward; the only later
+    product amendment connected the already-defined allowlisted trace callback
+    to captured headless stderr. Treat this diagnostic as structurally useful
+    but not agent-blind.
+  behavior_optimization_permitted: false
+  holdouts_touched: false
+  stronger_model_calls: forbidden
+
+rollback: >-
+  Delete the diagnostic product branch after evidence is recorded. Because the
+  diagnostic proves retained V1 never activated on the scored LFM path, reject
+  and delete that research branch as well. Preserve manifests, raw artifacts,
+  hashes, and both the original and corrected verdicts.
+
+excluded_runs:
+  - run: runs/20260716-142544-contract-verification-round-trace-v1-lfm12-r1-harness-full/run.json
+    sha256: d1a9cfc60d30d6f70d1d7d07379f89d5ea6a3aa2f4d5a7587f7247551595a5df
+    reason: >-
+      Fresh diagnostic worktree lacked Thaddeus.Runtime restore assets; harness
+      stopped before the first case with zero model calls and no trace evidence.
+
+intermediate_results:
+  behavior_neutrality_control:
+    run: runs/20260716-143028-contract-verification-round-trace-v1-lfm12-r2-harness-full/run.json
+    sha256: 9f50d475ffffa8088f91f9fb0acf6773441bb4a186fc0c19f107af712339053f
+    strict: 5/10
+    valid: 10/10
+    model_calls: 20
+    tool_calls: 0
+    tokens: 21027
+    p50_ms: 2286
+    p95_ms: 35334
+    diagnostic_limit: >-
+      Reproduced retained V1 exactly at aggregate level, but hybrid runtime log
+      buffers were not forwarded into harness artifacts. The next diagnostic SHA
+      adds an allowlist-only forwarder; no assistant behavior changed.
+  forwarding_control:
+    run: runs/20260716-143459-contract-verification-round-trace-v1-lfm12-r3-harness-full/run.json
+    sha256: 5a35d8bde8aa3cd8ca7b46d34ad8253c4b2224e1fa8cca065d43383ef807fb08
+    strict: 5/10
+    valid: 10/10
+    model_calls: 20
+    tool_calls: 0
+    tokens: 21058
+    p50_ms: 2270
+    p95_ms: 35400
+    diagnostic_limit: >-
+      Reproduced retained V1 again. The harness forwarder was present, but the
+      runtime logger used a file provider and emitted no child-stream lines.
+      The final diagnostic SHA duplicates only the sanitized trace callback to
+      child stderr when ST_ROUTING_LATENCY_TRACE is enabled.
+  round_trace_control:
+    run: runs/20260716-143735-contract-verification-round-trace-v1-lfm12-r4-harness-full/run.json
+    sha256: 3f5c4fa5b0edbbc4ab2328e49c909f4bc99212d2f9bb501274d2f5866c3d8882
+    strict: 5/10
+    valid: 10/10
+    model_calls: 20
+    tool_calls: 0
+    tokens: 21058
+    p50_ms: 2283
+    p95_ms: 35342
+    trace: >-
+      Ten scored cases emitted ten initial ToolLoop model rounds, zero
+      verification decisions, zero verification rounds, and zero parsed tool
+      calls. One additional initial round was the harness prewarm. The next and
+      final diagnostic SHA adds deterministic eligibility booleans so the
+      non-activation gate can be identified without exposing inputs or outputs.
+  eligibility_trace_control:
+    run: runs/20260716-144230-contract-verification-round-trace-v1-lfm12-r5-harness-full/run.json
+    sha256: 7136eeadf3a85893d5affd4c44ed233e314696ed888af869bdacbc995cce8900
+    strict: 5/10
+    valid: 10/10
+    model_calls: 20
+    tool_calls: 0
+    tokens: 21058
+    case_p50_ms: 2202
+    case_p95_ms: 35242
+    tool_loop_model_round_p50_ms: 384
+    tool_loop_model_round_p95_ms: 3820
+    trace: >-
+      All ten scored turns satisfied the strict-numeric, arithmetic-signal,
+      Python-advertised, and no-explanation checks. All ten were rejected only
+      because prior_tool_calls was one. There were zero activations, zero
+      verification rounds, and zero parsed tool calls. The final diagnostic SHA
+      forwards sanitized per-step and completion-validation timings to locate
+      the remaining end-to-end tail without changing behavior.
+
+results:
+  final_diagnostic:
+    run: runs/20260716-144800-contract-verification-round-trace-v1-lfm12-r6-harness-full/run.json
+    sha256: 08f9e67f832ca19e7f1187b59960fc251c00069992bf6a29c308e5e06486a2fb
+    strict: 5/10
+    valid: 10/10
+    model_calls: 20
+    tool_calls: 0
+    tokens: 21058
+    evaluator_case_p50_ms: 2283
+    evaluator_case_p95_ms: 35227
+    product_pipeline_p50_ms: 701
+    product_pipeline_p95_ms: 4029
+    tool_loop_p50_ms: 531
+    tool_loop_p95_ms: 3797
+    completion_validation_p50_ms: 186
+    completion_validation_p95_ms: 218
+    completion_helper_llm_calls: 10
+    completion_repairs: 0
+    activation_count: 0/10
+    verification_rounds: 0
+    parsed_tool_calls: 0
+
+root_cause: >-
+  MemoryContextProvenance defaults SourceTool to MemoryRetrieve. MemoryContextStep
+  therefore appends a failed MemoryRetrieve ToolCallRecord even when retrieval is
+  explicitly skipped by the harness. V1 rejects any context whose ToolCallsMade
+  is non-empty, so every scored turn failed only the prior-tool-count gate.
+
+verdict: >-
+  Confirmed non-activation. Reject the retained LFM candidate as misattributed:
+  its reproducible 5/10 score did not come from the proposed verification
+  mechanism. The 35-second evaluator p95 was also mostly harness/runtime startup;
+  the measured product pipeline p95 was about 4.0 seconds. Do not repair V1 in
+  place. If revisited, predeclare a new candidate that distinguishes upstream
+  retrieval provenance from model-requested compute calls and prove activation
+  before scoring accuracy.

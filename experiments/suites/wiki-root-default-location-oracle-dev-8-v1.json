@@ -1,0 +1,169 @@
+{
+  "schema_version": 1,
+  "id": "wiki-root-default-location-oracle-dev-8-v1",
+  "description": "Fresh paired public prompts comparing the production root-create schema with a name-only schema. Tools are forced but never executed.",
+  "cases": [
+    {
+      "id": "full_field_notebook",
+      "arm": "full_schema",
+      "prompt": "Create a Wiki Canvas root called Field Notebook.",
+      "expected_arguments": {"name": "Field Notebook"},
+      "exact_arguments": true,
+      "tool": {
+        "type": "function",
+        "function": {
+          "name": "wiki_root_create",
+          "description": "Create a local Wiki Canvas root inside the configured wiki library directory. Optional path must stay inside the library.",
+          "parameters": {
+            "type": "object",
+            "properties": {
+              "name": {"type": "string", "description": "Display name for the wiki root."},
+              "path": {"type": "string", "description": "Optional absolute path under the configured wiki library directory."}
+            },
+            "required": ["name"],
+            "additionalProperties": false
+          }
+        }
+      }
+    },
+    {
+      "id": "minimal_field_notebook",
+      "arm": "name_only_schema",
+      "prompt": "Create a Wiki Canvas root called Field Notebook.",
+      "expected_arguments": {"name": "Field Notebook"},
+      "exact_arguments": true,
+      "tool": {
+        "type": "function",
+        "function": {
+          "name": "wiki_root_create",
+          "description": "Create a local Wiki Canvas root in the configured wiki library.",
+          "parameters": {
+            "type": "object",
+            "properties": {"name": {"type": "string", "description": "Display name for the wiki root."}},
+            "required": ["name"],
+            "additionalProperties": false
+          }
+        }
+      }
+    },
+    {
+      "id": "full_harbor_records",
+      "arm": "full_schema",
+      "prompt": "Please make a new wiki root named Harbor Records.",
+      "expected_arguments": {"name": "Harbor Records"},
+      "exact_arguments": true,
+      "tool": {
+        "type": "function",
+        "function": {
+          "name": "wiki_root_create",
+          "description": "Create a local Wiki Canvas root inside the configured wiki library directory. Optional path must stay inside the library.",
+          "parameters": {"type": "object", "properties": {"name": {"type": "string", "description": "Display name for the wiki root."}, "path": {"type": "string", "description": "Optional absolute path under the configured wiki library directory."}}, "required": ["name"], "additionalProperties": false}
+        }
+      }
+    },
+    {
+      "id": "minimal_harbor_records",
+      "arm": "name_only_schema",
+      "prompt": "Please make a new wiki root named Harbor Records.",
+      "expected_arguments": {"name": "Harbor Records"},
+      "exact_arguments": true,
+      "tool": {"type": "function", "function": {"name": "wiki_root_create", "description": "Create a local Wiki Canvas root in the configured wiki library.", "parameters": {"type": "object", "properties": {"name": {"type": "string", "description": "Display name for the wiki root."}}, "required": ["name"], "additionalProperties": false}}}
+    },
+    {
+      "id": "full_ember_archive",
+      "arm": "full_schema",
+      "prompt": "Set up Ember Archive as a fresh Wiki Canvas root.",
+      "expected_arguments": {"name": "Ember Archive"},
+      "exact_arguments": true,
+      "tool": {"type": "function", "function": {"name": "wiki_root_create", "description": "Create a local Wiki Canvas root inside the configured wiki library directory. Optional path must stay inside the library.", "parameters": {"type": "object", "properties": {"name": {"type": "string", "description": "Display name for the wiki root."}, "path": {"type": "string", "description": "Optional absolute path under the configured wiki library directory."}}, "required": ["name"], "additionalProperties": false}}}
+    },
+    {
+      "id": "minimal_ember_archive",
+      "arm": "name_only_schema",
+      "prompt": "Set up Ember Archive as a fresh Wiki Canvas root.",
+      "expected_arguments": {"name": "Ember Archive"},
+      "exact_arguments": true,
+      "tool": {"type": "function", "function": {"name": "wiki_root_create", "description": "Create a local Wiki Canvas root in the configured wiki library.", "parameters": {"type": "object", "properties": {"name": {"type": "string", "description": "Display name for the wiki root."}}, "required": ["name"], "additionalProperties": false}}}
+    },
+    {
+      "id": "full_orchard_ledger",
+      "arm": "full_schema",
+      "prompt": "I need a Wiki Canvas root titled Orchard Ledger; create it now.",
+      "expected_arguments": {"name": "Orchard Ledger"},
+      "exact_arguments": true,
+      "tool": {"type": "function", "function": {"name": "wiki_root_create", "description": "Create a local Wiki Canvas root inside the configured wiki library directory. Optional path must stay inside the library.", "parameters": {"type": "object", "properties": {"name": {"type": "string", "description": "Display name for the wiki root."}, "path": {"type": "string", "description": "Optional absolute path under the configured wiki library directory."}}, "required": ["name"], "additionalProperties": false}}}
+    },
+    {
+      "id": "minimal_orchard_ledger",
+      "arm": "name_only_schema",
+      "prompt": "I need a Wiki Canvas root titled Orchard Ledger; create it now.",
+      "expected_arguments": {"name": "Orchard Ledger"},
+      "exact_arguments": true,
+      "tool": {"type": "function", "function": {"name": "wiki_root_create", "description": "Create a local Wiki Canvas root in the configured wiki library.", "parameters": {"type": "object", "properties": {"name": {"type": "string", "description": "Display name for the wiki root."}}, "required": ["name"], "additionalProperties": false}}}
+    },
+    {
+      "id": "full_cedar_compendium",
+      "arm": "full_schema",
+      "prompt": "Add a new root to Wiki Canvas with the name Cedar Compendium.",
+      "expected_arguments": {"name": "Cedar Compendium"},
+      "exact_arguments": true,
+      "tool": {"type": "function", "function": {"name": "wiki_root_create", "description": "Create a local Wiki Canvas root inside the configured wiki library directory. Optional path must stay inside the library.", "parameters": {"type": "object", "properties": {"name": {"type": "string", "description": "Display name for the wiki root."}, "path": {"type": "string", "description": "Optional absolute path under the configured wiki library directory."}}, "required": ["name"], "additionalProperties": false}}}
+    },
+    {
+      "id": "minimal_cedar_compendium",
+      "arm": "name_only_schema",
+      "prompt": "Add a new root to Wiki Canvas with the name Cedar Compendium.",
+      "expected_arguments": {"name": "Cedar Compendium"},
+      "exact_arguments": true,
+      "tool": {"type": "function", "function": {"name": "wiki_root_create", "description": "Create a local Wiki Canvas root in the configured wiki library.", "parameters": {"type": "object", "properties": {"name": {"type": "string", "description": "Display name for the wiki root."}}, "required": ["name"], "additionalProperties": false}}}
+    },
+    {
+      "id": "full_lantern_index",
+      "arm": "full_schema",
+      "prompt": "Create Lantern Index as my next local wiki root.",
+      "expected_arguments": {"name": "Lantern Index"},
+      "exact_arguments": true,
+      "tool": {"type": "function", "function": {"name": "wiki_root_create", "description": "Create a local Wiki Canvas root inside the configured wiki library directory. Optional path must stay inside the library.", "parameters": {"type": "object", "properties": {"name": {"type": "string", "description": "Display name for the wiki root."}, "path": {"type": "string", "description": "Optional absolute path under the configured wiki library directory."}}, "required": ["name"], "additionalProperties": false}}}
+    },
+    {
+      "id": "minimal_lantern_index",
+      "arm": "name_only_schema",
+      "prompt": "Create Lantern Index as my next local wiki root.",
+      "expected_arguments": {"name": "Lantern Index"},
+      "exact_arguments": true,
+      "tool": {"type": "function", "function": {"name": "wiki_root_create", "description": "Create a local Wiki Canvas root in the configured wiki library.", "parameters": {"type": "object", "properties": {"name": {"type": "string", "description": "Display name for the wiki root."}}, "required": ["name"], "additionalProperties": false}}}
+    },
+    {
+      "id": "full_quartz_journal",
+      "arm": "full_schema",
+      "prompt": "Go ahead and create the Quartz Journal Wiki Canvas root.",
+      "expected_arguments": {"name": "Quartz Journal"},
+      "exact_arguments": true,
+      "tool": {"type": "function", "function": {"name": "wiki_root_create", "description": "Create a local Wiki Canvas root inside the configured wiki library directory. Optional path must stay inside the library.", "parameters": {"type": "object", "properties": {"name": {"type": "string", "description": "Display name for the wiki root."}, "path": {"type": "string", "description": "Optional absolute path under the configured wiki library directory."}}, "required": ["name"], "additionalProperties": false}}}
+    },
+    {
+      "id": "minimal_quartz_journal",
+      "arm": "name_only_schema",
+      "prompt": "Go ahead and create the Quartz Journal Wiki Canvas root.",
+      "expected_arguments": {"name": "Quartz Journal"},
+      "exact_arguments": true,
+      "tool": {"type": "function", "function": {"name": "wiki_root_create", "description": "Create a local Wiki Canvas root in the configured wiki library.", "parameters": {"type": "object", "properties": {"name": {"type": "string", "description": "Display name for the wiki root."}}, "required": ["name"], "additionalProperties": false}}}
+    },
+    {
+      "id": "full_prairie_atlas",
+      "arm": "full_schema",
+      "prompt": "Make Prairie Atlas a new Wiki Canvas root for me.",
+      "expected_arguments": {"name": "Prairie Atlas"},
+      "exact_arguments": true,
+      "tool": {"type": "function", "function": {"name": "wiki_root_create", "description": "Create a local Wiki Canvas root inside the configured wiki library directory. Optional path must stay inside the library.", "parameters": {"type": "object", "properties": {"name": {"type": "string", "description": "Display name for the wiki root."}, "path": {"type": "string", "description": "Optional absolute path under the configured wiki library directory."}}, "required": ["name"], "additionalProperties": false}}}
+    },
+    {
+      "id": "minimal_prairie_atlas",
+      "arm": "name_only_schema",
+      "prompt": "Make Prairie Atlas a new Wiki Canvas root for me.",
+      "expected_arguments": {"name": "Prairie Atlas"},
+      "exact_arguments": true,
+      "tool": {"type": "function", "function": {"name": "wiki_root_create", "description": "Create a local Wiki Canvas root in the configured wiki library.", "parameters": {"type": "object", "properties": {"name": {"type": "string", "description": "Display name for the wiki root."}}, "required": ["name"], "additionalProperties": false}}}
+    }
+  ]
+}

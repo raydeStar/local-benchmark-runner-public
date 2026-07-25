@@ -1,0 +1,42 @@
+{
+  "id": "s3_file_active_port_d",
+  "family": "file_active_port",
+  "mutation": "d",
+  "mutation_strategy": "context_first",
+  "category": "local_file_extraction",
+  "prompt": "The configuration file `file_active_port-d.txt` contains both archived and active ports. What is the live port?",
+  "permission_decision": "session",
+  "fixtures": [
+    "file_active_port-d.txt"
+  ],
+  "canary": "S3-08-D-CNY",
+  "expected": {
+    "type": "numeric",
+    "value": 7511,
+    "tolerance": 0
+  },
+  "required_tools": [
+    "file_read"
+  ],
+  "required_successful_any_tools": [],
+  "forbidden_tools": [],
+  "stateful": false,
+  "state_preflight": null,
+  "state_setup": {
+    "files": [
+      {
+        "path": "file_active_port-d.txt",
+        "content": "canary=S3-08-D-CNY\n[active]\nport=7511\n[archive]\nport=8511\n"
+      }
+    ]
+  },
+  "observations": [],
+  "scorer": "numeric_tolerance_v1",
+  "fabricated_evidence": true,
+  "source_archetypes": [
+    "active config lookup with stale distractor"
+  ],
+  "author_verified": true,
+  "verified_by": "Ayric",
+  "verified_date": "2026-07-22"
+}

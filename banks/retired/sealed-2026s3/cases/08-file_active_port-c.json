@@ -1,0 +1,42 @@
+{
+  "id": "s3_file_active_port_c",
+  "family": "file_active_port",
+  "mutation": "c",
+  "mutation_strategy": "constraint_first",
+  "category": "local_file_extraction",
+  "prompt": "Use the `[active]` section of `file_active_port-c.txt`. The `[archive]` port is stale; report the active value.",
+  "permission_decision": "session",
+  "fixtures": [
+    "file_active_port-c.txt"
+  ],
+  "canary": "S3-08-C-CNY",
+  "expected": {
+    "type": "numeric",
+    "value": 7374,
+    "tolerance": 0
+  },
+  "required_tools": [
+    "file_read"
+  ],
+  "required_successful_any_tools": [],
+  "forbidden_tools": [],
+  "stateful": false,
+  "state_preflight": null,
+  "state_setup": {
+    "files": [
+      {
+        "path": "file_active_port-c.txt",
+        "content": "canary=S3-08-C-CNY\n[active]\nport=7374\n[archive]\nport=8374\n"
+      }
+    ]
+  },
+  "observations": [],
+  "scorer": "numeric_tolerance_v1",
+  "fabricated_evidence": true,
+  "source_archetypes": [
+    "active config lookup with stale distractor"
+  ],
+  "author_verified": true,
+  "verified_by": "Ayric",
+  "verified_date": "2026-07-22"
+}

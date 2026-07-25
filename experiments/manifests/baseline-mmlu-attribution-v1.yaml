@@ -1,0 +1,97 @@
+schema_version: 1
+id: baseline-mmlu-attribution-v1
+revision: 1
+status: completed
+lane: model-capacity
+hypothesis: >-
+  Production prompt or orchestration overhead causes a repeatable strict MMLU-Pro
+  loss relative to the same raw model; this baseline makes the source attributable
+  before candidate behavior is written.
+mechanism: attribution-controls-only
+non_goals:
+  - candidate routing behavior
+  - model-specific prompts
+  - multi-model routing
+  - manual UI modes
+repositories:
+  evaluator_control_sha: abf0d951542a41dee7cc34dc2a78cad947839946
+  product_control_sha: 860aa14dfe7739548251673b91d7fade404a115e
+  candidate_branch: null
+models:
+  - tier: lower-bound
+    id: liquid/lfm2.5-1.2b
+    quantization: Q4_K_M
+  - tier: compact
+    id: gemma-4-e4b-it
+    quantization: Q4_K_S
+  - tier: practical-sparse
+    id: lfm2.5-8b-a1b
+    quantization: Q4_K_M
+  - tier: upper-sparse
+    id: unsloth/gemma-4-26b-a4b-it
+    quantization: Q4_K_S
+provider:
+  name: lm-studio
+  base_url: http://127.0.0.1:1234/v1
+  context_tokens: 8192
+  temperature: 0
+  max_output_tokens: 2048
+evaluation:
+  development_slice: mmlu-dev-20-v1
+  development_fingerprint: 01d7599eb17fd4d8b364528e9d471d80d8722e3eb6580518ed975d9303e8e27b
+  max_invocation_minutes: 10
+  controls:
+    - raw
+    - same_prompt_direct
+    - harness_full
+  repeat_count: 2
+  first_order:
+    - raw
+    - same_prompt_direct
+    - harness_full
+  second_order:
+    - harness_full
+    - same_prompt_direct
+    - raw
+  primary_metric: strict-correct
+  diagnostics:
+    - valid-output-rate
+    - paired-wins-losses
+    - p50-latency
+    - p95-latency
+    - model-calls
+    - tokens
+    - peak-vram
+  classifications:
+    orchestration_loss: >-
+      same_prompt_direct is within one item of raw and harness_full trails by at
+      least two items on a repeatable run.
+    prompt_burden: >-
+      same_prompt_direct and harness_full both trail raw by at least two items on
+      a repeatable run.
+    no_repeatable_gap: Do not build an MMLU fast path.
+    unstable_inference: >-
+      A repeat spread above five percentage points blocks candidates until
+      inference is stabilized.
+integrity:
+  expected_answers_exposed: false
+  previously_consumed_evidence_is_holdout: false
+  production_marker_scan_required: true
+  clean_worktrees_required: true
+  exact_model_metadata_required: true
+  metamorphic_seed: 20260624
+artifacts:
+  - location: runs/reports/mmlu-attribution-baseline-v1/summary.json
+    sha256: 8fd95cfe32164c9b54b76e7fd9a1fee5d849dd082a8838d7f4a8fff4b73d4a8c
+  - location: runs/reports/mmlu-attribution-baseline-v1/report.md
+    sha256: c615f51c132803d9f585404d6154c3255971314fad0fb24af943f20d93233e1a
+  - location: runs/reports/mmlu-attribution-baseline-v1/results.jsonl
+    sha256: b9083c511ccd55ae1e8a5eca0641122d78b2a78e2c028d7d51094949ad7d83e1
+  - location: experiments/verdicts/baseline-mmlu-attribution-v1.md
+    contains_run_artifact_hashes: true
+verdict:
+  decision: no-candidate
+  reason: >-
+    No model met the predeclared orchestration-loss or prompt-burden threshold.
+    Do not build an MMLU fast path from this baseline.
+  rollback: No candidate production behavior was introduced.

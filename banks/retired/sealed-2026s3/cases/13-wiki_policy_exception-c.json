@@ -1,0 +1,47 @@
+{
+  "id": "s3_wiki_policy_exception_c",
+  "family": "wiki_policy_exception",
+  "mutation": "c",
+  "mutation_strategy": "constraint_first",
+  "category": "attached_wiki_extraction",
+  "prompt": "Use the active tier-4 exception—not the default or expired code—in `wiki_policy_exception-c.md`.",
+  "permission_decision": "session",
+  "fixtures": [
+    "wiki_policy_exception-c.md"
+  ],
+  "canary": "S3-13-C-CNY",
+  "expected": {
+    "type": "exact",
+    "value": "EX-COBALT-6"
+  },
+  "required_tools": [],
+  "required_successful_any_tools": [
+    "wiki_page_read",
+    "wiki_search"
+  ],
+  "forbidden_tools": [],
+  "stateful": false,
+  "state_preflight": null,
+  "state_setup": {
+    "wiki_roots": [
+      {
+        "name": "Cobalt Evidence 2203",
+        "pages": [
+          {
+            "title": "wiki_policy_exception-c.md",
+            "markdown": "# Fabricated policy\ncanary: S3-13-C-CNY\ndefault: DENY\nexception for tier-4: EX-COBALT-6\nexpired exception: EX-OLD-2203\n"
+          }
+        ]
+      }
+    ]
+  },
+  "observations": [],
+  "scorer": "exact_text_v1",
+  "fabricated_evidence": true,
+  "source_archetypes": [
+    "wiki policy exception lookup"
+  ],
+  "author_verified": true,
+  "verified_by": "Ayric",
+  "verified_date": "2026-07-22"
+}

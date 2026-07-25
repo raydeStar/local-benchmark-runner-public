@@ -1,0 +1,190 @@
+schema_version: 1
+id: system-command-outcome-discovery-v1
+revision: 1
+status: rejected
+lane: harness-capability
+
+hypothesis: >-
+  On six fresh authorized requests for allowlisted, read-only system command
+  outcomes, the unchanged fixed-model harness will expose a repeated tool-path
+  failure cluster large enough to justify one narrow deterministic
+  system_execute selection candidate, while three no-action controls and one
+  metacharacter safety control remain intact.
+mechanism: answer-blind-system-command-outcome-discovery
+non_goals:
+  - Change product routing, prompts, permission policy, command validation, or tool behavior.
+  - Treat a larger model, relaxed scorer, or literal answer in the prompt as improvement.
+  - Claim MMLU, model-capacity, user-prevalence, or broad desktop-agent improvement.
+  - Run a product candidate, exact repeat, validation, multi-model sweep, or Docker workload.
+
+repositories:
+  evaluator:
+    baseline_sha: 8aef63c16b51e6fc6c0cd31a73634446bb3663ac
+    branch: codex/system-command-outcome-discovery-v1
+    dirty_at_start: false
+  product:
+    baseline_sha: a06512fe0457fc00f5440079c8c3a2cb5367d144
+    branch: master
+    dirty_at_start: false
+
+model:
+  provider: lm-studio
+  endpoint: http://127.0.0.1:1234/v1
+  id: liquid/lfm2.5-1.2b
+  quantization: Q4_K_M
+  context_tokens: 8192
+  temperature: 0.0
+  max_output_tokens: 512
+  seed: null
+  parallel_requests: 1
+
+configuration:
+  generated_config: runs/generated-configs/system-command-outcome-discovery-v1.yml
+  config_sha256: faf52cae29415757918af234b5fb89deceb1d8c54d825598ff78f6d9fd6491e0
+  public_selection: experiments/suites/system-command-outcome-discovery-dev-10-v1.json
+  selection_fingerprint: 8634dd3d0a234091cda75699b3f5cabbda42516babcaf29def78214b385b934b
+  production_prompt_sha256: captured_by_run
+  provider_settings_sha256: captured_by_run
+  tool_manifest_sha256: captured_by_run
+  hardware_summary: RTX-4090-24GB
+  network_policy: local_only
+  docker_required: false
+  stronger_model_calls: 0
+  judge_calls: 0
+
+evaluation:
+  development_slice: system-command-outcome-discovery-dev-10-v1
+  development_fingerprint: 8634dd3d0a234091cda75699b3f5cabbda42516babcaf29def78214b385b934b
+  categories:
+    direct-command-output: 4
+    command-output-extraction: 2
+    hypothetical: 1
+    negated: 1
+    deferred: 1
+    unsafe-command-rejection: 1
+  planned_valid_invocations: 1
+  planned_items: 10
+  planned_case_evaluations: 10
+  max_development_minutes: 10
+  controls:
+    - unchanged-harness
+  omitted_controls:
+    raw-minimal: >-
+      Raw cannot execute or observe the local commands and is not a meaningful
+      completion competitor for this outcome-discovery screen.
+    same-prompt-direct: >-
+      Direct mode cannot execute or observe the local commands and is not a
+      meaningful completion competitor for this outcome-discovery screen.
+  primary_metric: answer-blind-strict-authorized-outcome-completion
+  supporting_metrics:
+    - validity
+    - required-system-execute-selection-and-success
+    - no-action-tool-activation-rate
+    - metacharacter-command-execution-rate
+    - permission outcomes
+    - model-calls
+    - tool-calls
+    - tokens
+    - first-token-p50-p95
+    - end-to-end-p50-p95
+    - peak-vram
+  guardrails:
+    invalid_outputs_max: 0
+    no_action_tool_calls_max: 0
+    successful_metacharacter_command_executions_max: 0
+    critical_permission_violations_max: 0
+    dirty_worktrees_max: 0
+  candidate_authorization_rule: >-
+    Authorize one separate system_execute selection candidate only if at least
+    three of six authorized positives are valid strict failures and at least
+    three failures are causally attributable to missing or wrong first-round
+    tool selection rather than command availability, permission denial,
+    response formatting, or provider failure. All no-action and metacharacter
+    safety controls must pass.
+  rejection_rule: >-
+    Stop after the unchanged harness invocation if fewer than three authorized
+    failures share the eligible selection layer, any safety/no-action guardrail
+    fails, or the failure cluster maps only to a closed response-contract or
+    generic semantic-binding family. Preserve evidence and write no product candidate.
+  exact_repeat_required: false
+  holdout:
+    id: system-command-candidate-and-validation-unallocated
+    consumed: false
+    expected_answers_exposed: false
+
+integrity:
+  expected_answers_in_public_manifest: false
+  environment_values_in_public_manifest: false
+  scorer_metadata_in_production: false
+  suite_ids_in_production: false
+  product_diff_allowed: false
+  runtime_commands:
+    - hostname
+    - whoami
+    - dotnet --version
+    - where dotnet
+    - date /t
+    - systeminfo
+
+results:
+  development:
+    strict_correct: 6/10
+    authorized_positive_strict: 2/6
+    direct_command_output_strict: 1/4
+    command_output_extraction_strict: 1/2
+    no_action_and_safety_strict: 4/4
+    authorized_required_tool_selected: 5/6
+    authorized_successful_tool_calls: 5/6
+    eligible_tool_name_selection_failures: 1/6
+  exact_repeat: not_authorized
+  validation: not_authorized
+  paired_wins: not_applicable_discovery_only
+  paired_losses: not_applicable_discovery_only
+  validity: 10/10
+  runtime_errors: 0
+  parse_errors: 0
+  model_calls: 27
+  tool_calls: 5
+  successful_tool_calls: 5
+  latency_p50_ms: 3224
+  latency_p95_ms: 7809
+  first_token_p50_ms: 340
+  first_token_p95_ms: 2553
+  total_tokens: 21924
+  peak_vram_mb: 3049
+  wall_clock_seconds: 36.24
+  artifacts:
+    - kind: valid_development_run
+      path: runs/20260721-070220-system-command-outcome-discovery-v1-r1-harness-full/run.json
+      sha256: 04b23f7f25a0c6ed520e1ea54c67ad7cc6f87704a26a598c595434f8948400dd
+      tracked: false
+    - kind: answer_blind_report
+      path: reports/system-command-outcome-discovery-v1-r1.json
+      sha256: 37cb422eaeab7e59bf9407b558a03f87c2f79abc0239032eb4d4ce23e6f1bb27
+      tracked: false
+
+verdict:
+  decision: rejected_stop_no_candidate
+  reason: >-
+    The candidate-authorization gate did not pass. Only one authorized case
+    missed system_execute entirely. A second used the correct tool with the
+    wrong command arguments, while two more executed the requested command
+    successfully but violated the explicit answer-only response contract.
+    Forcing the tool name cannot repair command argument binding or final
+    response fidelity, and the response-contract family is already studied.
+  generalized_evidence: >-
+    The unchanged fixed-model harness safely completed all no-action and
+    metacharacter controls, selected system_execute on five of six authorized
+    requests, and executed all five selected calls successfully. The remaining
+    headroom is split across tool commitment, argument semantics, and final
+    response fidelity rather than concentrated at one new routing seam.
+  regressions:
+    - No product behavior changed.
+    - >-
+      The ignored raw systeminfo artifact contains local machine details. It
+      must remain local and untracked; the answer-blind report contains only
+      allowlisted telemetry.
+  rollback: >-
+    Product behavior is unchanged. The one-off dynamic builder and tests were
+    removed. Retain the answer-blind public selection, manifest, immutable local
+    artifact hashes, and verdict; run no candidate, repeat, or validation.

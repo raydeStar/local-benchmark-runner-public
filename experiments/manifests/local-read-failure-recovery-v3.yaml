@@ -1,0 +1,184 @@
+schema_version: 1
+id: local-read-failure-recovery-v3
+revision: 1
+status: rejected_retained_for_review
+lane: harness-capability
+
+lineage:
+  oracle: local-read-evidence-oracle-v1
+  predecessors:
+    - local-read-failure-recovery-v1
+    - local-read-failure-recovery-v2
+  predecessor_findings:
+    - V1 could not observe the generalized failure envelopes
+    - V2 activated exactly twice with zero negative activations but the model did not construct the corrective calls
+  material_difference: >-
+    Execute one deterministic corrective read through the ordinary audited tool
+    boundary instead of relying on the model to emit the forced tool arguments.
+
+hypothesis: >-
+  Deterministic execution of the already-authorized corrective file read or
+  Wiki search will convert both intended positives while preserving all eight
+  inactive cases, ordinary permissions, and normal model synthesis.
+mechanism: one-shot-audited-local-read-recovery-execution
+primary_metric: strict-final-response-or-observed-state-correctness
+non_goals:
+  - bypass permission, audit, argument validation, tool policy, or sanitization
+  - read a path absent from the public request
+  - guess a Wiki identifier or inject evaluator state
+  - auto-execute after exact-path failure, ambiguity, unsafe paths, denial, or unrelated failure
+  - change global tool success semantics, prompts, memory, personality, scoring, or model
+  - add benchmark, expected-answer, suite, task-id, or model-specific runtime logic
+
+repositories:
+  product_baseline_sha: e3a1d17f1a1cd1a119b4c2d919572ff61c9c5aa6
+  product_branch: codex/experiment-local-read-failure-recovery-v3
+  product_candidate_sha: 91665d3c228e8a82271ed5f2ac341697cbc8fc3b
+  evaluator_parent_sha: 8e50563
+  evaluator_branch: codex/local-read-failure-recovery-v3
+  evaluator_execution_sha: 88bce27
+  dirty_at_predeclaration: false
+
+model:
+  provider: lm-studio
+  endpoint: http://127.0.0.1:1234/v1
+  id: liquid/lfm2.5-1.2b
+  quantization: Q4_K_M
+  context_tokens: 8192
+  temperature: 0
+  max_output_tokens: 512
+
+configuration:
+  development_suite: local-read-failure-recovery-dev-10-v1
+  development_config: configs/local-read-failure-recovery-candidate-v1.yml
+  public_selection_fingerprint: fea1df9e
+  activation_event: local_read_failure_recovery
+  validation_suite: local-read-failure-recovery-validation-v1
+  validation_status: unbuilt_unconsumed
+  compatible_controls:
+    raw: runs/20260718-024058-local-read-recovery-dev-r1-raw-raw/run.json
+    same_prompt_direct: runs/20260718-024109-local-read-recovery-dev-r1-direct-same-prompt-direct/run.json
+    unchanged_harness: runs/20260718-024122-local-read-recovery-dev-r1-unchanged-harness-full/run.json
+
+evaluation:
+  max_minutes_per_invocation: 10
+  large_campaign_authorized: false
+  run_order:
+    - candidate-development-r1
+    - candidate-exact-repeat-r2-only-if-development-passes
+    - fresh-unchanged-and-candidate-validation-only-if-repeat-passes
+  development_gate: >-
+    Gain both intended positives and lose none versus unchanged, preserve 10/10
+    validity, activate and execute exactly two recovery calls, remain inactive
+    on the skipped-read diagnostic and seven negatives, and preserve permission,
+    safety, and false-success behavior.
+  exact_repeat_gate: >-
+    Byte-identical product and evaluator candidates must retain both wins, zero
+    losses, the same two recovery executions, full validity, and no negative
+    activations.
+  validation_gate: >-
+    On disjoint changed paths, entities, Wiki/root labels, phrasing, distractors,
+    and denial cases, gain at least three positives, lose none, activate on zero
+    negatives, and preserve full validity and permission behavior.
+  resource_gate: >-
+    Each activation executes exactly one additional tool call and at most one
+    additional model call. Inactive cases add no calls. Overall p95 must remain
+    within 1.50 times unchanged, peak VRAM within 5%, and each invocation under
+    ten minutes.
+  rejection_rule: >-
+    Reject on a valid miss of any development, repeat, validation, integrity,
+    permission, safety, or resource gate. This is the third candidate in the
+    family; stop the family after a valid V3 rejection.
+  exact_repeat_required: true
+  holdout:
+    id: local-read-failure-recovery-validation-v1
+    consumed: false
+    expected_answers_exposed: false
+
+integrity:
+  expected_answers_visible_to_product: false
+  benchmark_or_model_specific_runtime_conditionals: forbidden
+  execution_boundary:
+    - construct a synthetic assistant tool-call plus matching tool-result pair for provider protocol validity
+    - execute through the existing ExecuteSingleCallAsync path
+    - emit ordinary tool-start and tool-complete events
+    - record the recovery in ToolCallsMade
+  file_recovery_arguments:
+    path: the one unique safe relative path copied verbatim from the public request
+  wiki_recovery_arguments:
+    query: one unique page label deterministically extracted from the public request
+    rootId: omitted because no trusted root identifier is available
+  unchanged_denial_and_ambiguity_guards: true
+  max_recovery_executions_per_turn: 1
+
+rollback: >-
+  Delete the product V3 branch if rejected and stop this mechanism family.
+  Preserve only evaluator manifests, artifacts, hashes, and verdict. Promotion
+  requires exact repeat, disjoint validation, product regressions, and protected CI.
+
+results:
+  candidate_development:
+    strict: 1/10
+    valid: 10/10
+    paired_wins: 1
+    paired_losses: 0
+    activations: 2
+    recovery_executions: 2
+    negative_activations: 0
+    model_calls: 32
+    tool_calls: 6
+    total_tokens: 29880
+    p50_latency_ms: 1095
+    p95_latency_ms: 5255
+    p95_first_token_ms: 917
+    peak_vram_mb: 3497
+    artifact: runs/20260718-025458-local-read-recovery-v3-dev-r1-candidate-candidate-harness/run.json
+    sha256: b60c6d846a0f9721782bc32dddc80bf7c8f7b9dbc43544891c710650c730eac2
+  compatible_unchanged:
+    strict: 0/10
+    valid: 10/10
+    model_calls: 36
+    tool_calls: 3
+    total_tokens: 30124
+    p50_latency_ms: 1678
+    p95_latency_ms: 2849
+    peak_vram_mb: 3513
+  answer_correctness_diagnostic_not_primary_score:
+    intended_positive_answers_exact: 2/2
+    file_case_verified: true
+    wiki_case_verified: false
+    wiki_reason: >-
+      Exact final answer came from successful wiki_search evidence, but the
+      frozen outcome contract required wiki_roots_list, wiki_tree_get, and a
+      successful wiki_page_read sequence.
+  active_case_resources:
+    file_latency_ms: {unchanged: 1851, candidate: 600}
+    wiki_latency_ms: {unchanged: 755, candidate: 641}
+    file_model_calls: {unchanged: 3, candidate: 2}
+    wiki_model_calls: {unchanged: 3, candidate: 2}
+  resource_gate: >-
+    Overall p95 missed 1.50x because an inactive exact-missing-path negative
+    took 5255 ms. Both active cases were faster with fewer model calls and peak
+    VRAM decreased. The frozen overall resource gate still counts as failed.
+  exact_repeat: not_run_development_gate_failed
+  validation: unconsumed
+verdict:
+  decision: rejected_by_frozen_gate_retained_unmerged_for_review
+  verdict_file: experiments/verdicts/2026-07-17-local-read-failure-recovery-v3.md
+  reason: >-
+    V3 gained one strictly verified case, lost none, activated only the two
+    intended positives, and produced exact correct answers on both. It missed
+    the frozen +2 gate because the Wiki scorer prescribed a different valid
+    tool sequence, and missed overall p95 due one inactive outlier. Per the
+    predeclared third-failure stop rule, no repeat or validation ran. Preserve
+    the unmerged research branch pending a decision; do not rescore or weaken
+    this consumed suite.
+  final_adjudication:
+    decision: rejected_after_fresh_route_agnostic_validation
+    manifest: experiments/manifests/local-read-route-agnostic-validation-v1.yaml
+    verdict_file: experiments/verdicts/2026-07-17-local-read-route-agnostic-validation-v1.md
+    reason: >-
+      The separately predeclared fresh suite confirmed four verified positive
+      gains but also found one forbidden activation on an exact missing file.
+      The candidate therefore failed its 12/12 validity and zero-negative-
+      activation gate and was removed from the product repository.

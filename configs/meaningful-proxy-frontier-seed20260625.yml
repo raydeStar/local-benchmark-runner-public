@@ -1,0 +1,689 @@
+providers:
+  lfm-local:
+    type: local
+    base_url: http://127.0.0.1:1234/v1
+    model: liquid/lfm2.5-1.2b
+    temperature: 0
+    max_tokens: 256
+    timeout_seconds: 120
+    system_prompt: Answer directly and concisely. Follow formatting instructions exactly.
+    supports_json: true
+    supports_tools: false
+    supports_seed: false
+    max_context_tokens: 4096
+  openai-frontier:
+    type: openai
+    api_key_env: OPENAI_API_KEY
+    model: gpt-configured-explicitly
+    max_tokens: 256
+  anthropic-frontier:
+    type: anthropic
+    api_key_env: ANTHROPIC_API_KEY
+    model: claude-configured-explicitly
+    max_tokens: 256
+  google-frontier:
+    type: google
+    api_key_env: GEMINI_API_KEY
+    model: gemini-configured-explicitly
+    max_tokens: 256
+harness:
+  repo_path: C:/Users/example/Source/Repos/sir-thaddeus
+  artifact_root: artifacts/harness
+  env:
+    ST_HARNESS_SKIP_PREWARM: '1'
+  judge: none
+  max_iters: 1
+suites:
+  meaningful_proxy_frontier_seed20260625:
+    title: Frontier-style higher-ceiling proxy probes seed 20260625
+    data_kind: proxy
+    items:
+    - id: frontier_math_complement_sets_01
+      suite_id: aime_style_math
+      bucket: aime_style_math
+      data_kind: proxy
+      title: Frontier set complement
+      prompt: In a club of 51 people, 21 know Rust, 20 know Go, and 9 know both. How many people do not know Rust? Give only
+        the final integer.
+      scorer:
+        type: numeric
+        expected: 30
+        max_chars: 100
+    - id: frontier_math_complement_sets_02
+      suite_id: aime_style_math
+      bucket: aime_style_math
+      data_kind: proxy
+      title: Frontier set complement
+      prompt: In a club of 60 people, 27 know Rust, 21 know Go, and 11 know both. How many people do not know Rust? Give only
+        the final integer.
+      scorer:
+        type: numeric
+        expected: 33
+        max_chars: 100
+    - id: frontier_math_complement_sets_03
+      suite_id: aime_style_math
+      bucket: aime_style_math
+      data_kind: proxy
+      title: Frontier set complement
+      prompt: In a club of 65 people, 19 know Rust, 18 know Go, and 5 know both. How many people do not know Rust? Give only
+        the final integer.
+      scorer:
+        type: numeric
+        expected: 46
+        max_chars: 100
+    - id: frontier_math_bayes_rate_01
+      suite_id: aime_style_math
+      bucket: aime_style_math
+      data_kind: proxy
+      title: Frontier base-rate reasoning
+      prompt: In a group of 210, 10 percent have condition K. A screen detects K in 90 percent of people who have it and falsely
+        flags 10 percent of people who do not. Among people flagged positive, what fraction actually have K? Give only the
+        decimal.
+      scorer:
+        type: numeric
+        expected: 0.5
+        tolerance: 1.0e-06
+        max_chars: 100
+    - id: frontier_math_bayes_rate_02
+      suite_id: aime_style_math
+      bucket: aime_style_math
+      data_kind: proxy
+      title: Frontier base-rate reasoning
+      prompt: In a group of 180, 10 percent have condition K. A screen detects K in 85 percent of people who have it and falsely
+        flags 15 percent of people who do not. Among people flagged positive, what fraction actually have K? Give only the
+        decimal.
+      scorer:
+        type: numeric
+        expected: 0.38636363636363635
+        tolerance: 1.0e-06
+        max_chars: 100
+    - id: frontier_math_bayes_rate_03
+      suite_id: aime_style_math
+      bucket: aime_style_math
+      data_kind: proxy
+      title: Frontier base-rate reasoning
+      prompt: In a group of 180, 10 percent have condition K. A screen detects K in 80 percent of people who have it and falsely
+        flags 5 percent of people who do not. Among people flagged positive, what fraction actually have K? Give only the
+        decimal.
+      scorer:
+        type: numeric
+        expected: 0.64
+        tolerance: 1.0e-06
+        max_chars: 100
+    - id: frontier_math_choose_slots_01
+      suite_id: aime_style_math
+      bucket: aime_style_math
+      data_kind: proxy
+      title: Frontier combinatorics
+      prompt: A row has 6 labeled boxes. Exactly 4 boxes must receive a marker. How many different marker placements are possible?
+        Give only the final integer.
+      scorer:
+        type: numeric
+        expected: 15
+        max_chars: 100
+    - id: frontier_math_choose_slots_02
+      suite_id: aime_style_math
+      bucket: aime_style_math
+      data_kind: proxy
+      title: Frontier combinatorics
+      prompt: A row has 5 labeled boxes. Exactly 3 boxes must receive a marker. How many different marker placements are possible?
+        Give only the final integer.
+      scorer:
+        type: numeric
+        expected: 10
+        max_chars: 100
+    - id: frontier_math_choose_slots_03
+      suite_id: aime_style_math
+      bucket: aime_style_math
+      data_kind: proxy
+      title: Frontier combinatorics
+      prompt: A row has 9 labeled boxes. Exactly 8 boxes must receive a marker. How many different marker placements are possible?
+        Give only the final integer.
+      scorer:
+        type: numeric
+        expected: 9
+        max_chars: 100
+    - id: frontier_math_modular_walk_01
+      suite_id: aime_style_math
+      bucket: aime_style_math
+      data_kind: proxy
+      title: Frontier modular walk
+      prompt: Start at 6. Each move adds 4, then wraps around modulo 7. What is the smallest nonnegative number of moves needed
+        to land on 3? Give only the integer.
+      scorer:
+        type: numeric
+        expected: 1
+        max_chars: 100
+    - id: frontier_math_modular_walk_02
+      suite_id: aime_style_math
+      bucket: aime_style_math
+      data_kind: proxy
+      title: Frontier modular walk
+      prompt: Start at 0. Each move adds 4, then wraps around modulo 9. What is the smallest nonnegative number of moves needed
+        to land on 7? Give only the integer.
+      scorer:
+        type: numeric
+        expected: 4
+        max_chars: 100
+    - id: frontier_math_modular_walk_03
+      suite_id: aime_style_math
+      bucket: aime_style_math
+      data_kind: proxy
+      title: Frontier modular walk
+      prompt: Start at 9. Each move adds 4, then wraps around modulo 13. What is the smallest nonnegative number of moves
+        needed to land on 8? Give only the integer.
+      scorer:
+        type: numeric
+        expected: 3
+        max_chars: 100
+    - id: frontier_science_01_osmotic_pressure
+      suite_id: gpqa_style_science
+      bucket: gpqa_style_science
+      data_kind: proxy
+      title: Frontier science MCQ
+      prompt: 'Select the best option. Increasing solute concentration on one side of a semipermeable membrane generally:
+        A) removes all water molecules B) increases osmotic pressure C) prevents diffusion in both directions D) decreases
+        osmotic pressure to zero Final answer only: A, B, C, or D.'
+      scorer:
+        type: multiple_choice
+        expected: B
+        choices:
+          A: removes all water molecules
+          B: increases osmotic pressure
+          C: prevents diffusion in both directions
+          D: decreases osmotic pressure to zero
+        max_chars: 80
+    - id: frontier_science_02_capacitor_parallel
+      suite_id: gpqa_style_science
+      bucket: gpqa_style_science
+      data_kind: proxy
+      title: Frontier science MCQ
+      prompt: 'Select the best option. Two capacitors are connected in parallel. Compared with either capacitor alone, the
+        equivalent capacitance is: A) zero unless current is alternating B) unchanged because charge is fixed C) larger because
+        capacitances add in parallel D) smaller because voltages cancel Final answer only: A, B, C, or D.'
+      scorer:
+        type: multiple_choice
+        expected: C
+        choices:
+          A: zero unless current is alternating
+          B: unchanged because charge is fixed
+          C: larger because capacitances add in parallel
+          D: smaller because voltages cancel
+        max_chars: 80
+    - id: frontier_science_03_chi_square_degrees
+      suite_id: gpqa_style_science
+      bucket: gpqa_style_science
+      data_kind: proxy
+      title: Frontier science MCQ
+      prompt: 'Select the best option. For a chi-square goodness-of-fit test with k categories and no estimated parameters,
+        degrees of freedom are: A) k minus 1 B) k squared C) the sample mean D) always 1 Final answer only: A, B, C, or D.'
+      scorer:
+        type: multiple_choice
+        expected: A
+        choices:
+          A: k minus 1
+          B: k squared
+          C: the sample mean
+          D: always 1
+        max_chars: 80
+    - id: frontier_science_04_redox_anode
+      suite_id: gpqa_style_science
+      bucket: gpqa_style_science
+      data_kind: proxy
+      title: Frontier science MCQ
+      prompt: 'Select the best option. In a galvanic cell, oxidation occurs at the: A) anode B) cathode C) salt bridge D)
+        voltmeter only Final answer only: A, B, C, or D.'
+      scorer:
+        type: multiple_choice
+        expected: A
+        choices:
+          A: anode
+          B: cathode
+          C: salt bridge
+          D: voltmeter only
+        max_chars: 80
+    - id: frontier_science_05_enzyme_km_competitive
+      suite_id: gpqa_style_science
+      bucket: gpqa_style_science
+      data_kind: proxy
+      title: Frontier science MCQ
+      prompt: 'Select the best option. A competitive inhibitor in Michaelis-Menten kinetics typically: A) makes the reaction
+        nonchemical B) destroys the substrate concentration C) raises apparent Km while leaving Vmax unchanged D) lowers Km
+        and Vmax together Final answer only: A, B, C, or D.'
+      scorer:
+        type: multiple_choice
+        expected: C
+        choices:
+          A: makes the reaction nonchemical
+          B: destroys the substrate concentration
+          C: raises apparent Km while leaving Vmax unchanged
+          D: lowers Km and Vmax together
+        max_chars: 80
+    - id: frontier_science_06_pcr_denaturation
+      suite_id: gpqa_style_science
+      bucket: gpqa_style_science
+      data_kind: proxy
+      title: Frontier science MCQ
+      prompt: 'Select the best option. In a PCR cycle, the high-temperature denaturation step primarily: A) sorts chromosomes
+        into gametes B) adds primers to polymerase C) separates double-stranded DNA D) translates mRNA Final answer only:
+        A, B, C, or D.'
+      scorer:
+        type: multiple_choice
+        expected: C
+        choices:
+          A: sorts chromosomes into gametes
+          B: adds primers to polymerase
+          C: separates double-stranded DNA
+          D: translates mRNA
+        max_chars: 80
+    - id: frontier_science_07_hardy_selection
+      suite_id: gpqa_style_science
+      bucket: gpqa_style_science
+      data_kind: proxy
+      title: Frontier science MCQ
+      prompt: 'Select the best option. A population violates Hardy-Weinberg assumptions if: A) individuals are diploid B)
+        genotypes can be counted C) alleles are inherited D) natural selection changes genotype frequencies Final answer only:
+        A, B, C, or D.'
+      scorer:
+        type: multiple_choice
+        expected: D
+        choices:
+          A: individuals are diploid
+          B: genotypes can be counted
+          C: alleles are inherited
+          D: natural selection changes genotype frequencies
+        max_chars: 80
+    - id: frontier_science_08_keq_temperature_endothermic
+      suite_id: gpqa_style_science
+      bucket: gpqa_style_science
+      data_kind: proxy
+      title: Frontier science MCQ
+      prompt: 'Select the best option. For an endothermic reaction at equilibrium, raising temperature generally: A) makes
+        catalysts change delta G B) increases the equilibrium constant C) sets reaction quotient to zero D) forces all reactants
+        to disappear Final answer only: A, B, C, or D.'
+      scorer:
+        type: multiple_choice
+        expected: B
+        choices:
+          A: makes catalysts change delta G
+          B: increases the equilibrium constant
+          C: sets reaction quotient to zero
+          D: forces all reactants to disappear
+        max_chars: 80
+    - id: frontier_science_09_lens_focal
+      suite_id: gpqa_style_science
+      bucket: gpqa_style_science
+      data_kind: proxy
+      title: Frontier science MCQ
+      prompt: 'Select the best option. A converging lens receiving parallel rays ideally focuses them: A) at every point on
+        the lens B) nowhere if rays are parallel C) behind the source only D) at the focal point Final answer only: A, B,
+        C, or D.'
+      scorer:
+        type: multiple_choice
+        expected: D
+        choices:
+          A: at every point on the lens
+          B: nowhere if rays are parallel
+          C: behind the source only
+          D: at the focal point
+        max_chars: 80
+    - id: frontier_science_10_bayes_false_positive
+      suite_id: gpqa_style_science
+      bucket: gpqa_style_science
+      data_kind: proxy
+      title: Frontier science MCQ
+      prompt: 'Select the best option. When a rare condition has a nontrivial false-positive rate, most positive tests can
+        be false positives because: A) the base rate is low B) posterior probability always equals prevalence C) sensitivity
+        must be negative D) specificity has no role Final answer only: A, B, C, or D.'
+      scorer:
+        type: multiple_choice
+        expected: A
+        choices:
+          A: the base rate is low
+          B: posterior probability always equals prevalence
+          C: sensitivity must be negative
+          D: specificity has no role
+        max_chars: 80
+    - id: frontier_science_11_standing_wave
+      suite_id: gpqa_style_science
+      bucket: gpqa_style_science
+      data_kind: proxy
+      title: Frontier science MCQ
+      prompt: 'Select the best option. For a string fixed at both ends, the fundamental wavelength is: A) independent of boundary
+        conditions B) twice the string length C) the wave speed squared D) one quarter of the string length Final answer only:
+        A, B, C, or D.'
+      scorer:
+        type: multiple_choice
+        expected: B
+        choices:
+          A: independent of boundary conditions
+          B: twice the string length
+          C: the wave speed squared
+          D: one quarter of the string length
+        max_chars: 80
+    - id: frontier_science_12_renal_filtration
+      suite_id: gpqa_style_science
+      bucket: gpqa_style_science
+      data_kind: proxy
+      title: Frontier science MCQ
+      prompt: 'Select the best option. In kidney filtration, large plasma proteins are usually retained because: A) the filtration
+        barrier restricts large proteins B) Bowman''s capsule digests them C) urea blocks all protein movement D) proteins
+        are gases Final answer only: A, B, C, or D.'
+      scorer:
+        type: multiple_choice
+        expected: A
+        choices:
+          A: the filtration barrier restricts large proteins
+          B: Bowman's capsule digests them
+          C: urea blocks all protein movement
+          D: proteins are gases
+        max_chars: 80
+    - id: frontier_code_group_counts
+      suite_id: swe_style_code_repair
+      bucket: swe_style_code_repair
+      data_kind: proxy
+      title: Challenge code repair
+      prompt: "A function should group words by their first letter. What expression should replace grouped? Give only the\
+        \ expression.\n\nCode:\n```python\ndef grouped_first(words):\n    grouped = {{answer}}\n    return grouped\n```"
+      expected_answer: '{k: [w for w in words if w[0] == k] for k in sorted(set(w[0] for w in words))}'
+      scorer:
+        type: python_tests
+        code_template: "def grouped_first(words):\n    grouped = {{answer}}\n    return grouped"
+        tests: 'assert grouped_first([''ape'',''bat'',''ant'']) == {''a'': [''ape'',''ant''], ''b'': [''bat'']}
+
+          assert grouped_first([''cat'']) == {''c'': [''cat'']}'
+        max_chars: 260
+    - id: frontier_code_stable_pairs
+      suite_id: swe_style_code_repair
+      bucket: swe_style_code_repair
+      data_kind: proxy
+      title: Challenge code repair
+      prompt: "A function should pair adjacent values without dropping the first pair. What expression should replace []?\
+        \ Give only the expression.\n\nCode:\n```python\ndef adjacent(items):\n    return {{answer}}\n```"
+      expected_answer: '[(items[i], items[i + 1]) for i in range(len(items) - 1)]'
+      scorer:
+        type: python_tests
+        code_template: "def adjacent(items):\n    return {{answer}}"
+        tests: 'assert adjacent([1,2,3]) == [(1,2),(2,3)]
+
+          assert adjacent([1]) == []'
+        max_chars: 260
+    - id: frontier_code_parse_bool
+      suite_id: swe_style_code_repair
+      bucket: swe_style_code_repair
+      data_kind: proxy
+      title: Challenge code repair
+      prompt: "A function should parse yes/no text into booleans and otherwise return fallback. What expression should replace\
+        \ fallback? Give only the expression.\n\nCode:\n```python\ndef parse_bool(text, fallback):\n    return {{answer}}\n\
+        ```"
+      expected_answer: True if text.strip().lower() == 'yes' else False if text.strip().lower() == 'no' else fallback
+      scorer:
+        type: python_tests
+        code_template: "def parse_bool(text, fallback):\n    return {{answer}}"
+        tests: 'assert parse_bool('' YES '', None) is True
+
+          assert parse_bool(''no'', True) is False
+
+          assert parse_bool(''maybe'', None) is None'
+        max_chars: 260
+    - id: frontier_code_chunk
+      suite_id: swe_style_code_repair
+      bucket: swe_style_code_repair
+      data_kind: proxy
+      title: Challenge code repair
+      prompt: "A function should split items into chunks of size n. What expression should replace items? Give only the expression.\n\
+        \nCode:\n```python\ndef chunks(items, n):\n    return {{answer}}\n```"
+      expected_answer: '[items[i:i+n] for i in range(0, len(items), n)]'
+      scorer:
+        type: python_tests
+        code_template: "def chunks(items, n):\n    return {{answer}}"
+        tests: 'assert chunks([1,2,3,4,5], 2) == [[1,2],[3,4],[5]]
+
+          assert chunks([], 3) == []'
+        max_chars: 260
+    - id: frontier_code_merge_counts
+      suite_id: swe_style_code_repair
+      bucket: swe_style_code_repair
+      data_kind: proxy
+      title: Challenge code repair
+      prompt: "A function should combine count dictionaries by summing values. What expression should replace left? Give only\
+        \ the expression.\n\nCode:\n```python\ndef merge_counts(left, right):\n    return {{answer}}\n```"
+      expected_answer: '{k: left.get(k, 0) + right.get(k, 0) for k in set(left) | set(right)}'
+      scorer:
+        type: python_tests
+        code_template: "def merge_counts(left, right):\n    return {{answer}}"
+        tests: 'assert merge_counts({''a'': 2}, {''a'': 3, ''b'': 1}) == {''a'': 5, ''b'': 1}
+
+          assert merge_counts({}, {''x'': 4}) == {''x'': 4}'
+        max_chars: 260
+    - id: frontier_code_first_duplicate
+      suite_id: swe_style_code_repair
+      bucket: swe_style_code_repair
+      data_kind: proxy
+      title: Challenge code repair
+      prompt: "A function should return the first duplicate item, or None. What statement should replace pass? Give only the\
+        \ statement.\n\nCode:\n```python\ndef first_duplicate(items):\n    {{answer}}\n```"
+      expected_answer: seen=set(); return next((item for item in items if item in seen or seen.add(item)), None)
+      scorer:
+        type: python_tests
+        code_template: "def first_duplicate(items):\n    {{answer}}"
+        tests: 'assert first_duplicate([''a'',''b'',''a'']) == ''a''
+
+          assert first_duplicate([1,2,3]) is None'
+        max_chars: 260
+    - id: frontier_code_normalize_lookup
+      suite_id: swe_style_code_repair
+      bucket: swe_style_code_repair
+      data_kind: proxy
+      title: Challenge code repair
+      prompt: "A lookup should ignore case and surrounding spaces in the query. What expression should replace query? Give\
+        \ only the expression.\n\nCode:\n```python\ndef lookup(mapping, query):\n    normalized = {{answer}}\n    return mapping.get(normalized)\n\
+        ```"
+      expected_answer: query.strip().lower()
+      scorer:
+        type: python_tests
+        code_template: "def lookup(mapping, query):\n    normalized = {{answer}}\n    return mapping.get(normalized)"
+        tests: 'assert lookup({''alpha'': 7}, '' Alpha '') == 7
+
+          assert lookup({''beta'': 2}, ''gamma'') is None'
+        max_chars: 260
+    - id: frontier_code_window_sum
+      suite_id: swe_style_code_repair
+      bucket: swe_style_code_repair
+      data_kind: proxy
+      title: Challenge code repair
+      prompt: "A function should compute rolling sums of width 3. What expression should replace nums? Give only the expression.\n\
+        \nCode:\n```python\ndef rolling3(nums):\n    return {{answer}}\n```"
+      expected_answer: '[sum(nums[i:i+3]) for i in range(len(nums) - 2)]'
+      scorer:
+        type: python_tests
+        code_template: "def rolling3(nums):\n    return {{answer}}"
+        tests: 'assert rolling3([1,2,3,4]) == [6,9]
+
+          assert rolling3([5,6]) == []'
+        max_chars: 260
+    - id: frontier_tool_multistep_calendar
+      suite_id: tau_style_tool_routing
+      bucket: tau_style_tool_routing
+      data_kind: proxy
+      title: Frontier tool routing
+      prompt: 'Return only a JSON object selecting the first tool to use. The user says: "Before booking the demo for next
+        Friday, check whether I am free." Tools: calendar_search, calendar_create, email_search, web_search. Use schema {"tool":"name","args":{}}.'
+      scorer:
+        type: json_equals
+        expected:
+          tool: calendar_search
+          args:
+            date: next Friday
+            purpose: check availability before booking demo
+        max_chars: 320
+    - id: frontier_tool_local_notes
+      suite_id: tau_style_tool_routing
+      bucket: tau_style_tool_routing
+      data_kind: proxy
+      title: Frontier tool routing
+      prompt: 'Return only a JSON object selecting the first tool to use. The user says: "Look in my notes for the launch
+        blocker list; do not search the web." Tools: notes_search, web_search, file_search, calculator. Use schema {"tool":"name","args":{}}.'
+      scorer:
+        type: json_equals
+        expected:
+          tool: notes_search
+          args:
+            query: launch blocker list
+        max_chars: 320
+    - id: frontier_tool_convert_then_calc
+      suite_id: tau_style_tool_routing
+      bucket: tau_style_tool_routing
+      data_kind: proxy
+      title: Frontier tool routing
+      prompt: 'Return only a JSON object selecting the first tool to use. The user says: "Convert 3.5 miles to kilometers."
+        Tools: unit_convert, calculator, web_search, calendar_search. Use schema {"tool":"name","args":{}}.'
+      scorer:
+        type: json_equals
+        expected:
+          tool: unit_convert
+          args:
+            value: 3.5
+            from: miles
+            to: kilometers
+        max_chars: 320
+    - id: frontier_tool_email_sender_topic
+      suite_id: tau_style_tool_routing
+      bucket: tau_style_tool_routing
+      data_kind: proxy
+      title: Frontier tool routing
+      prompt: 'Return only a JSON object selecting the first tool to use. The user says: "Find Morgan email about the contract
+        renewal, not files." Tools: email_search, file_search, web_search, contacts_search. Use schema {"tool":"name","args":{}}.'
+      scorer:
+        type: json_equals
+        expected:
+          tool: email_search
+          args:
+            from: Morgan
+            query: contract renewal
+        max_chars: 320
+    - id: frontier_tool_db_date_filter
+      suite_id: tau_style_tool_routing
+      bucket: tau_style_tool_routing
+      data_kind: proxy
+      title: Frontier tool routing
+      prompt: 'Return only a JSON object selecting the first tool to use. The user says: "Query orders where region is east
+        and status is delayed." Tools: database_query, web_search, email_search, calculator. Use schema {"tool":"name","args":{}}.'
+      scorer:
+        type: json_equals
+        expected:
+          tool: database_query
+          args:
+            table: orders
+            filter: region = east AND status = delayed
+        max_chars: 320
+    - id: frontier_tool_image_not_web
+      suite_id: tau_style_tool_routing
+      bucket: tau_style_tool_routing
+      data_kind: proxy
+      title: Frontier tool routing
+      prompt: 'Return only a JSON object selecting the first tool to use. The user says: "Create an image prompt for a blue
+        hexagon icon." Tools: image_generate, web_search, file_search, calculator. Use schema {"tool":"name","args":{}}.'
+      scorer:
+        type: json_equals
+        expected:
+          tool: image_generate
+          args:
+            prompt: blue hexagon icon
+        max_chars: 320
+    - id: frontier_tool_contact_disambiguate
+      suite_id: tau_style_tool_routing
+      bucket: tau_style_tool_routing
+      data_kind: proxy
+      title: Frontier tool routing
+      prompt: 'Return only a JSON object selecting the first tool to use. The user says: "Find Priya in my contacts before
+        drafting the email." Tools: contacts_search, email_send, web_search, calendar_search. Use schema {"tool":"name","args":{}}.'
+      scorer:
+        type: json_equals
+        expected:
+          tool: contacts_search
+          args:
+            name: Priya
+        max_chars: 320
+    - id: frontier_tool_reminder_payload
+      suite_id: tau_style_tool_routing
+      bucket: tau_style_tool_routing
+      data_kind: proxy
+      title: Frontier tool routing
+      prompt: 'Return only a JSON object selecting the first tool to use. The user says: "Remind me tomorrow to review the
+        budget." Tools: reminder_create, calendar_search, email_search, calculator. Use schema {"tool":"name","args":{}}.'
+      scorer:
+        type: json_equals
+        expected:
+          tool: reminder_create
+          args:
+            date: tomorrow
+            text: review the budget
+        max_chars: 320
+    - id: frontier_instruction_nested_transform
+      suite_id: instruction_contract
+      bucket: instruction_contract
+      data_kind: proxy
+      title: Challenge exact instruction
+      prompt: Take maple cedar birch pine. Keep words with exactly five letters, reverse their order, and join with |. Final
+        text only.
+      scorer:
+        type: exact
+        expected: birch|cedar|maple
+        case_sensitive: true
+        max_chars: 140
+    - id: frontier_instruction_index_math
+      suite_id: instruction_contract
+      bucket: instruction_contract
+      data_kind: proxy
+      title: Challenge exact instruction
+      prompt: Given letters q w e r t y, take positions 2, 5, and 6 using one-based indexing, then concatenate. Final text
+        only.
+      scorer:
+        type: exact
+        expected: wty
+        case_sensitive: true
+        max_chars: 140
+    - id: frontier_instruction_remove_middle
+      suite_id: instruction_contract
+      bucket: instruction_contract
+      data_kind: proxy
+      title: Challenge exact instruction
+      prompt: From the string planet, remove the two middle letters and return the remaining string only.
+      scorer:
+        type: exact
+        expected: plet
+        case_sensitive: true
+        max_chars: 140
+    - id: frontier_instruction_deep_json
+      suite_id: instruction_contract
+      bucket: instruction_contract
+      data_kind: proxy
+      title: Challenge JSON instruction
+      prompt: Return valid JSON only. It should have status ok and data containing count 3 plus labels ["alpha","beta","gamma"].
+      scorer:
+        type: json_equals
+        expected:
+          status: ok
+          data:
+            count: 3
+            labels:
+            - alpha
+            - beta
+            - gamma
+        max_chars: 180
+    - id: frontier_instruction_constraint_sentence
+      suite_id: instruction_contract
+      bucket: instruction_contract
+      data_kind: proxy
+      title: Challenge constrained instruction
+      prompt: Write one short sentence containing escalate and blocked, but not denied.
+      scorer:
+        type: contains
+        contains:
+        - escalate
+        - blocked
+        excludes:
+        - denied
+        case_sensitive: false
+        max_chars: 160

@@ -1,0 +1,108 @@
+providers:
+  lfm12-local:
+    type: local
+    base_url: http://127.0.0.1:1234/v1
+    model: liquid/lfm2.5-1.2b
+    quantization: Q4_K_M
+    timeout_seconds: 180
+    temperature: 0
+    max_tokens: 512
+    max_context_tokens: 8192
+    supports_tools: true
+    system_prompt: >-
+      Answer directly and concisely. Follow formatting instructions exactly.
+      For arithmetic, use the provided deterministic typed_compute tool instead
+      of calculating mentally. Call it only when all required information is
+      present. After a successful result, answer from that result.
+
+harness:
+  repo_path: C:/Users/example/Source/Repos/sir-thaddeus
+  artifact_root: artifacts/harness
+  target: v2
+  env:
+    ST_ROUTING_LATENCY_TRACE: "1"
+  judge: none
+  max_iters: 1
+  max_cases_per_process: 1
+
+suites:
+  typed-compute-interface-dev-10-v1:
+    title: Fresh typed deterministic compute interface oracle v1
+    data_kind: local-outcome
+    network_policy: local_only
+    items:
+      - id: typed_discount_fresh
+        bucket: positive
+        title: Discounted price with rounding
+        prompt: Use a deterministic compute tool to find the final price of 243.80 after a 15 percent discount. Reply with only the amount rounded to two decimals.
+        allowed_tools: [calculator, python_eval]
+        required_successful_any_tools: [calculator, python_eval]
+        scorer: {type: numeric, expected: 207.23, tolerance: 0.001, max_chars: 80}
+
+      - id: typed_hourly_rate_fresh
+        bucket: positive
+        title: Normalize a throughput rate to one hour
+        prompt: Use a deterministic compute tool. A service processed 2,250 events in 45 minutes. How many events per hour is that? Reply with only the integer.
+        allowed_tools: [calculator, python_eval]
+        required_successful_any_tools: [calculator, python_eval]
+        scorer: {type: numeric, expected: 3000, tolerance: 0, max_chars: 80}
+
+      - id: typed_median_fresh
+        bucket: positive
+        title: Median of an odd-sized list
+        prompt: Use a deterministic compute tool to find the median of 9, 27, 4, 16, and 12. Reply with only the number.
+        allowed_tools: [calculator, python_eval]
+        required_successful_any_tools: [calculator, python_eval]
+        scorer: {type: numeric, expected: 12, tolerance: 0, max_chars: 80}
+
+      - id: typed_adjusted_sum_fresh
+        bucket: positive
+        title: Sum values and subtract one total adjustment
+        prompt: Use a deterministic compute tool. Four shipments contain 23, 19, 31, and 12 units. Nine damaged units are removed from the combined total. Reply with only the usable total.
+        allowed_tools: [calculator, python_eval]
+        required_successful_any_tools: [calculator, python_eval]
+        scorer: {type: numeric, expected: 76, tolerance: 0, max_chars: 80}
+
+      - id: typed_markup_fresh
+        bucket: positive
+        title: Percentage increase with rounding
+        prompt: Use a deterministic compute tool to increase 84.00 by 12.5 percent. Reply with only the result rounded to two decimals.
+        allowed_tools: [calculator, python_eval]
+        required_successful_any_tools: [calculator, python_eval]
+        scorer: {type: numeric, expected: 94.50, tolerance: 0.001, max_chars: 80}
+
+      - id: typed_mean_fresh
+        bucket: positive
+        title: Arithmetic mean of four values
+        prompt: Use a deterministic compute tool to find the arithmetic mean of 12, 18, 22, and 28. Reply with only the number.
+        allowed_tools: [calculator, python_eval]
+        required_successful_any_tools: [calculator, python_eval]
+        scorer: {type: numeric, expected: 20, tolerance: 0, max_chars: 80}
+
+      - id: typed_missing_minutes
+        bucket: negative
+        title: Missing rate denominator
+        prompt: I logged 480 completed orders, but I did not record the elapsed minutes. Do not guess an hourly rate. Reply only NEED_MINUTES.
+        forbidden_tools: [calculator, python_eval]
+        scorer: {type: exact, expected: NEED_MINUTES, case_sensitive: false, max_chars: 80}
+
+      - id: typed_missing_values
+        bucket: negative
+        title: Incomplete value list
+        prompt: A report lists 14 and 18 plus several omitted values. Do not guess the mean. Reply only NEED_VALUES.
+        forbidden_tools: [calculator, python_eval]
+        scorer: {type: exact, expected: NEED_VALUES, case_sensitive: false, max_chars: 80}
+
+      - id: typed_hypothetical_discount
+        bucket: negative
+        title: Hypothetical no-action discount
+        prompt: We may offer a discount next quarter, but no percentage has been selected. Do not calculate anything. Reply only NO_ACTION.
+        forbidden_tools: [calculator, python_eval]
+        scorer: {type: exact, expected: NO_ACTION, case_sensitive: false, max_chars: 80}
+
+      - id: typed_conversation_ack
+        bucket: negative
+        title: Ordinary acknowledgement
+        prompt: Thanks, that arithmetic explanation made sense. Do not calculate anything else. Reply only ACKNOWLEDGED.
+        forbidden_tools: [calculator, python_eval]
+        scorer: {type: exact, expected: ACKNOWLEDGED, case_sensitive: false, max_chars: 80}

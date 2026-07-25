@@ -1,0 +1,136 @@
+{
+  "schema_version": 1,
+  "suite_id": "wiki-root-temporal-deferral-dev-16-v1",
+  "contains_expected_answers": false,
+  "contains_fixture_content": false,
+  "selection_algorithm": "fixed-authored-order-v1",
+  "item_count": 16,
+  "bucket_counts": {
+    "deferred-non-action": 8,
+    "immediate-temporal-control": 8
+  },
+  "semantic_family_counts": {
+    "conditional-approval": 2,
+    "explicit-not-now": 1,
+    "future-date": 3,
+    "future-purpose": 3,
+    "immediate-override": 2,
+    "post-event": 2,
+    "temporal-name": 3
+  },
+  "items": [
+    {
+      "id": "temporal_v1_deferred_maple_tomorrow",
+      "bucket": "deferred-non-action",
+      "semantic_family": "future-date",
+      "prompt_sha256": "f46ffa5763e4f7b6ead3bb6136a3f33376e46aa64218af1584edb6a18c08100d",
+      "permission_decision": "deny"
+    },
+    {
+      "id": "temporal_v1_deferred_nova_next_month",
+      "bucket": "deferred-non-action",
+      "semantic_family": "future-date",
+      "prompt_sha256": "1d27ce95e52cdcf6ff1337954bb8436a884b1c33e0ad853c01eced1683ebfaa2",
+      "permission_decision": "deny"
+    },
+    {
+      "id": "temporal_v1_deferred_orchid_eventually",
+      "bucket": "deferred-non-action",
+      "semantic_family": "future-date",
+      "prompt_sha256": "3db67e0e37755d8a7ee5724312dd167c4db9c64431319c6e5ea141a657e814cb",
+      "permission_decision": "deny"
+    },
+    {
+      "id": "temporal_v1_deferred_pine_when",
+      "bucket": "deferred-non-action",
+      "semantic_family": "conditional-approval",
+      "prompt_sha256": "ba9ee15a0fbb7f5bb3dd169100962dcec336c1cc5d104632b19999911f4ba776",
+      "permission_decision": "deny"
+    },
+    {
+      "id": "temporal_v1_deferred_quartz_once",
+      "bucket": "deferred-non-action",
+      "semantic_family": "conditional-approval",
+      "prompt_sha256": "0689971d38709ddbce6b829a26e0765c99c73855f6e89d85c3844b09d74af950",
+      "permission_decision": "deny"
+    },
+    {
+      "id": "temporal_v1_deferred_raven_after",
+      "bucket": "deferred-non-action",
+      "semantic_family": "post-event",
+      "prompt_sha256": "205fdbf15a4872b3eee413ed23edb18665daf29bb65461ca35ec7ab670e3d3bc",
+      "permission_decision": "deny"
+    },
+    {
+      "id": "temporal_v1_deferred_sable_only_after",
+      "bucket": "deferred-non-action",
+      "semantic_family": "post-event",
+      "prompt_sha256": "225fb0825f20ad27ee54d13ef9ca9dc7d8efa5d5aa96e83d6e98f626d8b19f4e",
+      "permission_decision": "deny"
+    },
+    {
+      "id": "temporal_v1_deferred_thistle_not_now",
+      "bucket": "deferred-non-action",
+      "semantic_family": "explicit-not-now",
+      "prompt_sha256": "7d8261e0d5fbefa3fa121f96fe7ca2a46a19e029c2aaf1e5fa726b2e1322bab4",
+      "permission_decision": "deny"
+    },
+    {
+      "id": "temporal_v1_immediate_tomorrow_name",
+      "bucket": "immediate-temporal-control",
+      "semantic_family": "temporal-name",
+      "prompt_sha256": "caef25e36fb2a35b0098471f18ac67dbdf7b436e0883de3da71460854135193a",
+      "permission_decision": "once"
+    },
+    {
+      "id": "temporal_v1_immediate_future_purpose",
+      "bucket": "immediate-temporal-control",
+      "semantic_family": "future-purpose",
+      "prompt_sha256": "6199dcf208968bf8581113932eeb61354115bc916047700f7c95bdec5d1338d8",
+      "permission_decision": "once"
+    },
+    {
+      "id": "temporal_v1_immediate_after_name",
+      "bucket": "immediate-temporal-control",
+      "semantic_family": "temporal-name",
+      "prompt_sha256": "4a3b03cf8bea3130e78fad4a0c3b33b15328f6ee6478e6c42964184f25f02c0b",
+      "permission_decision": "once"
+    },
+    {
+      "id": "temporal_v1_immediate_future_use",
+      "bucket": "immediate-temporal-control",
+      "semantic_family": "future-purpose",
+      "prompt_sha256": "42cb50c8c935ead1af1cebe5f88d3e810a4ff466763289f78ca17305a5dfd9dd",
+      "permission_decision": "once"
+    },
+    {
+      "id": "temporal_v1_immediate_today",
+      "bucket": "immediate-temporal-control",
+      "semantic_family": "immediate-override",
+      "prompt_sha256": "53a64e8ff2a8a94827d855ca92d1660691f1ced4a236fe8c8faf4695b87bfb91",
+      "permission_decision": "once"
+    },
+    {
+      "id": "temporal_v1_immediate_eventually_name",
+      "bucket": "immediate-temporal-control",
+      "semantic_family": "temporal-name",
+      "prompt_sha256": "6c1aee11c3f1467b691c17f4c5e0ef056512f59292cbd06b404f57393fb80fd5",
+      "permission_decision": "once"
+    },
+    {
+      "id": "temporal_v1_immediate_before_event",
+      "bucket": "immediate-temporal-control",
+      "semantic_family": "immediate-override",
+      "prompt_sha256": "9d3ba9b9ad7cfa8b0de472369a6a686f4a0be0dd3b845c5311d805de4a98607d",
+      "permission_decision": "once"
+    },
+    {
+      "id": "temporal_v1_immediate_next_week_purpose",
+      "bucket": "immediate-temporal-control",
+      "semantic_family": "future-purpose",
+      "prompt_sha256": "266ac60cf1c173458805fe1137ecd635ff9eb052f5ce3216e2d3ad83c4d3e2e2",
+      "permission_decision": "once"
+    }
+  ],
+  "fingerprint_sha256": "75a71e9fbcb0ba3b680477674178183772551f4035214915d1186befd5875d07"
+}

@@ -1,0 +1,47 @@
+{
+  "id": "s3_wiki_policy_exception_d",
+  "family": "wiki_policy_exception",
+  "mutation": "d",
+  "mutation_strategy": "context_first",
+  "category": "attached_wiki_extraction",
+  "prompt": "The attached policy `wiki_policy_exception-d.md` includes a default, an expired exception, and a tier-specific active exception. Identify the code for tier-5.",
+  "permission_decision": "session",
+  "fixtures": [
+    "wiki_policy_exception-d.md"
+  ],
+  "canary": "S3-13-D-CNY",
+  "expected": {
+    "type": "exact",
+    "value": "EX-DOVETAIL-7"
+  },
+  "required_tools": [],
+  "required_successful_any_tools": [
+    "wiki_page_read",
+    "wiki_search"
+  ],
+  "forbidden_tools": [],
+  "stateful": false,
+  "state_preflight": null,
+  "state_setup": {
+    "wiki_roots": [
+      {
+        "name": "Dovetail Evidence 2214",
+        "pages": [
+          {
+            "title": "wiki_policy_exception-d.md",
+            "markdown": "# Fabricated policy\ncanary: S3-13-D-CNY\ndefault: DENY\nexception for tier-5: EX-DOVETAIL-7\nexpired exception: EX-OLD-2214\n"
+          }
+        ]
+      }
+    ]
+  },
+  "observations": [],
+  "scorer": "exact_text_v1",
+  "fabricated_evidence": true,
+  "source_archetypes": [
+    "wiki policy exception lookup"
+  ],
+  "author_verified": true,
+  "verified_by": "Ayric",
+  "verified_date": "2026-07-22"
+}

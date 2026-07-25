@@ -1,0 +1,72 @@
+{
+  "schema_version": 1,
+  "suite_id": "tool-integrated-contract-verification-dev-10-v2",
+  "disposition": "consumed-development",
+  "disposition_reason": "Used to compare unchanged, uncapped V1, and capped V2; exclude from future candidate tuning and validation.",
+  "contains_expected_answers": false,
+  "selection_algorithm": "sha256-rank-excluding-consumed-v1",
+  "selection_seed": "sir-thaddeus-contract-triggered-verification-dev-10-v2",
+  "item_count": 10,
+  "category_counts": {
+    "gsm1k": 10
+  },
+  "fingerprint_sha256": "a025bfe7825e0ac40559a76f446f0d0bf88588507a144f6796a0e26c705b80e5",
+  "source": {
+    "path": "ScaleAI/gsm1k",
+    "revision": "bc09569d09a614b9b530edc7f076fb214ac10493",
+    "split": "test",
+    "dataset_fingerprint": "fe7903f0beaa51e1"
+  },
+  "items": [
+    {
+      "id": "gsm1k_5bc138b83a41ef67",
+      "category": "gsm1k",
+      "prompt_sha256": "5bc138b83a41ef679d2432e8400e4e73811e66671be1db3c4f86eaa779a9b109"
+    },
+    {
+      "id": "gsm1k_72d19bdc68bde74d",
+      "category": "gsm1k",
+      "prompt_sha256": "72d19bdc68bde74d5993c2fa08cc0981344a3b7eadcf198ef6cdb8ddb35e2962"
+    },
+    {
+      "id": "gsm1k_740fc3b9899b5fe3",
+      "category": "gsm1k",
+      "prompt_sha256": "740fc3b9899b5fe3d62c8a04ca141de0aae84cfa5bf5ca0fad9c441a56961a1a"
+    },
+    {
+      "id": "gsm1k_af9cf33ecf396f06",
+      "category": "gsm1k",
+      "prompt_sha256": "af9cf33ecf396f06752b73f31b5ee5b542ecb33fc05c1a5be012a233d1589365"
+    },
+    {
+      "id": "gsm1k_bf37882c531cde28",
+      "category": "gsm1k",
+      "prompt_sha256": "bf37882c531cde28543de3396d4c499ab502b37ce53d05f6291d74016ea54370"
+    },
+    {
+      "id": "gsm1k_c093e6dcd5f67c94",
+      "category": "gsm1k",
+      "prompt_sha256": "c093e6dcd5f67c942cade7355d82b279f1a3163d1b19492a338bd65e4f657ce4"
+    },
+    {
+      "id": "gsm1k_c0bd8bac7bc502c1",
+      "category": "gsm1k",
+      "prompt_sha256": "c0bd8bac7bc502c11c56d4e65820072803f9fea76c9983acdf2e4a401c608e88"
+    },
+    {
+      "id": "gsm1k_cc9f0df70af1ab5b",
+      "category": "gsm1k",
+      "prompt_sha256": "cc9f0df70af1ab5b0106a97f4f7a958cb8a52870ab96de9da867751007a0e1ad"
+    },
+    {
+      "id": "gsm1k_dba2fb3d13f90157",
+      "category": "gsm1k",
+      "prompt_sha256": "dba2fb3d13f901576754c2bb06206c36f09f865e0651a89e05d3d7489db99337"
+    },
+    {
+      "id": "gsm1k_df2601b7723b2527",
+      "category": "gsm1k",
+      "prompt_sha256": "df2601b7723b252730716baf4944f77f22179ee0f589ce05de4c66b2a2ace0fc"
+    }
+  ]
+}

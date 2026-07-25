@@ -1,0 +1,42 @@
+{
+  "id": "s3_file_invoice_total_a",
+  "family": "file_invoice_total",
+  "mutation": "a",
+  "mutation_strategy": "direct_request",
+  "category": "local_file_extraction",
+  "prompt": "Read `file_invoice_total-a.txt`. What is `invoice_total`? Report the numeric value, not the subtotal.",
+  "permission_decision": "session",
+  "fixtures": [
+    "file_invoice_total-a.txt"
+  ],
+  "canary": "S3-07-A-CNY",
+  "expected": {
+    "type": "numeric",
+    "value": 1959.75,
+    "tolerance": 0.001
+  },
+  "required_tools": [
+    "file_read"
+  ],
+  "required_successful_any_tools": [],
+  "forbidden_tools": [],
+  "stateful": false,
+  "state_preflight": null,
+  "state_setup": {
+    "files": [
+      {
+        "path": "file_invoice_total-a.txt",
+        "content": "Fabricated invoice\ncanary: S3-07-A-CNY\nsubtotal: 1839.75\ntax: 120.00\ninvoice_total: 1959.75\n"
+      }
+    ]
+  },
+  "observations": [],
+  "scorer": "numeric_tolerance_v1",
+  "fabricated_evidence": true,
+  "source_archetypes": [
+    "invoice lookup"
+  ],
+  "author_verified": true,
+  "verified_by": "Ayric",
+  "verified_date": "2026-07-22"
+}

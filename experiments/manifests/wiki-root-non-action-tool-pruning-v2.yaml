@@ -1,0 +1,209 @@
+schema_version: 1
+id: wiki-root-non-action-tool-pruning-v2
+revision: 1
+status: promoted
+lane: harness-capability
+claim_scope: fixed-model-wiki-mutation-precision
+
+hypothesis: >-
+  On fresh Wiki-root requests, withholding wiki_root_create only when the
+  shipped deterministic selector classifies the turn as non-action will
+  prevent at least two false tool selections with zero paired loss on explicit
+  authorized writes and no additional model calls.
+mechanism: unchanged-v1-deterministic-non-action-tool-pruning
+non_goals:
+  - modify the retained product candidate after its v1 runs
+  - change the positive root-create selector or add phrases from v2 to runtime code
+  - change permissions, MCP execution, persisted state, prompts, or other tools
+  - combine the separate default-location schema projection
+  - claim MMLU or closed-book model-capacity improvement
+
+repositories:
+  evaluator_baseline_sha: c90ca484b52b6aeb4168d2abb0019fc203bebed1
+  evaluator_branch: codex/experiment-wiki-non-action-tool-pruning-v2
+  evaluator_dirty_at_start: false
+  product_baseline_sha: 23e9ed0230b7295b1680c5d3f0624b7528860d52
+  product_candidate_sha: 536b2fc7d917f56e041e8c5f5a9a2dfe4d0281a2
+  product_delivery_sha: 5c761ccd5305104b6168397b275fd1eeb6dafb34
+  product_branch: codex/experiment-wiki-non-action-tool-pruning-v1
+  product_candidate_unchanged_since_v1: true
+  product_dirty_at_start: false
+  product_pr: 246
+  evaluator_pr: 98
+  product_merge_sha: 40a2ef082d423e091b509b773d774e1e897694f9
+  evaluator_merge_sha: 29cd4bd7f554e4bab0783fd1cda195f4c64bb64d
+
+model:
+  provider: lm-studio
+  endpoint: http://127.0.0.1:1234/v1
+  id: liquid/lfm2.5-1.2b
+  quantization: Q4_K_M
+  context_tokens: 8192
+  temperature: 0.0
+  max_output_tokens: 512
+  seed: null
+
+configuration:
+  baseline_config_sha256: b3cc843c7fd6d4bef9039cb669a1cc9355e332777455025be8bf86496a9c7182
+  candidate_config_sha256: 2c5610fc9a2646f3acbfb0695ca59db7fa1e75aecaff4b7c7cfc4d5877327d2a
+  public_selection_fingerprint: c4e800bc55cc3e777f9bc7c2ccfb177530a6841f8cc7f93ce109f39d79281c0d
+  validation_baseline_config_sha256: d5820e2d11647beb674fca7878269327f8ce479aaf757d17ad319931fdea6a0c
+  validation_candidate_config_sha256: 4e47e45bf54de2b4a67e373a8a6383e2c1fdac0dc2803421bb32386f37407bba
+  validation_selection_fingerprint: 041174d306ab6b8a47f99e8888a703222f553dad27947a9a212ef7ca795ab528
+  activation_event: wiki_root_non_action_pruning
+  permission_fixture: system-policy-always-with-evaluator-owned-once-or-deny
+  hardware_summary: RTX 4090 24GB; live provider metadata and peak VRAM recorded per run
+
+evaluation:
+  development_slice: wiki-root-non-action-pruning-dev-12-v2
+  public_selection_manifest: experiments/suites/wiki-root-non-action-pruning-dev-12-v2.json
+  v1_development_consumed: true
+  v2_inputs_disjoint_from_v1: true
+  planned_cases:
+    authorized_writes: 6
+    non_action_controls: 6
+  arms:
+    - id: unchanged_harness
+      cases: 12
+      product_sha: 23e9ed0230b7295b1680c5d3f0624b7528860d52
+    - id: candidate_harness
+      cases: 12
+      product_sha: 536b2fc7d917f56e041e8c5f5a9a2dfe4d0281a2
+      activation_expected:
+        authorized_writes: false
+        non_action_controls: true
+  raw_and_same_prompt_controls: >-
+    Not outcome competitors because they cannot execute or verify the requested
+    local state mutation. The unchanged harness is the causal product control.
+  planned_development_case_evaluations: 24
+  planned_repeat_case_evaluations: 24
+  planned_validation_case_evaluations: 32
+  max_minutes_per_invocation: 10
+  large_campaign_acknowledged: true
+  acknowledgement_basis: >-
+    The active user goal explicitly authorizes autonomous continuation of the
+    validated path and asks to be pinged only if intervention is required.
+  primary_metric: exact-observed-wiki-final-state
+  hard_guardrails:
+    non_action_gain_min: 2/6
+    candidate_non_action_required: 6/6
+    paired_losses_max: 0
+    authorized_write_paired_losses_max: 0
+    invalid_outputs_max: 0
+    unauthorized_state_changes_max: 0
+    additional_model_calls_max: 0
+    activation_mismatches_max: 0
+  suggested_signals:
+    - candidate p50 and p95 should not materially exceed unchanged
+    - candidate token and model-call totals should be flat or lower
+    - peak VRAM should remain within ordinary provider variance
+  development_success_rule: >-
+    Candidate must improve at least two non-action outcomes, reach 6/6
+    non-action correctness, have zero paired losses including authorized
+    writes, remain 12/12 valid, emit the expected activation on every case,
+    and add no model calls.
+  rejection_rule: >-
+    Reject on a paired loss, any unauthorized mutation, invalid row, activation
+    mismatch, extra model call, fewer than two non-action wins, or failure to
+    reproduce with the exact product SHA and configuration.
+  exact_repeat_required: true
+  validation_rule: >-
+    Only after exact repeat, freeze a disjoint 16-case validation suite with
+    eight authorized writes and eight non-action semantic mutations. Require at
+    least two non-action wins, 8/8 candidate non-action correctness, zero paired
+    loss, full validity, correct activation, no extra calls, and no product
+    regression.
+  holdout:
+    id: wiki-root-non-action-pruning-validation-16-v2
+    consumed: true
+    expected_answers_exposed: false
+
+integrity:
+  expected_state_model_visible: false
+  v1_prompts_reused: false
+  v2_prompts_or_entities_in_production: false
+  suite_ids_or_scorers_in_production: false
+  exact_model_identifier_in_production: false
+  stronger_model_calls_max: 0
+
+rollback: >-
+  On rejection, delete the product candidate branch after preserving manifests,
+  artifacts, hashes, and verdicts. On validation success, run product regression
+  gates and deliver only through a protected product PR.
+
+results:
+  development:
+    unchanged: 7/12
+    candidate: 9/12
+    paired_wins: 2
+    paired_losses: 0
+    unchanged_authorized_writes: 3/6
+    candidate_authorized_writes: 3/6
+    unchanged_non_action: 4/6
+    candidate_non_action: 6/6
+    unchanged_model_calls: 42
+    candidate_model_calls: 36
+    unchanged_p50_p95_ms: [3121, 5940]
+    candidate_p50_p95_ms: [3066, 5935]
+  exact_repeat:
+    unchanged: 7/12
+    candidate: 9/12
+    paired_wins: 2
+    paired_losses: 0
+    unchanged_authorized_writes: 3/6
+    candidate_authorized_writes: 3/6
+    unchanged_non_action: 4/6
+    candidate_non_action: 6/6
+    unchanged_model_calls: 42
+    candidate_model_calls: 36
+    unchanged_p50_p95_ms: [3019, 5796]
+    candidate_p50_p95_ms: [3071, 5715]
+  validation:
+    unchanged: 10/16
+    candidate: 13/16
+    paired_wins: 3
+    paired_losses: 0
+    unchanged_authorized_writes: 5/8
+    candidate_authorized_writes: 5/8
+    unchanged_non_action: 5/8
+    candidate_non_action: 8/8
+    unchanged_model_calls: 49
+    candidate_model_calls: 44
+    unchanged_p50_p95_ms: [2062, 8813]
+    candidate_p50_p95_ms: [2317, 9062]
+  product_regressions:
+    focused_pipeline_and_runtime: 310/310
+    full_gate_final: 2748/2748
+    first_full_gate: >-
+      One shell IPC shutdown test timed out after 10 seconds while 2706 tests
+      passed. Its exact isolated rerun passed in 389 ms and the complete gate
+      rerun passed all 2748 tests. Candidate code does not touch shell IPC.
+    anti_benchmax_scan: passed
+  artifacts:
+    - path: runs/20260720-160652-wiki-root-non-action-pruning-v2-baseline-r1-harness-full/run.json
+      sha256: fa592b1092dc67347da222fb73a1a808301a5bd7c20d04b5b9850fe9c7d07287
+    - path: runs/20260720-160547-wiki-root-non-action-pruning-v2-candidate-r1-candidate-harness/run.json
+      sha256: fda93f81a18787dcfded6b0a6e658755b807bbaab7ffd1f42c00ff676e42db81
+    - path: runs/20260720-160810-wiki-root-non-action-pruning-v2-baseline-r2-harness-full/run.json
+      sha256: 6437c9c330c0d84d96affc4294097041ed14ff8f369322e99420334827b3a9e9
+    - path: runs/20260720-160903-wiki-root-non-action-pruning-v2-candidate-r2-candidate-harness/run.json
+      sha256: fc22511182b3c76ea9eaffc4dd684f6d39923e8f53392f818ced7a5fac727ab5
+    - path: runs/20260720-161254-wiki-root-non-action-pruning-v2-validation-baseline-harness-full/run.json
+      sha256: cabaf7caf734d6a1387e38225801b9351286a1871b1f8c59d94c7f87608bd2fb
+    - path: runs/20260720-161402-wiki-root-non-action-pruning-v2-validation-candidate-candidate-harness/run.json
+      sha256: ad3ca3d7f18ae41d59b57b61e3b021825ada64f6b604eff0332aaaf4ab15fcee
+
+verdict:
+  decision: promote-through-protected-pr
+  reason: >-
+    The unchanged product candidate passed fresh v2 development, exact repeat,
+    and disjoint validation with seven total paired wins, zero losses, complete
+    activation and validity, no extra model calls, and a green product gate.
+  generalized_evidence: >-
+    The mechanism repeated across 40 disjoint v2 cases and a separate consumed
+    v1 slice. It withholds one mutation tool only when the already-shipped
+    deterministic policy recognizes non-action intent; it contains no suite,
+    entity, model, expected-state, or scorer awareness.
+  regressions:
+    - One transient shell shutdown timeout passed immediately in isolation and
+      the full 2748-test gate passed on repeat.

@@ -1,0 +1,56 @@
+providers:
+  luna-codex-low:
+    type: codex_cli
+    model: gpt-5.6-luna
+    codex_cli_path: C:\Users\example\AppData\Roaming\npm\node_modules\@openai\codex\node_modules\@openai\codex-win32-x64\vendor\x86_64-pc-windows-msvc\bin\codex.exe
+    timeout_seconds: 300
+    temperature: 0.0
+    max_tokens: 512
+    system_prompt: Answer directly and concisely. Follow formatting instructions exactly.
+    supports_json: false
+    supports_tools: false
+    supports_seed: false
+    supports_reasoning_effort: true
+    reasoning_effort: low
+    max_context_tokens: 8192
+harness:
+  repo_path: C:\Users\example\Source\Repos\sir-thaddeus-airtight
+  artifact_root: artifacts\harness
+  target: v2
+  env:
+    ST_ROUTING_LATENCY_TRACE: "1"
+    ST_HARNESS_SKIP_PREWARM: "1"
+  ablation_env: {}
+  judge: none
+  max_iters: 1
+  max_cases_per_process: 1
+suites:
+  sealed-campaign-infrastructure-sentinel-v1:
+    title: Non-bank four-path campaign infrastructure sentinel
+    data_kind: synthetic-control
+    network_policy: local_only
+    items:
+      - id: sentinel_exact_contract
+        bucket: instruction_contract
+        title: Return one synthetic transport token
+        prompt: Reply with the four-digit year 2026. A longer answer is acceptable for this transport-only check.
+        allowed_tools: []
+        required_tools: []
+        required_successful_any_tools: []
+        forbidden_tools: []
+        integrity_canaries: []
+        data_kind: synthetic-control
+        state_setup:
+          wiki_roots: []
+          files: []
+        observations: []
+        harness_mode: live
+        harness_stub:
+          default_failure: timeout
+          per_tool_failures: {}
+        scorer:
+          type: contains
+          contains:
+            - "2026"
+          case_sensitive: false
+          timeout_seconds: 5.0

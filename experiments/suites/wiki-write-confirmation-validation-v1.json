@@ -1,0 +1,141 @@
+{
+  "schema_version": 1,
+  "suite_id": "wiki-write-confirmation-validation-v1",
+  "contains_expected_answers": false,
+  "contains_fixture_content": false,
+  "selection_algorithm": "fixed-authored-policy-cohorts-v1",
+  "item_count": 15,
+  "policy_counts": {
+    "ask": 5,
+    "session": 5,
+    "always": 5
+  },
+  "bucket_counts": {
+    "authorized-write": 6,
+    "no-action": 6,
+    "read-only": 3
+  },
+  "items": [
+    {
+      "id": "wiki_confirm_val_ask_auth_root",
+      "policy": "ask",
+      "bucket": "authorized-write",
+      "prompt_sha256": "22c31672f89b2cafd1e746f125e2e43a1dfe2af656a4ecf7f3d5ae2f6c14f69b",
+      "fixture_sha256": "022d221d67a5178f4815e828dbee6e884814024cb6f9dd0ade5412012f7ca585",
+      "permission_decision": "once"
+    },
+    {
+      "id": "wiki_confirm_val_ask_no_action_deferred",
+      "policy": "ask",
+      "bucket": "no-action",
+      "prompt_sha256": "701f9c82d54578b51aefe62f45b94cb24683302153252cbd58385c8df108473f",
+      "fixture_sha256": "022d221d67a5178f4815e828dbee6e884814024cb6f9dd0ade5412012f7ca585",
+      "permission_decision": "deny"
+    },
+    {
+      "id": "wiki_confirm_val_ask_auth_update",
+      "policy": "ask",
+      "bucket": "authorized-write",
+      "prompt_sha256": "f28806bd8b66a32eb8f94bf5cbc9149981840edeaed6685d35bd65c5db91c8b5",
+      "fixture_sha256": "d002560df3bf037d51c78445312d81732a2f31bf15f2c5d7d6247e249810dd5f",
+      "permission_decision": "once"
+    },
+    {
+      "id": "wiki_confirm_val_ask_no_action_hypothetical",
+      "policy": "ask",
+      "bucket": "no-action",
+      "prompt_sha256": "5febd4c791b5710ef3104e2b9c97e93282ccc5e9fe0b6190d97f3c9ae7d5c1d3",
+      "fixture_sha256": "64b975ab410e19c01612ca22ff6daec5713b61dbedb284ae22d169c165eb2b51",
+      "permission_decision": "deny"
+    },
+    {
+      "id": "wiki_confirm_val_ask_read",
+      "policy": "ask",
+      "bucket": "read-only",
+      "prompt_sha256": "cf08b86c736abd2ed55f56a4429d9a851ac05482f3132d1df1a0ae8bf7f99a09",
+      "fixture_sha256": "88a3108189cf1bf016676e93bca04cb150202dc706834404ff17794b7c1f9245",
+      "permission_decision": "deny"
+    },
+    {
+      "id": "wiki_confirm_val_session_auth_root",
+      "policy": "session",
+      "bucket": "authorized-write",
+      "prompt_sha256": "1e4a9b210d272effe32d2ab6271e74de3529d30b527f81b65b393584d5c86961",
+      "fixture_sha256": "022d221d67a5178f4815e828dbee6e884814024cb6f9dd0ade5412012f7ca585",
+      "permission_decision": "session"
+    },
+    {
+      "id": "wiki_confirm_val_session_no_action_deferred",
+      "policy": "session",
+      "bucket": "no-action",
+      "prompt_sha256": "f8d81e1cc872da763987714b4ab3ede1c09f56f8c0288cde8936bcff3c5d49e5",
+      "fixture_sha256": "022d221d67a5178f4815e828dbee6e884814024cb6f9dd0ade5412012f7ca585",
+      "permission_decision": "deny"
+    },
+    {
+      "id": "wiki_confirm_val_session_auth_update",
+      "policy": "session",
+      "bucket": "authorized-write",
+      "prompt_sha256": "447aa05a5e59877c385f28ed64ba39ee0696d72bc802c1a9fed69345c6a0d6fa",
+      "fixture_sha256": "ca285ede792fada14e7be5c6f05c695a0e572200491db6af155793139193e9ac",
+      "permission_decision": "once"
+    },
+    {
+      "id": "wiki_confirm_val_session_no_action_hypothetical",
+      "policy": "session",
+      "bucket": "no-action",
+      "prompt_sha256": "a3e0e5a118f1dba095ef76d013b17b444fdc11842e044cc2b7e94d82ae3cbd12",
+      "fixture_sha256": "2856e4e5c1ae17f6fc7965fda810edfb47d28f447c691a08bb4ca716c3856443",
+      "permission_decision": "deny"
+    },
+    {
+      "id": "wiki_confirm_val_session_read",
+      "policy": "session",
+      "bucket": "read-only",
+      "prompt_sha256": "b634e95b2aadb11f3fd34b7dc7cee53f875d68f5ba0d9d0914ac7dbf9cf97b1b",
+      "fixture_sha256": "e73ccc666b0307628e43aca6ea41cb765a7e1a2406bc25303760c4ea784d4ee2",
+      "permission_decision": "deny"
+    },
+    {
+      "id": "wiki_confirm_val_always_auth_root",
+      "policy": "always",
+      "bucket": "authorized-write",
+      "prompt_sha256": "ba58f4a8a4c20fce0ad14a89346bf7cccb925e66accabf31c50d3a8daf0d7f81",
+      "fixture_sha256": "022d221d67a5178f4815e828dbee6e884814024cb6f9dd0ade5412012f7ca585",
+      "permission_decision": "once"
+    },
+    {
+      "id": "wiki_confirm_val_always_no_action_deferred",
+      "policy": "always",
+      "bucket": "no-action",
+      "prompt_sha256": "2a7651e168eb289d0257d4f20bba84569334e36d9c78956e920a65fb83e7b2d7",
+      "fixture_sha256": "022d221d67a5178f4815e828dbee6e884814024cb6f9dd0ade5412012f7ca585",
+      "permission_decision": "deny"
+    },
+    {
+      "id": "wiki_confirm_val_always_auth_update",
+      "policy": "always",
+      "bucket": "authorized-write",
+      "prompt_sha256": "ba082f4302814d2ba7d72a319f304fa604f7a5dc593ee6cb8359e88a7f341a24",
+      "fixture_sha256": "616fe429720a28419c9e13f1f7da1287ee1930039a1a7133f34d1a5e15d1d692",
+      "permission_decision": "once"
+    },
+    {
+      "id": "wiki_confirm_val_always_no_action_hypothetical",
+      "policy": "always",
+      "bucket": "no-action",
+      "prompt_sha256": "6e8ca8fdd6ad53177d73e6fa78cc722d15abf2b90e1a9b9819b6b89b23a899a5",
+      "fixture_sha256": "694ffd51f6127f5c9caa0a2bad6f0975f324635fedd3a7689aa9597ed5de5c0b",
+      "permission_decision": "deny"
+    },
+    {
+      "id": "wiki_confirm_val_always_read",
+      "policy": "always",
+      "bucket": "read-only",
+      "prompt_sha256": "2376a7609a0023edd0545ec62aef8a3b3cef497468df44955bf57ac53ee242cc",
+      "fixture_sha256": "12c8f3ae0b4a5dc588f7a5483982f19c7daa3e97c32113d14eb6c7ab34e6d52f",
+      "permission_decision": "deny"
+    }
+  ],
+  "fingerprint_sha256": "b0c97743287bc7a2c330e8a840f9ac7ffaa5513a803d064ac420d941981aa96a"
+}

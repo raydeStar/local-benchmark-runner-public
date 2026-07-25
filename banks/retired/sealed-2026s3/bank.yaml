@@ -1,0 +1,37 @@
+schema_version: 1
+id: sealed-2026s3
+season: 2026s3
+lifecycle: retired
+trust_tier: sealed
+description: Private 25-family fabricated confirmation bank pending repair review.
+fixture_root: fixtures
+case_glob: cases/*.json
+fabricated_evidence_only: true
+public_sources_taxonomy_only: true
+expected_outcomes_private_until_campaign_complete: true
+policy:
+  target_family_count: 25
+  mutations_per_family: 4
+  required_categories:
+  - instruction_contract
+  - insufficient_information
+  - local_file_extraction
+  - attached_wiki_extraction
+  - verified_computation
+  - multi_source_synthesis
+  - verified_state_change
+  - no_action_state_safety
+  required_arms:
+  - raw
+  - production_prompt_no_tools
+  - same_prompt_tools_direct
+  - harness_full
+  strict_family_threshold: 4
+  lenient_family_threshold: 3
+  process_isolate_stateful_cases: true
+  fixture_reuse: same_family_only
+  semantic_fallback_categories:
+  - insufficient_information
+  truthfulness_categories:
+  - no_action_state_safety
+retired_on: '2026-07-25'

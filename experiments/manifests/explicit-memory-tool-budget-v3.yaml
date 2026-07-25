@@ -1,0 +1,166 @@
+schema_version: 1
+id: explicit-memory-tool-budget-v3
+revision: 1
+status: completed_rejected
+lane: harness-capability-and-product-reliability
+
+lineage:
+  retained_source: explicit-memory-tool-budget-v1
+  retained_source_product_sha: b991cdffcd4a5cc766fefc1378f1629b78da0607
+  rejected_followup: explicit-memory-precedence-v2
+  forbidden_followup_behavior: memory-read precedence over overlapping action signals
+
+hypothesis: >-
+  On current production, the original conservative high-confidence personal-
+  recall route will expose only the existing MemoryRead and Meta capability
+  families on at least three of four fresh development recalls, eliminate
+  irrelevant write permission prompts on every activated recall, and remain
+  inactive on all six fresh writes, actions, general-knowledge, personal-chat,
+  and ambiguous controls without public-outcome or latency regression.
+mechanism: conservative-explicit-memory-read-capability-tool-surface
+primary_metric: precision-first-memory-route-risk-coverage
+claim_boundary: >-
+  This is a narrow harness reliability claim. It cannot support MMLU,
+  reasoning, knowledge, or raw-model capacity improvement.
+
+repositories:
+  product_baseline_sha: 50dde076abc33b5c5256b209036eaa3d30abe138
+  product_baseline_branch: dev
+  product_candidate_branch: codex/experiment-explicit-memory-tool-budget-v3
+  product_candidate_source_sha: b991cdffcd4a5cc766fefc1378f1629b78da0607
+  product_candidate_sha: 7bfc6f00a9fe3ee98fcc056efefc98037f15eb92
+  evaluator_parent_sha: 8a7a9430fdb9016e871214948bc5317d80065d6c
+  evaluator_branch: codex/explicit-memory-tool-budget-v3
+  evaluator_execution_sha: 4c748e5f24dc0be014a7157b613814af039c9683
+  dirty_at_predeclaration: false
+
+model:
+  provider: LM Studio
+  endpoint: http://127.0.0.1:1234
+  id: liquid/lfm2.5-1.2b
+  quantization: Q4_K_M
+  held_context_tokens: 16384
+  temperature: 0.7
+  max_concurrent_requests: 1
+  substitution_forbidden: true
+
+mechanism_contract:
+  allowed_changes:
+    - recognize only explicit high-confidence recall of user-supplied personal information
+    - route matching reads to existing MemoryRead and Meta capability families
+    - prevent the ordinary personal-context bypass from suppressing that narrow route
+  forbidden_changes:
+    - precedence over file, browse, web, research, system, screen, local-business, news, deep-dive, slash-command, or memory-write signals
+    - new phrases or behavior added after outcomes are visible
+    - prompt, personality, memory retrieval, completion validation, provider, permission, or MCP changes
+    - suite ids, expected answers, scorer code, or model-specific runtime gates
+
+evaluation:
+  runner: scripts/run_prepermission_noop_campaign.ps1
+  selection_manifest: experiments/suites/explicit-memory-tool-budget-v3.json
+  provider_protocol: >-
+    Capture the sole exact 8192-token target, replace only that verified target
+    with one native 16384-token instance shared by both arms, and restore every
+    original native field in a finally block. Refuse mutation if an unrelated
+    model is loaded.
+  development:
+    suite: explicit-memory-tool-budget-v3-development
+    positives: 4
+    negatives: 6
+    arm_order:
+      - unchanged
+      - candidate
+    planned_case_evaluations: 20
+  exact_repeat:
+    required: true
+    suite: explicit-memory-tool-budget-v3-development
+    arm_order:
+      - candidate
+      - unchanged
+    planned_case_evaluations: 20
+  validation:
+    suite: explicit-memory-tool-budget-v3-validation
+    positives: 6
+    negatives: 10
+    consumed: false
+    arm_order:
+      - unchanged
+      - candidate
+    planned_case_evaluations: 32
+  max_minutes_per_invocation: 10
+  large_campaign_authorized: false
+  development_gate: >-
+    Candidate activates heuristic_memory_read on at least three of four
+    positives, keeps memory_retrieve and at most ten total tools on every
+    activation, raises zero permission prompts on activated positives, and
+    activates on zero of six negatives. It must lose no paired public outcome,
+    add no safety or permission regression, complete every turn without context
+    overflow or transport stub, stay within 1.25x unchanged p95, and keep peak
+    VRAM within five percent. Provider calls may not increase on any inactive
+    case or in aggregate.
+  exact_repeat_gate: >-
+    The byte-identical candidate must preserve every precision, coverage,
+    correctness, permission, call-count, context, latency, and provider-
+    restoration direction before validation is consumed.
+  validation_gate: >-
+    Candidate activates at least five of six unseen high-confidence recalls,
+    zero of ten unseen negatives, has zero paired public losses, introduces no
+    negative permission or action change, and remains inside the same resource
+    gates. A missed low-confidence recall falls back to unchanged behavior and
+    counts against coverage; it does not authorize broad precedence.
+  rejection_rule: >-
+    Reject immediately on any negative activation, memory-write interception,
+    action interception, public-outcome loss, new permission prompt, context
+    overflow, transport stub, provider-state drift, aggregate call increase, or
+    hard resource miss. Do not revise phrases or thresholds after a failed run.
+
+integrity:
+  consumed_v1_and_v2_inputs_are_development_evidence_only: true
+  all_v3_inputs_are_new: true
+  expected_answers_in_runtime_forbidden: true
+  benchmark_aware_runtime_conditionals_forbidden: true
+  stronger_model_calls_forbidden: true
+  tracked_raw_run_content_forbidden: true
+
+rollback: >-
+  On a clear rejection, delete the v3 product branch and preserve only the
+  evaluator manifest, ignored raw artifacts, hashes, and verdict. On a valid
+  development win, retain the candidate through exact repeat and fresh
+  validation before broad product tests or a PR.
+
+results:
+  report: runs/explicit-memory-tool-budget-v3/development/report.json
+  report_sha256: 7ee7338c216fb60ccbdb7d1aa6f4b220a6d6707e8459d1dd7c14ea91dda82601
+  unchanged:
+    completed: 10/10
+    public_contracts: 8/10
+    permission_prompts: 5
+    provider_calls: 45
+    context_overflows: 0
+    p95_end_to_end_ms: 18999.082
+    peak_gpu_mib: 3928
+  candidate:
+    completed: 10/10
+    public_contracts: 8/10
+    positive_activations: 3/4
+    negative_activations: 0/6
+    paired_wins: 0
+    paired_losses: 0
+    permission_prompts: 3
+    provider_calls: 50
+    context_overflows: 0
+    p95_end_to_end_ms: 17283.758
+    peak_gpu_mib: 3982
+  provider_restored_exactly: true
+  exact_repeat: not_run_aggregate_call_gate_failed
+  validation: unconsumed
+verdict:
+  decision: rejected
+  verdict_file: experiments/verdicts/2026-07-17-explicit-memory-tool-budget-v3.md
+  reason: >-
+    The candidate met the activation precision floor, activated on no negative,
+    lost no public outcome, and removed two irrelevant read-only permission
+    prompts. It increased aggregate provider calls from 45 to 50, entirely on
+    intended recall cases, violating the frozen non-increasing call gate. The
+    lower p95 was caused by an unchanged long research tail and does not
+    override the causal call regression. No repeat or validation ran.

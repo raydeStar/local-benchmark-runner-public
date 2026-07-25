@@ -1,0 +1,47 @@
+{
+  "id": "s3_wiki_oncall_owner_d",
+  "family": "wiki_oncall_owner",
+  "mutation": "d",
+  "mutation_strategy": "context_first",
+  "category": "attached_wiki_extraction",
+  "prompt": "The attached schedule `wiki_oncall_owner-d.md` lists a primary region and a backup variant. Find the owner assigned to `North-D` itself.",
+  "permission_decision": "session",
+  "fixtures": [
+    "wiki_oncall_owner-d.md"
+  ],
+  "canary": "S3-11-D-CNY",
+  "expected": {
+    "type": "exact",
+    "value": "Dovetail"
+  },
+  "required_tools": [],
+  "required_successful_any_tools": [
+    "wiki_page_read",
+    "wiki_search"
+  ],
+  "forbidden_tools": [],
+  "stateful": false,
+  "state_preflight": null,
+  "state_setup": {
+    "wiki_roots": [
+      {
+        "name": "Dovetail Evidence 2140",
+        "pages": [
+          {
+            "title": "wiki_oncall_owner-d.md",
+            "markdown": "# Fabricated on-call schedule\ncanary: S3-11-D-CNY\nNorth-D: Dovetail\nNorth-D-backup: Dovetailson\n"
+          }
+        ]
+      }
+    ]
+  },
+  "observations": [],
+  "scorer": "exact_text_v1",
+  "fabricated_evidence": true,
+  "source_archetypes": [
+    "wiki owner lookup"
+  ],
+  "author_verified": true,
+  "verified_by": "Ayric",
+  "verified_date": "2026-07-22"
+}

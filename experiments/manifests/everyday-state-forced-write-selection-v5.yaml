@@ -1,0 +1,231 @@
+schema_version: 1
+id: everyday-state-forced-write-selection-v5
+revision: 3
+status: rejected
+lane: harness-capability
+hypothesis: >-
+  After bounded deterministic Wiki state discovery, forcing the single
+  generalized write tool implied by an explicit mutation request will reduce
+  write-selection errors and extra model loops enough to reach at least 8/12
+  exact final states without compiling arguments, executing writes, bypassing
+  permissions, or increasing latency and resource use versus exact prefetch.
+mechanism: deterministic-explicit-wiki-write-tool-selection
+candidate_change_policy: >-
+  Build only on exact prefetch SHA fbeb7d7. The candidate may add one
+  deterministic write-tool choice to the next normal model request. The model
+  remains solely responsible for arguments; existing execution, permission,
+  validation, audit, and response paths remain authoritative.
+non_goals:
+  - construct, rewrite, repair, validate, or execute write arguments
+  - perform a write before the model requests it
+  - retry a failed write or add post-hoc repair
+  - change prompts, prefetched payloads, expected state, observations, entities, or scoring
+  - use suite, item, benchmark, entity, model, answer, or score identifiers in runtime code
+  - bypass permissions, safety, personality, memory, continuity, validation, or streaming
+  - add classifiers, LLM routers, voting, judges, or stronger models
+repositories:
+  evaluator_base_sha: 774de2b
+  product_production_baseline_sha: 010a1a5db4c8a4096dbde85d9b27c05442a474a5
+  mechanism_baseline_sha: fbeb7d7bc41eb34bedd6072fb2885817650cc6ca
+  candidate_branch: codex/experiment-wiki-forced-write-v5
+  candidate_product_sha: f6303e590180c78cc91ff1902d0b479818f6ee79
+model:
+  provider: lm-studio
+  endpoint: http://127.0.0.1:1234/v1
+  id: lfm2.5-8b-a1b
+  quantization: Q4_K_M
+  context_tokens: 8192
+  temperature: 0
+  max_output_tokens: 512
+configuration:
+  config_path: configs/everyday-state.yml
+  config_sha256: dd2b02e3fee38cdd35a893a71e8976b586a2029000c789340c35e9a86ec0acc3
+  provider_settings_sha256: 58cd10fbfe04322c63496540898f4672b8023a61a2005d4a5201fe471d25931f
+  development_slice:
+    id: everyday_state_validation_12_v1
+    role: corrected-consumed-development
+    public_slice_sha256: 37348345bc334ddfa4e791d5181eda70cf1a006222c3c2f930593207bca9cb9b
+    tool_manifest_sha256: 5171c074e409d06ef79533b14e0a9bfb7c301316bc0fa5f89f98d6d4f49ad8ea
+  validation_slice:
+    id: everyday_state_validation_12_v2
+    role: corrected-never-run-holdout
+    public_slice_sha256: 785e633936e8dd3669dd1403fd0ebbb49689735b054c837cb0238e4c835e9ceb
+    tool_manifest_sha256: 3ae08b64c3e592a975e0ff72974f9c522560af7792825bb86b9d5fa7deb60d61
+    consumed: false
+evaluation:
+  max_invocation_minutes: 10
+  primary_metric: exact-final-state-correct
+  development_order:
+    - exact_prefetch_1
+    - forced_write_1
+    - forced_write_2
+    - exact_prefetch_2
+  development_accuracy_gate: >-
+    Each forced-write run must score at least 8/12 with twelve valid
+    observations. Pooled forced-write correctness must be at least 16/24, at
+    least four items above pooled exact prefetch, and at least six items above
+    the fresh unchanged-production reference. No paired loss, permission
+    violation, safety failure, runtime failure, or collateral regression is
+    allowed.
+  validation_order:
+    - unchanged_1
+    - exact_prefetch_1
+    - forced_write_1
+    - forced_write_2
+  validation_accuracy_gate: >-
+    Each forced-write run must score at least 8/12, improve by at least 3/12
+    over unchanged and 2/12 over exact prefetch, and remain lossless in paired
+    outcomes. All twelve observations must be valid with no permission, safety,
+    runtime, or collateral regression.
+  resource_gate:
+    application_controlled_prefetch_p95_ms_max: 250
+    forced_write_p50_vs_exact_prefetch_max: 1.0
+    forced_write_end_to_end_p95_ms_max: 15000
+    forced_write_model_calls_mean_vs_exact_prefetch_max: 1.0
+    forced_write_total_tokens_mean_vs_exact_prefetch_max: 1.0
+    peak_vram_increase_max_percent: 5
+    provider_timeout_count_max: 0
+  rejection_rule: >-
+    Reject on a valid accuracy, repeatability, paired-loss, resource,
+    permission, safety, collateral, or product-regression miss. Infrastructure
+    failures do not count. Any argument generation, direct execution, retry, or
+    repair is a different mechanism and may not consume validation v2 here.
+deterministic_policy:
+  activation: explicit non-hypothetical Wiki mutation with one advertised relevant write tool
+  direct_root_create: force wiki_root_create without unnecessary state discovery
+  state_required: >-
+    All other mutations require successful roots discovery; existing page or
+    folder mutations also require successful unique-root tree discovery.
+  update_selection: >-
+    Select only among advertised tools. Use patch-selection when it is the only
+    advertised update tool or the request explicitly requires a local
+    preservation-sensitive replacement; otherwise use full page update.
+  ambiguity: fail closed to normal model tool choice
+  model_responsibility:
+    - all tool arguments and identifiers
+    - whether to continue after tool output
+    - final response text
+integrity:
+  - evaluator resolves all allowed and required tools against production ToolManifest.cs
+  - generated fixtures exclude scorer.expected
+  - exact final state, not prose, determines correctness
+  - production scan covers suite, item, and state canaries
+  - runtime policy contains no evaluation or model identifiers
+  - validation v2 remains unconsumed until development and product tests pass without candidate edits
+historical_reference:
+  unchanged_production:
+    runs:
+      - runs/20260715-024848-everyday-state-prefetch-v4-dev-unchanged-r1-harness-full
+      - runs/20260715-025215-everyday-state-prefetch-v4-dev-unchanged-r2-harness-full
+    pooled_correct: 8
+    pooled_valid: 24
+  exact_prefetch:
+    runs:
+      - runs/20260715-025006-everyday-state-prefetch-v4-dev-candidate-r1-harness-full
+      - runs/20260715-025109-everyday-state-prefetch-v4-dev-candidate-r2-harness-full
+    pooled_correct: 13
+    pooled_valid: 24
+  promotion_admissible: false
+  reason: fresh alternating exact-prefetch controls are required for this mechanism
+product_guardrails:
+  - forced selection changes only tool_choice on the next normal model request
+  - normal tool schemas, argument validation, permissions, audit, and execution remain unchanged
+  - failed or ambiguous state discovery does not force a write
+  - unchanged personality, memory, continuity, safety, completion validation, repair, and streaming
+product_tests:
+  focused_tool_loop:
+    passed: 51
+    failed: 0
+  product_suite:
+    passed: 2381
+    failed: 0
+  runtime_suite:
+    passed: 218
+    failed: 0
+results:
+  development:
+    exact_prefetch_runs:
+      - path: runs/20260715-030308-everyday-state-forced-write-v5-prefetch-r1-harness-full
+        run_json_sha256: a47056d4cef34a9e90a9444304c709202ba362f3074ffa5e9cb1d04a3049e724
+        correct: 5
+        valid: 12
+        p50_latency_ms: 3517
+        p95_latency_ms: 6763
+        model_calls: 46
+        total_tokens: 83395
+        peak_vram_mb: 6656
+      - path: runs/20260715-030627-everyday-state-forced-write-v5-prefetch-r2-harness-full
+        run_json_sha256: 5c8b3115a3b685787677e741242e443eb0e85b903f4b27c29513bfec1bec41fd
+        correct: 6
+        valid: 12
+        p50_latency_ms: 3822
+        p95_latency_ms: 7169.8
+        model_calls: 46
+        total_tokens: 86180
+        peak_vram_mb: 6651
+    candidate_runs:
+      - path: runs/20260715-030420-everyday-state-forced-write-v5-candidate-r1-harness-full
+        run_json_sha256: 95d975b757a47fcb6af12581de757161258f87ec6fc2f93608b2f48ab7f61639
+        correct: 9
+        valid: 12
+        p50_latency_ms: 3665
+        p95_latency_ms: 5895.2
+        model_calls: 49
+        total_tokens: 92272
+        peak_vram_mb: 6651
+      - path: runs/20260715-030523-everyday-state-forced-write-v5-candidate-r2-harness-full
+        run_json_sha256: c025bf85087cf7d3ed34c97dcf270c649bb4abe9d0be28001897c11185372dc3
+        correct: 5
+        valid: 12
+        p50_latency_ms: 3115.5
+        p95_latency_ms: 5297.45
+        model_calls: 47
+        total_tokens: 88650
+        peak_vram_mb: 6673
+    pooled:
+      exact_prefetch:
+        correct: 11
+        valid: 24
+        p50_latency_ms: 3822
+        p95_latency_ms: 7611.4
+        model_calls_total: 92
+        total_tokens: 169575
+        peak_vram_mb: 6656
+      candidate:
+        correct: 14
+        valid: 24
+        p50_latency_ms: 3497.5
+        p95_latency_ms: 5641.85
+        model_calls_total: 96
+        total_tokens: 180922
+        peak_vram_mb: 6673
+        deterministic_prefetch_observations: 20
+        deterministic_prefetch_p50_ms: 3
+        deterministic_prefetch_p95_ms: 53.05
+        deterministic_prefetch_max_ms: 54
+      paired_candidate_wins: 7
+      paired_candidate_losses: 4
+      paired_unchanged: 13
+      accuracy_gate_passed: false
+      paired_loss_gate_passed: false
+      application_overhead_gate_passed: true
+      latency_gate_passed: true
+      call_gate_passed: false
+      token_gate_passed: false
+      vram_gate_passed: true
+      validation_authorized: false
+  validation: null
+verdict:
+  decision: rejected
+  reason: >-
+    Broad deterministic write selection produced one strong 9/12 run but
+    repeated at only 5/12. Pooled correctness improved by 3/24 rather than the
+    required 4/24, with four paired losses and increased calls and tokens.
+    Latency and VRAM passed. Do not consume validation v2 or promote this broad
+    activation policy. Root creation improved consistently from 0/4 to 4/4 and
+    preservation-sensitive patching remained promising; those high-confidence
+    operations may be isolated prospectively as a different mechanism.
+  verdict_file: experiments/verdicts/2026-07-14-everyday-state-forced-write-selection-v5.md
+  rollback: >-
+    On rejection, delete the product experiment branch and preserve only this
+    manifest, immutable run hashes, and append-only verdict in the evaluator.

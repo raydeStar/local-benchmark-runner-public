@@ -1,0 +1,135 @@
+schema_version: 1
+id: longmemeval-oracle-screen-v1
+status: completed
+lane: harness-capability-prerequisite
+
+hypothesis: >-
+  When the exact evidence sessions are supplied in a compact, label-stripped
+  prompt, the frozen LFM 1.2B model will answer at least five of seven diverse
+  LongMemEval questions with deterministic normalized QA F1 of at least 0.8.
+
+objective: >-
+  Measure reader/utilization headroom before building any Sir Thaddeus memory
+  ingestion, retrieval, reranking, or multi-turn evaluation machinery.
+
+non_goals:
+  - Claim a LongMemEval leaderboard score or population prevalence.
+  - Change Sir Thaddeus production behavior.
+  - Test retrieval quality, memory persistence, or conversation ingestion.
+  - Use an LLM judge, paid API, stronger model, or answer-aware prompt.
+
+source:
+  dataset: xiaowu0162/longmemeval-cleaned
+  revision: 98d7416c24c778c2fee6e6f3006e7a073259d48f
+  file: longmemeval_oracle.json
+  upstream_code_revision: 9e0b455f4ef0e2ab8f2e582289761153549043fc
+  license: MIT
+  official_methodology_note: >-
+    Official QA evaluation uses GPT-4o as a judge. This local prerequisite uses
+    deterministic normalized token F1 and is explicitly not leaderboard-comparable.
+
+selection:
+  seed: sir-thaddeus-longmemeval-oracle-screen-v1
+  algorithm: one-per-seven-buckets-sha256-rank-v1
+  buckets:
+    - single-session-user
+    - single-session-assistant
+    - single-session-preference
+    - multi-session
+    - knowledge-update
+    - temporal-reasoning
+    - abstention
+  cases: 7
+  max_prompt_chars: 24000
+  answer_location_labels_removed: true
+  public_manifest: experiments/suites/longmemeval-oracle-screen-7-v1.json
+  public_manifest_sha256: c7147fca04ddd2d5b339bef76f1169761f0b504ea64ccc0f7b6569e7f74f4db1
+  fingerprint_sha256: 1a5774ef8ebfbac385f1e1bdaca8ce28b2514460dd4f519699ddf0be73f28c3a
+
+controls:
+  arm: raw
+  reason: >-
+    This is a reader-ceiling prerequisite, not a product candidate. If the raw
+    fixed model cannot use oracle evidence, retrieval or memory routing cannot
+    repair the downstream reader. Product arms are authorized only after this
+    prerequisite passes.
+
+configuration:
+  model: liquid/lfm2.5-1.2b
+  quantization: Q4_K_M
+  provider: LM Studio local OpenAI-compatible endpoint
+  temperature: 0
+  context_tokens: 8192
+  output_tokens: 128
+  parallel_requests: 1
+  scorer: normalized-token-f1-v1
+  scorer_threshold: 0.8
+
+execution:
+  planned_model_calls: 7
+  planned_case_evaluations: 7
+  time_ceiling_minutes: 10
+  generated_config: runs/longmemeval-oracle-screen-v1.yml
+  generated_config_sha256: 6eabfdfe24a0ffca13e46997ae6cce5d21406dea233395fff15da34246622ef5
+  command: >-
+    benchrun eval run --config runs/longmemeval-oracle-screen-v1.yml
+    --suite longmemeval-oracle-screen-7-v1 --provider lfm-1.2b-local
+    --label longmemeval-oracle-screen-v1-r1 --mode raw --max-case-evals 7
+
+gate:
+  pass:
+    strict_correct_min: 5/7
+    valid_min: 7/7
+    runtime_errors_max: 0
+  reject: >-
+    Fewer than five strict answers, any invalid response, any runtime error, or
+    any prompt above the frozen context-safe bound.
+
+integrity:
+  - Selection is stable and answer-blind; the tracked manifest exposes only opaque case refs.
+  - Expected answers remain evaluator-only and never enter production assemblies.
+  - Public has_answer and answer labels are stripped from model-visible history.
+  - The prompt follows the official direct oracle-history shape without chain-of-thought or extra calls.
+  - A passing screen authorizes only a separately predeclared retrieval/ingestion diagnostic.
+
+rollback: >-
+  If rejected, record the reader ceiling and do not add memory machinery for
+  this model from this evidence. Evaluator-only builder and scorer may remain if
+  generalized tests pass; no production rollback is required.
+
+results:
+  run: runs/20260721-012246-longmemeval-oracle-screen-v1-r1-raw/run.json
+  run_sha256: e380cb3a431bce7686d04e921fb78928f7e2ecb65d9d82aa221e953daac2f187
+  evaluator_sha: e971c22924b689adf79237b5c28fe0957879c155
+  product_sha: bc4447f8e2250963ca2151b9bbb6e026eb88de3f
+  strict_correct: 0/7
+  valid: 7/7
+  runtime_errors: 0
+  model_calls: 7
+  tokens_in: 32352
+  tokens_out: 293
+  total_tokens: 32645
+  latency_p50_ms: 219
+  latency_p95_ms: 422
+  peak_vram_mb: 3075
+  wall_clock_seconds: 1.77
+  qa_f1_range: 0.0-0.25
+  post_hoc_short_answer_containment_ceiling: 3/7
+  scorer_sensitivity_note: >-
+    The frozen token-F1 rule undercounted three concise responses that contained
+    every normalized token of a short expected answer inside a sentence. A
+    deliberately more permissive post-hoc containment sensitivity marks at most
+    those three correct. It is diagnostic only and remains below the 5/7 gate.
+
+verdict:
+  decision: rejected_reader_prerequisite
+  reason: >-
+    The predeclared strict result was 0/7. Even the optimistic post-hoc
+    short-answer containment ceiling was only 3/7, below the frozen 5/7 gate.
+    Full validity, zero runtime errors, exact model metadata, and low latency
+    rule out infrastructure as the explanation.
+  follow_up: >-
+    Do not build LongMemEval memory ingestion, retrieval, reranking, or multi-turn
+    product machinery for this fixed model from this evidence. Keep the
+    evaluator-only source builder as a cheap intake diagnostic for a materially
+    different reader hypothesis, but do not rerun or tune these consumed cases.

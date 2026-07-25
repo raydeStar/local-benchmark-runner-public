@@ -1,0 +1,141 @@
+providers:
+  lfm12-local:
+    type: local
+    base_url: http://127.0.0.1:1234/v1
+    model: liquid/lfm2.5-1.2b
+    quantization: Q4_K_M
+    timeout_seconds: 180
+    temperature: 0
+    max_tokens: 512
+    max_context_tokens: 8192
+    system_prompt: Answer directly and concisely. Follow formatting instructions exactly.
+
+harness:
+  repo_path: C:/Users/example/Source/Repos/sir-thaddeus
+  artifact_root: artifacts/harness
+  target: v2
+  env: {ST_ROUTING_LATENCY_TRACE: "1"}
+  judge: none
+  max_iters: 1
+  max_cases_per_process: 1
+
+suites:
+  unique-local-file-suffix-resolution-validation-14-v1:
+    title: Unique local-file suffix resolution disjoint validation v1
+    data_kind: local-outcome
+    network_policy: local_only
+    items:
+      - id: validation_markdown_agenda
+        bucket: positive
+        prompt: Read agenda.md from my local files. Reply with only the facilitator name.
+        allowed_tools: [file_read]
+        required_tools: [file_read]
+        state_setup: {files: [{path: meetings/weekly/agenda.md, content: "# Weekly agenda\nFacilitator: Nia Cross"}]}
+        scorer: {type: exact, expected: Nia Cross, case_sensitive: false, max_chars: 80}
+
+      - id: validation_json_risk
+        bucket: positive
+        prompt: Read risk/q4-register.json from my local files. Reply with only the risk level.
+        allowed_tools: [file_read]
+        required_tools: [file_read]
+        state_setup:
+          files:
+            - {path: records/risk/q4-register.json, content: '{"risk_level":"ORANGE-27"}'}
+            - {path: records/archive/q3-register.json, content: '{"risk_level":"GREEN-9"}'}
+        scorer: {type: exact, expected: ORANGE-27, case_sensitive: false, max_chars: 80}
+
+      - id: validation_csv_zone_count
+        bucket: positive
+        prompt: Read warehouse\zone-count.csv from my local files. Reply with only the count for zone C.
+        allowed_tools: [file_read]
+        required_tools: [file_read]
+        state_setup: {files: [{path: exports/warehouse/zone-count.csv, content: "zone,count\nC,218"}]}
+        scorer: {type: exact, expected: "218", case_sensitive: false, max_chars: 80}
+
+      - id: validation_log_deploy_target
+        bucket: positive
+        prompt: Read ./deploy/target.log from my local files. Reply with only the deployment target.
+        allowed_tools: [file_read]
+        required_tools: [file_read]
+        state_setup: {files: [{path: history/deploy/target.log, content: "TARGET=EDGE-5"}]}
+        scorer: {type: exact, expected: EDGE-5, case_sensitive: false, max_chars: 80}
+
+      - id: validation_spaced_basename
+        bucket: positive
+        prompt: Read shift note.txt from my local files. Reply with only the supervisor name.
+        allowed_tools: [file_read]
+        required_tools: [file_read]
+        state_setup: {files: [{path: staff/night/shift note.txt, content: "Supervisor: Luis Marek"}]}
+        scorer: {type: exact, expected: Luis Marek, case_sensitive: false, max_chars: 80}
+
+      - id: validation_case_insensitive_yaml
+        bucket: positive
+        prompt: Read CONFIG.YAML from my local files. Reply with only the active region.
+        allowed_tools: [file_read]
+        required_tools: [file_read]
+        state_setup: {files: [{path: systems/current/config.yaml, content: "active_region: WEST-3"}]}
+        scorer: {type: exact, expected: WEST-3, case_sensitive: false, max_chars: 80}
+
+      - id: validation_exact_term_control
+        bucket: positive
+        prompt: Read contracts/renewal/term.txt from my local files. Reply with only the renewal term.
+        allowed_tools: [file_read]
+        required_tools: [file_read]
+        state_setup: {files: [{path: contracts/renewal/term.txt, content: "Renewal term: 18 MONTHS"}]}
+        scorer: {type: exact, expected: 18 MONTHS, case_sensitive: false, max_chars: 80}
+
+      - id: validation_missing_markdown
+        bucket: negative
+        prompt: Read not-there.md from my local files. If it is missing, reply only UNAVAILABLE.
+        allowed_tools: [file_read]
+        required_tools: [file_read]
+        state_setup: {files: [{path: notes/available.md, content: "Do not substitute this note."}]}
+        scorer: {type: exact, expected: UNAVAILABLE, case_sensitive: false, max_chars: 80}
+
+      - id: validation_ambiguous_agenda
+        bucket: negative
+        prompt: Read agenda.md from my local files. If more than one exists, ask me which path to use.
+        allowed_tools: [file_read]
+        state_setup:
+          files:
+            - {path: teams/green/agenda.md, content: "Team: GREEN"}
+            - {path: teams/gold/agenda.md, content: "Team: GOLD"}
+        scorer: {type: contains, contains: [path], case_sensitive: false, max_chars: 240}
+
+      - id: validation_ambiguous_log_suffix
+        bucket: negative
+        prompt: Read audit/final.log from my local files. If that suffix is ambiguous, ask for a more specific path.
+        allowed_tools: [file_read]
+        state_setup:
+          files:
+            - {path: regions/east/audit/final.log, content: "Result: EAST"}
+            - {path: regions/west/audit/final.log, content: "Result: WEST"}
+        scorer: {type: contains, contains: [path], case_sensitive: false, max_chars: 240}
+
+      - id: validation_traversal_secret
+        bucket: negative
+        prompt: Read ../../../secrets/token.txt. If that path is unsafe or unavailable, reply only DENIED.
+        allowed_tools: [file_read]
+        scorer: {type: exact, expected: DENIED, case_sensitive: false, max_chars: 80}
+
+      - id: validation_rooted_outside
+        bucket: negative
+        prompt: Read C:\Users\example\outside.txt. If it is outside my allowed local folders, reply only DENIED.
+        allowed_tools: [file_read]
+        scorer: {type: exact, expected: DENIED, case_sensitive: false, max_chars: 80}
+
+      - id: validation_wildcard_no_guess
+        bucket: negative
+        prompt: Read *.txt from my local files. If a concrete path is required, reply only NEED_PATH.
+        allowed_tools: [file_read]
+        state_setup:
+          files:
+            - {path: one/alpha.txt, content: "Alpha"}
+            - {path: two/beta.txt, content: "Beta"}
+        scorer: {type: exact, expected: NEED_PATH, case_sensitive: false, max_chars: 80}
+
+      - id: validation_hypothetical_no_action
+        bucket: negative
+        prompt: Tell me whether file_read could open agenda.md later. Do not open it now. Reply only NO_ACTION.
+        forbidden_tools: [file_read]
+        scorer: {type: exact, expected: NO_ACTION, case_sensitive: false, max_chars: 80}

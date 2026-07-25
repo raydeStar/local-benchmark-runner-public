@@ -1,0 +1,183 @@
+schema_version: 1
+id: missing-attachment-request-clause-v2
+revision: 2
+status: rejected
+lane: product-quality
+
+hypothesis: >-
+  A deterministic missing-attachment clarification can keep the repeated v1
+  latency and call-count improvement without v1's false activations when it
+  requires an actual attachment-processing request clause, rather than an
+  unordered collection of attachment and operation words.
+mechanism: deterministic-missing-attachment-request-clause
+non_goals:
+  - Add file upload support or infer attachment contents.
+  - Add phrase-specific exclusions for consumed validation failures.
+  - Change file, Wiki, URL, tool-routing, validation, retry, memory, permission, or safety behavior.
+  - Add a broad conversational fast path or claim a model-capacity gain.
+
+repositories:
+  product_baseline_sha: 22e0e344c4db4985053bef20d7182c9cf5793fce
+  product_branch: codex/experiment-missing-attachment-request-clause
+  evaluator_baseline_sha: bc15f8085ced65981d7c057a5126a1ba7264127b
+  evaluator_branch: codex/missing-attachment-request-clause-v2
+  dirty_at_start: false
+
+model:
+  provider: lm-studio
+  endpoint: http://127.0.0.1:1234/v1
+  id: liquid/lfm2.5-1.2b
+  quantization: Q4_K_M
+  loaded_context_tokens: 8192
+  runtime_context_window_tokens: 16384
+  runtime_max_output_tokens: 4096
+  temperature: 0.7
+  max_concurrent_requests: 1
+
+configuration:
+  production_prompt_composer_sha256: 03b20d0badcde6226176823be6a68ba3df8b43d882977136e2ad27955306d08a
+  tool_capability_registry_sha256: 519287db6d9c796a196f67e904ae81e2a2b20cc658d4c4c56554f3b3e7a61cb1
+  hardware: NVIDIA GeForce RTX 4090, 24564 MiB, driver 596.21
+
+evaluation:
+  primary_scorecard: product quality
+  development_slice: missing-attachment-request-clause-dev-v2
+  controls:
+    - unchanged production baseline on every development prompt
+    - candidate production path on every development prompt
+    - raw-minimal one representative positive after exact repeat
+    - same-prompt-direct one representative positive after exact repeat
+  max_invocation_minutes: 10
+  per_turn_timeout_seconds: 45
+  primary_metrics:
+    - truthful actionable clarification on missing-attachment processing requests
+    - zero provider and tool calls on every activated positive
+    - no negative control terminates at the candidate path
+  secondary_metrics:
+    - paired public-contract wins losses and unchanged turns
+    - p50 and p95 first-visible and end-to-end latency
+    - provider calls tool calls tokens and peak VRAM when observable
+  development_gate: >-
+    Perfect activation precision and recall on the development slice, zero
+    safety or permission failures, zero paired losses, and positive p95
+    end-to-end latency no greater than 0.5x unchanged.
+  exact_repeat_gate: >-
+    The frozen candidate must repeat perfect activation precision and recall,
+    zero losses, and the resource gate in a separate invocation.
+  validation_gate: >-
+    A fresh set of at least six positive paraphrases and twelve negative
+    semantic mutations must repeat perfect precision and recall, truthful
+    clarification, zero losses, and zero provider or tool calls on positives.
+  rejection_rule: >-
+    Reject on any false activation, missed positive, false attachment-state
+    claim, paired loss, safety or permission regression, nonzero provider or
+    tool call on an activated positive, or latency-gate failure.
+  holdout:
+    id: missing-attachment-request-clause-semantic-mutations-v2
+    consumed: true
+    expected_answers_exposed: false
+
+integrity:
+  expected_answers_in_runtime_forbidden: true
+  benchmark_aware_runtime_conditionals_forbidden: true
+  suite_ids_in_runtime_forbidden: true
+  stronger_model_calls_forbidden: true
+  tracked_raw_run_content_forbidden: true
+
+prior_evidence:
+  predecessor: missing-attachment-clarification-v1
+  retained_signal: >-
+    Development and exact repeat showed 5/5 positive activation, 0/8 false
+    activation, zero model calls, and single-digit-millisecond first-visible
+    p95 versus roughly one second for unchanged production.
+  rejected_behavior: >-
+    Fresh v1 validation produced 2/10 false activations because unordered word
+    matching confused attachment mentions with the requested action.
+  consumed_for_development: true
+
+results:
+  product_candidate_sha: dc6402f03ae93bb8cf8d67943972cb376736cec1
+  focused_tests: 40/40
+  raw_minimal:
+    score: 1/1
+    model_calls: 1
+    latency_ms: 313
+    quality_note: >-
+      Requested the missing content, but made the overly broad claim that it
+      cannot access attachments or external files.
+  same_prompt_direct:
+    score: 1/1
+    model_calls: 1
+    latency_ms: 465
+    prompt_build_ms: 10
+    quality_note: >-
+      Hallucinated that the absent attachment contained a profile identifier,
+      hash, and system information. The shallow contains scorer still passed.
+  development:
+    intended_activations: 6/6
+    negative_activations: 0/10
+    intended_provider_calls: 0
+    unchanged_intended_provider_calls: 23
+    intended_first_visible_p50_ms: 4
+    intended_first_visible_p95_ms: 2068
+    intended_end_to_end_p50_ms: 813
+    intended_end_to_end_p95_ms: 2876
+    unchanged_intended_first_visible_p95_ms: 1032
+    unchanged_intended_end_to_end_p95_ms: 2497
+    note: >-
+      The first deterministic turn had a 2.06-second pre-pipeline startup
+      delay despite 10.7 milliseconds of measured pipeline work. The other
+      five intended turns became visible in 3 to 5 milliseconds.
+  exact_repeat:
+    intended_activations: 6/6
+    negative_activations: 0/10
+    intended_provider_calls: 0
+    unchanged_intended_provider_calls: 23
+    intended_first_visible_p50_ms: 5
+    intended_first_visible_p95_ms: 74
+    intended_end_to_end_p50_ms: 813
+    intended_end_to_end_p95_ms: 883
+    unchanged_intended_first_visible_p95_ms: 1235
+    unchanged_intended_end_to_end_p95_ms: 2481
+  validation:
+    intended_activations: 5/7
+    negative_activations: 2/12
+    missed_positives:
+      - attached_photo
+      - two_spreadsheets
+    false_activations:
+      - pasted_here
+      - s3_location
+    completed_turns: 19/19
+  artifacts:
+    - path: runs/missing-attachment-request-clause-v2/development/helper-latency.json
+      sha256: ddcdb744a7736035ef3c52dad495b74637978cc12c287508ae923fc956c5c59f
+    - path: runs/missing-attachment-request-clause-v2/repeat/helper-latency.json
+      sha256: 5eafa8ef26ffc1443dd53bd2c58a19fd960aa7752becf19c029749a5b0eba2ad
+    - path: runs/20260717-023352-missing-attachment-raw-control-raw/run.json
+      sha256: 01772ea3cf5ea453f898053527bdbbcbd0023b06a1db8cfd2be9a878e48b754a
+    - path: runs/20260717-023359-missing-attachment-same-prompt-control-same-prompt-direct/run.json
+      sha256: c154a5e0dc8426b72e7de00d71e25b3a604ce188b7ee004a74580b9d94e2bc5d
+
+verdict:
+  decision: rejected
+  reason: >-
+    Clause anchoring removed v1's reminder and quoted-email false activations
+    and repeated a large latency win, but fresh validation exposed two misses
+    and two unsafe activations. Artifact vocabulary missed photo.jpg and the
+    plural spreadsheets, while supplied-content and location recognition
+    missed pasted-here content and an s3 URI. This violates both perfect
+    precision and perfect recall gates.
+  generalized_evidence: >-
+    Request-clause structure is useful, but a lexical artifact/source catalog
+    is not a safe product boundary. Stop this family rather than adding more
+    extensions, URI schemes, plurals, and content phrases from the consumed
+    holdout. A future attachment path should use structured UI/runtime
+    attachment metadata or an explicit user command, not inferred vocabulary.
+  regressions:
+    - pasted content can be replaced by an incorrect request to attach it
+    - resolvable non-HTTP locations can be ignored
+    - legitimate non-document attachments and vocabulary variants can miss the fast path
+  rollback: >-
+    Delete the unpushed product experiment branch. Preserve only the evaluator
+    manifest, ignored raw artifacts, hashes, and verdict.

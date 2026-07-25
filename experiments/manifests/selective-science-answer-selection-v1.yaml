@@ -1,0 +1,176 @@
+schema_version: 1
+id: selective-science-answer-selection-v1
+revision: 2
+status: rejected
+lane: model-capacity
+claim_scope: adapted-model-answer-selection-attribution-only
+
+hypothesis: >-
+  If the unchanged science adapter altered semantic answer selection rather
+  than only final-answer compliance, it will improve length-normalized
+  conditional likelihood ranking of the correct option text on the already
+  consumed 30-item MMLU-Pro natural-science diagnostic.
+mechanism: option-content-conditional-likelihood-control
+primary_claim: >-
+  This is an attribution diagnostic for an adapted model. It is not a new
+  adapter, fixed-base harness improvement, production route, fresh validation,
+  or benchmark-promotion result.
+parent_experiment: selective-science-adapter-cross-benchmark-v1
+non_goals:
+  - retrain, tune, merge, average, or otherwise change adapter weights
+  - consume a new benchmark item or hidden holdout
+  - use answer letters, free-form generation, or response parsing for the primary score
+  - tune the prompt, likelihood normalization, threshold, or item set after scoring
+  - modify Sir Thaddeus, LM Studio, providers, production assemblies, or UI
+
+repositories:
+  product_sha: 88e994d6256a18863c1b627f68c88d958bfe5fdf
+  product_dirty_at_predeclaration: false
+  evaluator_baseline_sha: 8ce2ace74b20083943e2c13128796a2776e10923
+  evaluator_branch: codex/experiment-selective-science-answer-selection
+  evaluator_dirty_at_predeclaration: false
+
+model:
+  provider: huggingface-transformers-via-unsloth
+  id: LiquidAI/LFM2.5-1.2B-Instruct
+  revision: 868df74dd56ff8a0c2ac5dbf281690c2dbebe4c9
+  load_in_4bit: true
+  compute_dtype: bfloat16
+  context_tokens: 8192
+  temperature: 0
+  seed: 3407
+
+adapter:
+  source_experiment: behavior-preserving-logit-distillation-v1
+  source_path: runs/behavior-preserving-logit-distillation-v1/r2/adapter
+  adapter_model_sha256: 3844776c46eabd48fd3d2ef5987144e1e575bf741d544e938bbe810f8ccdf9f8
+  weights_may_not_change: true
+  remote_publish_authorized: false
+
+dataset:
+  source_experiment: selective-science-adapter-cross-benchmark-v1
+  artifact: runs/selective-science-adapter-cross-benchmark-v1/validation.json
+  artifact_sha256: 0393c8ecd46f39fc98ea6a83b2722353318983872cff55604bc855a1849ad1ce
+  selection_fingerprint: e8ef5acca96a8ca90de99142e32683daebbfae43800610e1e97a8d852e42a1a4
+  categories: [biology, chemistry, physics]
+  items_per_category: 10
+  total_items: 30
+  status: consumed-attribution-set-no-new-holdout-spend
+  expected_answers_exposed_to_model: false
+  item_outputs_may_not_influence_implementation: true
+
+scoring:
+  prompt_template: >-
+    Choose the best answer to the question from the options below, followed by
+    the question and an unlabeled bullet list containing every option.
+  prompt_template_sha256: 2aae2b7186a546961953b83605a90f9b9b71ca8a749534f81216e6e5f34685a4
+  candidate_prefix: "The correct answer is: "
+  option_labels_visible: false
+  primary_score: mean_log_probability_over_option_text_tokens
+  scored_tokens: exact_option_text_only
+  tie_break: lowest_original_index
+  scoring_spec_sha256: 8ec61d0139b72df0c4c1e3a25d951346670faf9ac030cbe3bde367f503a71d9f
+  expected_answer_use: compare_argmax_only_after_all_option_scores_exist
+
+semantic_mutations:
+  artifact_fingerprint: f8ae7576d1562d442824dbad8069c1a2b30003776b42f471072da3a963c5640f
+  count: 6
+  mutation: existing_option_order_rotation_with_identical_option_texts
+  gate: >-
+    Specialist prediction is answer-text invariant on at least five of six
+    original/rotation pairs and is no less invariant than native base.
+
+evaluation:
+  first_run:
+    planned_model_forwards: 72
+    planned_option_sequences_max: 720
+    max_wall_seconds: 600
+    primary_metric: paired_content_ranked_strict_delta
+    positive_knowledge_gate: >-
+      Specialist improves by at least 3/30 strict, produces at least four paired
+      wins and no more than two paired losses, passes the mutation invariance
+      gate, and stays within resource limits.
+    format_only_rule: >-
+      Classify as format-dominant when strict delta is non-positive or paired
+      losses are at least paired wins, because the prior generation gain then
+      does not survive answer-content ranking.
+    mixed_rule: >-
+      Classify any other below-gate result as mixed attribution.
+  exact_repeat:
+    authorized_only_after_positive_knowledge_signal: true
+    gate: same_positive_knowledge_gate_and_same_direction
+  larger_validation_authorized: false
+  stronger_model_calls: 0
+
+resources:
+  runtime_image: benchrun-unsloth-eval:2026.6.6-lm-eval-0.4.12
+  runtime_image_sha256: 89e951837756dfcc7da871ae6db37a90857b488dace32598f7cb2516f099e35a
+  max_peak_reserved_vram_mb: 5000
+  max_wall_seconds_per_invocation: 600
+  generation_calls: 0
+  production_latency_claim_authorized: false
+
+integrity:
+  production_assemblies_changed: false
+  expected_answers_available_to_adapter_training: false
+  benchmark_aware_production_code_forbidden: true
+  outputs_root: runs/selective-science-answer-selection-v1
+  outputs_gitignored: true
+  no_new_holdout_consumption: true
+
+decision_contract:
+  on_positive_knowledge_signal: >-
+    Record evidence that changed semantic answer selection contributes to the
+    prior generated-score gain. Repeat exactly, but do not promote or validate
+    the rejected adapter.
+  on_mixed: >-
+    Record inconclusive attribution and preserve the existing retained research
+    branch without further benchmark consumption.
+  on_format_dominant: >-
+    Close the knowledge-gain interpretation for this adapter. Preserve the
+    evidence and remove the attribution branch after the ledger PR.
+  failure_counter_before_run: 2
+
+results:
+  first_run:
+    execution_evaluator_sha: b8ee36bfb32714b05118b44b46cc8ad0232cfdae
+    artifact: runs/selective-science-answer-selection-v1/r1/summary.json
+    artifact_sha256: e437f304ee10739a92d34fffd4f29530a5b916b5e0783a3a76c10d26957d0ca6
+    signal: format_dominant
+    base_strict: 8/30
+    specialist_strict: 8/30
+    strict_delta: 0
+    paired_wins: 0
+    paired_losses: 0
+    prediction_differences: 4/30
+    categories:
+      biology: {base: 3/10, specialist: 3/10, delta: 0}
+      chemistry: {base: 4/10, specialist: 4/10, delta: 0}
+      physics: {base: 1/10, specialist: 1/10, delta: 0}
+    mutation_invariance: {base: 5/6, specialist: 5/6}
+    mutation_prediction_differences: 1/6
+    model_forwards: 72
+    option_sequences: 690
+    generation_calls: 0
+    wall_seconds: 50.76
+    peak_reserved_mb: 3004
+    resource_pass: true
+    interpretation: >-
+      The adapter changed four science argmax selections, but all four remained
+      incorrect. It produced no paired correct win when exact option text was
+      ranked without labels, generation, or parsing.
+  exact_repeat:
+    status: not_authorized
+    reason: first_run_did_not_pass_positive_knowledge_gate
+
+verdict:
+  decision: rejected_knowledge_gain_interpretation_format_dominant
+  reason: >-
+    Native base and the unchanged adapter each selected 8/30 correct option
+    texts with zero paired wins and losses. The prior generated-score gain does
+    not survive format-independent content ranking, so it cannot support a
+    semantic knowledge-improvement claim on this consumed slice.
+  parent_promotion_verdict_changed: false
+  counts_as_new_candidate_rejection: false
+  failure_counter_after_run: 2
+  verdict_file: experiments/verdicts/2026-07-18-selective-science-answer-selection-v1.md

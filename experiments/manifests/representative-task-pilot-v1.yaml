@@ -1,0 +1,102 @@
+schema_version: 1
+id: representative-task-pilot-v1
+revision: 1
+status: completed
+lane: harness-capability-diagnostic
+claim_scope: portfolio-design-only
+
+hypothesis: >-
+  A balanced fifteen-task portfolio derived from five independent task-source
+  families can expose more actionable fixed-model harness failures than either
+  a single owner's conversation history or another narrow synthetic router
+  suite, without copying public benchmark answers into development.
+mechanism: multi-source-task-portfolio
+non_goals:
+  - train, fine-tune, or adapt a model
+  - claim observed real-world prevalence from fifteen designed tasks
+  - copy hidden, gated, validation, or test benchmark items
+  - use public benchmark answers as production context or retrieval material
+  - change Sir Thaddeus production behavior
+  - run model calls before task fixtures and strict scorers receive owner review
+
+repositories:
+  evaluator_baseline_sha: 5bf0592922f7159b6028dfd3c3664f10491a4e1d
+  evaluator_branch: codex/representative-task-pilot-v1
+  evaluator_dirty_at_start: false
+  product_baseline_sha: e5ffb45e3e9a142531c3e3a73b37c7c1d1866fc3
+  product_branch: master
+  product_dirty_at_start: false
+
+portfolio:
+  planned_items: 15
+  source_families: 5
+  items_per_family: 3
+  source_families_planned:
+    - deterministic instruction constraints inspired by IFEval
+    - tool relevance and execution inspired by BFCL
+    - local evidence and multi-step synthesis inspired by GAIA
+    - policy-bound state transitions inspired by tau-bench
+    - local assistant workflows derived from Sir Thaddeus product objectives
+  derivation_policy: >-
+    Author new prompts, entities, fixtures, tool names, and expected outcomes
+    from capability archetypes only. Do not copy source benchmark items.
+
+evaluation:
+  planned_model_calls: 0
+  planned_case_evaluations: 0
+  max_hot_minutes: 0
+  primary_metric: portfolio-coverage-and-executability
+  acceptance:
+    - every task has one primary failure seam and an independently checkable outcome
+    - every source family contributes exactly three tasks
+    - no task contains copied benchmark text, hidden answers, or gated material
+    - all tasks are local and replayable without live web dependencies
+    - the portfolio includes positive, no-tool, ambiguity, unavailable-state, and permission cases
+    - task prompts and scorers remain development-only until a separate execution manifest is frozen
+    - validation sources and semantic mutations are declared before product optimization begins
+  rejection_rule: >-
+    Reject the portfolio if it collapses multiple mechanisms into inseparable
+    scores, requires LLM judging for primary correctness, or cannot be replayed
+    against raw and unchanged-harness controls.
+  later_execution_requires_owner_review: true
+  holdout:
+    id: representative-task-validation-v1-unallocated
+    consumed: false
+    expected_answers_exposed: false
+
+integrity:
+  production_files_changed: false
+  benchmark_items_copied: false
+  expected_answers_model_visible: false
+  public_conversation_corpus_ingested: false
+  stronger_model_calls: 0
+
+results:
+  portfolio:
+    path: experiments/task-portfolios/representative-task-pilot-v1.yaml
+    task_count: 15
+    source_family_count: 5
+    tasks_per_family: 3
+    execution_status: design_only
+  deterministic_validation:
+    command: .\.venv\Scripts\python.exe -m pytest tests/test_representative_portfolio.py -q
+    result: 3 passed
+  full_tests:
+    command: .\.venv\Scripts\python.exe -m pytest -q -ra
+    result: 405 passed, 1 skipped integration smoke by explicit environment gate
+  model_calls: 0
+  product_behavior_change: none
+
+verdict:
+  decision: accepted-for-owner-review
+  reason: >-
+    The visible pilot is balanced across five independent archetype families,
+    contains newly authored local-replayable requests, includes required
+    positive and negative controls, and passes deterministic schema checks. It
+    is not yet an executable benchmark and supplies no capability evidence.
+  next_action: >-
+    Review task representativeness, then author fixtures and strict scorers on a
+    new revision before freezing any execution manifest or making model calls.
+  rollback: >-
+    Delete the evaluator-only portfolio files and documentation. No product or
+    model rollback is possible.

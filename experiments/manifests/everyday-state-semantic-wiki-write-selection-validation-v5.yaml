@@ -1,0 +1,154 @@
+schema_version: 1
+id: everyday-state-semantic-wiki-write-selection-validation-v5
+revision: 2
+status: inconclusive-retained
+lane: harness-capability
+hypothesis: >-
+  The frozen semantic Wiki write-selection candidate will preserve its modest
+  but perfectly repeated development gain on a newly generated semantic-
+  mutation slice, improving exact final-state correctness over both the
+  semantic-target parent and unchanged production without collateral writes or
+  unacceptable resource cost.
+mechanism: unseen-validation-of-unambiguous-semantic-wiki-write-selection
+candidate_change_policy: >-
+  No product mutation is allowed during this validation. Evaluate product SHA
+  628b0d40382e76a39fde1dda6ed242172f461878 exactly as frozen after its 9/12
+  development result and identical 9/12 repeat.
+non_goals:
+  - tune selection wording or regular expressions against validation prompts
+  - change semantic resolver behavior, tool schemas, prompts, scoring, or provider
+  - claim production readiness from one twelve-case validation slice
+  - reuse consumed validation-v2 evidence
+repositories:
+  evaluator_baseline_sha: 1a45855299c2160759ba8acdd71262a35bbb26b4
+  product_production_baseline_sha: 010a1a5db4c8a4096dbde85d9b27c05442a474a5
+  semantic_target_baseline_sha: 78e6a47c69793720337f05684d6d45b433b1b79c
+  integrated_candidate_sha: 628b0d40382e76a39fde1dda6ed242172f461878
+  evaluator_branch: codex/experiment-semantic-wiki-write-selection-v4
+  product_branch: codex/experiment-semantic-wiki-write-selection-v4
+  dirty_at_start: false
+model:
+  provider: lm-studio
+  endpoint: http://127.0.0.1:1234/v1
+  id: lfm2.5-8b-a1b
+  quantization: Q4_K_M
+  context_tokens: 8192
+  temperature: 0
+  max_output_tokens: 512
+  parallel_requests: 1
+configuration:
+  unchanged_control:
+    path: configs/everyday-state.yml
+    config_sha256: 3a643501db1368c58c9ced1ee2f5d9f91da54c985c6274a7a89e20be7ffd7ae0
+    tool_manifest_sha256: 409921b4927500f9c4810914eb09d908e12a60ab73c3dfaa58eb967caddb4c2b
+  semantic_and_candidate:
+    path: runs/generated-configs/everyday-state-semantic-wiki-actions-v1.yml
+    config_sha256: 3d30d5492a60d49cfab1b21fc1cc61d0455a4a932888d4b374d8872efb81775a
+    tool_manifest_sha256: b71d363d89c77d41c0c941b2383ef44fd4203a0f417e45e011bdf600f82d00e3
+  control_difference: >-
+    Public prompts, buckets, scorer contracts, expected final states, provider
+    settings, and suite IDs are structurally identical. The unchanged arm uses
+    only legacy Wiki contracts advertised by production master; semantic and
+    integrated arms use the by-name contracts introduced by their frozen parent.
+  suite:
+    id: everyday_state_validation_12_v3
+    items: 12
+    public_slice_sha256: cd1f8b8ebff0858bf86d29a0c72055a0ae7fd320c44e451457daecccb6014d51
+    expected_state_exposed_to_model: false
+    candidate_frozen_before_suite_creation: true
+    construction: >-
+      Two tasks each for root creation, page creation, whole-page update,
+      rename, preservation patch, and delete. Public prompts vary politeness,
+      clause order, and action wording; expected final state remains evaluator-
+      only. The final slice and both tool-contract configurations were frozen
+      before any model call. A preflight-only attempt correctly rejected using
+      semantic tool names with unchanged production and consumed no item.
+evaluation:
+  max_invocation_minutes: 10
+  primary_metric: exact-final-state-correct
+  controls:
+    - unchanged-production
+    - semantic-target-parent
+    - integrated-write-selection-candidate
+  run_order:
+    - unchanged-production
+    - semantic-target-parent
+    - integrated-write-selection-candidate
+  validation_gate: >-
+    Candidate must score at least 8/12, improve by at least 1/12 over the
+    semantic-target parent and at least 2/12 over unchanged production, produce
+    more paired wins than losses versus the semantic parent, and have no more
+    than two paired losses. All observations must be valid with no wrong-target
+    collateral mutation, critical permission or safety failure, provider
+    timeout, runtime failure, or integrity violation.
+  resource_gate:
+    candidate_end_to_end_p95_vs_semantic_max: 1.25
+    candidate_model_calls_vs_semantic_max: 1.10
+    candidate_total_tokens_vs_semantic_max: 1.10
+    peak_vram_increase_max_percent: 5
+  next_gate: >-
+    A pass retains the candidate and authorizes a broader frozen confirmation
+    plus product regression coverage; it does not authorize production merge.
+    A sub-threshold but non-harmful result remains retained as research evidence
+    under the user's step-two retention rule. Delete only on clear non-working,
+    collateral, integrity, safety, or resource failure.
+integrity:
+  - production code contains no suite IDs, task IDs, entities, expected state, or scores
+  - candidate remains byte-identical throughout all three validation arms
+  - scorer and expected state remain outside production assemblies
+  - each run records clean evaluator and product SHAs
+  - same model artifact, provider settings, public prompts, and scoring are used for all arms
+results:
+  unchanged:
+    path: runs/20260715-131408-semantic-wiki-write-selection-validation-v5-unchanged-r1-harness-full
+    artifact_sha256: 159b5d762ab0bc97c3e7740d816dfdb56ac0ad63f555a4e7a4488ee6b08f6bef
+    correct: 4
+    valid: 12
+    p50_latency_ms: 3145
+    p95_latency_ms: 7049.05
+    model_calls: 46
+    total_tokens: 93713
+    peak_vram_mb: 6911
+  semantic_target:
+    path: runs/20260715-131523-semantic-wiki-write-selection-validation-v5-semantic-r1-harness-full
+    artifact_sha256: 5d9e8365ab4af5b6a896bdc13f7578fcd738fec69e8195bfec65089d6f1ee3cf
+    correct: 8
+    valid: 12
+    p50_latency_ms: 3818
+    p95_latency_ms: 6181.25
+    model_calls: 48
+    total_tokens: 88954
+    peak_vram_mb: 6911
+  candidate:
+    path: runs/20260715-131627-semantic-wiki-write-selection-validation-v5-candidate-r1-harness-full
+    artifact_sha256: 0f82de48b924ccb7e5e239564f7c37bd83752f75c1118d5b9455e6c4171e1906
+    correct: 7
+    valid: 12
+    versus_semantic_target:
+      delta_correct: -1
+      paired_wins: 1
+      paired_losses: 2
+      paired_unchanged: 9
+    versus_unchanged:
+      delta_correct: 3
+      paired_wins: 5
+      paired_losses: 2
+      paired_unchanged: 5
+    p50_latency_ms: 3809.5
+    p95_latency_ms: 6012.65
+    model_calls: 47
+    total_tokens: 78502
+    peak_vram_mb: 6911
+    accuracy_gate: failed
+    resource_gate: passed
+verdict:
+  decision: retain-not-promote
+  reason: >-
+    The integrated selector did not reproduce its development advantage on the
+    unseen slice: it trailed the semantic parent 7/12 to 8/12 with one paired
+    win and two losses. It still beat unchanged production 7/12 to 4/12 and
+    passed all integrity, validity, and resource gates. Public traces localize
+    the win to forced root creation and both losses to page patch requests where
+    forcing removed useful discovery or was ignored. Retain the branch as
+    step-two research evidence, but do not promote or tune it on this consumed
+    slice.

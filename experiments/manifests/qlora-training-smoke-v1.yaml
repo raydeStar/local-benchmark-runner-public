@@ -1,0 +1,192 @@
+schema_version: 1
+id: qlora-training-smoke-v1
+revision: 3
+status: completed
+lane: model-capacity
+claim_scope: training_infrastructure_only
+
+hypothesis: >-
+  The pinned native LFM2.5 1.2B Instruct checkpoint can be loaded through the
+  installed Unsloth QLoRA path, fit a deterministic four-example synthetic
+  nonce codebook, save and reload a LoRA adapter, and improve held-in exact
+  reproduction within ten minutes on the local RTX 4090.
+mechanism: unsloth-qlora-sft-training-path-smoke
+non_goals:
+  - claim MMLU, reasoning, knowledge, instruction-following, or product improvement
+  - train on MMLU, MMLU-Pro, GSM1k, ARC, DROP, IFEval, IFBench, harness fixtures, or user data
+  - modify Sir Thaddeus production behavior, prompts, routing, tools, or scoring
+  - publish, merge, quantize, or deploy the smoke adapter
+  - use a stronger model, hidden answer source, benchmark output, or judge
+
+repositories:
+  product_sha: b72ebb277d7c322d49a3ea5a7d1c68c0a133997a
+  product_dirty_at_predeclaration: false
+  evaluator_baseline_sha: bce818c8c15dc93e60200e5cf504caec8c0fde31
+  evaluator_branch: codex/qlora-training-smoke-v1
+  evaluator_dirty_at_predeclaration: false
+
+model:
+  provider: huggingface-transformers-via-unsloth
+  id: LiquidAI/LFM2.5-1.2B-Instruct
+  revision: 868df74dd56ff8a0c2ac5dbf281690c2dbebe4c9
+  checkpoint_format: native-safetensors
+  deployed_comparison_artifact: liquid/lfm2.5-1.2b-Q4_K_M
+  deployed_artifact_used_in_smoke: false
+  load_in_4bit: true
+  compute_dtype: bfloat16
+  context_tokens: 256
+  seed: 3407
+
+training:
+  framework_image: unsloth-studio-local:2026.6.6
+  framework_version: 2026.6.6
+  method: supervised-fine-tuning-with-qlora
+  lora:
+    rank: 16
+    alpha: 32
+    dropout: 0
+    target_modules:
+      - q_proj
+      - k_proj
+      - v_proj
+      - o_proj
+      - gate_proj
+      - up_proj
+      - down_proj
+    gradient_checkpointing: unsloth
+  optimizer: adamw_8bit
+  learning_rate: 0.0002
+  batch_size: 2
+  gradient_accumulation_steps: 1
+  max_steps: 40
+  warmup_steps: 2
+  logging_steps: 1
+  train_on_responses_only: true
+
+dataset:
+  kind: deterministic-synthetic-held-in-smoke
+  generator: qlora_nonce_codebook_v1
+  examples: 4
+  repeats: 8
+  public_training_data: false
+  user_data: false
+  benchmark_data: false
+  fingerprint: bb73432e116614115b58e0f72de04f71152925cd4faf5e0184f05b2e101efad2
+  repeated_records_fingerprint: 450494454bb2701803e93dac864650db55047bf8f7ba6ade9010950ab30a8dae
+  contamination_audit:
+    exact_repo_scan_required: true
+    benchmark_family_names_forbidden_in_records: true
+    evaluator_prompts_forbidden: true
+    expected_answers_forbidden: true
+    note: >-
+      The arbitrary nonce mappings exist only to prove that gradients, adapter
+      saving, and adapter reload work. Memorization is intentional and cannot
+      be reported as generalization evidence.
+
+evaluation:
+  max_wall_minutes: 10
+  planned_model_loads: 2
+  planned_training_examples_seen: 80
+  planned_benchmark_case_evaluations: 0
+  large_campaign_authorized: false
+  primary_metric: held_in_exact_reproduction_delta
+  diagnostics:
+    - initial and final finite training loss
+    - pre-training and post-training exact reproduction
+    - trainable and total parameter counts
+    - adapter file hashes and reload proof
+    - wall time and peak allocated/reserved GPU memory
+  success_gate: >-
+    Training completes in at most ten minutes; all losses are finite; final
+    loss is lower than initial loss; post-training exact reproduction improves
+    by at least two of four examples and reaches at least three of four; LoRA
+    trainable parameters are nonzero and below five percent of total; adapter
+    files are saved with hashes; and a fresh base-plus-adapter load reproduces
+    the post-training exact count.
+  rejection_rule: >-
+    Reject the Unsloth smoke path if it completes but misses any success gate.
+    A model download, Docker, CUDA, dependency, or checkpoint-load failure is
+    infrastructure-blocked and does not count as a capability rejection.
+  exact_repeat_required: false
+  holdout:
+    id: none-smoke-is-held-in-only
+    consumed: false
+    expected_answers_exposed: true
+
+integrity:
+  production_assemblies_changed: false
+  outputs_root: runs/qlora-training-smoke-v1
+  outputs_gitignored: true
+  remote_publish_forbidden: true
+  benchmark_score_claim_forbidden: true
+  adapted_model_claim_required_for_future_work: true
+
+rollback: >-
+  Delete the ignored adapter and training artifacts. Revert or delete the
+  evaluator-only branch. Production remains at the frozen master SHA.
+
+results:
+  environment_probe:
+    gpu: NVIDIA GeForce RTX 4090 24564 MiB
+    torch: 2.10.0+cu128
+    transformers: 4.57.6
+    trl: 0.23.1
+    peft: 0.18.1
+    unsloth: 2026.6.6
+    cuda_available: true
+  infrastructure_attempts:
+    - revision: 1
+      outcome: terminated_before_model_load
+      model_calls: 0
+      reason: >-
+        Path.rglob traversed ignored build and dependency directories over the
+        Docker bind mount before filtering them. GPU utilization remained one
+        percent and no contamination-audit artifact had been written after
+        three minutes. Revision 2 changes only source traversal to prune ignored
+        directories during os.walk; training data, model, hyperparameters, and
+        gates are unchanged.
+    - revision: 2
+      outcome: trainer_initialization_failed_before_step_one
+      model_calls: 4
+      training_steps: 0
+      reason: >-
+        The base checkpoint loaded and completed the four pre-training held-in
+        generations, but Unsloth's patched TRL configuration supplied the
+        literal <EOS_TOKEN>, which is not in the LFM tokenizer vocabulary.
+        Revision 3 explicitly supplies the checkpoint's own EOS and pad tokens,
+        imports Unsloth before TRL and PEFT as required by its runtime warning,
+        and passes an attention mask during generation. Training data, model,
+        hyperparameters, and success gates are unchanged.
+  smoke:
+    execution_evaluator_sha: 3406edc95d8748d43a9bd7d8a0c2e7175e738a33
+    artifact: runs/qlora-training-smoke-v1/summary.json
+    artifact_sha256: ff589e2a5e82e8503a7b30c0906679109954d0aa344fb1094d9c89a7d49be193
+    contamination_audit_artifact: runs/qlora-training-smoke-v1/contamination-audit.json
+    contamination_audit_sha256: 9e4f34f002c3db22b1e9e8da5b4fad407cad6dd81c2d29acb0aab0fa25545a50
+    contamination_audit_passed: true
+    wall_seconds: 89.25000513200212
+    train_runtime_seconds: 13.661
+    initial_loss: 6.8134
+    final_loss: 2.2826
+    pre_exact: 0/4
+    post_exact: 0/4
+    reload_exact: 0/4
+    trainable_parameters: 884736
+    trainable_fraction: 0.0013544044598156114
+    peak_allocated_mb: 1137.3818359375
+    peak_reserved_mb: 1856.0
+    adapter_model_sha256: ca52593f73602a135a2a2505edec98a99732d9f38f39201ce5901fa7b755836b
+    note: >-
+      The adapter changed all four generations to code-shaped outputs and a
+      fresh base-plus-adapter reload reproduced them exactly, proving the
+      training/save/reload plumbing is operational. None matched its declared
+      nonce target, so the held-in learning gate failed.
+
+verdict:
+  decision: rejected
+  reason: >-
+    The completed smoke missed the predeclared exact-reproduction gate: post
+    training remained 0/4 instead of improving by at least two and reaching at
+    least 3/4. Falling loss and a reloadable adapter are useful infrastructure
+    evidence but cannot substitute for the frozen primary metric. Do not claim
+    a capability gain, deploy this adapter, or spend a holdout on it.

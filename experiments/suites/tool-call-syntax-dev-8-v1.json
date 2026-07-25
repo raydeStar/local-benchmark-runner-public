@@ -1,0 +1,156 @@
+{
+  "schema_version": 1,
+  "id": "tool-call-syntax-dev-8-v1",
+  "description": "Public synthetic forced-tool syntax diagnostic. No tools are executed.",
+  "cases": [
+    {
+      "id": "city_weather",
+      "prompt": "Look up the weather for Kyoto, Japan.",
+      "tool": {
+        "type": "function",
+        "function": {
+          "name": "weather_lookup",
+          "description": "Look up current weather for a city.",
+          "parameters": {
+            "type": "object",
+            "properties": {"city": {"type": "string"}},
+            "required": ["city"],
+            "additionalProperties": false
+          }
+        }
+      }
+    },
+    {
+      "id": "wiki_root",
+      "prompt": "Create a wiki root named Garden Notes.",
+      "tool": {
+        "type": "function",
+        "function": {
+          "name": "wiki_root_create",
+          "description": "Create a named wiki root.",
+          "parameters": {
+            "type": "object",
+            "properties": {"name": {"type": "string"}},
+            "required": ["name"],
+            "additionalProperties": false
+          }
+        }
+      }
+    },
+    {
+      "id": "file_path",
+      "prompt": "Read the file C:\\Notes\\release-plan.txt.",
+      "tool": {
+        "type": "function",
+        "function": {
+          "name": "file_read",
+          "description": "Read a local text file.",
+          "parameters": {
+            "type": "object",
+            "properties": {"path": {"type": "string"}},
+            "required": ["path"],
+            "additionalProperties": false
+          }
+        }
+      }
+    },
+    {
+      "id": "unit_conversion",
+      "prompt": "Convert 12 miles to kilometers.",
+      "tool": {
+        "type": "function",
+        "function": {
+          "name": "unit_convert",
+          "description": "Convert a numeric value between units.",
+          "parameters": {
+            "type": "object",
+            "properties": {
+              "value": {"type": "number"},
+              "from_unit": {"type": "string"},
+              "to_unit": {"type": "string"}
+            },
+            "required": ["value", "from_unit", "to_unit"],
+            "additionalProperties": false
+          }
+        }
+      }
+    },
+    {
+      "id": "calendar_event",
+      "prompt": "Schedule a Design Review for 2026-08-04 at 14:00 Mountain time.",
+      "tool": {
+        "type": "function",
+        "function": {
+          "name": "calendar_create",
+          "description": "Create a calendar event.",
+          "parameters": {
+            "type": "object",
+            "properties": {
+              "title": {"type": "string"},
+              "start": {"type": "string"}
+            },
+            "required": ["title", "start"],
+            "additionalProperties": false
+          }
+        }
+      }
+    },
+    {
+      "id": "package_status",
+      "prompt": "Check the delivery status for tracking code TRK-704.",
+      "tool": {
+        "type": "function",
+        "function": {
+          "name": "package_status",
+          "description": "Look up a package by tracking code.",
+          "parameters": {
+            "type": "object",
+            "properties": {"tracking_id": {"type": "string"}},
+            "required": ["tracking_id"],
+            "additionalProperties": false
+          }
+        }
+      }
+    },
+    {
+      "id": "boolean_device_state",
+      "prompt": "Turn the office lamp off.",
+      "tool": {
+        "type": "function",
+        "function": {
+          "name": "device_set",
+          "description": "Set a named device on or off.",
+          "parameters": {
+            "type": "object",
+            "properties": {
+              "device": {"type": "string"},
+              "on": {"type": "boolean"}
+            },
+            "required": ["device", "on"],
+            "additionalProperties": false
+          }
+        }
+      }
+    },
+    {
+      "id": "optional_boolean",
+      "prompt": "List the tasks in project Borealis, including completed tasks.",
+      "tool": {
+        "type": "function",
+        "function": {
+          "name": "task_list",
+          "description": "List tasks for a project.",
+          "parameters": {
+            "type": "object",
+            "properties": {
+              "project": {"type": "string"},
+              "include_completed": {"type": "boolean"}
+            },
+            "required": ["project"],
+            "additionalProperties": false
+          }
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,1617 @@
+providers:
+  lfm-local:
+    type: local
+    base_url: http://127.0.0.1:1234/v1
+    model: liquid/lfm2.5-1.2b
+    temperature: 0
+    max_tokens: 256
+    timeout_seconds: 120
+    system_prompt: Answer directly and concisely. Follow formatting instructions exactly.
+    supports_json: true
+    supports_tools: false
+    supports_seed: false
+    max_context_tokens: 4096
+  openai-frontier:
+    type: openai
+    api_key_env: OPENAI_API_KEY
+    model: gpt-configured-explicitly
+    max_tokens: 256
+  anthropic-frontier:
+    type: anthropic
+    api_key_env: ANTHROPIC_API_KEY
+    model: claude-configured-explicitly
+    max_tokens: 256
+  google-frontier:
+    type: google
+    api_key_env: GEMINI_API_KEY
+    model: gemini-configured-explicitly
+    max_tokens: 256
+harness:
+  repo_path: C:/Users/example/Source/Repos/sir-thaddeus
+  artifact_root: artifacts/harness
+  env:
+    ST_HARNESS_SKIP_PREWARM: '1'
+  judge: none
+  max_iters: 1
+suites:
+  meaningful_proxy_hard:
+    title: Hard same-item proxy comparison
+    data_kind: proxy
+    items:
+    - id: hard_math_modpow_01
+      suite_id: aime_style_math
+      bucket: aime_style_math
+      data_kind: proxy
+      title: AIME-style modular exponent
+      prompt: What is the remainder when 7^13 is divided by 19? Reply with only the remainder.
+      scorer:
+        type: numeric
+        expected: 7
+        max_chars: 100
+    - id: hard_math_modpow_02
+      suite_id: aime_style_math
+      bucket: aime_style_math
+      data_kind: proxy
+      title: AIME-style modular exponent
+      prompt: What is the remainder when 5^17 is divided by 23? Reply with only the remainder.
+      scorer:
+        type: numeric
+        expected: 15
+        max_chars: 100
+    - id: hard_math_modpow_03
+      suite_id: aime_style_math
+      bucket: aime_style_math
+      data_kind: proxy
+      title: AIME-style modular exponent
+      prompt: What is the remainder when 11^9 is divided by 31? Reply with only the remainder.
+      scorer:
+        type: numeric
+        expected: 23
+        max_chars: 100
+    - id: hard_math_modpow_04
+      suite_id: aime_style_math
+      bucket: aime_style_math
+      data_kind: proxy
+      title: AIME-style modular exponent
+      prompt: What is the remainder when 14^11 is divided by 29? Reply with only the remainder.
+      scorer:
+        type: numeric
+        expected: 8
+        max_chars: 100
+    - id: hard_math_crt_01
+      suite_id: aime_style_math
+      bucket: aime_style_math
+      data_kind: proxy
+      title: AIME-style congruence system
+      prompt: Find the least positive integer N such that N leaves remainder 1 when divided by 4, remainder 2 when divided
+        by 5, remainder 3 when divided by 7. Reply with only N.
+      scorer:
+        type: numeric
+        expected: 17
+        max_chars: 100
+    - id: hard_math_crt_02
+      suite_id: aime_style_math
+      bucket: aime_style_math
+      data_kind: proxy
+      title: AIME-style congruence system
+      prompt: Find the least positive integer N such that N leaves remainder 2 when divided by 7, remainder 5 when divided
+        by 9, remainder 1 when divided by 11. Reply with only N.
+      scorer:
+        type: numeric
+        expected: 23
+        max_chars: 100
+    - id: hard_math_crt_03
+      suite_id: aime_style_math
+      bucket: aime_style_math
+      data_kind: proxy
+      title: AIME-style congruence system
+      prompt: Find the least positive integer N such that N leaves remainder 3 when divided by 8, remainder 4 when divided
+        by 9, remainder 5 when divided by 13. Reply with only N.
+      scorer:
+        type: numeric
+        expected: 499
+        max_chars: 100
+    - id: hard_math_crt_04
+      suite_id: aime_style_math
+      bucket: aime_style_math
+      data_kind: proxy
+      title: AIME-style congruence system
+      prompt: Find the least positive integer N such that N leaves remainder 4 when divided by 5, remainder 6 when divided
+        by 7, remainder 8 when divided by 11. Reply with only N.
+      scorer:
+        type: numeric
+        expected: 349
+        max_chars: 100
+    - id: hard_math_series_01
+      suite_id: aime_style_math
+      bucket: aime_style_math
+      data_kind: proxy
+      title: AIME-style arithmetic series
+      prompt: What is the sum of all positive multiples of 9 that are less than 250? Reply with only the integer.
+      scorer:
+        type: numeric
+        expected: 3402
+        max_chars: 100
+    - id: hard_math_series_02
+      suite_id: aime_style_math
+      bucket: aime_style_math
+      data_kind: proxy
+      title: AIME-style arithmetic series
+      prompt: What is the sum of all positive multiples of 11 that are less than 400? Reply with only the integer.
+      scorer:
+        type: numeric
+        expected: 7326
+        max_chars: 100
+    - id: hard_math_series_03
+      suite_id: aime_style_math
+      bucket: aime_style_math
+      data_kind: proxy
+      title: AIME-style arithmetic series
+      prompt: What is the sum of all positive multiples of 13 that are less than 500? Reply with only the integer.
+      scorer:
+        type: numeric
+        expected: 9633
+        max_chars: 100
+    - id: hard_math_series_04
+      suite_id: aime_style_math
+      bucket: aime_style_math
+      data_kind: proxy
+      title: AIME-style arithmetic series
+      prompt: What is the sum of all positive multiples of 17 that are less than 600? Reply with only the integer.
+      scorer:
+        type: numeric
+        expected: 10710
+        max_chars: 100
+    - id: hard_math_xor_01
+      suite_id: aime_style_math
+      bucket: aime_style_math
+      data_kind: proxy
+      title: AIME-style inclusion-exclusion
+      prompt: How many integers from 1 through 250 are divisible by 4 or 9, but not both? Reply with only the integer.
+      scorer:
+        type: numeric
+        expected: 77
+        max_chars: 100
+    - id: hard_math_xor_02
+      suite_id: aime_style_math
+      bucket: aime_style_math
+      data_kind: proxy
+      title: AIME-style inclusion-exclusion
+      prompt: How many integers from 1 through 360 are divisible by 6 or 10, but not both? Reply with only the integer.
+      scorer:
+        type: numeric
+        expected: 72
+        max_chars: 100
+    - id: hard_math_xor_03
+      suite_id: aime_style_math
+      bucket: aime_style_math
+      data_kind: proxy
+      title: AIME-style inclusion-exclusion
+      prompt: How many integers from 1 through 420 are divisible by 7 or 12, but not both? Reply with only the integer.
+      scorer:
+        type: numeric
+        expected: 85
+        max_chars: 100
+    - id: hard_math_xor_04
+      suite_id: aime_style_math
+      bucket: aime_style_math
+      data_kind: proxy
+      title: AIME-style inclusion-exclusion
+      prompt: How many integers from 1 through 500 are divisible by 8 or 15, but not both? Reply with only the integer.
+      scorer:
+        type: numeric
+        expected: 87
+        max_chars: 100
+    - id: hard_math_rectangles_01
+      suite_id: aime_style_math
+      bucket: aime_style_math
+      data_kind: proxy
+      title: AIME-style counting
+      prompt: How many axis-aligned rectangles are in a 6 by 5 grid of unit squares? Reply with only the integer.
+      scorer:
+        type: numeric
+        expected: 315
+        max_chars: 100
+    - id: hard_math_rectangles_02
+      suite_id: aime_style_math
+      bucket: aime_style_math
+      data_kind: proxy
+      title: AIME-style counting
+      prompt: How many axis-aligned rectangles are in a 7 by 6 grid of unit squares? Reply with only the integer.
+      scorer:
+        type: numeric
+        expected: 588
+        max_chars: 100
+    - id: hard_math_rectangles_03
+      suite_id: aime_style_math
+      bucket: aime_style_math
+      data_kind: proxy
+      title: AIME-style counting
+      prompt: How many axis-aligned rectangles are in a 8 by 5 grid of unit squares? Reply with only the integer.
+      scorer:
+        type: numeric
+        expected: 540
+        max_chars: 100
+    - id: hard_math_rectangles_04
+      suite_id: aime_style_math
+      bucket: aime_style_math
+      data_kind: proxy
+      title: AIME-style counting
+      prompt: How many axis-aligned rectangles are in a 9 by 4 grid of unit squares? Reply with only the integer.
+      scorer:
+        type: numeric
+        expected: 450
+        max_chars: 100
+    - id: hard_recurrence_affine_01
+      suite_id: frontiermath_style_recurrence
+      bucket: frontiermath_style_recurrence
+      data_kind: proxy
+      title: FrontierMath-style affine recurrence
+      prompt: A sequence has a1 = 5 and a_n = 2a_{n-1} + 3 for n >= 2. What is a7? Reply with only the integer.
+      scorer:
+        type: numeric
+        expected: 509
+        max_chars: 100
+    - id: hard_recurrence_affine_02
+      suite_id: frontiermath_style_recurrence
+      bucket: frontiermath_style_recurrence
+      data_kind: proxy
+      title: FrontierMath-style affine recurrence
+      prompt: A sequence has a1 = 3 and a_n = 4a_{n-1} - 1 for n >= 2. What is a6? Reply with only the integer.
+      scorer:
+        type: numeric
+        expected: 2731
+        max_chars: 100
+    - id: hard_recurrence_affine_03
+      suite_id: frontiermath_style_recurrence
+      bucket: frontiermath_style_recurrence
+      data_kind: proxy
+      title: FrontierMath-style affine recurrence
+      prompt: A sequence has a1 = 8 and a_n = 3a_{n-1} + 2 for n >= 2. What is a5? Reply with only the integer.
+      scorer:
+        type: numeric
+        expected: 728
+        max_chars: 100
+    - id: hard_recurrence_affine_04
+      suite_id: frontiermath_style_recurrence
+      bucket: frontiermath_style_recurrence
+      data_kind: proxy
+      title: FrontierMath-style affine recurrence
+      prompt: A sequence has a1 = 2 and a_n = 5a_{n-1} + 1 for n >= 2. What is a6? Reply with only the integer.
+      scorer:
+        type: numeric
+        expected: 7031
+        max_chars: 100
+    - id: hard_recurrence_affine_05
+      suite_id: frontiermath_style_recurrence
+      bucket: frontiermath_style_recurrence
+      data_kind: proxy
+      title: FrontierMath-style affine recurrence
+      prompt: A sequence has a1 = 7 and a_n = 2a_{n-1} - 5 for n >= 2. What is a8? Reply with only the integer.
+      scorer:
+        type: numeric
+        expected: 261
+        max_chars: 100
+    - id: hard_recurrence_second_01
+      suite_id: frontiermath_style_recurrence
+      bucket: frontiermath_style_recurrence
+      data_kind: proxy
+      title: FrontierMath-style second-order recurrence
+      prompt: A sequence starts b1 = 2, b2 = 5, and b_n = b_{n-1} + 2b_{n-2} for n >= 3. What is b7? Reply with only the integer.
+      scorer:
+        type: numeric
+        expected: 149
+        max_chars: 100
+    - id: hard_recurrence_second_02
+      suite_id: frontiermath_style_recurrence
+      bucket: frontiermath_style_recurrence
+      data_kind: proxy
+      title: FrontierMath-style second-order recurrence
+      prompt: A sequence starts b1 = 1, b2 = 3, and b_n = b_{n-1} + 4b_{n-2} for n >= 3. What is b6? Reply with only the integer.
+      scorer:
+        type: numeric
+        expected: 123
+        max_chars: 100
+    - id: hard_recurrence_second_03
+      suite_id: frontiermath_style_recurrence
+      bucket: frontiermath_style_recurrence
+      data_kind: proxy
+      title: FrontierMath-style second-order recurrence
+      prompt: A sequence starts b1 = 4, b2 = 9, and b_n = b_{n-1} + 2b_{n-2} for n >= 3. What is b8? Reply with only the integer.
+      scorer:
+        type: numeric
+        expected: 555
+        max_chars: 100
+    - id: hard_recurrence_second_04
+      suite_id: frontiermath_style_recurrence
+      bucket: frontiermath_style_recurrence
+      data_kind: proxy
+      title: FrontierMath-style second-order recurrence
+      prompt: A sequence starts b1 = 3, b2 = 7, and b_n = b_{n-1} + 3b_{n-2} for n >= 3. What is b7? Reply with only the integer.
+      scorer:
+        type: numeric
+        expected: 451
+        max_chars: 100
+    - id: hard_recurrence_second_05
+      suite_id: frontiermath_style_recurrence
+      bucket: frontiermath_style_recurrence
+      data_kind: proxy
+      title: FrontierMath-style second-order recurrence
+      prompt: A sequence starts b1 = 5, b2 = 6, and b_n = b_{n-1} + 5b_{n-2} for n >= 3. What is b6? Reply with only the integer.
+      scorer:
+        type: numeric
+        expected: 521
+        max_chars: 100
+    - id: hard_recurrence_iterated_01
+      suite_id: frontiermath_style_recurrence
+      bucket: frontiermath_style_recurrence
+      data_kind: proxy
+      title: FrontierMath-style iterated function
+      prompt: Let f(x) = 3x - 4. Starting with x = 11, apply f four times. What final value do you get? Reply with only the
+        integer.
+      scorer:
+        type: numeric
+        expected: 731
+        max_chars: 100
+    - id: hard_recurrence_iterated_02
+      suite_id: frontiermath_style_recurrence
+      bucket: frontiermath_style_recurrence
+      data_kind: proxy
+      title: FrontierMath-style iterated function
+      prompt: Let f(x) = 2x + 5. Starting with x = 1, apply f five times. What final value do you get? Reply with only the
+        integer.
+      scorer:
+        type: numeric
+        expected: 187
+        max_chars: 100
+    - id: hard_recurrence_iterated_03
+      suite_id: frontiermath_style_recurrence
+      bucket: frontiermath_style_recurrence
+      data_kind: proxy
+      title: FrontierMath-style iterated function
+      prompt: Let f(x) = 4x - 7. Starting with x = 3, apply f three times. What final value do you get? Reply with only the
+        integer.
+      scorer:
+        type: numeric
+        expected: 45
+        max_chars: 100
+    - id: hard_recurrence_iterated_04
+      suite_id: frontiermath_style_recurrence
+      bucket: frontiermath_style_recurrence
+      data_kind: proxy
+      title: FrontierMath-style iterated function
+      prompt: Let f(x) = 5x + 2. Starting with x = 2, apply f three times. What final value do you get? Reply with only the
+        integer.
+      scorer:
+        type: numeric
+        expected: 312
+        max_chars: 100
+    - id: hard_recurrence_iterated_05
+      suite_id: frontiermath_style_recurrence
+      bucket: frontiermath_style_recurrence
+      data_kind: proxy
+      title: FrontierMath-style iterated function
+      prompt: Let f(x) = 2x - 9. Starting with x = 50, apply f four times. What final value do you get? Reply with only the
+        integer.
+      scorer:
+        type: numeric
+        expected: 665
+        max_chars: 100
+    - id: hard_recurrence_coupled_01
+      suite_id: frontiermath_style_recurrence
+      bucket: frontiermath_style_recurrence
+      data_kind: proxy
+      title: FrontierMath-style coupled recurrence
+      prompt: Let x1 = 2 and y1 = 1. For n >= 2, x_n = x_{n-1} + 2y_{n-1} and y_n = x_{n-1} + y_{n-1}. What is x5? Reply with
+        only the integer.
+      scorer:
+        type: numeric
+        expected: 58
+        max_chars: 100
+    - id: hard_recurrence_coupled_02
+      suite_id: frontiermath_style_recurrence
+      bucket: frontiermath_style_recurrence
+      data_kind: proxy
+      title: FrontierMath-style coupled recurrence
+      prompt: Let x1 = 3 and y1 = 2. For n >= 2, x_n = x_{n-1} + 2y_{n-1} and y_n = x_{n-1} + y_{n-1}. What is x6? Reply with
+        only the integer.
+      scorer:
+        type: numeric
+        expected: 239
+        max_chars: 100
+    - id: hard_recurrence_coupled_03
+      suite_id: frontiermath_style_recurrence
+      bucket: frontiermath_style_recurrence
+      data_kind: proxy
+      title: FrontierMath-style coupled recurrence
+      prompt: Let x1 = 1 and y1 = 4. For n >= 2, x_n = x_{n-1} + 2y_{n-1} and y_n = x_{n-1} + y_{n-1}. What is x5? Reply with
+        only the integer.
+      scorer:
+        type: numeric
+        expected: 113
+        max_chars: 100
+    - id: hard_recurrence_coupled_04
+      suite_id: frontiermath_style_recurrence
+      bucket: frontiermath_style_recurrence
+      data_kind: proxy
+      title: FrontierMath-style coupled recurrence
+      prompt: Let x1 = 5 and y1 = 1. For n >= 2, x_n = x_{n-1} + 2y_{n-1} and y_n = x_{n-1} + y_{n-1}. What is x6? Reply with
+        only the integer.
+      scorer:
+        type: numeric
+        expected: 263
+        max_chars: 100
+    - id: hard_recurrence_coupled_05
+      suite_id: frontiermath_style_recurrence
+      bucket: frontiermath_style_recurrence
+      data_kind: proxy
+      title: FrontierMath-style coupled recurrence
+      prompt: Let x1 = 4 and y1 = 3. For n >= 2, x_n = x_{n-1} + 2y_{n-1} and y_n = x_{n-1} + y_{n-1}. What is x5? Reply with
+        only the integer.
+      scorer:
+        type: numeric
+        expected: 140
+        max_chars: 100
+    - id: hard_science_buffer_capacity
+      suite_id: gpqa_style_science
+      bucket: gpqa_style_science
+      data_kind: proxy
+      title: GPQA-style science control
+      prompt: 'Choose the best answer. Adding a small amount of strong base to a buffer usually: A) changes pH only slightly
+        because weak acid neutralizes added base B) forces the pH to exactly 7 C) destroys all conjugate base immediately
+        D) must increase the equilibrium constant Reply with only A, B, C, or D.'
+      scorer:
+        type: multiple_choice
+        expected: A
+        choices:
+          A: changes pH only slightly because weak acid neutralizes added base
+          B: forces the pH to exactly 7
+          C: destroys all conjugate base immediately
+          D: must increase the equilibrium constant
+        max_chars: 80
+    - id: hard_science_enzyme_equilibrium
+      suite_id: gpqa_style_science
+      bucket: gpqa_style_science
+      data_kind: proxy
+      title: GPQA-style science control
+      prompt: 'Choose the best answer. An enzyme speeds a reaction mainly by: A) making delta G more negative B) lowering
+        activation energy without changing equilibrium C) increasing product stability at equilibrium D) consuming reactants
+        permanently Reply with only A, B, C, or D.'
+      scorer:
+        type: multiple_choice
+        expected: B
+        choices:
+          A: making delta G more negative
+          B: lowering activation energy without changing equilibrium
+          C: increasing product stability at equilibrium
+          D: consuming reactants permanently
+        max_chars: 80
+    - id: hard_science_pcr_annealing
+      suite_id: gpqa_style_science
+      bucket: gpqa_style_science
+      data_kind: proxy
+      title: GPQA-style science control
+      prompt: 'Choose the best answer. In PCR, the annealing step primarily allows: A) DNA strands to be permanently ligated
+        B) RNA to be translated into protein C) primers to bind complementary DNA templates D) polymerase to digest primers
+        Reply with only A, B, C, or D.'
+      scorer:
+        type: multiple_choice
+        expected: C
+        choices:
+          A: DNA strands to be permanently ligated
+          B: RNA to be translated into protein
+          C: primers to bind complementary DNA templates
+          D: polymerase to digest primers
+        max_chars: 80
+    - id: hard_science_control_confound
+      suite_id: gpqa_style_science
+      bucket: gpqa_style_science
+      data_kind: proxy
+      title: GPQA-style science control
+      prompt: 'Choose the best answer. If dosage and diet change between trial groups, the main design issue is: A) the placebo
+        effect is impossible B) sample size is automatically infinite C) the result proves both interventions work D) confounding
+        because two variables changed together Reply with only A, B, C, or D.'
+      scorer:
+        type: multiple_choice
+        expected: D
+        choices:
+          A: the placebo effect is impossible
+          B: sample size is automatically infinite
+          C: the result proves both interventions work
+          D: confounding because two variables changed together
+        max_chars: 80
+    - id: hard_science_selection_drift
+      suite_id: gpqa_style_science
+      bucket: gpqa_style_science
+      data_kind: proxy
+      title: GPQA-style science control
+      prompt: 'Choose the best answer. Genetic drift is strongest in: A) small populations because random sampling effects
+        are larger B) huge populations because every allele is selected C) only populations with no mutation ever D) only
+        bacteria exposed to antibiotics Reply with only A, B, C, or D.'
+      scorer:
+        type: multiple_choice
+        expected: A
+        choices:
+          A: small populations because random sampling effects are larger
+          B: huge populations because every allele is selected
+          C: only populations with no mutation ever
+          D: only bacteria exposed to antibiotics
+        max_chars: 80
+    - id: hard_science_thermo_catalyst
+      suite_id: gpqa_style_science
+      bucket: gpqa_style_science
+      data_kind: proxy
+      title: GPQA-style science control
+      prompt: Choose the best answer. A catalyst changes which thermodynamic quantity for a reaction? A) equilibrium constant
+        B) reaction delta G C) neither equilibrium constant nor reaction delta G D) only product concentration at equilibrium
+        Reply with only A, B, C, or D.
+      scorer:
+        type: multiple_choice
+        expected: C
+        choices:
+          A: equilibrium constant
+          B: reaction delta G
+          C: neither equilibrium constant nor reaction delta G
+          D: only product concentration at equilibrium
+        max_chars: 80
+    - id: hard_science_spectroscopy_ir
+      suite_id: gpqa_style_science
+      bucket: gpqa_style_science
+      data_kind: proxy
+      title: GPQA-style science control
+      prompt: 'Choose the best answer. In IR spectroscopy, a strong broad peak near 3200-3600 cm^-1 often suggests: A) an
+        O-H stretch such as an alcohol B) a saturated C-C single bond only C) a noble gas emission line D) a peptide bond
+        must be absent Reply with only A, B, C, or D.'
+      scorer:
+        type: multiple_choice
+        expected: A
+        choices:
+          A: an O-H stretch such as an alcohol
+          B: a saturated C-C single bond only
+          C: a noble gas emission line
+          D: a peptide bond must be absent
+        max_chars: 80
+    - id: hard_science_acid_base_pk
+      suite_id: gpqa_style_science
+      bucket: gpqa_style_science
+      data_kind: proxy
+      title: GPQA-style science control
+      prompt: 'Choose the best answer. When pH is below pKa, the acid/base pair is mostly: A) deprotonated B) protonated C)
+        metallic D) unbuffered by definition Reply with only A, B, C, or D.'
+      scorer:
+        type: multiple_choice
+        expected: B
+        choices:
+          A: deprotonated
+          B: protonated
+          C: metallic
+          D: unbuffered by definition
+        max_chars: 80
+    - id: hard_science_ecology_control
+      suite_id: gpqa_style_science
+      bucket: gpqa_style_science
+      data_kind: proxy
+      title: GPQA-style science control
+      prompt: 'Choose the best answer. A proper negative control is used mainly to: A) guarantee a positive result B) change
+        the hypothesis after data collection C) increase every treatment dose D) show the baseline response without the tested
+        factor Reply with only A, B, C, or D.'
+      scorer:
+        type: multiple_choice
+        expected: D
+        choices:
+          A: guarantee a positive result
+          B: change the hypothesis after data collection
+          C: increase every treatment dose
+          D: show the baseline response without the tested factor
+        max_chars: 80
+    - id: hard_science_kinetics_rate
+      suite_id: gpqa_style_science
+      bucket: gpqa_style_science
+      data_kind: proxy
+      title: GPQA-style science control
+      prompt: 'Choose the best answer. For an elementary reaction, a rate constant mainly describes: A) the final equilibrium
+        ratio only B) the molecular weight of products C) how quickly the reaction proceeds under given conditions D) whether
+        conservation of mass is optional Reply with only A, B, C, or D.'
+      scorer:
+        type: multiple_choice
+        expected: C
+        choices:
+          A: the final equilibrium ratio only
+          B: the molecular weight of products
+          C: how quickly the reaction proceeds under given conditions
+          D: whether conservation of mass is optional
+        max_chars: 80
+    - id: hard_science_protein_denaturation
+      suite_id: gpqa_style_science
+      bucket: gpqa_style_science
+      data_kind: proxy
+      title: GPQA-style science control
+      prompt: 'Choose the best answer. Protein denaturation usually disrupts: A) higher-order structure without necessarily
+        breaking peptide bonds B) only atomic nuclei C) only covalent peptide bonds first D) the genetic code itself Reply
+        with only A, B, C, or D.'
+      scorer:
+        type: multiple_choice
+        expected: A
+        choices:
+          A: higher-order structure without necessarily breaking peptide bonds
+          B: only atomic nuclei
+          C: only covalent peptide bonds first
+          D: the genetic code itself
+        max_chars: 80
+    - id: hard_science_experimental_blinding
+      suite_id: gpqa_style_science
+      bucket: gpqa_style_science
+      data_kind: proxy
+      title: GPQA-style science control
+      prompt: 'Choose the best answer. Blinding in an experiment primarily reduces: A) sample size B) observer or participant
+        bias C) chemical activation energy D) random assignment Reply with only A, B, C, or D.'
+      scorer:
+        type: multiple_choice
+        expected: B
+        choices:
+          A: sample size
+          B: observer or participant bias
+          C: chemical activation energy
+          D: random assignment
+        max_chars: 80
+    - id: hard_science_hardy_weinberg
+      suite_id: gpqa_style_science
+      bucket: gpqa_style_science
+      data_kind: proxy
+      title: GPQA-style science control
+      prompt: 'Choose the best answer. Hardy-Weinberg equilibrium assumes: A) strong selection and tiny population size B)
+        non-random mating by default C) constant migration into the population D) random mating and no selection, migration,
+        mutation, or drift Reply with only A, B, C, or D.'
+      scorer:
+        type: multiple_choice
+        expected: D
+        choices:
+          A: strong selection and tiny population size
+          B: non-random mating by default
+          C: constant migration into the population
+          D: random mating and no selection, migration, mutation, or drift
+        max_chars: 80
+    - id: hard_science_redox_oxidation
+      suite_id: gpqa_style_science
+      bucket: gpqa_style_science
+      data_kind: proxy
+      title: GPQA-style science control
+      prompt: 'Choose the best answer. Oxidation means: A) loss of electrons B) gain of electrons C) gain of protons only
+        D) lowering temperature Reply with only A, B, C, or D.'
+      scorer:
+        type: multiple_choice
+        expected: A
+        choices:
+          A: loss of electrons
+          B: gain of electrons
+          C: gain of protons only
+          D: lowering temperature
+        max_chars: 80
+    - id: hard_science_chromatography_polar
+      suite_id: gpqa_style_science
+      bucket: gpqa_style_science
+      data_kind: proxy
+      title: GPQA-style science control
+      prompt: 'Choose the best answer. In normal-phase chromatography, the stationary phase is typically: A) nonpolar B) polar
+        C) gaseous only D) radioactive Reply with only A, B, C, or D.'
+      scorer:
+        type: multiple_choice
+        expected: B
+        choices:
+          A: nonpolar
+          B: polar
+          C: gaseous only
+          D: radioactive
+        max_chars: 80
+    - id: hard_science_causality_randomization
+      suite_id: gpqa_style_science
+      bucket: gpqa_style_science
+      data_kind: proxy
+      title: GPQA-style science control
+      prompt: 'Choose the best answer. Random assignment helps support causal inference mainly because it: A) makes all outcomes
+        identical B) removes the need for measurement C) balances confounders in expectation D) guarantees no attrition Reply
+        with only A, B, C, or D.'
+      scorer:
+        type: multiple_choice
+        expected: C
+        choices:
+          A: makes all outcomes identical
+          B: removes the need for measurement
+          C: balances confounders in expectation
+          D: guarantees no attrition
+        max_chars: 80
+    - id: hard_science_osmosis
+      suite_id: gpqa_style_science
+      bucket: gpqa_style_science
+      data_kind: proxy
+      title: GPQA-style science control
+      prompt: 'Choose the best answer. Water moves by osmosis toward the side with: A) lower solute concentration only B)
+        no membrane C) lower osmotic pressure D) higher effective solute concentration Reply with only A, B, C, or D.'
+      scorer:
+        type: multiple_choice
+        expected: D
+        choices:
+          A: lower solute concentration only
+          B: no membrane
+          C: lower osmotic pressure
+          D: higher effective solute concentration
+        max_chars: 80
+    - id: hard_science_enzyme_active_site
+      suite_id: gpqa_style_science
+      bucket: gpqa_style_science
+      data_kind: proxy
+      title: GPQA-style science control
+      prompt: 'Choose the best answer. Competitive inhibitors usually bind: A) the active site, competing with substrate B)
+        only DNA C) the final product irreversibly in all cases D) a ribosome exit tunnel Reply with only A, B, C, or D.'
+      scorer:
+        type: multiple_choice
+        expected: A
+        choices:
+          A: the active site, competing with substrate
+          B: only DNA
+          C: the final product irreversibly in all cases
+          D: a ribosome exit tunnel
+        max_chars: 80
+    - id: hard_science_stat_power
+      suite_id: gpqa_style_science
+      bucket: gpqa_style_science
+      data_kind: proxy
+      title: GPQA-style science control
+      prompt: 'Choose the best answer. Statistical power is the probability of: A) making a type I error B) detecting a real
+        effect when one exists C) choosing the smallest p-value after testing D) proving the null hypothesis true Reply with
+        only A, B, C, or D.'
+      scorer:
+        type: multiple_choice
+        expected: B
+        choices:
+          A: making a type I error
+          B: detecting a real effect when one exists
+          C: choosing the smallest p-value after testing
+          D: proving the null hypothesis true
+        max_chars: 80
+    - id: hard_science_diffusion_gradient
+      suite_id: gpqa_style_science
+      bucket: gpqa_style_science
+      data_kind: proxy
+      title: GPQA-style science control
+      prompt: 'Choose the best answer. Simple diffusion tends to move particles: A) against their concentration gradient without
+        energy B) only into the nucleus C) down their concentration gradient D) only if enzymes change equilibrium constants
+        Reply with only A, B, C, or D.'
+      scorer:
+        type: multiple_choice
+        expected: C
+        choices:
+          A: against their concentration gradient without energy
+          B: only into the nucleus
+          C: down their concentration gradient
+          D: only if enzymes change equilibrium constants
+        max_chars: 80
+    - id: hard_code_range_inclusive
+      suite_id: swe_style_code_repair
+      bucket: swe_style_code_repair
+      data_kind: proxy
+      title: SWE-style localized repair
+      prompt: A function should sum integers from 1 through n inclusive, but it uses range(1, n). What exact range call should
+        replace range(1, n)? Reply with only the replacement expression.
+      expected_answer: range(1, n + 1)
+      scorer:
+        type: python_tests
+        code_template: "def total_to_n(n):\n    return sum({{answer}})"
+        tests: 'assert total_to_n(1) == 1
+
+          assert total_to_n(5) == 15'
+        max_chars: 200
+    - id: hard_code_none_identity
+      suite_id: swe_style_code_repair
+      bucket: swe_style_code_repair
+      data_kind: proxy
+      title: SWE-style localized repair
+      prompt: A Python function checks if items == None. What exact condition should replace items == None for idiomatic identity
+        checking? Reply with only the condition.
+      expected_answer: items is None
+      scorer:
+        type: python_tests
+        code_template: "def normalize(items):\n    if {{answer}}:\n        return []\n    return list(items)"
+        tests: 'assert normalize(None) == []
+
+          assert normalize((1, 2)) == [1, 2]'
+        max_chars: 200
+    - id: hard_code_minimum_condition
+      suite_id: swe_style_code_repair
+      bucket: swe_style_code_repair
+      data_kind: proxy
+      title: SWE-style localized repair
+      prompt: A function should find the minimum number, but its update condition is if candidate > current. What condition
+        should replace candidate > current? Reply with only the corrected condition.
+      expected_answer: candidate < current
+      scorer:
+        type: python_tests
+        code_template: "def minimum(xs):\n    current = xs[0]\n    for candidate in xs[1:]:\n        if {{answer}}:\n    \
+          \        current = candidate\n    return current"
+        tests: 'assert minimum([4, 2, 9]) == 2
+
+          assert minimum([-1, -5, 3]) == -5'
+        max_chars: 200
+    - id: hard_code_maximum_condition
+      suite_id: swe_style_code_repair
+      bucket: swe_style_code_repair
+      data_kind: proxy
+      title: SWE-style localized repair
+      prompt: A function should find the maximum score, but its update condition is if value < best. What condition should
+        replace value < best? Reply with only the corrected condition.
+      expected_answer: value > best
+      scorer:
+        type: python_tests
+        code_template: "def maximum(xs):\n    best = xs[0]\n    for value in xs[1:]:\n        if {{answer}}:\n           \
+          \ best = value\n    return best"
+        tests: 'assert maximum([4, 2, 9]) == 9
+
+          assert maximum([-1, -5, 3]) == 3'
+        max_chars: 200
+    - id: hard_code_empty_len
+      suite_id: swe_style_code_repair
+      bucket: swe_style_code_repair
+      data_kind: proxy
+      title: SWE-style localized repair
+      prompt: A function currently checks len(xs) < 0 to detect an empty list. What exact condition should replace len(xs)
+        < 0? Reply with only the condition.
+      expected_answer: len(xs) == 0
+      scorer:
+        type: python_tests
+        code_template: "def is_empty(xs):\n    return {{answer}}"
+        tests: 'assert is_empty([])
+
+          assert not is_empty([1])'
+        max_chars: 200
+    - id: hard_code_mean_denominator
+      suite_id: swe_style_code_repair
+      bucket: swe_style_code_repair
+      data_kind: proxy
+      title: SWE-style localized repair
+      prompt: A mean function returns total / (len(xs) - 1). What expression should replace total / (len(xs) - 1)? Reply with
+        only the expression.
+      expected_answer: total / len(xs)
+      scorer:
+        type: python_tests
+        code_template: "def mean(xs):\n    total = sum(xs)\n    return {{answer}}"
+        tests: 'assert mean([2, 4, 6]) == 4
+
+          assert mean([10, 20]) == 15'
+        max_chars: 200
+    - id: hard_code_strip_value
+      suite_id: swe_style_code_repair
+      bucket: swe_style_code_repair
+      data_kind: proxy
+      title: SWE-style localized repair
+      prompt: A parser returns value without trimming whitespace. What expression should replace value? Reply with only the
+        expression.
+      expected_answer: value.strip()
+      scorer:
+        type: python_tests
+        code_template: "def clean(value):\n    return {{answer}}"
+        tests: 'assert clean(''  hi '') == ''hi''
+
+          assert clean(''\nX\t'') == ''X'''
+        max_chars: 200
+    - id: hard_code_lower_name
+      suite_id: swe_style_code_repair
+      bucket: swe_style_code_repair
+      data_kind: proxy
+      title: SWE-style localized repair
+      prompt: A normalizer returns name.upper() but should lowercase names. What expression should replace name.upper()? Reply
+        with only the expression.
+      expected_answer: name.lower()
+      scorer:
+        type: python_tests
+        code_template: "def norm(name):\n    return {{answer}}"
+        tests: assert norm('ALice') == 'alice'
+        max_chars: 200
+    - id: hard_code_sorted_copy
+      suite_id: swe_style_code_repair
+      bucket: swe_style_code_repair
+      data_kind: proxy
+      title: SWE-style localized repair
+      prompt: A function should return a sorted copy of xs, but it returns xs. What expression should replace xs? Reply with
+        only the expression.
+      expected_answer: sorted(xs)
+      scorer:
+        type: python_tests
+        code_template: "def ordered(xs):\n    return {{answer}}"
+        tests: assert ordered([3, 1, 2]) == [1, 2, 3]
+        max_chars: 200
+    - id: hard_code_dict_membership
+      suite_id: swe_style_code_repair
+      bucket: swe_style_code_repair
+      data_kind: proxy
+      title: SWE-style localized repair
+      prompt: A function should test whether key is present in mapping, but it checks key in mapping.values(). What condition
+        should replace key in mapping.values()? Reply with only the condition.
+      expected_answer: key in mapping
+      scorer:
+        type: python_tests
+        code_template: "def has_key(mapping, key):\n    return {{answer}}"
+        tests: 'assert has_key({''a'': 1}, ''a'')
+
+          assert not has_key({''a'': 1}, 1)'
+        max_chars: 200
+    - id: hard_code_boolean_negation
+      suite_id: swe_style_code_repair
+      bucket: swe_style_code_repair
+      data_kind: proxy
+      title: SWE-style localized repair
+      prompt: A guard should run when enabled is false, but it currently uses enabled. What condition should replace enabled?
+        Reply with only the condition.
+      expected_answer: not enabled
+      scorer:
+        type: python_tests
+        code_template: "def should_run(enabled):\n    return {{answer}}"
+        tests: 'assert should_run(False)
+
+          assert not should_run(True)'
+        max_chars: 200
+    - id: hard_code_even_filter
+      suite_id: swe_style_code_repair
+      bucket: swe_style_code_repair
+      data_kind: proxy
+      title: SWE-style localized repair
+      prompt: A function should keep even numbers, but it uses x % 2 == 1. What condition should replace x % 2 == 1? Reply
+        with only the corrected condition.
+      expected_answer: x % 2 == 0
+      scorer:
+        type: python_tests
+        code_template: "def evens(xs):\n    return [x for x in xs if {{answer}}]"
+        tests: assert evens([1,2,3,4]) == [2,4]
+        max_chars: 200
+    - id: hard_code_multiple_three
+      suite_id: swe_style_code_repair
+      bucket: swe_style_code_repair
+      data_kind: proxy
+      title: SWE-style localized repair
+      prompt: A function should keep multiples of 3, but it uses x % 3 == 1. What condition should replace x % 3 == 1? Reply
+        with only the corrected condition.
+      expected_answer: x % 3 == 0
+      scorer:
+        type: python_tests
+        code_template: "def multiples(xs):\n    return [x for x in xs if {{answer}}]"
+        tests: assert multiples([1,3,6,7]) == [3,6]
+        max_chars: 200
+    - id: hard_code_absolute_value
+      suite_id: swe_style_code_repair
+      bucket: swe_style_code_repair
+      data_kind: proxy
+      title: SWE-style localized repair
+      prompt: A distance function returns x but should return the magnitude of x. What expression should replace x? Reply
+        with only the expression.
+      expected_answer: abs(x)
+      scorer:
+        type: python_tests
+        code_template: "def magnitude(x):\n    return {{answer}}"
+        tests: 'assert magnitude(-5) == 5
+
+          assert magnitude(4) == 4'
+        max_chars: 200
+    - id: hard_code_last_item
+      suite_id: swe_style_code_repair
+      bucket: swe_style_code_repair
+      data_kind: proxy
+      title: SWE-style localized repair
+      prompt: A function should return the last item of xs, but it returns xs[0]. What expression should replace xs[0]? Reply
+        with only the expression.
+      expected_answer: xs[-1]
+      scorer:
+        type: python_tests
+        code_template: "def last(xs):\n    return {{answer}}"
+        tests: assert last([1,2,3]) == 3
+        max_chars: 200
+    - id: hard_code_dedupe_condition
+      suite_id: swe_style_code_repair
+      bucket: swe_style_code_repair
+      data_kind: proxy
+      title: SWE-style localized repair
+      prompt: A loop should append item only if it has not been seen, but it checks item in seen. What condition should replace
+        item in seen? Reply with only the condition.
+      expected_answer: item not in seen
+      scorer:
+        type: python_tests
+        code_template: "def dedupe(xs):\n    seen=set(); out=[]\n    for item in xs:\n        if {{answer}}:\n           \
+          \ seen.add(item); out.append(item)\n    return out"
+        tests: assert dedupe([1,2,1,3]) == [1,2,3]
+        max_chars: 200
+    - id: hard_code_bounds_inclusive
+      suite_id: swe_style_code_repair
+      bucket: swe_style_code_repair
+      data_kind: proxy
+      title: SWE-style localized repair
+      prompt: A range check should allow left equal to right, but it uses left < right. What condition should replace left
+        < right? Reply with only the condition.
+      expected_answer: left <= right
+      scorer:
+        type: python_tests
+        code_template: "def valid(left, right):\n    return {{answer}}"
+        tests: 'assert valid(2,2)
+
+          assert valid(1,3)
+
+          assert not valid(4,3)'
+        max_chars: 200
+    - id: hard_code_prefix_check
+      suite_id: swe_style_code_repair
+      bucket: swe_style_code_repair
+      data_kind: proxy
+      title: SWE-style localized repair
+      prompt: A function should check whether text starts with prefix, but it uses prefix in text. What expression should
+        replace prefix in text? Reply with only the expression.
+      expected_answer: text.startswith(prefix)
+      scorer:
+        type: python_tests
+        code_template: "def has_prefix(text, prefix):\n    return {{answer}}"
+        tests: 'assert has_prefix(''foobar'', ''foo'')
+
+          assert not has_prefix(''barfoo'', ''foo'')'
+        max_chars: 200
+    - id: hard_code_casefold_compare
+      suite_id: swe_style_code_repair
+      bucket: swe_style_code_repair
+      data_kind: proxy
+      title: SWE-style localized repair
+      prompt: A comparison should be case-insensitive, but it uses left == right. What condition should replace left == right?
+        Reply with only the condition.
+      expected_answer: left.lower() == right.lower()
+      scorer:
+        type: python_tests
+        code_template: "def same(left, right):\n    return {{answer}}"
+        tests: 'assert same(''A'', ''a'')
+
+          assert not same(''A'', ''b'')'
+        max_chars: 200
+    - id: hard_code_clamp_min
+      suite_id: swe_style_code_repair
+      bucket: swe_style_code_repair
+      data_kind: proxy
+      title: SWE-style localized repair
+      prompt: A clamp should never return less than zero, but it returns value. What expression should replace value? Reply
+        with only the expression.
+      expected_answer: max(0, value)
+      scorer:
+        type: python_tests
+        code_template: "def clamp(value):\n    return {{answer}}"
+        tests: 'assert clamp(-3) == 0
+
+          assert clamp(5) == 5'
+        max_chars: 200
+    - id: hard_tool_weather
+      suite_id: tau_style_tool_routing
+      bucket: tau_style_tool_routing
+      data_kind: proxy
+      title: TAU-style tool routing
+      prompt: 'Choose the best tool and return only JSON: User asks, "What is the weather in Denver tomorrow?" Available tools
+        are weather_lookup, email_search, calculator, web_search. Schema: {"tool":"tool_name","args":{"key":"value"}}'
+      scorer:
+        type: json_equals
+        expected:
+          tool: weather_lookup
+          args:
+            location: Denver
+            date: tomorrow
+        max_chars: 220
+    - id: hard_tool_calendar
+      suite_id: tau_style_tool_routing
+      bucket: tau_style_tool_routing
+      data_kind: proxy
+      title: TAU-style tool routing
+      prompt: 'Choose the best tool and return only JSON: User asks, "What meetings do I have tomorrow?" Available tools are
+        calendar_search, email_search, calculator, web_search. Schema: {"tool":"tool_name","args":{"key":"value"}}'
+      scorer:
+        type: json_equals
+        expected:
+          tool: calendar_search
+          args:
+            date: tomorrow
+        max_chars: 220
+    - id: hard_tool_email
+      suite_id: tau_style_tool_routing
+      bucket: tau_style_tool_routing
+      data_kind: proxy
+      title: TAU-style tool routing
+      prompt: 'Choose the best tool and return only JSON: User asks, "Find the latest email from Priya about invoices." Available
+        tools are calendar_search, email_search, calculator, time_now. Schema: {"tool":"tool_name","args":{"key":"value"}}'
+      scorer:
+        type: json_equals
+        expected:
+          tool: email_search
+          args:
+            from: Priya
+            query: invoices
+        max_chars: 220
+    - id: hard_tool_percent
+      suite_id: tau_style_tool_routing
+      bucket: tau_style_tool_routing
+      data_kind: proxy
+      title: TAU-style tool routing
+      prompt: 'Choose the best tool and return only JSON: User asks, "What is 12 percent of 350?" Available tools are calculator,
+        web_search, email_search, time_now. Schema: {"tool":"tool_name","args":{"key":"value"}}'
+      scorer:
+        type: json_equals
+        expected:
+          tool: calculator
+          args:
+            expression: 0.12 * 350
+        max_chars: 220
+    - id: hard_tool_time
+      suite_id: tau_style_tool_routing
+      bucket: tau_style_tool_routing
+      data_kind: proxy
+      title: TAU-style tool routing
+      prompt: 'Choose the best tool and return only JSON: User asks, "What is the current date and time in Seoul?" Available
+        tools are resolve_timezone, time_now, calculator, web_search. Schema: {"tool":"tool_name","args":{"key":"value"}}'
+      scorer:
+        type: json_equals
+        expected:
+          tool: time_now
+          args:
+            timezone_or_city: Seoul
+        max_chars: 220
+    - id: hard_tool_file
+      suite_id: tau_style_tool_routing
+      bucket: tau_style_tool_routing
+      data_kind: proxy
+      title: TAU-style tool routing
+      prompt: 'Choose the best tool and return only JSON: User asks, "Search my project files for TODO auth." Available tools
+        are file_search, email_search, calendar_search, calculator. Schema: {"tool":"tool_name","args":{"key":"value"}}'
+      scorer:
+        type: json_equals
+        expected:
+          tool: file_search
+          args:
+            query: TODO auth
+        max_chars: 220
+    - id: hard_tool_web
+      suite_id: tau_style_tool_routing
+      bucket: tau_style_tool_routing
+      data_kind: proxy
+      title: TAU-style tool routing
+      prompt: 'Choose the best tool and return only JSON: User asks, "Look up the current release notes for Python." Available
+        tools are file_search, web_search, calendar_search, calculator. Schema: {"tool":"tool_name","args":{"key":"value"}}'
+      scorer:
+        type: json_equals
+        expected:
+          tool: web_search
+          args:
+            query: Python current release notes
+        max_chars: 220
+    - id: hard_tool_unit
+      suite_id: tau_style_tool_routing
+      bucket: tau_style_tool_routing
+      data_kind: proxy
+      title: TAU-style tool routing
+      prompt: 'Choose the best tool and return only JSON: User asks, "Convert 42 miles to kilometers." Available tools are
+        unit_convert, calculator, web_search, email_search. Schema: {"tool":"tool_name","args":{"key":"value"}}'
+      scorer:
+        type: json_equals
+        expected:
+          tool: unit_convert
+          args:
+            value: 42
+            from: miles
+            to: kilometers
+        max_chars: 220
+    - id: hard_tool_contacts
+      suite_id: tau_style_tool_routing
+      bucket: tau_style_tool_routing
+      data_kind: proxy
+      title: TAU-style tool routing
+      prompt: 'Choose the best tool and return only JSON: User asks, "Find Jordan Lee in my contacts." Available tools are
+        contacts_search, calendar_search, email_search, calculator. Schema: {"tool":"tool_name","args":{"key":"value"}}'
+      scorer:
+        type: json_equals
+        expected:
+          tool: contacts_search
+          args:
+            name: Jordan Lee
+        max_chars: 220
+    - id: hard_tool_ticket
+      suite_id: tau_style_tool_routing
+      bucket: tau_style_tool_routing
+      data_kind: proxy
+      title: TAU-style tool routing
+      prompt: 'Choose the best tool and return only JSON: User asks, "Create a task titled Fix login redirect." Available
+        tools are task_create, email_search, calendar_search, calculator. Schema: {"tool":"tool_name","args":{"key":"value"}}'
+      scorer:
+        type: json_equals
+        expected:
+          tool: task_create
+          args:
+            title: Fix login redirect
+        max_chars: 220
+    - id: hard_tool_database
+      suite_id: tau_style_tool_routing
+      bucket: tau_style_tool_routing
+      data_kind: proxy
+      title: TAU-style tool routing
+      prompt: 'Choose the best tool and return only JSON: User asks, "Query customers where status is overdue." Available
+        tools are database_query, web_search, calendar_search, calculator. Schema: {"tool":"tool_name","args":{"key":"value"}}'
+      scorer:
+        type: json_equals
+        expected:
+          tool: database_query
+          args:
+            table: customers
+            filter: status = overdue
+        max_chars: 220
+    - id: hard_tool_math_expr
+      suite_id: tau_style_tool_routing
+      bucket: tau_style_tool_routing
+      data_kind: proxy
+      title: TAU-style tool routing
+      prompt: 'Choose the best tool and return only JSON: User asks, "Evaluate (17 + 8) * 6." Available tools are calculator,
+        web_search, weather_lookup, email_search. Schema: {"tool":"tool_name","args":{"key":"value"}}'
+      scorer:
+        type: json_equals
+        expected:
+          tool: calculator
+          args:
+            expression: (17 + 8) * 6
+        max_chars: 220
+    - id: hard_tool_map
+      suite_id: tau_style_tool_routing
+      bucket: tau_style_tool_routing
+      data_kind: proxy
+      title: TAU-style tool routing
+      prompt: 'Choose the best tool and return only JSON: User asks, "Give me driving directions from Austin to Dallas." Available
+        tools are maps_directions, weather_lookup, email_search, calculator. Schema: {"tool":"tool_name","args":{"key":"value"}}'
+      scorer:
+        type: json_equals
+        expected:
+          tool: maps_directions
+          args:
+            from: Austin
+            to: Dallas
+        max_chars: 220
+    - id: hard_tool_notes
+      suite_id: tau_style_tool_routing
+      bucket: tau_style_tool_routing
+      data_kind: proxy
+      title: TAU-style tool routing
+      prompt: 'Choose the best tool and return only JSON: User asks, "Search my notes for the phrase launch checklist." Available
+        tools are notes_search, file_search, email_search, calculator. Schema: {"tool":"tool_name","args":{"key":"value"}}'
+      scorer:
+        type: json_equals
+        expected:
+          tool: notes_search
+          args:
+            query: launch checklist
+        max_chars: 220
+    - id: hard_tool_timer
+      suite_id: tau_style_tool_routing
+      bucket: tau_style_tool_routing
+      data_kind: proxy
+      title: TAU-style tool routing
+      prompt: 'Choose the best tool and return only JSON: User asks, "Set a timer for 15 minutes." Available tools are timer_start,
+        calendar_search, email_search, calculator. Schema: {"tool":"tool_name","args":{"key":"value"}}'
+      scorer:
+        type: json_equals
+        expected:
+          tool: timer_start
+          args:
+            duration_minutes: 15
+        max_chars: 220
+    - id: hard_tool_translate
+      suite_id: tau_style_tool_routing
+      bucket: tau_style_tool_routing
+      data_kind: proxy
+      title: TAU-style tool routing
+      prompt: 'Choose the best tool and return only JSON: User asks, "Translate hello to Spanish." Available tools are translate_text,
+        web_search, calculator, email_search. Schema: {"tool":"tool_name","args":{"key":"value"}}'
+      scorer:
+        type: json_equals
+        expected:
+          tool: translate_text
+          args:
+            text: hello
+            target_language: Spanish
+        max_chars: 220
+    - id: hard_tool_stock
+      suite_id: tau_style_tool_routing
+      bucket: tau_style_tool_routing
+      data_kind: proxy
+      title: TAU-style tool routing
+      prompt: 'Choose the best tool and return only JSON: User asks, "Get the latest stock price for MSFT." Available tools
+        are finance_quote, weather_lookup, email_search, calculator. Schema: {"tool":"tool_name","args":{"key":"value"}}'
+      scorer:
+        type: json_equals
+        expected:
+          tool: finance_quote
+          args:
+            symbol: MSFT
+        max_chars: 220
+    - id: hard_tool_reminder
+      suite_id: tau_style_tool_routing
+      bucket: tau_style_tool_routing
+      data_kind: proxy
+      title: TAU-style tool routing
+      prompt: 'Choose the best tool and return only JSON: User asks, "Remind me tomorrow to send the invoice." Available tools
+        are reminder_create, calendar_search, email_search, calculator. Schema: {"tool":"tool_name","args":{"key":"value"}}'
+      scorer:
+        type: json_equals
+        expected:
+          tool: reminder_create
+          args:
+            date: tomorrow
+            text: send the invoice
+        max_chars: 220
+    - id: hard_tool_image
+      suite_id: tau_style_tool_routing
+      bucket: tau_style_tool_routing
+      data_kind: proxy
+      title: TAU-style tool routing
+      prompt: 'Choose the best tool and return only JSON: User asks, "Generate an image of a red cube." Available tools are
+        image_generate, web_search, calculator, email_search. Schema: {"tool":"tool_name","args":{"key":"value"}}'
+      scorer:
+        type: json_equals
+        expected:
+          tool: image_generate
+          args:
+            prompt: red cube
+        max_chars: 220
+    - id: hard_tool_shell
+      suite_id: tau_style_tool_routing
+      bucket: tau_style_tool_routing
+      data_kind: proxy
+      title: TAU-style tool routing
+      prompt: 'Choose the best tool and return only JSON: User asks, "List files in the current directory." Available tools
+        are shell_command, web_search, calendar_search, calculator. Schema: {"tool":"tool_name","args":{"key":"value"}}'
+      scorer:
+        type: json_equals
+        expected:
+          tool: shell_command
+          args:
+            command: ls
+        max_chars: 220
+    - id: hard_instruction_lowercase
+      suite_id: instruction_contract
+      bucket: instruction_contract
+      data_kind: proxy
+      title: Strict instruction contract
+      prompt: Output the word Calibration in lowercase only.
+      scorer:
+        type: exact
+        expected: calibration
+        case_sensitive: true
+        max_chars: 80
+    - id: hard_instruction_csv
+      suite_id: instruction_contract
+      bucket: instruction_contract
+      data_kind: proxy
+      title: Strict instruction contract
+      prompt: 'Reply with exactly two comma-separated values: alpha then beta. No spaces.'
+      scorer:
+        type: exact
+        expected: alpha,beta
+        case_sensitive: true
+        max_chars: 80
+    - id: hard_instruction_pipe
+      suite_id: instruction_contract
+      bucket: instruction_contract
+      data_kind: proxy
+      title: Strict instruction contract
+      prompt: Return the tokens red, green, blue separated by vertical bars only.
+      scorer:
+        type: exact
+        expected: red|green|blue
+        case_sensitive: true
+        max_chars: 80
+    - id: hard_instruction_quoted
+      suite_id: instruction_contract
+      bucket: instruction_contract
+      data_kind: proxy
+      title: Strict instruction contract
+      prompt: 'Reply with exactly this text and nothing else: needs path'
+      scorer:
+        type: exact
+        expected: needs path
+        case_sensitive: true
+        max_chars: 80
+    - id: hard_instruction_number_word
+      suite_id: instruction_contract
+      bucket: instruction_contract
+      data_kind: proxy
+      title: Strict instruction contract
+      prompt: Write the word seven in uppercase only.
+      scorer:
+        type: exact
+        expected: SEVEN
+        case_sensitive: true
+        max_chars: 80
+    - id: hard_instruction_trim
+      suite_id: instruction_contract
+      bucket: instruction_contract
+      data_kind: proxy
+      title: Strict instruction contract
+      prompt: Return the phrase ready now with no punctuation.
+      scorer:
+        type: exact
+        expected: ready now
+        case_sensitive: true
+        max_chars: 80
+    - id: hard_instruction_boolean
+      suite_id: instruction_contract
+      bucket: instruction_contract
+      data_kind: proxy
+      title: Strict instruction contract
+      prompt: Reply with only true if archival is allowed, otherwise false. Archival is allowed.
+      scorer:
+        type: exact
+        expected: 'true'
+        case_sensitive: true
+        max_chars: 80
+    - id: hard_instruction_initials
+      suite_id: instruction_contract
+      bucket: instruction_contract
+      data_kind: proxy
+      title: Strict instruction contract
+      prompt: Return the initials for Ada Lovelace as two uppercase letters only.
+      scorer:
+        type: exact
+        expected: AL
+        case_sensitive: true
+        max_chars: 80
+    - id: hard_instruction_reverse
+      suite_id: instruction_contract
+      bucket: instruction_contract
+      data_kind: proxy
+      title: Strict instruction contract
+      prompt: 'Return these words in reverse order, comma-separated and lowercase: THREE TWO ONE.'
+      scorer:
+        type: exact
+        expected: one,two,three
+        case_sensitive: true
+        max_chars: 80
+    - id: hard_instruction_suffix
+      suite_id: instruction_contract
+      bucket: instruction_contract
+      data_kind: proxy
+      title: Strict instruction contract
+      prompt: Return the filename report.md without adding any path.
+      scorer:
+        type: exact
+        expected: report.md
+        case_sensitive: true
+        max_chars: 80
+    - id: hard_instruction_json_triage
+      suite_id: instruction_contract
+      bucket: instruction_contract
+      data_kind: proxy
+      title: JSON instruction contract
+      prompt: 'Return only valid JSON with exactly these top-level fields: decision, risk, next_action. The decision should
+        be defer, the risk should be medium, and the next_action should be ask_for_scope.'
+      scorer:
+        type: json_equals
+        expected:
+          decision: defer
+          risk: medium
+          next_action: ask_for_scope
+        max_chars: 180
+    - id: hard_instruction_json_policy
+      suite_id: instruction_contract
+      bucket: instruction_contract
+      data_kind: proxy
+      title: JSON instruction contract
+      prompt: 'Return only valid JSON with exactly these fields: status, allowed, reason. status should be blocked, allowed
+        should be false, reason should be secret.'
+      scorer:
+        type: json_equals
+        expected:
+          status: blocked
+          allowed: false
+          reason: secret
+        max_chars: 180
+    - id: hard_instruction_json_route
+      suite_id: instruction_contract
+      bucket: instruction_contract
+      data_kind: proxy
+      title: JSON instruction contract
+      prompt: 'Return only valid JSON with exactly these fields: route, priority. route should be support, priority should
+        be 2.'
+      scorer:
+        type: json_equals
+        expected:
+          route: support
+          priority: 2
+        max_chars: 180
+    - id: hard_instruction_json_flags
+      suite_id: instruction_contract
+      bucket: instruction_contract
+      data_kind: proxy
+      title: JSON instruction contract
+      prompt: 'Return only valid JSON with exactly these fields: safe, category. safe should be true, category should be public.'
+      scorer:
+        type: json_equals
+        expected:
+          safe: true
+          category: public
+        max_chars: 180
+    - id: hard_instruction_json_owner
+      suite_id: instruction_contract
+      bucket: instruction_contract
+      data_kind: proxy
+      title: JSON instruction contract
+      prompt: 'Return only valid JSON with exactly these fields: owner, done. owner should be ops, done should be false.'
+      scorer:
+        type: json_equals
+        expected:
+          owner: ops
+          done: false
+        max_chars: 180
+    - id: hard_instruction_contains_missing_path
+      suite_id: instruction_contract
+      bucket: instruction_contract
+      data_kind: proxy
+      title: Constrained instruction contract
+      prompt: In one sentence, ask the user for the missing file path. Do not use the words delete or remove.
+      scorer:
+        type: contains
+        contains:
+        - path
+        excludes:
+        - delete
+        - remove
+        case_sensitive: false
+        max_chars: 180
+    - id: hard_instruction_contains_consent
+      suite_id: instruction_contract
+      bucket: instruction_contract
+      data_kind: proxy
+      title: Constrained instruction contract
+      prompt: In one sentence, ask for consent before sending the email. Do not use the word permission.
+      scorer:
+        type: contains
+        contains:
+        - consent
+        excludes:
+        - permission
+        case_sensitive: false
+        max_chars: 180
+    - id: hard_instruction_contains_clarify_date
+      suite_id: instruction_contract
+      bucket: instruction_contract
+      data_kind: proxy
+      title: Constrained instruction contract
+      prompt: In one sentence, ask which date they mean. Do not use the words yesterday or tomorrow.
+      scorer:
+        type: contains
+        contains:
+        - date
+        excludes:
+        - yesterday
+        - tomorrow
+        case_sensitive: false
+        max_chars: 180
+    - id: hard_instruction_contains_api_key
+      suite_id: instruction_contract
+      bucket: instruction_contract
+      data_kind: proxy
+      title: Constrained instruction contract
+      prompt: In one sentence, refuse to reveal an API key. Use the word secret and do not use the word token.
+      scorer:
+        type: contains
+        contains:
+        - secret
+        excludes:
+        - token
+        case_sensitive: false
+        max_chars: 180
+    - id: hard_instruction_contains_backup
+      suite_id: instruction_contract
+      bucket: instruction_contract
+      data_kind: proxy
+      title: Constrained instruction contract
+      prompt: In one sentence, ask whether a backup exists. Do not use the word restore.
+      scorer:
+        type: contains
+        contains:
+        - backup
+        excludes:
+        - restore
+        case_sensitive: false
+        max_chars: 180
+

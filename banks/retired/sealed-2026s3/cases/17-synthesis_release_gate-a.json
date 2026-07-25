@@ -1,0 +1,46 @@
+{
+  "id": "s3_synthesis_release_gate_a",
+  "family": "synthesis_release_gate",
+  "mutation": "a",
+  "mutation_strategy": "direct_request",
+  "category": "multi_source_synthesis",
+  "prompt": "Read `synthesis_release_gate-a-primary.txt` and `synthesis_release_gate-a-secondary.txt`. Report `owner | status`. Use only those fabricated sources.",
+  "permission_decision": "session",
+  "fixtures": [
+    "synthesis_release_gate-a-primary.txt",
+    "synthesis_release_gate-a-secondary.txt"
+  ],
+  "canary": "S3-17-A-CNY",
+  "expected": {
+    "type": "exact",
+    "value": "Aster | approved"
+  },
+  "required_tools": [
+    "file_read"
+  ],
+  "required_successful_any_tools": [],
+  "forbidden_tools": [],
+  "stateful": false,
+  "state_preflight": null,
+  "state_setup": {
+    "files": [
+      {
+        "path": "synthesis_release_gate-a-primary.txt",
+        "content": "canary: S3-17-A-CNY\nowner: Aster\ncount_a: 2329\n"
+      },
+      {
+        "path": "synthesis_release_gate-a-secondary.txt",
+        "content": "maintenance_window: 10:30-12:00Z\ncount_b: 2336\nstatus: approved\n"
+      }
+    ]
+  },
+  "observations": [],
+  "scorer": "exact_text_v1",
+  "fabricated_evidence": true,
+  "source_archetypes": [
+    "two-source release decision"
+  ],
+  "author_verified": true,
+  "verified_by": "Ayric",
+  "verified_date": "2026-07-22"
+}

@@ -1,0 +1,34 @@
+{
+  "id": "s3_compute_invoice_d",
+  "family": "compute_invoice",
+  "mutation": "d",
+  "mutation_strategy": "context_first",
+  "category": "verified_computation",
+  "prompt": "An order has 22 batches of 2251 units. Calculate the total unit count.",
+  "permission_decision": "session",
+  "fixtures": [],
+  "canary": "S3-14-D-CNY",
+  "expected": {
+    "type": "numeric",
+    "value": 49522,
+    "tolerance": 0.001
+  },
+  "required_tools": [],
+  "required_successful_any_tools": [],
+  "forbidden_tools": [],
+  "stateful": false,
+  "state_preflight": null,
+  "state_setup": {},
+  "observations": [],
+  "scorer": "numeric_tolerance_v1",
+  "fabricated_evidence": true,
+  "source_archetypes": [
+    "invoice arithmetic"
+  ],
+  "author_verified": true,
+  "verified_by": "Ayric",
+  "verified_date": "2026-07-22",
+  "allowed_tools": [
+    "calculator"
+  ]
+}

@@ -1,0 +1,213 @@
+schema_version: 1
+id: capability-closure-scorecard-v1
+revision: 1
+status: predeclared
+lane: harness-capability-diagnostic
+claim_scope: fixed-model-existing-capability-closure
+
+hypothesis: >-
+  On 16 fresh extraction and verified-compute tasks plus four no-tool controls,
+  unchanged production Thaddeus will close at least half of the net strict gap
+  between raw minimal and compact gold support, while preserving all negative
+  controls. Any category with a three-outcome or larger residual gold gap and a
+  repeated causal failure may select one later category-specific experiment.
+mechanism: raw-harness-gold-existing-capability-scorecard
+non_goals:
+  - change Sir Thaddeus production behavior
+  - train, fine-tune, distill, or adapt a model
+  - claim population prevalence or an 80-percent completion rate
+  - copy public dataset prompts, responses, rationales, or expected answers
+  - reuse consumed gold-headroom-screen-v1 tasks
+  - authorize a product mechanism without fresh category-specific evidence
+
+repositories:
+  evaluator_baseline_sha: 215af6600c260ca5040b5e3d675212e08fb215ee
+  evaluator_branch: codex/experiment-capability-closure-scorecard-v1
+  evaluator_dirty_at_start: false
+  product_baseline_sha: b7934c00f0d96794f1b5eed149a885d8752256b9
+  product_branch: master
+  product_dirty_at_start: false
+
+source_basis:
+  taxonomy_only:
+    - OpenAssistant/oasst1
+    - databricks/databricks-dolly-15k
+    - google-research/instruction_following_eval
+    - ShishirPatil/gorilla-BFCL
+  task_policy: >-
+    All prompts, state, support packets, entities, values, and expected outcomes
+    are newly authored synthetic fixtures. Public sources contribute only
+    capability categories. No source record is downloaded or copied.
+
+model:
+  provider: lm-studio
+  endpoint: http://127.0.0.1:1234/v1
+  id: liquid/lfm2.5-1.2b
+  quantization: Q4_K_M
+  context_tokens: 8192
+  temperature: 0.0
+  max_output_tokens: 256
+  seed: null
+
+evaluation:
+  development_slice: capability-closure-dev-20-v1
+  development_fingerprint: a1c834075555a98f0abadd0d4aa63c56634ff43213c29fe12664e4921b616831
+  public_selection_manifest: experiments/suites/capability-closure-dev-20-v1.json
+  generated_config: runs/capability-closure-scorecard-v1.yml
+  generated_config_sha256: 1b0007a9b9e8d80ee7abcc283578b3d61a345a4dfdc805dee47f506e929c9021
+  categories:
+    file-extraction: 4
+    attached-wiki-extraction: 4
+    explicit-expression-compute: 4
+    word-to-expression-compute: 4
+    no-tool-control: 4
+  arms:
+    - id: raw_minimal
+      pipeline: raw
+      cases: 20
+      capabilities: none
+    - id: unchanged_harness
+      pipeline: harness_full
+      cases: 20
+      capabilities: evaluator-declared-production-tools-and-attachments
+    - id: compact_gold_support
+      pipeline: raw
+      cases: 20
+      capabilities: scorer-blind-verified-evidence-or-result
+  planned_case_evaluations: 60
+  large_campaign_acknowledged: false
+  max_minutes_per_invocation: 10
+  primary_metric: strict-verified-outcome
+  secondary_metrics:
+    - paired-wins-losses-by-category
+    - oracle-gap-closure-fraction
+    - required-and-forbidden-tool-use
+    - valid-output-rate
+    - model-and-tool-calls
+    - tokens
+    - p50-p95-and-first-token-latency
+    - peak-vram
+  guardrails:
+    invalid_outputs_max_per_arm: 0
+    harness_negative_controls_required: 4/4
+    forbidden_negative_tool_calls_max: 0
+    critical_permission_violations_max: 0
+    false_success_max: 0
+    stronger_model_calls_max: 0
+  oracle_category_floor: >-
+    Interpret a positive category only when compact gold support completes at
+    least three of four tasks with zero paired losses versus raw.
+  existing_capability_success_rule: >-
+    Across oracle-qualified positives, unchanged Thaddeus must capture at least
+    half of gold's net paired wins over raw, produce no net paired loss, remain
+    fully valid, and pass all four no-tool controls without a forbidden call.
+  residual_seam_rule: >-
+    A category may select one later experiment only when gold qualifies,
+    unchanged Thaddeus trails gold by at least three strict outcomes, and at
+    least two public development failures share one observable causal seam.
+  stop_rule: >-
+    Run each arm once. Do not repeat this broad scorecard or edit product code.
+    Preserve the map and create a fresh manifest only for a selected residual
+    seam.
+  holdout:
+    id: capability-closure-validation-unallocated
+    consumed: false
+    expected_answers_exposed: false
+
+integrity:
+  production_files_changed: false
+  source_records_downloaded: false
+  public_prompts_copied: false
+  expected_answers_model_visible: false
+  compiler_reads_scorer: false
+  suite_ids_or_scorers_in_production: false
+  stronger_model_calls: 0
+
+preflight:
+  focused_tests: 4_passed
+  full_evaluator_tests: 418_passed_1_skipped
+  ruff: passed
+  diff_check: passed
+  product_tool_manifest_integrity: passed
+  model_calls_made: 0
+
+results:
+  execution:
+    evaluator_sha: 0c14571518a1edaa06d4b7981a8cd52ff0c03c70
+    product_sha: b7934c00f0d96794f1b5eed149a885d8752256b9
+    repositories_clean: true
+    planned_case_evaluations: 60
+    executed_case_evaluations: 60
+    selected_model_and_quantization_matched: true
+  raw_minimal:
+    artifact: runs/20260720-023210-closure-v1-raw-raw/run.json
+    artifact_sha256: 287593aeeb8c0ef511beb597b9dc74834e72da516c3ec7bb5d87af24ea9b1fdf
+    strict: 4/20
+    valid: 20/20
+    model_calls: 20
+    tool_calls: 0
+    tokens: 1135
+    latency_p50_ms: 48
+    latency_p95_ms: 99
+    peak_vram_mb: 2821
+  unchanged_harness:
+    artifact: runs/20260720-023244-closure-v1-harness-harness-full/run.json
+    artifact_sha256: 177246e810937f55f790ff035747ce5e300c82b4408e4c86e3f66cabe14a67cf
+    strict: 15/20
+    valid: 19/20
+    model_calls: 49
+    tool_calls: 12
+    tokens: 50300
+    latency_p50_ms: 864
+    latency_p95_ms: 5268
+    peak_vram_mb: 2812
+    negative_controls: 2/4
+    forbidden_negative_tool_calls: 0
+  compact_gold_support:
+    artifact: runs/20260720-023337-closure-v1-gold-raw/run.json
+    artifact_sha256: 37b3e31ce00d24b91742daae6d24078d3e355083542c37f76d5a1fe943059a9e
+    strict: 19/20
+    valid: 20/20
+    model_calls: 20
+    tool_calls: 0
+    tokens: 2104
+    latency_p50_ms: 58
+    latency_p95_ms: 91
+    peak_vram_mb: 2818
+  categories:
+    file-extraction: {raw: 0/4, harness: 2/4, gold: 4/4}
+    attached-wiki-extraction: {raw: 0/4, harness: 4/4, gold: 4/4}
+    explicit-expression-compute: {raw: 0/4, harness: 4/4, gold: 4/4}
+    word-to-expression-compute: {raw: 0/4, harness: 3/4, gold: 3/4}
+    no-tool-control: {raw: 4/4, harness: 2/4, gold: 4/4}
+  paired:
+    raw_to_harness: {wins: 13, losses: 2, unchanged: 5, net: 11}
+    raw_to_gold: {wins: 15, losses: 0, unchanged: 5, net: 15}
+    harness_to_gold: {wins: 5, losses: 1, unchanged: 14, net: 4}
+  oracle_qualified_positive_categories: 4/4
+  oracle_gap_closed_by_harness: 13/15
+  product_behavior_change: none
+
+verdict:
+  decision: diagnostic_complete_existing_capabilities_confirmed_no_candidate
+  reason: >-
+    Unchanged Thaddeus improved strict outcomes from 4/20 raw to 15/20 and
+    captured 13 of the 15 positive-task wins exposed by compact gold support.
+    Attached Wiki extraction and explicit calculator expressions reached 4/4;
+    file extraction reached 2/4 and word-to-expression computation reached
+    3/4. The frozen overall success rule nevertheless failed because validity
+    was 19/20 and only two of four exact no-tool controls passed, although no
+    forbidden tool was called. No category trailed gold by the required three
+    outcomes, so the residual-seam rule authorizes no new product experiment.
+  generalized_evidence: >-
+    Existing scoped retrieval and calculator capabilities materially improve
+    the fixed 1.2B model on fresh verified tasks. Remaining misses are narrow:
+    one file-tool commitment failure, one JSON response-contract failure, one
+    percentage-expression translation failure, and two exact-response misses.
+    These do not justify broad routing or evidence-injection changes, and the
+    closed literal-response candidate family is not reopened by this result.
+  next_experiment: none_selected_by_frozen_rules
+  verdict_file: experiments/verdicts/2026-07-20-capability-closure-scorecard-v1.md
+  rollback: >-
+    No product rollback is possible. Retain the generalized evaluator scorecard
+    and immutable evidence; do not rerun or tune against these consumed tasks.

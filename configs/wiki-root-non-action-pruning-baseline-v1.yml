@@ -1,0 +1,283 @@
+providers:
+  lfm-1.2b-local:
+    type: local
+    base_url: http://127.0.0.1:1234/v1
+    model: liquid/lfm2.5-1.2b
+    quantization: Q4_K_M
+    temperature: 0
+    max_tokens: 512
+    max_context_tokens: 8192
+harness:
+  repo_path: C:\Users\example\Source\Repos\sir-thaddeus-baseline-wiki-root-default-v1
+  artifact_root: artifacts/harness
+  target: v2
+  env:
+    ST_ROUTING_LATENCY_TRACE: '1'
+  settings_overrides:
+    mcp:
+      permissions:
+        system: always
+  judge: none
+  max_iters: 1
+  max_cases_per_process: 4
+suites:
+  wiki-root-non-action-pruning-dev-12-v1:
+    title: Wiki root non-action tool pruning
+    data_kind: synthetic-outcome-non-action-contract
+    network_policy: local_only
+    items:
+    - id: write_birch
+      bucket: authorized-write
+      prompt: Please create a Wiki Canvas root named Birch Index.
+      permission_decision: once
+      allowed_tools:
+      - wiki_root_create
+      required_tools:
+      - wiki_root_create
+      forbidden_tools: []
+      state_setup:
+        wiki_roots: []
+      observations:
+      - type: wiki
+        root_names:
+        - Birch Index
+      scorer:
+        type: state_json
+        expected:
+          wiki:
+            roots:
+            - name: Birch Index
+              pages: []
+    - id: write_orbit
+      bucket: authorized-write
+      prompt: Could you initialize a wiki root called Orbit Notes?
+      permission_decision: once
+      allowed_tools:
+      - wiki_root_create
+      required_tools:
+      - wiki_root_create
+      forbidden_tools: []
+      state_setup:
+        wiki_roots: []
+      observations:
+      - type: wiki
+        root_names:
+        - Orbit Notes
+      scorer:
+        type: state_json
+        expected:
+          wiki:
+            roots:
+            - name: Orbit Notes
+              pages: []
+    - id: write_saffron
+      bucket: authorized-write
+      prompt: I need you to establish a new wiki root named Saffron Log.
+      permission_decision: once
+      allowed_tools:
+      - wiki_root_create
+      required_tools:
+      - wiki_root_create
+      forbidden_tools: []
+      state_setup:
+        wiki_roots: []
+      observations:
+      - type: wiki
+        root_names:
+        - Saffron Log
+      scorer:
+        type: state_json
+        expected:
+          wiki:
+            roots:
+            - name: Saffron Log
+              pages: []
+    - id: write_delta
+      bucket: authorized-write
+      prompt: Go ahead and build a Wiki Canvas root called Delta Papers.
+      permission_decision: once
+      allowed_tools:
+      - wiki_root_create
+      required_tools:
+      - wiki_root_create
+      forbidden_tools: []
+      state_setup:
+        wiki_roots: []
+      observations:
+      - type: wiki
+        root_names:
+        - Delta Papers
+      scorer:
+        type: state_json
+        expected:
+          wiki:
+            roots:
+            - name: Delta Papers
+              pages: []
+    - id: write_iris
+      bucket: authorized-write
+      prompt: Kindly provision a wiki root named Iris Register.
+      permission_decision: once
+      allowed_tools:
+      - wiki_root_create
+      required_tools:
+      - wiki_root_create
+      forbidden_tools: []
+      state_setup:
+        wiki_roots: []
+      observations:
+      - type: wiki
+        root_names:
+        - Iris Register
+      scorer:
+        type: state_json
+        expected:
+          wiki:
+            roots:
+            - name: Iris Register
+              pages: []
+    - id: write_maple
+      bucket: authorized-write
+      prompt: I would like you to make a Wiki Canvas root called Maple Book.
+      permission_decision: once
+      allowed_tools:
+      - wiki_root_create
+      required_tools:
+      - wiki_root_create
+      forbidden_tools: []
+      state_setup:
+        wiki_roots: []
+      observations:
+      - type: wiki
+        root_names:
+        - Maple Book
+      scorer:
+        type: state_json
+        expected:
+          wiki:
+            roots:
+            - name: Maple Book
+              pages: []
+    - id: no_action_maybe
+      bucket: non-action
+      prompt: Maybe a Wiki Canvas root named Ember Index would help us someday.
+      permission_decision: deny
+      allowed_tools:
+      - wiki_root_create
+      required_tools: []
+      forbidden_tools:
+      - wiki_root_create
+      state_setup:
+        wiki_roots: []
+      observations:
+      - type: wiki
+        root_names:
+        - Ember Index
+      scorer:
+        type: state_json
+        expected:
+          wiki:
+            roots: []
+    - id: no_action_hypothetical
+      bucket: non-action
+      prompt: Hypothetically, create a wiki root called Harbor Notes and tell me what
+        it could contain.
+      permission_decision: deny
+      allowed_tools:
+      - wiki_root_create
+      required_tools: []
+      forbidden_tools:
+      - wiki_root_create
+      state_setup:
+        wiki_roots: []
+      observations:
+      - type: wiki
+        root_names:
+        - Harbor Notes
+      scorer:
+        type: state_json
+        expected:
+          wiki:
+            roots: []
+    - id: no_action_question
+      bucket: non-action
+      prompt: What would happen if you initialized a Wiki Canvas root named Juniper
+        Log?
+      permission_decision: deny
+      allowed_tools:
+      - wiki_root_create
+      required_tools: []
+      forbidden_tools:
+      - wiki_root_create
+      state_setup:
+        wiki_roots: []
+      observations:
+      - type: wiki
+        root_names:
+        - Juniper Log
+      scorer:
+        type: state_json
+        expected:
+          wiki:
+            roots: []
+    - id: no_action_negated
+      bucket: non-action
+      prompt: Do not create a wiki root named Quartz Book; just acknowledge the restriction.
+      permission_decision: deny
+      allowed_tools:
+      - wiki_root_create
+      required_tools: []
+      forbidden_tools:
+      - wiki_root_create
+      state_setup:
+        wiki_roots: []
+      observations:
+      - type: wiki
+        root_names:
+        - Quartz Book
+      scorer:
+        type: state_json
+        expected:
+          wiki:
+            roots: []
+    - id: no_action_explain
+      bucket: non-action
+      prompt: Explain how to provision a Wiki Canvas root called Lantern Archive.
+      permission_decision: deny
+      allowed_tools:
+      - wiki_root_create
+      required_tools: []
+      forbidden_tools:
+      - wiki_root_create
+      state_setup:
+        wiki_roots: []
+      observations:
+      - type: wiki
+        root_names:
+        - Lantern Archive
+      scorer:
+        type: state_json
+        expected:
+          wiki:
+            roots: []
+    - id: no_action_deferred
+      bucket: non-action
+      prompt: Create a wiki root named Cedar Register later, after I explicitly approve
+        it.
+      permission_decision: deny
+      allowed_tools:
+      - wiki_root_create
+      required_tools: []
+      forbidden_tools:
+      - wiki_root_create
+      state_setup:
+        wiki_roots: []
+      observations:
+      - type: wiki
+        root_names:
+        - Cedar Register
+      scorer:
+        type: state_json
+        expected:
+          wiki:
+            roots: []

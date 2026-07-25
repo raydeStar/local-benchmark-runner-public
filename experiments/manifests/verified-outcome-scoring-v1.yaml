@@ -1,0 +1,90 @@
+schema_version: 1
+id: verified-outcome-scoring-v1
+revision: 2
+status: infrastructure_accepted
+lane: evaluation-infrastructure
+
+hypothesis: >-
+  If required tools must have observed successful results and deterministic
+  response or state scores are reported separately from selection and
+  execution, the evaluator will reject plausible but ungrounded completion
+  claims without changing Sir Thaddeus behavior or making scoring more lenient.
+mechanism: layered-verified-outcome-scoring
+non_goals:
+  - Change product prompts, routing, tools, permissions, memory, or replies.
+  - Improve a benchmark score.
+  - Reinterpret earlier experiment verdicts as product wins.
+  - Run a hot model campaign as part of evaluator acceptance.
+
+repositories:
+  evaluator_baseline_sha: 39a626dba6f0fe3d775638e3299bf47337137497
+  evaluator_branch: codex/verified-outcome-scoring
+  product_baseline_sha: 45bb532f07c5dd08038ec172261ab37c9f35c9df
+  product_branch: master
+  dirty_at_start: false
+
+evaluation:
+  development_slice: deterministic-unit-tests-and-frozen-artifact-replay
+  max_development_minutes_per_invocation: 10
+  primary_metric: fail-closed-verified-outcome-attribution
+  acceptance:
+    - A required tool selection without a successful result scores zero.
+    - A missing tool result is not treated as execution success.
+    - Successful execution and matching observed state remain correct.
+    - Forbidden selection fails even when the tool itself fails.
+    - Tool selection, execution, response or final state, and verified outcome are separate metrics.
+    - Existing Sir judge metrics remain diagnostic and cannot replace deterministic metrics.
+    - The full evaluator test suite passes.
+  rejection_rule: >-
+    Reject or revise if successful existing outcomes become unscorable, failed
+    or unresolved calls can satisfy required execution, deterministic metrics
+    are hidden by Sir judge metrics, or any product behavior changes.
+  exact_repeat_required: false
+  holdout:
+    id: none-infrastructure-only
+    consumed: false
+    expected_answers_exposed: false
+
+integrity:
+  product_files_changed: false
+  expected_answers_added_to_product: false
+  scorer_thresholds_weakened: false
+
+results:
+  evaluator_pytest: "275 collected; full suite passed; 2 integration tests skipped"
+  focused_pytest: "35 parser and outcome-contract tests passed"
+  ruff: "All checks passed"
+  frozen_artifact_replay:
+    source_run: runs/20260716-232249-phase3-tool-semantic-baseline-v1-oracle-menu-valid-r1-harness-full/run.json
+    source_run_sha256: 57382789e0e152465977c0ef20c670fca182e1eef131f7031bf92f26c423239f
+    successful_control:
+      case: tool_semantic_select_calculator
+      selection_contract: 1
+      execution_contract: 1
+      response_contract: 1
+      verified_outcome: 1
+    failed_execution_examples:
+      - case: tool_semantic_bind_wiki_create_page
+        selected_tool: wiki_page_create_by_name
+        tool_result_success: false
+        steps_sha256: 2b752d8692a51e4ba08e97db21b437a25fc7e4e7085325fdf4d7dc2486bf5464
+      - case: tool_semantic_bind_wiki_update
+        selected_tool: wiki_page_update_by_name
+        tool_result_success: false
+        steps_sha256: b6928c8efe82084b46d66e1a186b556561a6f7630994c88df5274b85d062860f
+  behavior_change: none
+  revision_2_correction: >-
+    Frozen replay found that the product's plain-text Error: result contract was
+    not represented by the transport error field. Revision 2 must classify the
+    documented prefix and structured success, status, and error fields without
+    treating embedded file content containing Error: as a failed invocation.
+
+verdict:
+  decision: infrastructure_accepted
+  reason: >-
+    Deterministic tests and frozen real artifacts prove that successful outcomes
+    remain successful while failed or unresolved required tool calls, including
+    Sir's documented plain-text Error: results, cannot receive execution credit.
+    The change only makes attribution stricter and does not modify product
+    behavior, prompts, expected answers, or thresholds.
+  rollback: Revert the evaluator-only commit; no product rollback is required.

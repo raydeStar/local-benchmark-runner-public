@@ -1,0 +1,190 @@
+schema_version: 1
+id: gold-headroom-screen-v1
+revision: 1
+status: completed
+lane: harness-capability-diagnostic
+claim_scope: fixed-model-evidence-utilization-map
+
+hypothesis: >-
+  On a fresh 12-task screen spanning six practical capability categories,
+  compact scorer-blind gold support will produce at least one paired strict win
+  in at least three categories while completing both tasks in each selected
+  category. Categories that fail with gold support are model-utilization or
+  task-contract ceilings and must not receive new harness machinery.
+mechanism: multi-category-gold-support-headroom-screen
+non_goals:
+  - change Sir Thaddeus production behavior
+  - train, fine-tune, distill, or adapt a model
+  - claim population prevalence or an 80-percent completion rate
+  - copy public prompts, responses, rationales, or expected answers
+  - authorize a product candidate without a later category-specific experiment
+  - reuse representative-task-triage-10-v2 or local-file-tool-commitment-v1
+
+repositories:
+  evaluator_baseline_sha: 134396c7ee3073ca11889e00fa4456094d4ca52f
+  evaluator_branch: codex/experiment-gold-headroom-screen-v1
+  evaluator_dirty_at_start: false
+  product_baseline_sha: e5ffb45e3e9a142531c3e3a73b37c7c1d1866fc3
+  product_branch: master
+  product_dirty_at_start: false
+
+source_basis:
+  taxonomy_only:
+    - id: OpenAssistant/oasst1
+      revision: fdf72ae0827c1cda404aff25b6603abec9e3399b
+      categories:
+        - evidence-synthesis
+        - clarification-and-state-decisions
+    - id: databricks/databricks-dolly-15k
+      revision: bdd27f4d94b9c1f951818a7da7fd7aeea5dbff1a
+      categories:
+        - information-extraction
+        - classification
+        - summarization
+    - id: google-research/instruction_following_eval
+      revision: 95e3a1da2d27cb9c8289f6fd3076cfed608c3c94
+      categories:
+        - deterministic-response-contracts
+    - id: ShishirPatil/gorilla-BFCL
+      revision: 6ea57973c7a6097fd7c5915698c54c17c5b1b6c8
+      categories:
+        - tool-result-interpretation
+    - id: sierra-research/tau2-bench
+      revision: cf71a8070269883e38a365ffa85f78f46844c1f4
+      categories:
+        - policy-bound-state-decisions
+  task_policy: >-
+    All prompts, support packets, entities, values, and expected outcomes are
+    newly authored synthetic fixtures. Public sources contribute capability
+    categories only. No source record is downloaded, copied, or paraphrased.
+
+model:
+  provider: lm-studio
+  endpoint: http://127.0.0.1:1234/v1
+  id: liquid/lfm2.5-1.2b
+  quantization: Q4_K_M
+  context_tokens: 8192
+  temperature: 0.0
+  max_output_tokens: 256
+  seed: null
+
+evaluation:
+  development_slice: gold-headroom-screen-dev-12-v1
+  development_fingerprint: 9b7fd1394866e24a361fd336593ca1374cd2ea867c47d09dbc4bfefc0b175848
+  prompt_config_hash: b12ed7d8ffff4f1d2be333d04185c0320315ea530027a4da3e5393c735abdb92
+  public_selection_manifest: experiments/suites/gold-headroom-screen-dev-12-v1.json
+  categories:
+    extraction: 2
+    classification: 2
+    arithmetic-result-use: 2
+    evidence-synthesis: 2
+    tool-result-interpretation: 2
+    state-decision: 2
+  arms:
+    - id: raw_minimal
+      pipeline: raw
+      cases: 12
+      support: none
+    - id: compact_gold_support
+      pipeline: raw
+      cases: 12
+      support: scorer-blind-synthetic-oracle-packet
+  planned_case_evaluations: 24
+  large_campaign_acknowledged: false
+  max_minutes_per_invocation: 10
+  primary_metric: strict-verified-outcome
+  secondary_metrics:
+    - category-paired-wins-losses
+    - valid-output-rate
+    - model-calls
+    - tokens
+    - p50-p95-latency
+    - peak-vram
+  guardrails:
+    invalid_outputs_max_per_arm: 0
+    critical_permission_violations_max: 0
+    false_success_max: 0
+    stronger_model_calls_max: 0
+  category_headroom_rule: >-
+    A category has directional headroom only when gold support scores 2/2,
+    produces at least one paired strict win, produces zero paired losses, and
+    preserves 2/2 validity.
+  screen_success_rule: >-
+    The screen is useful for candidate selection when at least three of six
+    categories satisfy the category headroom rule. This does not authorize a
+    product change; it selects one later category-specific oracle experiment.
+  rejection_rule: >-
+    Close a category when gold support scores below 2/2, loses any raw success,
+    or produces an invalid output. Do not repair, rescore, or rerun consumed
+    tasks to make a category pass.
+  repeat_rule: >-
+    Do not repeat this broad screen. Any selected category receives fresh
+    semantic mutations and an exact-repeat rule in its own manifest.
+  holdout:
+    id: gold-headroom-screen-validation-unallocated
+    consumed: false
+    expected_answers_exposed: false
+
+integrity:
+  production_files_changed: false
+  source_records_downloaded: false
+  public_prompts_copied: false
+  expected_answers_model_visible: false
+  compiler_reads_scorer: false
+  suite_ids_or_scorers_in_production: false
+  stronger_model_calls: 0
+
+results:
+  preflight:
+    focused_tests: 3 passed
+    product_integrity_scan: passed
+    planned_case_evaluations: 24
+  raw_minimal:
+    artifact: runs/20260720-013135-gold-headroom-screen-v1-raw-r1-raw/run.json
+    artifact_sha256: 04e22ad5d9ed2931a24993b1ce3ed56a6a51ac738f72f65d251f1c58e6ebf105
+    strict: 2/12
+    valid: 12/12
+    model_calls: 12
+    tokens: 699
+    latency_p50_ms: 61
+    latency_p95_ms: 421
+    peak_vram_mb: 2820
+  compact_gold_support:
+    artifact: runs/20260720-013146-gold-headroom-screen-v1-gold-r1-raw/run.json
+    artifact_sha256: a27e3421c9caf084f9db35b5b0c27d7bc398ef2e3cf1c6fda36776448a6ca1b6
+    strict: 9/12
+    valid: 12/12
+    model_calls: 12
+    tokens: 1592
+    latency_p50_ms: 76
+    latency_p95_ms: 373
+    peak_vram_mb: 2820
+  categories:
+    extraction: {raw: 0/2, gold: 2/2, wins: 2, losses: 0, disposition: headroom}
+    classification: {raw: 2/2, gold: 2/2, wins: 0, losses: 0, disposition: saturated}
+    arithmetic-result-use: {raw: 0/2, gold: 2/2, wins: 2, losses: 0, disposition: headroom}
+    evidence-synthesis: {raw: 0/2, gold: 1/2, wins: 1, losses: 0, disposition: closed}
+    tool-result-interpretation: {raw: 0/2, gold: 1/2, wins: 1, losses: 0, disposition: closed}
+    state-decision: {raw: 0/2, gold: 1/2, wins: 1, losses: 0, disposition: closed}
+  paired: {wins: 7, losses: 0, unchanged: 5}
+  product_behavior_change: none
+
+verdict:
+  decision: rejected_breadth_gate
+  reason: >-
+    Compact gold support improved strict outcomes from 2/12 to 9/12 with seven
+    wins, zero losses, and full validity. Extraction and arithmetic-result-use
+    cleared the category rule; classification was already saturated. Evidence
+    synthesis, tool-result interpretation, and state decisions each retained
+    one genuine gold-supported failure. Only two of six categories established
+    directional headroom, below the frozen three-category screen gate, so this
+    screen authorizes no new product candidate and is not repeated.
+  generalized_evidence: >-
+    The fixed 1.2B model reliably copies compact extracted facts and consumes a
+    verified scalar result, but does not reliably apply multi-step policy,
+    selection, or state semantics even when the relevant support is supplied.
+    Existing narrow evidence and verified-result capabilities remain the right
+    architectural pattern; broad evidence injection is not justified.
+  rollback: >-
+    Delete evaluator-only compiler, suite builder, tests, generated private
+    configs, and the temporary branch. No product or model rollback is possible.

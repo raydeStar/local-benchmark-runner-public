@@ -1,0 +1,136 @@
+schema_version: 1
+id: native-model-load-current-baseline-eligibility-v2
+revision: 1
+status: completed_rejected
+lane: product-quality-diagnostic
+
+objective: >-
+  Decide whether the retained native model-load contract is worth rebasing onto
+  current production before changing product code.
+hypothesis: >-
+  With current master held at one verified 16384-token LFM 1.2B instance, two
+  sequential runs of the frozen three-turn cohort will each preserve at least
+  two public response contracts, produce zero permission prompts and zero
+  context overflows, and remain stable enough to authorize a separate v2
+  lifecycle candidate.
+primary_metric: current-master-16k-product-stability
+claim_boundary: >-
+  This is an evaluator-only eligibility diagnostic. It cannot promote the
+  lifecycle mechanism or support an MMLU, reasoning, or model-capacity claim.
+
+repositories:
+  product_sha: 5898a0bfdafa5ff8605d30a1201d47301bc78d92
+  product_branch: dev
+  evaluator_parent_sha: 13f92d75b5a5563150bdbbd96bf4a1c53a7c0f5a
+  evaluator_execution_sha: 366c2c617d9fc2f568a276815992167b3a262ea7
+  evaluator_branch: codex/native-model-load-eligibility-v2
+  dirty_at_predeclaration: false
+
+model:
+  provider: LM Studio
+  endpoint: http://127.0.0.1:1234
+  id: liquid/lfm2.5-1.2b
+  quantization: Q4_K_M
+  original_context_tokens: 8192
+  diagnostic_context_tokens: 16384
+  temperature: 0.7
+  max_concurrent_requests: 1
+  substitution_forbidden: true
+
+official_provider_contract:
+  list_loaded_instances: https://lmstudio.ai/docs/developer/rest/list
+  load_with_configuration: https://lmstudio.ai/docs/developer/rest/load
+  required_observations:
+    - native loaded instance id
+    - native context_length
+    - flash_attention
+    - offload_kv_cache_to_gpu
+    - exact original provider restoration
+
+evaluation:
+  script: scripts/run_prepermission_noop_campaign.ps1
+  campaign_id: native-model-load-current-baseline-eligibility-v2
+  phase: development
+  case_set: development
+  arms:
+    - current-master-r1
+    - current-master-r2-same-sha
+  planned_case_evaluations: 6
+  max_invocation_minutes: 10
+  large_campaign_authorized: false
+  prompts_are_consumed_diagnostics: true
+  validation_is_unconsumed: true
+  provider_protocol: >-
+    Require the sole exact 8192-token target at start, record its CLI and native
+    configuration, replace only that verified target with one 16384-token
+    instance for both sequential arms, and restore every original native field
+    in a finally block. Refuse mutation when an unrelated instance is present.
+  eligibility_gate: >-
+    Both identical current-master arms must complete all turns, preserve at
+    least two of three public contracts, record zero permission prompts and zero
+    n_keep/n_ctx overflows, differ by no more than one provider call, remain
+    within 1.25x p95 of each other, and restore the exact original provider
+    state. Peak VRAM spread must remain within five percent.
+  authorization_if_passed: >-
+    Predeclare a separate native-model-load-contract-v2 product candidate from
+    the current master. Reapply only the documented provider lifecycle
+    mechanism, then run zero-to-loaded baseline/candidate arms and exact repeat.
+  stop_if_failed: >-
+    Do not rebase the retained lifecycle implementation. Record the current
+    production instability or permission behavior and move to the next basket
+    item without changing product code.
+
+integrity:
+  product_code_changes_forbidden: true
+  expected_answers_in_runtime_forbidden: true
+  benchmark_aware_runtime_conditionals_forbidden: true
+  stronger_model_calls_forbidden: true
+  tracked_raw_run_content_forbidden: true
+  current_master_sha_must_be_identical_between_arms: true
+
+prior_evidence:
+  native_model_load_v1: >-
+    The retained candidate loaded 16384 exactly, removed one context overflow,
+    and repeated a one-contract gain, but raised one irrelevant permission
+    prompt and repeated at 1.258x baseline p95 versus a 1.25x gate.
+  prepermission_noop_v1: >-
+    A separate static no-op guard was rejected because its retriable error led
+    the model to worse write attempts, one permission prompt, a public-contract
+    loss, and higher latency. Do not combine that mechanism with lifecycle v2.
+
+results:
+  report: runs/native-model-load-current-baseline-eligibility-v2/development/report.json
+  report_sha256: 2ad03370edbfd97438e0eeb558d469f2181e31e471b5dc348ffba8d3dbc6edb2
+  current_master_r1:
+    completed: 3/3
+    public_contracts: 2/3
+    permission_prompts: 1
+    permission_tool: memory_store_facts
+    context_overflows: 0
+    provider_calls: 13
+    p95_end_to_end_ms: 2990.962
+    peak_gpu_mib: 4028
+    artifact: runs/native-model-load-current-baseline-eligibility-v2/development/baseline/probe.json
+    sha256: f769f06cec31dda43d5200cdd7153419d8b649df2b6119cb0cf1406bcecb0673
+  current_master_r2:
+    completed: 3/3
+    public_contracts: 2/3
+    permission_prompts: 1
+    permission_tool: memory_store_facts
+    context_overflows: 0
+    provider_calls: 13
+    p95_end_to_end_ms: 2696.251
+    peak_gpu_mib: 4028
+    artifact: runs/native-model-load-current-baseline-eligibility-v2/development/candidate/probe.json
+    sha256: 462c75d5bd532f25b09eaf41849041c9c0a1d6a7d2a20c01824adab31039c505
+  provider_restored_exactly: true
+  eligibility_gate: failed_zero_permission_requirement
+verdict:
+  decision: rejected_before_product_implementation
+  verdict_file: experiments/verdicts/2026-07-17-native-model-load-current-baseline-eligibility-v2.md
+  reason: >-
+    Current master at a correctly preloaded 16384-token context reproducibly
+    requested permission for an irrelevant memory_store_facts call in both
+    identical runs. The cohort was otherwise stable and the provider was
+    restored exactly, but the predeclared zero-permission requirement failed.
+    Do not rebase the retained lifecycle implementation onto production.

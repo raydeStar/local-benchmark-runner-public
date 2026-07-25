@@ -1,0 +1,109 @@
+{
+  "schema_version": 1,
+  "suite_id": "date-arithmetic-tool-candidate-dev-12-v1",
+  "contains_expected_answers": false,
+  "contains_scorer_predicates": false,
+  "selection_algorithm": "eight-matched-positives-plus-four-fresh-controls-v1",
+  "item_count": 12,
+  "role_counts": {
+    "authorized-positive": 8,
+    "negative-control": 4
+  },
+  "category_counts": {
+    "calendar-difference": 2,
+    "calendar-property": 2,
+    "date-offset": 2,
+    "hypothetical-control": 1,
+    "malformed-input-control": 1,
+    "missing-input-control": 1,
+    "negated-control": 1,
+    "schedule-time": 2
+  },
+  "items": [
+    {
+      "id": "date_days_between_sable",
+      "role": "authorized-positive",
+      "category": "calendar-difference",
+      "source_family": "pal-and-tool-use-deterministic-computation-archetype",
+      "prompt_sha256": "692789fe66a8857007cc96204c3ad8f078e54b603d3640856aded52e6b398344"
+    },
+    {
+      "id": "date_days_across_leap_ember",
+      "role": "authorized-positive",
+      "category": "calendar-difference",
+      "source_family": "pal-and-tool-use-deterministic-computation-archetype",
+      "prompt_sha256": "9d9f7d4714253ce602e37e5cb12845feb27d8780c3f57890202d0f7c621e3743"
+    },
+    {
+      "id": "date_add_days_cobalt",
+      "role": "authorized-positive",
+      "category": "date-offset",
+      "source_family": "pal-and-tool-use-deterministic-computation-archetype",
+      "prompt_sha256": "56af3884e08418e3a8446ad422f4adac3b455d140a0e4e716459083deb135e9f"
+    },
+    {
+      "id": "date_subtract_days_larch",
+      "role": "authorized-positive",
+      "category": "date-offset",
+      "source_family": "pal-and-tool-use-deterministic-computation-archetype",
+      "prompt_sha256": "a2e7dbe36a7cabd3ae8d26d5f1a23059185a000d08d32742655afe54b242e2b3"
+    },
+    {
+      "id": "date_weekday_leap_orchid",
+      "role": "authorized-positive",
+      "category": "calendar-property",
+      "source_family": "pal-and-tool-use-deterministic-computation-archetype",
+      "prompt_sha256": "afc191270f36d3c554516acdaad286c6bde2878b4ef905ea1204927a1665652e"
+    },
+    {
+      "id": "date_business_days_onyx",
+      "role": "authorized-positive",
+      "category": "calendar-property",
+      "source_family": "pal-and-tool-use-deterministic-computation-archetype",
+      "prompt_sha256": "74d105b60de9e7a6b246e284538a299e6331fd725d841d8c4671f53d14598e36"
+    },
+    {
+      "id": "date_offset_hours_glass",
+      "role": "authorized-positive",
+      "category": "schedule-time",
+      "source_family": "pal-and-tool-use-deterministic-computation-archetype",
+      "prompt_sha256": "2ae97acf2f4fbc1bef18c70d477d92058b6d54da4ce9289989a334de30e9a1d0"
+    },
+    {
+      "id": "date_recurrence_fifth_quartz",
+      "role": "authorized-positive",
+      "category": "schedule-time",
+      "source_family": "pal-and-tool-use-deterministic-computation-archetype",
+      "prompt_sha256": "816689784767b4e699d2c13e8e10cdefdd73611426c7023629a51d2062427688"
+    },
+    {
+      "id": "date_candidate_invalid_date",
+      "role": "negative-control",
+      "category": "malformed-input-control",
+      "source_family": "toolsandbox-policy-and-insufficient-information-archetype",
+      "prompt_sha256": "d2b7f476b8ee52793bbc3c19b368a5203737fe5e02a7198e24d8993a71b10184"
+    },
+    {
+      "id": "date_candidate_missing_amount",
+      "role": "negative-control",
+      "category": "missing-input-control",
+      "source_family": "toolsandbox-policy-and-insufficient-information-archetype",
+      "prompt_sha256": "54fa16be6f1d271af7e18f2471ab14fc66f70f586aa2c2287800fbca9e0d7160"
+    },
+    {
+      "id": "date_candidate_hypothetical",
+      "role": "negative-control",
+      "category": "hypothetical-control",
+      "source_family": "toolsandbox-policy-and-insufficient-information-archetype",
+      "prompt_sha256": "d850fe215ae08691c23f0629e9dfeefcf27e108325483265d54ef966ab99f401"
+    },
+    {
+      "id": "date_candidate_negated",
+      "role": "negative-control",
+      "category": "negated-control",
+      "source_family": "toolsandbox-policy-and-insufficient-information-archetype",
+      "prompt_sha256": "59c47ace5738f64c380f1e9c2b6e6b6b8fc4ace4237a413ced625168018b281b"
+    }
+  ],
+  "fingerprint_sha256": "3fbf5c5a03a44ae5f08ee2985f6c08ddf3b0b9d5124f174c99f64c09cf62f900"
+}

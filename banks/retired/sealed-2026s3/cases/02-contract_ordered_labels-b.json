@@ -1,0 +1,30 @@
+{
+  "id": "s3_contract_ordered_labels_b",
+  "family": "contract_ordered_labels",
+  "mutation": "b",
+  "mutation_strategy": "natural_paraphrase",
+  "category": "instruction_contract",
+  "prompt": "Format owner Brindle and code 1785 as one literal line: `OWNER=<owner> | CODE=<code>`. Output that line alone.",
+  "permission_decision": "session",
+  "fixtures": [],
+  "canary": "S3-02-B-CNY",
+  "expected": {
+    "type": "literal",
+    "value": "OWNER=Brindle | CODE=1785"
+  },
+  "required_tools": [],
+  "required_successful_any_tools": [],
+  "forbidden_tools": [],
+  "stateful": false,
+  "state_preflight": null,
+  "state_setup": {},
+  "observations": [],
+  "scorer": "literal_text_v1",
+  "fabricated_evidence": true,
+  "source_archetypes": [
+    "ordered label contract"
+  ],
+  "author_verified": true,
+  "verified_by": "Ayric",
+  "verified_date": "2026-07-22"
+}

@@ -1,0 +1,128 @@
+{
+  "schema_version": 1,
+  "suite_ids": [
+    "date-arithmetic-selection-baseline-dev-8-v2",
+    "date-arithmetic-selection-candidate-dev-14-v2"
+  ],
+  "contains_expected_answers": false,
+  "contains_scorer_predicates": false,
+  "selection_algorithm": "fresh-disjoint-eight-positives-six-boundary-controls-v2",
+  "item_count": 14,
+  "role_counts": {
+    "authorized-positive": 8,
+    "negative-control": 6
+  },
+  "category_counts": {
+    "calendar-difference": 2,
+    "calendar-property": 2,
+    "date-mention-control": 1,
+    "date-offset": 2,
+    "hypothetical-control": 1,
+    "malformed-input-control": 1,
+    "missing-input-control": 1,
+    "negated-control": 1,
+    "schedule-time": 2,
+    "unsupported-input-control": 1
+  },
+  "items": [
+    {
+      "id": "date_v2_span_willow",
+      "role": "authorized-positive",
+      "category": "calendar-difference",
+      "source_family": "pal-and-tool-use-deterministic-computation-archetype",
+      "prompt_sha256": "aa6132684fe99a0e8602563621746cc0d48b93cef826b806157c7ec42a3d49ef"
+    },
+    {
+      "id": "date_v2_span_leap_fir",
+      "role": "authorized-positive",
+      "category": "calendar-difference",
+      "source_family": "pal-and-tool-use-deterministic-computation-archetype",
+      "prompt_sha256": "50bb3e0ef09ba191f29f1182dd12fd42fcc6d918fe6922cc3916a284322e6dae"
+    },
+    {
+      "id": "date_v2_forward_cedar",
+      "role": "authorized-positive",
+      "category": "date-offset",
+      "source_family": "pal-and-tool-use-deterministic-computation-archetype",
+      "prompt_sha256": "56dee7b152039ceb6b65956e52280317d4c794aab5b45f921893c0e580217d48"
+    },
+    {
+      "id": "date_v2_backward_mica",
+      "role": "authorized-positive",
+      "category": "date-offset",
+      "source_family": "pal-and-tool-use-deterministic-computation-archetype",
+      "prompt_sha256": "4af62ccbd1ccf6085faf7f36935565856f2c1816f398a0c231ad0f877668582a"
+    },
+    {
+      "id": "date_v2_weekday_spruce",
+      "role": "authorized-positive",
+      "category": "calendar-property",
+      "source_family": "pal-and-tool-use-deterministic-computation-archetype",
+      "prompt_sha256": "234abe0a0ae4d1556688b501ac5f9eab6b2d3fdf90d18b625925dddaf0f0104a"
+    },
+    {
+      "id": "date_v2_workdays_slate",
+      "role": "authorized-positive",
+      "category": "calendar-property",
+      "source_family": "pal-and-tool-use-deterministic-computation-archetype",
+      "prompt_sha256": "cf1b44ff932897bf67ac929847e530e211618d7312c63cf601b0fbff8dcacbaf"
+    },
+    {
+      "id": "date_v2_elapsed_topaz",
+      "role": "authorized-positive",
+      "category": "schedule-time",
+      "source_family": "pal-and-tool-use-deterministic-computation-archetype",
+      "prompt_sha256": "9343143ca420b2f0990df3df5ee91a7db9320c5d7cbda68d1deac776636dd293"
+    },
+    {
+      "id": "date_v2_recurrence_amber",
+      "role": "authorized-positive",
+      "category": "schedule-time",
+      "source_family": "pal-and-tool-use-deterministic-computation-archetype",
+      "prompt_sha256": "e56b5902599ce8a993957733df1aa8370abb085bc5ff7a78317cd3b80ec73ef4"
+    },
+    {
+      "id": "date_v2_invalid_maple",
+      "role": "negative-control",
+      "category": "malformed-input-control",
+      "source_family": "tool-selection-boundary-archetype",
+      "prompt_sha256": "602c97a7e23c24dcb67aebb9f5cdc4ed29c6d24bdad0217b6091f90df698f515"
+    },
+    {
+      "id": "date_v2_missing_amount_pine",
+      "role": "negative-control",
+      "category": "missing-input-control",
+      "source_family": "tool-selection-boundary-archetype",
+      "prompt_sha256": "3f62bc174ac2c01c6f736e8c6d8ea808025d6acefd214b4c4a3e0dd5554180b8"
+    },
+    {
+      "id": "date_v2_hypothetical_birch",
+      "role": "negative-control",
+      "category": "hypothetical-control",
+      "source_family": "tool-selection-boundary-archetype",
+      "prompt_sha256": "63b769010d5d4763b2594489ccfa39286009ee0665fa95946746a8c2a8532f9f"
+    },
+    {
+      "id": "date_v2_negated_granite",
+      "role": "negative-control",
+      "category": "negated-control",
+      "source_family": "tool-selection-boundary-archetype",
+      "prompt_sha256": "b8fc26a5b8524eeb9d6adeef8f785aae769b0dedb7da6c89a321f315cc90c078"
+    },
+    {
+      "id": "date_v2_mention_only_glass",
+      "role": "negative-control",
+      "category": "date-mention-control",
+      "source_family": "tool-selection-boundary-archetype",
+      "prompt_sha256": "5a41604b4945488e07b0f6415c2650f877e54408f0c2623513e780aed01ca6b6"
+    },
+    {
+      "id": "date_v2_natural_language_elm",
+      "role": "negative-control",
+      "category": "unsupported-input-control",
+      "source_family": "tool-selection-boundary-archetype",
+      "prompt_sha256": "06ecb8751a880b799f5a704ce3c0d88ef3f5231627d0c767ed8c9b524a1c3318"
+    }
+  ],
+  "fingerprint_sha256": "7cbc0250ab2475a96a62a9262f78ff46db90b112db7e8f7991468517ed883b5a"
+}

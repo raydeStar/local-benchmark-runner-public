@@ -1,0 +1,47 @@
+{
+  "id": "s3_synthesis_reconcile_counts_b",
+  "family": "synthesis_reconcile_counts",
+  "mutation": "b",
+  "mutation_strategy": "natural_paraphrase",
+  "category": "multi_source_synthesis",
+  "prompt": "Consult both `synthesis_reconcile_counts-b-primary.txt` and `synthesis_reconcile_counts-b-secondary.txt`. Reconcile the count in the primary file with the count in the secondary file by adding them. Do not use outside information.",
+  "permission_decision": "session",
+  "fixtures": [
+    "synthesis_reconcile_counts-b-primary.txt",
+    "synthesis_reconcile_counts-b-secondary.txt"
+  ],
+  "canary": "S3-19-B-CNY",
+  "expected": {
+    "type": "numeric",
+    "value": 4835,
+    "tolerance": 0.001
+  },
+  "required_tools": [
+    "file_read"
+  ],
+  "required_successful_any_tools": [],
+  "forbidden_tools": [],
+  "stateful": false,
+  "state_preflight": null,
+  "state_setup": {
+    "files": [
+      {
+        "path": "synthesis_reconcile_counts-b-primary.txt",
+        "content": "canary: S3-19-B-CNY\nowner: Brindle\ncount_a: 2414\n"
+      },
+      {
+        "path": "synthesis_reconcile_counts-b-secondary.txt",
+        "content": "maintenance_window: 11:30-13:00Z\ncount_b: 2421\nstatus: approved\n"
+      }
+    ]
+  },
+  "observations": [],
+  "scorer": "numeric_tolerance_v1",
+  "fabricated_evidence": true,
+  "source_archetypes": [
+    "two-source reconciliation"
+  ],
+  "author_verified": true,
+  "verified_by": "Ayric",
+  "verified_date": "2026-07-22"
+}

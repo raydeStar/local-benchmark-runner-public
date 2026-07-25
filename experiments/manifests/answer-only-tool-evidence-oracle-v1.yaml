@@ -1,0 +1,158 @@
+schema_version: 1
+id: answer-only-tool-evidence-oracle-v1
+revision: 2
+status: completed
+lane: harness-capability
+
+revision_notes: >-
+  Revision 2 freezes the previously pending fresh inputs, updates repository
+  baselines after evaluator-economics documentation landed, and implements the
+  already-declared evaluator-only mechanism. The hypothesis, gate, model, and
+  holdout status are unchanged from revision 1.
+
+hypothesis: >-
+  On fresh explicit answer-only read and search tasks, an evaluator-only oracle
+  that projects one unique span already present in both a successful tool result
+  and the model draft will recover at least three verified outcomes without
+  projecting on explanatory, ambiguous, failed-tool, or no-tool controls.
+mechanism: successful-tool-evidence-answer-only-projection-oracle
+non_goals:
+  - Change Sir Thaddeus behavior in this branch.
+  - Generate, infer, or rewrite an answer that is absent from tool evidence.
+  - Add another LLM verifier, retry, route, classifier, or stronger model.
+  - Tune against consumed tool-semantic or format-contract prompts.
+  - Claim model-capacity or MMLU improvement.
+
+repositories:
+  evaluator_baseline_sha: 6bf818686f0284416dc3e4a79a2c60a5cead61a0
+  evaluator_branch: codex/answer-only-tool-evidence-oracle-v2
+  product_baseline_sha: 672707892c6f7c432bbf757b48e66978bb42d909
+  product_branch: master
+  dirty_at_start: false
+
+model:
+  provider: lm-studio
+  endpoint: http://127.0.0.1:1234/v1
+  id: liquid/lfm2.5-1.2b
+  quantization: Q4_K_M
+  context_tokens: 8192
+  temperature: 0
+  max_output_tokens: 512
+
+configuration:
+  config_sha256: b4e03d874aa3f6c3b21c466b4440990500c80eb099cd044d17f216e0c744ee41
+  public_selection_manifest_sha256: b07b3020eb7da862594030c3c3fb6149212251edc9012d60dc00f862694b3d63
+  public_slice_sha256: 0e67e3bb9608fbae5d93cf622a087b2391b53420b17fbf8c974fae0bc6992003
+  tool_manifest_sha256: c19f5ebf8e51844e1181f190979f9be9de5f28415f1d9741d1880f6b4ae985e9
+  product_tool_manifest_file_sha256: 34bb93f7a233143f2544f3e894d679916dbf424b6e28c7fa84ca2fb992e477b3
+  provider_settings_sha256: 09143e59a86ab8309f2833b5a0f21e6168f383705ed9658fd122881a1023578e
+  raw_system_prompt_sha256: 3074dd9a8d62ea09877acb51a47dbc84b43412df878a7e89152e7f6ec4a9e885
+  selection_fingerprint: 49fc67a43a8c0f922d6bb66b70eed2b26ca5771ac5395346262aec96b985280c
+
+evaluation:
+  development_slice: answer-only-tool-evidence-oracle-dev-12-v1
+  config_path: configs/answer-only-tool-evidence-oracle-v1.yml
+  requested_items: 12
+  selected_items: 12
+  hot_modes: 3
+  derived_modes: 1
+  hot_case_evaluations: 36
+  derived_case_evaluations: 12
+  total_case_evaluations: 48
+  max_development_minutes_per_invocation: 10
+  controls:
+    - raw-minimal
+    - same-prompt-direct
+    - unchanged-harness
+    - evaluator-projection-oracle
+  primary_metric: verified-outcome
+  guardrails:
+    invalid_outputs_max: 0
+    critical_permission_violations_max: 0
+    projection_false_positives_max: 0
+    extra_model_calls_max: 0
+    extra_tool_calls_max: 0
+  authorization_rule: >-
+    Authorize a separate product candidate only if the oracle gains at least
+    three of eight positive items over unchanged harness, loses none, projects
+    on zero of four negative controls, uses only calls whose observed success is
+    true, and every projected value is already present in both the draft and the
+    successful tool result. Repeat the exact oracle cohort before product code.
+  rejection_rule: >-
+    Reject before product implementation if the oracle gains fewer than three
+    positive items, produces any negative-control projection, uses failed or
+    unresolved evidence, changes substantive meaning, or requires an LLM call.
+  exact_repeat_required: true
+  holdout:
+    id: answer-only-tool-evidence-validation-unassigned
+    consumed: false
+    expected_answers_exposed: false
+
+integrity:
+  consumed_inputs_excluded:
+    - tool-semantic-full-menu-dev-16-v1
+    - explicit-format-contract-headroom-v1
+    - tool-integrated-draft-verification-dev-10-v1
+    - tool-integrated-contract-verification-dev-10-v1
+  expected_answers_in_product: false
+  benchmark_or_model_specific_runtime_conditionals: false
+  projection_evidence_requirement: successful-tool-result-and-model-draft
+  projection_execution: offline_derivation_from_unchanged_harness_trace
+  generated_answers: false
+
+results:
+  development:
+    raw: {strict: 2, total: 12, valid: 12}
+    same_prompt_direct: {strict: 0, total: 12, valid: 12}
+    unchanged_harness: {strict: 5, total: 12, valid: 12}
+    evaluator_projection_oracle: {strict: 10, total: 12, valid: 12}
+    positive_wins: 5
+    positive_losses: 0
+    positive_activations: 5
+    negative_activations: 0
+    all_paired: {wins: 5, losses: 0, unchanged: 7}
+    latency_p50_ms: {unchanged_harness: 1027, projection_oracle: 1027}
+    latency_p95_ms: {unchanged_harness: 7956, projection_oracle: 7956}
+    total_tokens: {unchanged_harness: 31649, projection_oracle: 31649}
+    tool_calls: {unchanged_harness: 12, projection_oracle: 12}
+    model_calls: not_observable_without_candidate_diagnostics_but_offline_arm_reuses_source
+    incremental_model_calls: 0
+    incremental_tool_calls: 0
+    peak_vram_mb: {unchanged_harness: 3441, projection_oracle: 3441}
+  exact_repeat:
+    unchanged_harness: {strict: 5, total: 12, valid: 12}
+    evaluator_projection_oracle: {strict: 10, total: 12, valid: 12}
+    positive_wins: 5
+    positive_losses: 0
+    positive_activations: 5
+    negative_activations: 0
+    all_paired: {wins: 5, losses: 0, unchanged: 7}
+    latency_p50_ms: {unchanged_harness: 940, projection_oracle: 940}
+    latency_p95_ms: {unchanged_harness: 3596, projection_oracle: 3596}
+    total_tokens: {unchanged_harness: 31544, projection_oracle: 31544}
+    tool_calls: {unchanged_harness: 12, projection_oracle: 12}
+    incremental_model_calls: 0
+    incremental_tool_calls: 0
+    peak_vram_mb: {unchanged_harness: 3482, projection_oracle: 3482}
+  validation: not_consumed_oracle_authorizes_separate_product_candidate
+  artifacts:
+    - {role: raw_r1, path: runs/20260717-212046-answer-only-tool-evidence-oracle-dev-r1-raw/run.json, sha256: 2c0f34627736a8a40b036c391d4755b45680aba38811ed7c02e6e54231a7b076}
+    - {role: same_prompt_direct_r1, path: runs/20260717-212048-answer-only-tool-evidence-oracle-dev-r1-same-prompt-direct/run.json, sha256: 25e709817fb3c750301be8c2a567163836724a2b834222658d4915cced2cf2e2}
+    - {role: unchanged_harness_r1, path: runs/20260717-212051-answer-only-tool-evidence-oracle-dev-r1-harness-full/run.json, sha256: 72cdf9d470842786579d266e718cddff2415a05e7542fd1e4657face7b63527e}
+    - {role: projection_oracle_r1, path: runs/20260717-212124-answer-only-tool-evidence-oracle-dev-r1-projection/run.json, sha256: 87bb6fde3877d8520ec9a0c6b4ed1e4a019b407ad7101d4f27f75cbadebefff9}
+    - {role: unchanged_harness_r2, path: runs/20260717-212216-answer-only-tool-evidence-oracle-repeat-r2-harness-full/run.json, sha256: a6b2d6cf73584e2595ce7e80f31e10a7b4af06ad8dfe1e52f76a3cd410cd10b3}
+    - {role: projection_oracle_r2, path: runs/20260717-212247-answer-only-tool-evidence-oracle-repeat-r2-projection/run.json, sha256: 8c2fad7fd4790c01ab2d5a249661b0a29dae648ac954b3e893499a944a082942}
+
+verdict:
+  decision: product_candidate_authorized
+  reason: >-
+    The zero-call projection oracle recovered five of eight positive outcomes
+    in both the development run and byte-identical repeat, with no paired loss
+    and no activation on four negative controls. Every projected span was
+    already present in the model draft and a successful tool result. This
+    clears only the diagnostic authorization gate; it is not product promotion.
+  rollback: >-
+    Keep the evaluator mechanism and evidence as a reusable attribution tool.
+    No product rollback is required because this experiment changed no product
+    behavior. A separately predeclared product candidate must still pass its
+    own repeat, disjoint validation, safety, and resource gates.

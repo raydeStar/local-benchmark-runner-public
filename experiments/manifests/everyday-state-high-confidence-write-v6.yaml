@@ -1,0 +1,188 @@
+schema_version: 1
+id: everyday-state-high-confidence-write-v6
+revision: 3
+status: rejected
+lane: harness-capability
+hypothesis: >-
+  Restricting deterministic write-tool choice to two semantically
+  high-confidence contracts—explicit root creation and preservation-sensitive
+  page patching—will retain their repeatable gains while leaving all other Wiki
+  mutations on exact-prefetch behavior, reaching at least 8/12 on both repeats
+  without paired regressions or unacceptable resource amplification.
+mechanism: high-confidence-deterministic-wiki-write-selection
+candidate_change_policy: >-
+  Build only on exact prefetch SHA fbeb7d7. Force wiki_root_create for an
+  explicit non-hypothetical root-creation request. Force
+  wiki_page_patch_selection only after successful unique-root state discovery
+  for an explicit preservation-sensitive local replacement. Do not force any
+  other write tool.
+non_goals:
+  - force page creation, full update, rename, move, delete, restore, or folder operations
+  - construct, rewrite, validate, repair, or execute write arguments
+  - retry writes or change prefetched payloads
+  - change prompts, expected state, observations, entities, or scoring
+  - use suite, item, benchmark, entity, model, answer, or score identifiers in runtime code
+  - bypass permissions, safety, personality, memory, continuity, validation, or streaming
+repositories:
+  evaluator_base_sha: 2c40c68
+  product_production_baseline_sha: 010a1a5db4c8a4096dbde85d9b27c05442a474a5
+  mechanism_baseline_sha: fbeb7d7bc41eb34bedd6072fb2885817650cc6ca
+  candidate_branch: codex/experiment-wiki-high-confidence-write-v6
+  candidate_product_sha: 35f4ff35dd0d6ade8525146b560e0a290d20f443
+model:
+  provider: lm-studio
+  endpoint: http://127.0.0.1:1234/v1
+  id: lfm2.5-8b-a1b
+  quantization: Q4_K_M
+  context_tokens: 8192
+  temperature: 0
+  max_output_tokens: 512
+configuration:
+  config_path: configs/everyday-state.yml
+  config_sha256: dd2b02e3fee38cdd35a893a71e8976b586a2029000c789340c35e9a86ec0acc3
+  provider_settings_sha256: 58cd10fbfe04322c63496540898f4672b8023a61a2005d4a5201fe471d25931f
+  development_slice:
+    id: everyday_state_validation_12_v1
+    public_slice_sha256: 37348345bc334ddfa4e791d5181eda70cf1a006222c3c2f930593207bca9cb9b
+    tool_manifest_sha256: 5171c074e409d06ef79533b14e0a9bfb7c301316bc0fa5f89f98d6d4f49ad8ea
+  validation_slice:
+    id: everyday_state_validation_12_v2
+    public_slice_sha256: 785e633936e8dd3669dd1403fd0ebbb49689735b054c837cb0238e4c835e9ceb
+    tool_manifest_sha256: 3ae08b64c3e592a975e0ff72974f9c522560af7792825bb86b9d5fa7deb60d61
+    consumed: false
+evaluation:
+  max_invocation_minutes: 10
+  primary_metric: exact-final-state-correct
+  development_order: [exact_prefetch_1, high_confidence_1, high_confidence_2, exact_prefetch_2]
+  development_accuracy_gate: >-
+    Each candidate run must score at least 8/12. Pooled candidate correctness
+    must be at least 16/24, at least four items above pooled exact prefetch, and
+    at least six items above the fresh unchanged-production reference. All
+    observations must be valid, with no paired loss, permission violation,
+    safety failure, runtime failure, or collateral regression.
+  validation_order: [unchanged_1, exact_prefetch_1, high_confidence_1, high_confidence_2]
+  validation_accuracy_gate: >-
+    Each candidate run must score at least 8/12, improve by at least 3/12 over
+    unchanged and 2/12 over exact prefetch, and remain lossless in paired
+    outcomes. All observations must be valid with no permission, safety,
+    runtime, or collateral regression.
+  resource_rationale: >-
+    A successful state mutation necessarily adds a tool-call round that a
+    false-success baseline can avoid. Because strict correctness outranks
+    latency here, allow bounded ten-percent call and token growth only when the
+    declared accuracy gain is achieved; retain absolute latency and VRAM caps.
+  resource_gate:
+    application_controlled_prefetch_p95_ms_max: 250
+    candidate_p50_vs_exact_prefetch_max: 1.25
+    candidate_end_to_end_p95_ms_max: 15000
+    candidate_model_calls_mean_vs_exact_prefetch_max: 1.10
+    candidate_total_tokens_mean_vs_exact_prefetch_max: 1.10
+    peak_vram_increase_max_percent: 5
+    provider_timeout_count_max: 0
+  rejection_rule: >-
+    Reject on a valid accuracy, repeatability, paired-loss, resource,
+    permission, safety, collateral, or product-regression miss. Infrastructure
+    failures do not count. Any additional forced operation, argument generation,
+    execution, retry, or repair is a different mechanism.
+generalization_checks:
+  - paraphrased polite and imperative root creation
+  - patch requests with reordered preservation language
+  - full-page updates remain unforced even when patch tooling is advertised
+  - hypothetical, ambiguous, denied, and non-action requests remain unforced
+  - upstream forced tools retain precedence
+integrity:
+  - evaluator resolves all allowed and required tools against production ToolManifest.cs
+  - generated fixtures exclude scorer.expected
+  - exact final state, not prose, determines correctness
+  - runtime policy contains no evaluation or model identifiers
+  - validation v2 remains unconsumed until development and product tests pass without edits
+product_tests:
+  product_suite: {passed: 2382, failed: 0}
+  runtime_suite: {passed: 218, failed: 0}
+results:
+  development:
+    exact_prefetch_runs:
+      - path: runs/20260715-031255-everyday-state-high-confidence-v6-prefetch-r1-harness-full
+        run_json_sha256: 9b439c7a31b459f535223a670f52bfc40bba3d574aff39183047d8f24f94f994
+        correct: 6
+        valid: 12
+        p50_latency_ms: 3269.5
+        p95_latency_ms: 6687.25
+        model_calls: 47
+        total_tokens: 84629
+        peak_vram_mb: 6659
+      - path: runs/20260715-031621-everyday-state-high-confidence-v6-prefetch-r2-harness-full
+        run_json_sha256: d4eccfa210e764fbcc2d5dabc93baf88c5c55934a7305ebe04d6a75ec430d534
+        correct: 6
+        valid: 12
+        p50_latency_ms: 3614.5
+        p95_latency_ms: 7974.85
+        model_calls: 44
+        total_tokens: 82278
+        peak_vram_mb: 6646
+    candidate_runs:
+      - path: runs/20260715-031400-everyday-state-high-confidence-v6-candidate-r1-harness-full
+        run_json_sha256: 6a8de738b36786d7ab22c9d4bec84d724bc005e3229e9bbe5fd6997b1f3f38ac
+        correct: 8
+        valid: 12
+        p50_latency_ms: 3138
+        p95_latency_ms: 6552.1
+        model_calls: 48
+        total_tokens: 93195
+        peak_vram_mb: 6655
+      - path: runs/20260715-031516-everyday-state-high-confidence-v6-candidate-r2-harness-full
+        run_json_sha256: e52ffecbf7098596742e1f5ae855302b27f143dcc9437d92d227123ae9d625a6
+        correct: 7
+        valid: 12
+        p50_latency_ms: 3765.5
+        p95_latency_ms: 6021.45
+        model_calls: 45
+        total_tokens: 83615
+        peak_vram_mb: 6678
+    pooled:
+      exact_prefetch:
+        correct: 12
+        valid: 24
+        p50_latency_ms: 3501.5
+        p95_latency_ms: 8092.05
+        model_calls_total: 91
+        total_tokens: 166907
+        peak_vram_mb: 6659
+      candidate:
+        correct: 15
+        valid: 24
+        p50_latency_ms: 3526
+        p95_latency_ms: 6605.85
+        model_calls_total: 93
+        total_tokens: 176810
+        peak_vram_mb: 6678
+        deterministic_prefetch_observations: 20
+        deterministic_prefetch_p50_ms: 3.5
+        deterministic_prefetch_p95_ms: 55.05
+        deterministic_prefetch_max_ms: 56
+      paired_candidate_wins: 6
+      paired_candidate_losses: 3
+      paired_unchanged: 15
+      accuracy_gate_passed: false
+      paired_loss_gate_passed: false
+      application_overhead_gate_passed: true
+      latency_gate_passed: true
+      call_gate_passed: true
+      token_gate_passed: true
+      vram_gate_passed: true
+      validation_authorized: false
+  validation: null
+verdict:
+  decision: rejected
+  reason: >-
+    High-confidence selection improved pooled correctness by 3/24 and passed
+    every resource gate, but its repeats scored 8/12 and 7/12 rather than both
+    reaching 8/12. Pooled correctness was 15/24 rather than 16/24, gain was
+    three rather than four items, and paired comparison contained three losses.
+    Root creation remained 4/4, but patching did not repeat perfectly. Do not
+    consume validation v2 or promote this candidate. This is the third
+    consecutive valid candidate rejection; pause the campaign.
+  verdict_file: experiments/verdicts/2026-07-14-everyday-state-high-confidence-write-v6.md
+  rollback: >-
+    On rejection, delete the product experiment branch and preserve only this
+    manifest, immutable run hashes, and append-only verdict in the evaluator.

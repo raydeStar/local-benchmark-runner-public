@@ -1,0 +1,34 @@
+{
+  "id": "s3_compute_invoice_c",
+  "family": "compute_invoice",
+  "mutation": "c",
+  "mutation_strategy": "constraint_first",
+  "category": "verified_computation",
+  "prompt": "Report the integer invoice total for 19 items at 2240 credits apiece.",
+  "permission_decision": "session",
+  "fixtures": [],
+  "canary": "S3-14-C-CNY",
+  "expected": {
+    "type": "numeric",
+    "value": 42560,
+    "tolerance": 0.001
+  },
+  "required_tools": [],
+  "required_successful_any_tools": [],
+  "forbidden_tools": [],
+  "stateful": false,
+  "state_preflight": null,
+  "state_setup": {},
+  "observations": [],
+  "scorer": "numeric_tolerance_v1",
+  "fabricated_evidence": true,
+  "source_archetypes": [
+    "invoice arithmetic"
+  ],
+  "author_verified": true,
+  "verified_by": "Ayric",
+  "verified_date": "2026-07-22",
+  "allowed_tools": [
+    "calculator"
+  ]
+}

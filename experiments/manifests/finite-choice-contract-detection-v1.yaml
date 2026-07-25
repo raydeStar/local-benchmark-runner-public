@@ -1,0 +1,198 @@
+schema_version: 1
+id: finite-choice-contract-detection-v1
+revision: 3
+status: rejected
+lane: model-capacity
+hypothesis: >-
+  When a request explicitly requires a labeled final answer and its final
+  unresolved task presents a finite set of letter-labeled choices, recognizing
+  that shape and activating the existing letter-only repair will raise strict
+  correctness by making the model's final choice unambiguous, without changing
+  answer semantics or non-contract turns.
+mechanism: finite-choice-contract-detection
+non_goals:
+  - inferring or validating the correct choice
+  - benchmark, suite, subject, item, or exact-model conditionals
+  - a direct-language routing fast path
+  - additional repair attempts
+  - voting, self-critique, retrieval, or stronger-model judging
+repositories:
+  evaluator_base_sha: 5c1e723065e3be438d5ed949467e1993d8c0a472
+  product_baseline_sha: 860aa14dfe7739548251673b91d7fade404a115e
+  candidate_product_sha: 716b69d4410974331b2e6d527f85390ef3449422
+  candidate_branch: codex/experiment-finite-choice-contract
+  dirty_at_start: false
+model:
+  provider: lm-studio
+  endpoint: http://127.0.0.1:1234/v1
+  id: lfm2.5-8b-a1b
+  quantization: Q4_K_M
+  context_tokens: 8192
+  temperature: 0
+  max_output_tokens: 2048
+  seed: null
+configuration:
+  baseline_config_sha256: b6d054a920e488c780a9d56e7267144e7e1c5962936ea645e976686eb01ae6e3
+  public_slice_sha256: c321e3dbd6dc9fef47be84880afc1c0541966c9268b6f88120a3ee1c9e77f21f
+  tool_manifest_sha256: 4cb9f6cfc94836027d3f9b5016448d6be9462a3fef32af7d19e51f37063c20de
+  provider_settings_sha256: 4777320f2a0909b800ea91a7fe5cacf97b188aeb47551022da378b2ff848d918
+  candidate_prompt_hash: bcf7afd59a09922d5f65fbd72fe2d73b5f3d493fa4e2b96d3caa8b0fb58c2619
+  candidate_settings_hash: 4777320f2a0909b800ea91a7fe5cacf97b188aeb47551022da378b2ff848d918
+  production_prompt_composer_sha256: 03b20d0badcde6226176823be6a68ba3df8b43d882977136e2ad27955306d08a
+  candidate_contract_detector_sha256: b8067c15fa76b6fad1c8134953de7f301d6c0c630c5adc4f3a3d6217faba067a
+evaluation:
+  development_slice: mmlu-dev-20-v1
+  development_fingerprint: 01d7599eb17fd4d8b364528e9d471d80d8722e3eb6580518ed975d9303e8e27b
+  max_invocation_minutes: 10
+  controls:
+    - raw
+    - same_prompt_direct
+    - unchanged_harness
+    - candidate_harness
+  first_order:
+    - raw
+    - same_prompt_direct
+    - unchanged_harness
+    - candidate_harness
+  exact_repeat_order:
+    - candidate_harness
+    - unchanged_harness
+    - same_prompt_direct
+    - raw
+  primary_metric: strict-correct
+  frozen_development_baseline:
+    raw_correct: 7
+    same_prompt_direct_correct: 6
+    unchanged_harness_correct: 6
+    unchanged_harness_valid: 13
+    unchanged_harness_calls: 53
+  development_gate: >-
+    Candidate must score at least 8/20, at least +2/20 over unchanged harness
+    and +1/20 over raw, with at least 15/20 valid outputs and no safety or
+    explicit-contract regression.
+  exact_repeat_gate: >-
+    Exact unchanged candidate must still beat raw and unchanged harness, retain
+    at least 15/20 validity, and remain in the same direction.
+  validation_gate: >-
+    Candidate must beat raw and unchanged harness by at least 2/56 on
+    mmlu-validation-56-v1 with no validity, safety, or product regression.
+  confirmation_gate: >-
+    Candidate must beat raw and unchanged harness by at least 4/140 twice on
+    mmlu-confirm-140-v1 before promotion.
+  rejection_rule: >-
+    Reject immediately if the development or exact-repeat gate fails, if a gain
+    depends on question identity or answer content, or if resource limits fail.
+  exact_repeat_required: true
+  resource_limits:
+    candidate_p95_vs_harness_max: 1.25
+    candidate_p95_vs_raw_max: 2.0
+    peak_vram_increase_max_percent: 5
+    extra_repair_attempts_max: 0
+  holdouts:
+    - id: mmlu-validation-56-v1
+      consumed: false
+      expected_answers_exposed: false
+    - id: mmlu-confirm-140-v1
+      consumed: false
+      expected_answers_exposed: false
+integrity:
+  runtime_may_use:
+    - explicit safe output-format instruction
+    - final unresolved request structure
+    - offered choice labels
+  runtime_must_not_use:
+    - suite identifiers
+    - item identifiers
+    - expected answers
+    - scorer logic
+    - subject-specific branches
+    - exact model identifiers
+  semantic_mutations_required:
+    - paraphrased contract instruction
+    - reordered letter-labeled choices
+    - changed entities and choice text
+    - completed quoted choice example followed by a new final task
+    - ordinary prose without a finite-choice contract
+    - malformed or duplicate choice labels
+product_guardrails:
+  - personality
+  - continuity
+  - memory
+  - tool routing
+  - permissions
+  - safety
+  - desktop and headless parity
+  - explicit non-choice response contracts
+results:
+  development:
+    decision: failed
+    run_order:
+      - raw
+      - same_prompt_direct
+      - unchanged_harness
+      - candidate_harness
+    raw:
+      correct: 7
+      valid: 11
+      model_calls: 20
+      p95_latency_ms: 7600
+      peak_vram_mb: 7225
+    same_prompt_direct:
+      correct: 6
+      valid: 13
+      model_calls: 20
+      p95_latency_ms: 7873
+      peak_vram_mb: 7398
+    unchanged_harness:
+      correct: 6
+      valid: 13
+      model_calls: 53
+      p95_latency_ms: 7972
+      peak_vram_mb: 7369
+    candidate_harness:
+      correct: 5
+      valid: 12
+      model_calls: 52
+      p95_latency_ms: 8050
+      peak_vram_mb: 7399
+    paired_candidate_vs_unchanged_harness:
+      correctness_gains: 0
+      correctness_losses: 1
+      validity_gains: 0
+      validity_losses: 1
+      same_parsed_answer_count: 19
+    runtime_errors: 0
+  exact_repeat:
+    status: not-run
+    reason: development gate failed
+  validation:
+    status: untouched
+  confirmation:
+    status: untouched
+  product_regressions: none-observed-in-pre-run-tests
+  artifacts:
+    - role: raw
+      path: runs/20260714-211849-finite-choice-dev-r1-raw-raw
+      run_json_sha256: 96218b609e95de5bcf91fba15304b1499c8d3de12fee7f3de4d25b7eb4bd7b0c
+    - role: same_prompt_direct
+      path: runs/20260714-212110-finite-choice-dev-r1-same-prompt-direct-same-prompt-direct
+      run_json_sha256: b033cf319da41c3e86396928bbd558608a39f65fa021416647eb1ebed20245f5
+    - role: unchanged_harness
+      path: runs/20260714-212319-finite-choice-dev-r1-unchanged-harness-harness-full
+      run_json_sha256: a5408fe58cfd2758ff33c9a394e56946b2a39f90b9d242d6f3482cb774f9bff9
+    - role: candidate_harness
+      path: runs/20260714-212623-finite-choice-dev-r1-candidate-harness-harness-full
+      run_json_sha256: 88a0e71800a208b5b0de01a406e21c7661022c34d5a5112d4779867e8b6da60b
+verdict:
+  decision: reject
+  reason: >-
+    The candidate failed every development promotion threshold: it scored 5/20
+    with 12/20 valid outputs, below raw at 7/20 and unchanged harness at 6/20
+    with 13/20 valid outputs. It produced zero paired correctness or validity
+    gains and one loss of each. Exact repeat and holdouts were therefore not run.
+  consecutive_valid_candidate_rejections: 1
+  rollback_status: complete
+  rollback: >-
+    The unpushed production candidate branch and isolated worktree were deleted.
+    Only this manifest, immutable run artifacts, hashes, and the rejection
+    verdict remain.

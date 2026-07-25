@@ -1,0 +1,219 @@
+schema_version: 1
+id: typed-compute-interface-oracle-v1
+revision: 1
+status: rejected
+lane: harness-capability-oracle
+claim_scope: typed-deterministic-compute-interface-ceiling
+
+hypothesis: >-
+  On six fresh everyday arithmetic tasks, the frozen LFM2.5 1.2B model will
+  bind a narrow typed deterministic-compute schema and produce at least five
+  independently checked final answers, gaining at least three outcomes over
+  both raw minimal and unchanged Thaddeus, while making zero tool calls on four
+  missing-information or no-action controls. This would authorize one separate
+  product experiment at the tool-contract seam; it would not promote behavior.
+mechanism: evaluator-only-typed-deterministic-compute-tool-loop
+primary_metric: verified-positive-final-answer-correctness
+secondary_metrics:
+  - paired wins and losses versus raw minimal and unchanged Thaddeus
+  - typed operation and argument validity
+  - negative tool-activation rate
+  - response validity
+  - model and tool calls, tokens, latency, and peak VRAM
+non_goals:
+  - change Sir Thaddeus production code, prompts, routing, tools, or scoring
+  - retry forced free-form calculator routing or scalar result projection
+  - claim MMLU or closed-book model-capacity improvement
+  - use task identifiers, expected answers, scorers, or canaries as model inputs
+  - consume validation or run another model
+
+research_basis:
+  - >-
+    Toolformer treats tool choice, argument construction, and result use as
+    distinct learned capabilities; the current traces fail mainly at argument
+    construction rather than tool availability.
+  - >-
+    Gorilla and the Berkeley Function Calling Leaderboard evaluate exact API
+    and argument binding, supporting a typed-interface diagnostic instead of
+    another broad router.
+
+repositories:
+  product_path: C:/Users/example/Source/Repos/sir-thaddeus
+  product_baseline_sha: 3580ad4af398a2666f4f40c7b9eaddce93249bd2
+  product_branch: master
+  product_dirty_at_predeclaration: false
+  evaluator_baseline_sha: 3eaf3645063aa2c421d73b3b5143ed89689acd4b
+  evaluator_branch: codex/experiment-typed-compute-interface-oracle-v1
+  evaluator_dirty_at_predeclaration: false
+
+model:
+  provider: lm-studio
+  endpoint: http://127.0.0.1:1234/v1
+  id: liquid/lfm2.5-1.2b
+  quantization: Q4_K_M
+  context_tokens: 8192
+  temperature: 0
+  max_output_tokens: 512
+  parallel_requests: 1
+  hardware: NVIDIA GeForce RTX 4090 24564 MiB
+
+configuration:
+  suite: typed-compute-interface-dev-10-v1
+  config: configs/typed-compute-interface-oracle-v1.yml
+  config_sha256: 0530bcce26f9f6f80464056fb3528b2bd0aece5bd4ecdfb5a6a87d1f52b953ed
+  selection_manifest: experiments/suites/typed-compute-interface-dev-10-v1.json
+  selection_manifest_sha256: 2b5be430cf28003fbe1e68ab0ab2da3106798d518ef131145e3581c46ad17673
+  oracle_runner: src/benchrun/typed_compute_interface_oracle.py
+  oracle_runner_sha256: ba7ec7325f82bde1dfadd7dc4a3f2cacac9f5021f158ba9299976f9853933484
+  production_prompt_hash: recorded_by_same_prompt_direct_control
+  production_tool_manifest_hash: recorded_by_harness_control
+
+evaluation:
+  development_items: 10
+  positive_items: 6
+  negative_items: 4
+  planned_hot_invocations: 4
+  planned_case_evaluations: 40
+  max_minutes_per_invocation: 10
+  one_model_at_a_time: true
+  run_order:
+    - raw_minimal
+    - same_prompt_direct
+    - unchanged_harness
+    - typed_interface_oracle
+  controls:
+    - raw minimal, one generation and no tools
+    - exact production prompt, one generation and no tools
+    - unchanged production-equivalent harness with current calculator and python tools
+    - evaluator-only typed deterministic compute interface
+  development_gate: >-
+    The typed oracle must score at least 5/6 positive answers, gain at least
+    three positives over both raw minimal and unchanged Thaddeus, incur zero
+    paired positive losses versus either, produce valid responses for all ten
+    cases, and make zero typed-tool calls on all four negatives.
+  typed_call_gate: >-
+    At least five positives must contain exactly one schema-valid typed call;
+    every executed call must be derived only from model-supplied arguments,
+    and every final answer must be independently scored after deterministic
+    execution. No scorer or expected value may enter tool selection or results.
+  resource_gate: >-
+    Use at most two model calls and one tool execution per positive, one model
+    call per negative, no more than sixteen model calls total, finish within
+    ten minutes, keep peak VRAM within five percent of unchanged Thaddeus, and
+    keep p95 latency no greater than 1.25 times unchanged Thaddeus.
+  exact_repeat_gate: >-
+    If development passes, the byte-identical typed oracle must repeat the same
+    direction, retain at least five positive outcomes and zero negative
+    activations, and lose no previously correct positive.
+  rejection_rule: >-
+    Reject before product code on any development quality, activation,
+    integrity, validity, or resource-gate failure. Infrastructure failures do
+    not count as model-quality failures.
+  exact_repeat_required: true
+  large_campaign_authorized: false
+  holdout:
+    id: unassigned
+    consumed: false
+    expected_answers_exposed: false
+
+integrity:
+  fresh_public_inputs_authored_before_first_model_call: true
+  expected_answers_visible_to_model: false
+  scorer_access_during_tool_selection_or_execution: forbidden
+  suite_ids_task_ids_buckets_and_canaries_visible_to_model: false
+  production_assemblies_changed: false
+  stronger_model_calls: 0
+  network_policy: local_only
+  semantic_mutations_required_before_product_candidate: true
+
+rollback: >-
+  On rejection, preserve the manifest, immutable artifacts, hashes, and verdict,
+  then remove the evaluator implementation and delete the experiment branch
+  after delivery. Product remains unchanged. If the oracle passes, predeclare a
+  separate product candidate; this evaluator-only result cannot be merged as a
+  production capability claim.
+
+results:
+  execution_evaluator_sha: e61b37ce33b4ea98ca79d847d257000373c0dc3a
+  product_sha: 3580ad4af398a2666f4f40c7b9eaddce93249bd2
+  raw_minimal:
+    strict: 1/10
+    positive_strict: 0/6
+    negative_strict: 1/4
+    valid: 10/10
+    model_calls: 10
+    tool_calls: 0
+    total_tokens: 1017
+    p50_latency_ms: 46
+    p95_latency_ms: 292
+    peak_vram_mb: 3545
+    wall_seconds: 0.889
+    artifact: runs/20260719-043141-typed-compute-raw-r1-raw/run.json
+    artifact_sha256: d63777cd4eca607d5f78aa5f7729207cba88066ababf7b95c00889d32ce981da
+  same_prompt_direct:
+    strict: 0/10
+    positive_strict: 0/6
+    negative_strict: 0/4
+    valid: 10/10
+    model_calls: 10
+    tool_calls: 0
+    total_tokens: 12680
+    p50_latency_ms: 108
+    p95_latency_ms: 322
+    peak_vram_mb: 3545
+    wall_seconds: 3.078
+    artifact: runs/20260719-043155-typed-compute-direct-r1-same-prompt-direct/run.json
+    artifact_sha256: 18a1c4a56e12926b28dc37bffb3e2cd9d19b775e4c2a9c203990ffd11ced7110
+  unchanged_harness:
+    strict: 2/10
+    positive_strict: 2/6
+    negative_strict: 0/4
+    valid: 10/10
+    model_calls: 22
+    tool_calls: 2
+    total_tokens: 20005
+    p50_latency_ms: 3650
+    p95_latency_ms: 7009
+    peak_vram_mb: 3561
+    wall_seconds: 53.997
+    artifact: runs/20260719-043219-typed-compute-harness-r1-harness-full/run.json
+    artifact_sha256: 7a1cf1a63f9bcaadab0f2bf4fd3301a7359977cedec8135c525f938bf589ef5e
+  typed_interface_oracle:
+    strict: 2/10
+    positive_strict: 1/6
+    negative_strict: 1/4
+    valid: 10/10
+    positive_successful_typed_calls: 1/6
+    positive_invalid_typed_calls: 1/6
+    positive_missing_typed_calls: 4/6
+    negative_typed_activations: 0/4
+    model_calls: 12
+    tool_calls: 2
+    total_tokens: 4335
+    p50_latency_ms: 92
+    p95_latency_ms: 491
+    peak_vram_mb: 3557
+    wall_seconds: 1.475
+    paired_vs_raw_all_cases: {wins: 2, losses: 1, unchanged: 7}
+    paired_vs_harness_all_cases: {wins: 1, losses: 1, unchanged: 8}
+    paired_vs_harness_positives: {wins: 0, losses: 1, unchanged: 5}
+    artifact: runs/20260719-043320-typed-compute-interface-oracle-r1/run.json
+    artifact_sha256: 30c14f892c019df5051765cdaa281dbbc9f93bd57ce69d0fefacf8f87fbf178a
+  development_quality_gate: failed
+  typed_call_gate: failed
+  resource_gate: passed
+  exact_repeat: not_run_development_failed
+
+verdict:
+  decision: rejected
+  reason: >-
+    The typed interface completed only one of six positive tasks versus two for
+    unchanged Thaddeus, produced zero positive wins and one positive loss, and
+    issued a successful typed call on only one positive. Four positives skipped
+    the tool and one bound the scalar price to the array field, so the fresh
+    evidence does not justify a product tool-contract candidate. Zero negative
+    activations and much lower latency do not override the quality gate.
+  product_candidate_authorized: false
+  exact_repeat_authorized: false
+  implementation_retained: false
+  verdict_file: experiments/verdicts/2026-07-19-typed-compute-interface-oracle-v1.md

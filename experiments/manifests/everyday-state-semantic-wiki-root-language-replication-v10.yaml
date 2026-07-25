@@ -1,0 +1,88 @@
+schema_version: 1
+id: everyday-state-semantic-wiki-root-language-replication-v10
+revision: 1
+status: passed
+lane: harness-capability
+hypothesis: >-
+  The frozen expanded root-language candidate will reproduce its 16/16 result,
+  and its additional model work will remain proportional to recovered strict
+  successes while p95 latency and peak VRAM remain within product limits.
+mechanism: exact-replication-and-outcome-normalized-resource-attribution
+candidate_change_policy: >-
+  No product, evaluator suite, prompt, scorer, provider, or configuration change
+  is allowed. Rerun candidate SHA 5c55ce40f5084db34854b78a35b195724c3b65ef
+  exactly once on the consumed development suite.
+repositories:
+  evaluator_baseline_sha: 4f8a787
+  semantic_target_sha: 78e6a47c69793720337f05684d6d45b433b1b79c
+  candidate_sha: 5c55ce40f5084db34854b78a35b195724c3b65ef
+  evaluator_branch: codex/experiment-semantic-wiki-root-language-v9
+  product_branch: codex/experiment-semantic-wiki-root-language-v9
+model:
+  provider: lm-studio
+  endpoint: http://127.0.0.1:1234/v1
+  id: lfm2.5-8b-a1b
+  quantization: Q4_K_M
+  context_tokens: 8192
+  temperature: 0
+  max_output_tokens: 512
+  parallel_requests: 1
+configuration:
+  path: configs/everyday-state.yml
+  config_sha256: 522a995a98fb73f48f852c2e6bbca5043fb97a99b0bd43c01d30cda8ded76dbd
+  suite_id: everyday_state_root_selection_confirm_16_v1
+  public_slice_sha256: 2b8734ac017ceba1acc1266ac1b3d79d8c557d4987c971ebbb409cb021e797c1
+evaluation:
+  max_invocation_minutes: 10
+  primary_metric: exact-root-created
+  accuracy_gate: >-
+    Exact repeat must score at least 14/16 overall, at least 7/8 in each wording
+    bucket, remain at least +5/16 over the frozen 9/16 semantic control, and
+    produce no paired loss, invalid observation, collateral mutation, runtime,
+    provider, permission, safety, or integrity failure.
+  resource_attribution_gate: >-
+    Candidate p95 must remain no more than 1.25 times semantic p95 and peak VRAM
+    no more than 5 percent higher. Aggregate extra calls divided by recovered
+    strict successes must be at most 2.0, and aggregate extra tokens divided by
+    recovered strict successes must be at most 2000. Report the original v9
+    aggregate ratio miss unchanged; this outcome-normalized gate does not erase
+    or retroactively replace it.
+  next_gate: >-
+    A pass retains the candidate and authorizes a newly generated unseen
+    validation plus broad non-action, page-routing, permission, safety,
+    personality, continuity, and desktop/headless regressions. It does not
+    authorize merge.
+results:
+  repeat:
+    path: runs/20260715-134705-semantic-wiki-root-language-replication-v10-candidate-r2-harness-full
+    artifact_sha256: 624a35652814cd5c6f9267526094b78148dc61a76dfafea391db71cfa7c5eb2e
+    correct: 16
+    valid: 16
+    in_policy_correct: 8
+    fallback_correct: 8
+    versus_semantic:
+      delta_correct: 7
+      paired_wins: 7
+      paired_losses: 0
+      paired_unchanged: 9
+    versus_first_candidate:
+      paired_wins: 0
+      paired_losses: 0
+      paired_unchanged: 16
+    p50_latency_ms: 2456.5
+    p95_latency_ms: 3475.5
+    model_calls: 48
+    total_tokens: 43527
+    peak_vram_mb: 6901
+    incremental_calls_per_recovered_success: 1.142857
+    incremental_tokens_per_recovered_success: 1014.285714
+    accuracy_gate: passed
+    outcome_normalized_resource_gate: passed
+verdict:
+  decision: retain-and-validate-unseen
+  reason: >-
+    Exact replication preserved 16/16, both 8/8 wording buckets, and all
+    sixteen case outcomes. It retained seven paired wins and zero losses versus
+    semantic. Outcome-normalized work, p95, and VRAM gates passed. The original
+    aggregate ratio miss remains disclosed. Candidate advances only to a new
+    unseen language slice and product regressions, not merge.

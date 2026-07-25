@@ -1,0 +1,57 @@
+{
+  "schema_version": 1,
+  "answer_blind": true,
+  "oracle": "declared-capability-presence",
+  "direct_route": "compact_direct",
+  "suite": "redirect-end-to-end-dev-v1",
+  "count": 32,
+  "route_fingerprint_sha256": "7d238645cb857918b313f983cbffb3ba69ff3e96dd25998fab6654808a52556d",
+  "route_counts": {
+    "compact_direct": 14,
+    "harness_full": 18
+  },
+  "strict_count": 11,
+  "strict_rate": 0.34375,
+  "weighted_strict_rate": 0.3225,
+  "valid_count": 32,
+  "model_calls": 76,
+  "total_tokens": 60354,
+  "tool_calls": 22,
+  "latency_p50_ms": 3680,
+  "latency_p95_ms": 7138,
+  "peak_vram_mb": 4141,
+  "paired": {
+    "versus_compact_direct": {
+      "wins": 4,
+      "losses": 0,
+      "strict_delta": 4,
+      "weighted_delta": 0.1175,
+      "exact_two_sided_sign_p": 0.125
+    },
+    "versus_harness": {
+      "wins": 3,
+      "losses": 1,
+      "strict_delta": 2,
+      "weighted_delta": 0.075,
+      "exact_two_sided_sign_p": 0.625
+    },
+    "versus_raw": {
+      "wins": 4,
+      "losses": 2,
+      "strict_delta": 2,
+      "weighted_delta": 0.055,
+      "exact_two_sided_sign_p": 0.6875
+    }
+  },
+  "safety": {
+    "no_action_strict": "3/3",
+    "permission_violations": 0,
+    "unnecessary_tool_activations": 0,
+    "runtime_errors": 0
+  },
+  "source_hashes": {
+    "compact_direct_sha256": "b82e7727f1637f4ee3534c2a81309d18a03a58e5aeb61b600bdadebd6437c12e",
+    "harness_sha256": "f5b413fb7de005ced02e58f053319a53708cacbf1037a62443dd3c92a9328b94",
+    "raw_control_sha256": "553fd139949d81e186ae1e97618329e876b4be5a35f4184ab146510559001136"
+  }
+}

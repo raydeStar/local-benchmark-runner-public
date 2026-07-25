@@ -1,0 +1,201 @@
+schema_version: 1
+id: selective-science-adapter-activation-v1
+revision: 5
+status: rejected_retained_for_review
+lane: harness-capability
+claim_scope: explicit-optional-science-specialist-development
+
+hypothesis: >-
+  Keeping a science LoRA modular and enabling it only under an explicit
+  specialist selection can preserve the native default path exactly while
+  producing a generalized, disjoint science gain. This may recover useful
+  capability from an adapter that was correctly rejected as a global model
+  replacement.
+mechanism: explicit-manual-selection-of-one-modular-lora
+primary_claim: >-
+  This evaluates an optional harness skill backed by an adapted LFM2.5 1.2B
+  model. It is not a globally improved base model, automatic routing result,
+  MMLU win, LM Studio migration, or production-ready feature.
+research_basis:
+  - https://arxiv.org/abs/2403.03432
+  - https://arxiv.org/abs/2404.13628
+  - https://arxiv.org/abs/2406.16989
+non_goals:
+  - retrain, merge, average, or alter the adapter
+  - classify prompts automatically or route using suite IDs or expected answers
+  - change Sir Thaddeus, LM Studio, provider configuration, or product behavior
+  - claim improvement outside an explicitly selected science-specialist mode
+  - inspect item-level validation outputs while deciding whether to promote
+
+repositories:
+  product_sha: 88e994d6256a18863c1b627f68c88d958bfe5fdf
+  product_dirty_at_predeclaration: false
+  evaluator_baseline_sha: 3c7de1bab9bff7bf06a122e5d060b91ab0729a18
+  evaluator_candidate_sha: 84b60572b799fe2998dfc141e2e01259fc07e913
+  evaluator_branch: codex/experiment-selective-science-adapter
+  evaluator_dirty_at_predeclaration: false
+
+model:
+  provider: huggingface-transformers-via-unsloth
+  id: LiquidAI/LFM2.5-1.2B-Instruct
+  revision: 868df74dd56ff8a0c2ac5dbf281690c2dbebe4c9
+  load_in_4bit: true
+  compute_dtype: bfloat16
+  default_context_tokens: 8192
+  science_context_tokens: 512
+  seed: 3407
+  temperature: 0
+
+adapter:
+  source_experiment: behavior-preserving-logit-distillation-v1
+  source_verdict: rejected_as_global_model_due_to_mixed_capability_regression
+  artifact: runs/behavior-preserving-logit-distillation-v1/r2/adapter
+  adapter_model_sha256: 3844776c46eabd48fd3d2ef5987144e1e575bf741d544e938bbe810f8ccdf9f8
+  retraining_authorized: false
+  remote_publish_authorized: false
+  weights_may_not_change_after_predeclaration: true
+
+selection_contract:
+  production_control: explicit_user_or_caller_capability_selection_only
+  specialist_mode_name_for_evaluation: science_specialist
+  default_mode: native_base
+  automatic_classifier_calls: 0
+  benchmark_identifiers_visible_to_runtime_router: false
+  item_level_route_changes: false
+  rule: >-
+    Every item in the fresh science suite receives the same explicit specialist
+    mode. Every item in the frozen mixed sentinel receives default mode. No
+    prompt inspection, per-item outcome, answer, or suite identifier can change
+    that assignment inside the model runner.
+
+fresh_science_validation:
+  dataset: allenai/openbookqa
+  dataset_revision: 388097ea7776314e93a529163e0fea805b8a6454
+  dataset_config: additional
+  source_split: validation
+  selection_count: 40
+  selection_salt: selective-science-adapter-activation-v1:fresh-validation
+  excluded_artifact: runs/multi-domain-capability-rehearsal-v1/prepared-data.json
+  excluded_artifact_sha256: 4e4829d96fa708936a9baa804aef1a902c1a7f1aadda6ae363ae18db045f84be
+  excluded_training_count: 32
+  excluded_development_count: 12
+  artifact: runs/selective-science-adapter-activation-v1/validation.json
+  artifact_sha256: bc06575296d22a90f82a9edf34534c4aa0f3ad54772bcc732fe984e37863fc00
+  selection_fingerprint: 7369d300b6063e8f8abb38e8045e5dcf5402bf7204c3251f9534df316b29b642
+  expected_answers_exposed_to_model: false
+  prompt: >-
+    The existing generic OpenBookQA student prompt: solve the multiple-choice
+    science question, explain briefly, and end with Final answer: <letter>.
+  gate: >-
+    The unchanged specialist adapter improves strict correctness by at least
+    six of forty over native base, has at least eight paired wins and no more
+    than two paired losses, and does not reduce validity.
+
+semantic_mutation_guardrail:
+  source: eight deterministically selected items from fresh_science_validation
+  mutation: rotate_option_order_and_relabel_expected_answer
+  item_count: 8
+  selection_fingerprint: d8ba89b3e65d5f2822c0eed41d77bbc35c27220896d7b5034633a66808542909
+  gate: >-
+    Specialist strict and validity are each at least native base, with no more
+    than one paired strict loss. Mutations are fixed before generation.
+
+default_path_equivalence:
+  config: runs/current-fixed-model-failure-map-v1-r2.yml
+  config_sha256: d3acf1aa129962c7d66b33aacc9ccbde2d94888a9dd3bb159c309701a3c4d9b4
+  suite: general-capability-dev-50-v1
+  max_items: 10
+  selection_fingerprint: 7038cb79656a7df63449ab1ac6e5c9b3550c5a0ecbe05d218ef8bb65a75be52f
+  comparison: native_base_before_adapter_load_vs_same_model_with_adapter_disabled
+  gate: >-
+    All ten decoded outputs, strict results, validity results, and parsed answers
+    are exactly equal. The adapter-disabled path may not add a model call.
+
+execution:
+  framework_image: benchrun-unsloth-eval:2026.6.6-lm-eval-0.4.12
+  framework_image_sha256: 89e951837756dfcc7da871ae6db37a90857b488dace32598f7cb2516f099e35a
+  one_hot_invocation: true
+  planned_generation_cases: 116
+  max_wall_seconds: 600
+  max_peak_reserved_vram_mb: 5000
+  stronger_model_calls: 0
+  fresh_adapter_reload_required: true
+
+promotion:
+  requires_all_gates: true
+  on_pass: >-
+    Retain as an unmerged harness-capability research branch and predeclare a
+    cross-benchmark science validation before discussing production provider or
+    UI changes. Passing does not authorize automatic routing or deployment.
+  on_failure: >-
+    Reject without tuning against the consumed fresh suite. Preserve aggregate
+    hashes and verdict; delete the experiment implementation branch.
+  failure_counter_before_run: 1
+
+integrity:
+  production_assemblies_changed: false
+  outputs_root: runs/selective-science-adapter-activation-v1
+  outputs_gitignored: true
+  training_data_changed: false
+  validation_answers_available_to_adapter_training: false
+  suite_ids_in_production_forbidden: true
+  scorer_imports_in_production_forbidden: true
+
+results:
+  execution_evaluator_sha: 05f7ea6a739b093e9cb31c3a4cd602c36ecfeda4
+  artifact: runs/selective-science-adapter-activation-v1/r1/summary.json
+  artifact_sha256: f25454e872924414789988fe45ec7253d59799047079dbb0cfad7dc969c59dff
+  overall_passed: false
+  fresh_science:
+    gate_passed: false
+    base_strict: 15/40
+    specialist_strict: 19/40
+    strict_delta: +4/40
+    base_valid: 18/40
+    specialist_valid: 32/40
+    paired_wins: 9
+    paired_losses: 5
+    failed_conditions:
+      - strict delta was +4; at least +6 required
+      - paired losses were 5; at most 2 allowed
+  semantic_mutations:
+    gate_passed: true
+    base_strict: 1/8
+    specialist_strict: 4/8
+    strict_delta: +3/8
+    base_valid: 2/8
+    specialist_valid: 8/8
+    paired_wins: 3
+    paired_losses: 0
+  default_path_equivalence:
+    gate_passed: true
+    cases: 10
+    exact_output_and_score_mismatches: 0
+  resources:
+    wall_seconds: 230.60
+    peak_reserved_mb: 1172
+    generation_calls: 116
+verdict:
+  decision: rejected_by_frozen_promotion_gate_retained_for_review
+  reason: >-
+    Explicit adapter activation produced a directional fresh science gain,
+    substantially higher validity, a positive option-order mutation result,
+    and exact adapter-off default equivalence. It nevertheless missed both
+    frozen science thresholds: +4 rather than +6, and five paired losses rather
+    than at most two. It is not promoted. Because this is a credible specialist
+    signal rather than an obvious no-op, the unmerged research branch is
+    retained for user review under the standing maybe-candidate policy.
+  failure_counter_fresh_campaign: 2
+  further_tuning_on_consumed_suite_forbidden: true
+  cross_benchmark_run_authorized: false
+  verdict_file: experiments/verdicts/2026-07-18-selective-science-adapter-activation-v1.md
+
+follow_on:
+  manifest: experiments/manifests/selective-science-adapter-cross-benchmark-v1.yaml
+  verdict: reproduced_positive_cross_benchmark_diagnostic_inconclusive_for_promotion
+  parent_verdict_changed: false
+  summary: >-
+    On 30 candidate-unseen MMLU-Pro biology, chemistry, and physics items, the
+    explicit specialist reproduced 0/30 to 4/30 with four wins and zero losses.
+    Absolute validity remained 8/30 and six option-order mutations stayed
+    invalid in both arms, so production promotion remains unauthorized.

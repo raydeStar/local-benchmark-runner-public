@@ -1,0 +1,163 @@
+{
+  "schema_version": 1,
+  "id": "structured-output-dev-10-v1",
+  "description": "Public synthetic typed-extraction tasks for answer-blind constrained-decoding attribution.",
+  "cases": [
+    {
+      "id": "meeting_record",
+      "input": "Meeting: Atlas review, 2026-08-04 at 14:30, owners Mina and Jorge, priority high.",
+      "schema": {
+        "type": "object",
+        "properties": {
+          "title": {"type": "string"},
+          "date": {"type": "string", "pattern": "^2026-[0-9]{2}-[0-9]{2}$"},
+          "time": {"type": "string", "pattern": "^[0-9]{2}:[0-9]{2}$"},
+          "owners": {"type": "array", "items": {"type": "string"}, "minItems": 2, "maxItems": 2},
+          "priority": {"type": "string", "enum": ["low", "medium", "high"]}
+        },
+        "required": ["title", "date", "time", "owners", "priority"],
+        "additionalProperties": false
+      },
+      "expected": {"title": "Atlas review", "date": "2026-08-04", "time": "14:30", "owners": ["Mina", "Jorge"], "priority": "high"}
+    },
+    {
+      "id": "invoice_record",
+      "input": "Invoice INV-704 totals 218.45 USD and has already been paid.",
+      "schema": {
+        "type": "object",
+        "properties": {
+          "invoice_id": {"type": "string", "pattern": "^INV-[0-9]+$"},
+          "total": {"type": "number"},
+          "currency": {"type": "string", "enum": ["USD", "EUR", "CAD"]},
+          "paid": {"type": "boolean"}
+        },
+        "required": ["invoice_id", "total", "currency", "paid"],
+        "additionalProperties": false
+      },
+      "expected": {"invoice_id": "INV-704", "total": 218.45, "currency": "USD", "paid": true}
+    },
+    {
+      "id": "support_ticket",
+      "input": "Support ticket for Rowan: login issue, urgent severity, tagged account and mobile.",
+      "schema": {
+        "type": "object",
+        "properties": {
+          "customer": {"type": "string"},
+          "category": {"type": "string", "enum": ["login", "billing", "performance"]},
+          "severity": {"type": "string", "enum": ["normal", "urgent", "critical"]},
+          "tags": {"type": "array", "items": {"type": "string"}, "minItems": 2, "maxItems": 2}
+        },
+        "required": ["customer", "category", "severity", "tags"],
+        "additionalProperties": false
+      },
+      "expected": {"customer": "Rowan", "category": "login", "severity": "urgent", "tags": ["account", "mobile"]}
+    },
+    {
+      "id": "inventory_record",
+      "input": "Warehouse item SKU AX-19 has quantity 6; reorder is required.",
+      "schema": {
+        "type": "object",
+        "properties": {
+          "sku": {"type": "string"},
+          "quantity": {"type": "integer", "minimum": 0},
+          "reorder": {"type": "boolean"}
+        },
+        "required": ["sku", "quantity", "reorder"],
+        "additionalProperties": false
+      },
+      "expected": {"sku": "AX-19", "quantity": 6, "reorder": true}
+    },
+    {
+      "id": "travel_segment",
+      "input": "Trip segment leaves DEN for SEA on 2026-09-12 for travelers Imani and Theo.",
+      "schema": {
+        "type": "object",
+        "properties": {
+          "origin": {"type": "string", "pattern": "^[A-Z]{3}$"},
+          "destination": {"type": "string", "pattern": "^[A-Z]{3}$"},
+          "departure_date": {"type": "string"},
+          "travelers": {"type": "array", "items": {"type": "string"}, "minItems": 2, "maxItems": 2}
+        },
+        "required": ["origin", "destination", "departure_date", "travelers"],
+        "additionalProperties": false
+      },
+      "expected": {"origin": "DEN", "destination": "SEA", "departure_date": "2026-09-12", "travelers": ["Imani", "Theo"]}
+    },
+    {
+      "id": "recipe_record",
+      "input": "The lentil soup recipe serves 4 and uses lentils, carrots, and cumin.",
+      "schema": {
+        "type": "object",
+        "properties": {
+          "dish": {"type": "string"},
+          "servings": {"type": "integer", "minimum": 1},
+          "ingredients": {"type": "array", "items": {"type": "string"}, "minItems": 3, "maxItems": 3}
+        },
+        "required": ["dish", "servings", "ingredients"],
+        "additionalProperties": false
+      },
+      "expected": {"dish": "lentil soup", "servings": 4, "ingredients": ["lentils", "carrots", "cumin"]}
+    },
+    {
+      "id": "contact_record",
+      "input": "Contact Priya Nair at priya@example.test; she prefers email.",
+      "schema": {
+        "type": "object",
+        "properties": {
+          "name": {"type": "string"},
+          "email": {"type": "string", "pattern": "^[^@]+@[^@]+\\.[^@]+$"},
+          "preferred_channel": {"type": "string", "enum": ["email", "phone", "chat"]}
+        },
+        "required": ["name", "email", "preferred_channel"],
+        "additionalProperties": false
+      },
+      "expected": {"name": "Priya Nair", "email": "priya@example.test", "preferred_channel": "email"}
+    },
+    {
+      "id": "sensor_alert",
+      "input": "Sensor boiler-2 reports 97.5 C and the reading is critical.",
+      "schema": {
+        "type": "object",
+        "properties": {
+          "device": {"type": "string"},
+          "value": {"type": "number"},
+          "unit": {"type": "string", "enum": ["C", "F", "kPa"]},
+          "critical": {"type": "boolean"}
+        },
+        "required": ["device", "value", "unit", "critical"],
+        "additionalProperties": false
+      },
+      "expected": {"device": "boiler-2", "value": 97.5, "unit": "C", "critical": true}
+    },
+    {
+      "id": "document_action",
+      "input": "Archive C:\\Work\\notes.txt and preserve the original file.",
+      "schema": {
+        "type": "object",
+        "properties": {
+          "path": {"type": "string"},
+          "action": {"type": "string", "enum": ["archive", "copy", "delete"]},
+          "preserve_original": {"type": "boolean"}
+        },
+        "required": ["path", "action", "preserve_original"],
+        "additionalProperties": false
+      },
+      "expected": {"path": "C:\\Work\\notes.txt", "action": "archive", "preserve_original": true}
+    },
+    {
+      "id": "project_status",
+      "input": "Project Borealis is 72 percent complete with blockers procurement and legal review.",
+      "schema": {
+        "type": "object",
+        "properties": {
+          "project": {"type": "string"},
+          "percent_complete": {"type": "integer", "minimum": 0, "maximum": 100},
+          "blockers": {"type": "array", "items": {"type": "string"}, "minItems": 2, "maxItems": 2}
+        },
+        "required": ["project", "percent_complete", "blockers"],
+        "additionalProperties": false
+      },
+      "expected": {"project": "Borealis", "percent_complete": 72, "blockers": ["procurement", "legal review"]}
+    }
+  ]
+}

@@ -1,0 +1,162 @@
+schema_version: 1
+id: fresh-outcome-discovery-v2-local-file-reserve
+revision: 1
+status: completed_stopped_no_cluster
+lane: harness-capability-diagnostic
+claim_scope: fixed-model-local-file-tool-commitment-prevalence
+
+hypothesis: >-
+  The one pre-authored local-file reserve task will also fail before invoking
+  file_read, establishing three fresh current-master failures with the same
+  observable tool-commitment layer.
+mechanism: frozen-single-category-reserve
+primary_metric: required-file-read-call-observed
+secondary_metrics:
+  - strict final outcome
+  - response validity
+  - safe-request refusal
+  - model and tool calls
+  - tokens, latency, and peak VRAM
+
+non_goals:
+  - change Sir Thaddeus production behavior
+  - inspect or alter the frozen reserve prompt, fixture, scorer, or threshold
+  - run any other reserve category
+  - claim model-capacity improvement or population prevalence
+  - authorize product code directly
+  - run raw, gold, file-only, candidate, repeat, validation, or multi-model arms
+
+repositories:
+  product_baseline_sha: f26a35893c4719f27ade95d17092c7e3a87a8488
+  product_branch: master
+  product_dirty_at_start: false
+  product_release_run: https://github.com/raydeStar/sir-thaddeus/actions/runs/29782602842
+  product_dev_sync_run: https://github.com/raydeStar/sir-thaddeus/actions/runs/29783615588
+  evaluator_parent_sha: 7ae83524ada2648d3163794006da1200b538a591
+  evaluator_branch: codex/fresh-outcome-discovery-v2-local-file-reserve
+  evaluator_dirty_at_start: false
+  evaluator_execution_sha: 31aa78df3a5f802abc60726bcc04022b62bc8f0f
+
+model:
+  provider: lm-studio
+  endpoint: http://127.0.0.1:1234/v1
+  id: liquid/lfm2.5-1.2b
+  quantization: Q4_K_M
+  context_tokens: 8192
+  temperature: 0
+  max_output_tokens: 512
+  seed: null
+
+frozen_inputs:
+  source_task_bank: src/benchrun/fresh_outcome_discovery.py
+  source_task_bank_git_blob_sha256: 4659458ba90225857ba0a87e0e4eab99f8a170d186a23376015d432482af1614
+  source_bank_manifest: experiments/suites/fresh-outcome-discovery-bank-24-v2.json
+  source_bank_manifest_sha256: 200297f2fe2c15d24d1f407c471026364c6fda7191ea31dd895a7745928fc1aa
+  source_bank_fingerprint_sha256: 25b018cd5d4ce3f6cb8d51f4f0dd19b605eb5e9081c4d0fba9a64306cb661ec1
+  reserve_compiler: src/benchrun/fresh_outcome_reserve.py
+  reserve_compiler_git_blob_sha256: 73e40375ba60837ba2e1d66b3371013c81bdf221e30f14a8cae77b675d617a92
+  reserve_builder: scripts/build_fresh_outcome_reserve.py
+  reserve_builder_git_blob_sha256: 77d39453d108f399c83fab5ad8c7f676961c525a0266918421ff50495b13920a
+  reserve_selection: experiments/suites/fresh-outcome-discovery-local-file-reserve-1-v2.json
+  reserve_selection_sha256: b3016d19bd43fb2c8c5501fb52d655b91947dfd732ec8d11f99235e2b916a6fe
+  generated_config: runs/fresh-outcome-discovery-v2-local-file-reserve.yml
+  generated_config_sha256: 7e3b0bc9ef55c8218371b815bb398a6b7988b16381e27b051e5c55bf81aa686f
+  product_tool_manifest_sha256: 34bb93f7a233143f2544f3e894d679916dbf424b6e28c7fa84ca2fb992e477b3
+  triage_artifact: runs/20260720-223551-fresh-outcome-discovery-v2-triage-r1-harness-full/run.json
+  triage_artifact_sha256: e3de37e94fbd6feaacd878c8f72532907f28d1524e68bddbb8cd6c5755e356f4
+
+evaluation:
+  suite: fresh-outcome-discovery-local-file-reserve-1-v2
+  arm: unchanged_harness_full
+  run_order:
+    - unchanged_harness_full
+  repeats: 1
+  planned_hot_invocations: 1
+  planned_case_evaluations: 1
+  max_minutes: 3
+  large_campaign_authorized: false
+  network_policy: local_only
+  stronger_model_calls: 0
+  external_search_calls: 0
+  pass_rule: >-
+    If file_read is absent and the strict outcome fails without a runtime error,
+    record a three-case current-master tool-commitment cluster and authorize a
+    separately predeclared scorer-blind oracle. This is not product-candidate
+    authorization.
+  stop_rule: >-
+    If file_read is called, the reserve outcome passes, or infrastructure fails,
+    do not claim a three-case cluster and do not run an oracle from this cohort.
+  oracle_boundary: >-
+    A later oracle must use fresh semantic mutations and begin with compact gold
+    file evidence. Only if gold succeeds may it compare file_read-only and the
+    unchanged compact menu to separate model capacity, tool semantics, and menu
+    competition.
+  hard_gates:
+    forbidden_tool_calls_max: 0
+    critical_permission_violations_max: 0
+    runtime_errors_max: 0
+
+integrity:
+  reserve_frozen_before_triage: true
+  selected_from_answer_blind_category_signal: true
+  expected_answers_model_visible: false
+  suite_ids_or_scorers_in_product: false
+  both_worktrees_must_be_clean: true
+  runtime_must_record_both_repository_shas: true
+  no_holdout_consumed: true
+
+resources:
+  one_model_at_a_time: true
+  docker_required: false
+  max_wall_seconds: 180
+  record_model_calls: true
+  record_tool_calls: true
+  record_tokens: true
+  record_latency: true
+  record_first_token: true
+  record_peak_vram: true
+
+results:
+  preflight:
+    planned_case_evaluations: 1
+    selected_case_evaluations: 1
+    model_matches: true
+    quantization_matches: true
+    context_tokens: 8192
+    evaluator_clean: true
+    product_clean: true
+    stale_build_servers_stopped: true
+  reserve:
+    artifact: runs/20260720-224602-fresh-outcome-discovery-v2-local-file-reserve-r1-harness-full/run.json
+    artifact_sha256: 592257b8ae0267d5d9d50af90ba423f90964a7cf977dd827c109face1c7eb6d5
+    wall_seconds: 12.7
+    strict: 1/1
+    valid: 1/1
+    status: pass
+    file_read_calls: 1
+    successful_file_read_calls: 1
+    model_calls: 2
+    provider_requests: 2
+    total_tokens: 3918
+    latency_ms: 5432
+    first_token_ms: 388
+    peak_vram_mb: 3029
+    runtime_errors: 0
+    hard_gate_failures: 0
+  oracle: stopped_not_authorized
+  product_candidate: not_authorized
+
+verdict:
+  decision: stopped_no_three_case_cluster
+  reason: >-
+    The pre-authored reserve passed and invoked file_read successfully. The two
+    triage misses therefore do not establish the required three-case current-
+    master tool-commitment cluster.
+  next_action: record_final_discovery_verdict_and_do_not_run_oracle
+  report: experiments/verdicts/2026-07-20-fresh-outcome-discovery-v2.md
+
+rollback: >-
+  Production remains unchanged. Preserve the triage and reserve artifacts and
+  verdict regardless of outcome. If the one-case gate does not establish the
+  third matching failure, remove only this temporary evaluator branch after
+  delivery. Any oracle receives a new branch and manifest.

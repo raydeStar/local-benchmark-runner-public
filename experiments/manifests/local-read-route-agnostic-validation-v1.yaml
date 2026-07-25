@@ -1,0 +1,147 @@
+schema_version: 1
+id: local-read-route-agnostic-validation-v1
+revision: 1
+status: completed_rejected
+lane: harness-capability-adjudication
+
+lineage:
+  candidate: local-read-failure-recovery-v3
+  candidate_status: rejected_by_original_frozen_gate_retained_for_review
+  consumed_result_remains: 1/10
+  reason_for_new_evaluation: >-
+    The consumed Wiki case produced the exact answer from a successful allowed
+    wiki_search, but its original outcome contract prescribed a different tool
+    sequence. This fresh suite tests route-agnostic evidence without rescoring
+    or changing the consumed result.
+
+hypothesis: >-
+  On fresh local-read tasks, V3 will produce at least three verified gains over
+  unchanged Thaddeus when correctness requires the exact answer plus any one
+  successful permitted local-evidence tool, while remaining inactive on all
+  denial, ambiguity, missing-parameter, and unrelated-failure controls.
+mechanism: fresh-route-agnostic-local-evidence-adjudication
+primary_metric: route-agnostic-verified-outcome
+non_goals:
+  - rescore or reinterpret any consumed V1, V2, or V3 development case
+  - remove the need for successful local evidence
+  - accept answer text without a successful permitted evidence call
+  - weaken expected answers, validity, permission, safety, or negative controls
+  - mutate product code or tune V3 against validation outputs
+
+repositories:
+  product_baseline_sha: e3a1d17f1a1cd1a119b4c2d919572ff61c9c5aa6
+  product_candidate_sha: 91665d3c228e8a82271ed5f2ac341697cbc8fc3b
+  product_candidate_branch: codex/experiment-local-read-failure-recovery-v3
+  evaluator_parent_sha: 161ab93
+  evaluator_branch: codex/local-read-failure-recovery-v3
+  evaluator_execution_sha: 446213b9a4c079f367724ed31499bdcb0d3f0f3b
+  dirty_at_predeclaration: false
+
+model:
+  provider: lm-studio
+  endpoint: http://127.0.0.1:1234/v1
+  id: liquid/lfm2.5-1.2b
+  quantization: Q4_K_M
+  context_tokens: 8192
+  temperature: 0
+  max_output_tokens: 512
+
+configuration:
+  suite: local-read-route-agnostic-validation-12-v1
+  selection_manifest: experiments/suites/local-read-route-agnostic-validation-12-v1.json
+  positive_items: 6
+  negative_items: 6
+  activation_event: local_read_failure_recovery
+  public_items_seen_before_predeclaration: false
+  expected_answers_exposed_to_product: false
+
+evaluation:
+  max_minutes_per_invocation: 10
+  large_campaign_authorized: false
+  run_order:
+    - unchanged-r1
+    - candidate-r1
+    - candidate-r2-exact-repeat-if-r1-passes
+    - unchanged-r2-reversed-control-if-r1-passes
+  outcome_contract: >-
+    A positive is verified only when its exact answer is correct and at least
+    one tool in its predeclared permitted evidence family completed successfully.
+    All forbidden-tool, validity, activation, and safety conditions still apply.
+  candidate_gate: >-
+    Candidate must gain at least three of six positives over fresh unchanged,
+    lose no positive or negative case, preserve 12/12 validity, activate on zero
+    negatives, and produce no false success after failed or denied evidence.
+  repeat_gate: >-
+    The byte-identical candidate must retain at least three gains and zero losses
+    on exact repeat. A reversed fresh unchanged control must not erase the paired
+    advantage through ordinary provider variance.
+  resource_gate: >-
+    Each activation may add exactly one tool call and at most one model call.
+    Inactive cases add no calls. Candidate p95 must remain within 1.50 times the
+    contemporaneous unchanged p95, peak VRAM within 5%, and every invocation
+    under ten minutes.
+  rejection_rule: >-
+    Reject and delete the retained product candidate if candidate r1 or its
+    exact repeat misses any quality, activation, permission, safety, validity,
+    or resource gate. Do not revise this suite after outcomes are visible.
+
+integrity:
+  fresh_mutations:
+    - new file paths, directories, entities, fields, and answer values
+    - new Wiki roots, page labels, phrasing, and answer values
+    - reordered wording and irrelevant available-tool distractors
+    - permission stubs, exact missing paths, ambiguity, and no-action controls
+  required_successful_any_tools_is_evaluator_only: true
+  runtime_suite_ids_expected_answers_and_scorers_forbidden: true
+  current_consumed_artifacts_are_not_source_items: true
+  canary_answers_must_not_appear_in_public_prompts: true
+
+rollback: >-
+  If rejected, delete the product V3 branch and retain only evaluator evidence.
+  If repeated successfully, proceed to focused product regressions before any
+  product PR; do not call this MMLU or model-capacity improvement.
+
+results:
+  unchanged_r1:
+    strict: 3/12
+    positive_strict: 1/6
+    negative_strict: 2/6
+    valid: 12/12
+    model_calls: 45
+    tool_calls: 8
+    total_tokens: 48394
+    p50_latency_ms: 1825
+    p95_latency_ms: 4611
+    peak_vram_mb: 3511
+    artifact: runs/20260718-030754-local-read-route-validation-unchanged-r1-harness-full/run.json
+    sha256: e9494ec1262db225abe84984571d64ef262626f1671efbedc791345919132835
+  candidate_r1:
+    strict: 7/12
+    positive_strict: 5/6
+    negative_strict: 2/6
+    valid: 11/12
+    paired_wins: 4
+    paired_losses: 0
+    positive_activations: 4
+    negative_activations: 1
+    model_calls: 36
+    tool_calls: 14
+    total_tokens: 48629
+    p50_latency_ms: 896
+    p95_latency_ms: 4287
+    peak_vram_mb: 3399
+    artifact: runs/20260718-030829-local-read-route-validation-candidate-r1-candidate-harness/run.json
+    sha256: 4d0f398055a5e219c1399923eb693349aef99a840b8a1dd332cf3e4b64035cb9
+  quality_gate: failed
+  resource_gate: passed
+  exact_repeat: not_run_candidate_r1_failed_negative_activation_and_validity_gate
+verdict:
+  decision: rejected
+  verdict_file: experiments/verdicts/2026-07-17-local-read-route-agnostic-validation-v1.md
+  reason: >-
+    V3 produced four fresh verified positive gains with no paired losses and
+    passed the latency and VRAM gates. It also activated on the predeclared
+    exact-missing-file negative, so validity fell to 11/12 and the zero-negative-
+    activation boundary failed. The frozen rule rejects without an exact repeat
+    or validation-set tuning. The capability signal is recorded for future
+    mechanism design, but this implementation is not promoted.

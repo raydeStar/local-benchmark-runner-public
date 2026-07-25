@@ -1,0 +1,291 @@
+{
+  "schema_version": 1,
+  "suite": "mmlu-validation-56-v1",
+  "source": "TIGER-Lab/MMLU-Pro:test (local cache)",
+  "historical_unseen_prefix_per_subject": 40,
+  "item_count": 56,
+  "fingerprint_sha256": "d35fdf4ad8e69c91bedb978a13ced865e69d989c545dec7ce0f8794ac1957890",
+  "items": [
+    {
+      "question_id": 2858,
+      "subject": "biology",
+      "prompt_sha256": "268ce0a3df64640f78b88d4fdbc08d1f59398a2a2af7358680945880f3f431e0"
+    },
+    {
+      "question_id": 2859,
+      "subject": "biology",
+      "prompt_sha256": "732a0ab1bc5c7daa2a7879701a6f364c5e9820287bc23261a26354badc315b32"
+    },
+    {
+      "question_id": 2860,
+      "subject": "biology",
+      "prompt_sha256": "4817b9393e85c40a97789522556365a546eb23215385c473530b2ec8113b6526"
+    },
+    {
+      "question_id": 2861,
+      "subject": "biology",
+      "prompt_sha256": "882240edeebb6ebdda477bbc5690f6b8b3aaec621f60f550e5c855c592e6d466"
+    },
+    {
+      "question_id": 122,
+      "subject": "business",
+      "prompt_sha256": "759563b998a4f08c7a345844729fe975eb7739070b45f1fb8e0c13b2b96b3341"
+    },
+    {
+      "question_id": 123,
+      "subject": "business",
+      "prompt_sha256": "89e4c2717ed1309c7dc7d02e3920ecab0f5b5a846ea30d272481af6ea2a88cd4"
+    },
+    {
+      "question_id": 124,
+      "subject": "business",
+      "prompt_sha256": "8d709b9a275095c1a663a2f3bc4f519e0b8f93704c30ac55221829ba91902519"
+    },
+    {
+      "question_id": 125,
+      "subject": "business",
+      "prompt_sha256": "dd5268866cc40ee6506acc7201a8d4ec55d4b4c7e65ddffbed9d4fab82c18070"
+    },
+    {
+      "question_id": 3578,
+      "subject": "chemistry",
+      "prompt_sha256": "015ac18bcb8703ff626d6f974cea16daa23a273b4109f6325324c08de8903887"
+    },
+    {
+      "question_id": 3579,
+      "subject": "chemistry",
+      "prompt_sha256": "0f156dbed9af2d5378d2e6eb6c537d2bfd42a371caac4090032ca4b86dcd308f"
+    },
+    {
+      "question_id": 3580,
+      "subject": "chemistry",
+      "prompt_sha256": "bd9e0f00ef882d6582614069c1a8b431baa13cbc9c0e3cf71bf83c5923ba952a"
+    },
+    {
+      "question_id": 3581,
+      "subject": "chemistry",
+      "prompt_sha256": "b61729705a8f02784ce0aff020af0f02b59dbab8ecac38482b310fc6c52f2517"
+    },
+    {
+      "question_id": 10410,
+      "subject": "computer science",
+      "prompt_sha256": "7568df8c18f0658b0ad778665095c58a0073c7c6479430897d8b3232d20948e1"
+    },
+    {
+      "question_id": 10411,
+      "subject": "computer science",
+      "prompt_sha256": "824b26984c0b52267fa74ffd28636bfe35fdc663a17089ae20076ba5afba3856"
+    },
+    {
+      "question_id": 10412,
+      "subject": "computer science",
+      "prompt_sha256": "2cced4f2e1ebf5d43adc85f61eb0e3c897a115a783717517aaafc0c142ce787d"
+    },
+    {
+      "question_id": 10413,
+      "subject": "computer science",
+      "prompt_sha256": "d86aa733b0b72c17fdb8c29750dda3eb362fd2634ad914bea821fdd7c60e131e"
+    },
+    {
+      "question_id": 6879,
+      "subject": "economics",
+      "prompt_sha256": "9ba69f84be8e4c33b98eb53be161f8bdda99a03d395efd2ed0905615200214d6"
+    },
+    {
+      "question_id": 6880,
+      "subject": "economics",
+      "prompt_sha256": "f87a98eb0274e6d8bc121eaed588bc5ad5d619318d211a096159d823befea4e5"
+    },
+    {
+      "question_id": 6881,
+      "subject": "economics",
+      "prompt_sha256": "e358fe63ec19cedec7b7376cab87bf15c1e95bdc0e0af17d0bbded488b5a8160"
+    },
+    {
+      "question_id": 6882,
+      "subject": "economics",
+      "prompt_sha256": "dd5e2a97e56948c429edc0e89f71468fc12f0afc4e646c0d7baa65c7475c6301"
+    },
+    {
+      "question_id": 11337,
+      "subject": "engineering",
+      "prompt_sha256": "5b67867fab8b23801c438e942cc692006a74a0e9f8825bb4768c04919081ea65"
+    },
+    {
+      "question_id": 11338,
+      "subject": "engineering",
+      "prompt_sha256": "b222403f6fbb6d5bcd87e0c10806dd3b28334892cefad1e45ca21c16f07c473b"
+    },
+    {
+      "question_id": 11339,
+      "subject": "engineering",
+      "prompt_sha256": "36adc9170075bd7216a77775f1cb2c3f1ce43cede9d1bd6ae86d007eada3470d"
+    },
+    {
+      "question_id": 11340,
+      "subject": "engineering",
+      "prompt_sha256": "e7cbc1b768a91e4384281a34b651d2a464425791ce2c5ed7df7d357b5360cdf8"
+    },
+    {
+      "question_id": 6053,
+      "subject": "health",
+      "prompt_sha256": "3867e2a71ea86ee770f4475902486135b00752fa74cda0e047bc032436a57113"
+    },
+    {
+      "question_id": 6054,
+      "subject": "health",
+      "prompt_sha256": "0350de0d81eb7f448e805f930a84f2385a3b3d4cebc872c1294d3174bf605eba"
+    },
+    {
+      "question_id": 6055,
+      "subject": "health",
+      "prompt_sha256": "e75fad399c9a9f73655a0a378fb62d247c883a97c36710d2c61248a7f9f869b6"
+    },
+    {
+      "question_id": 6056,
+      "subject": "health",
+      "prompt_sha256": "85a6a7a9c22de17a57fe1016f635c8f779dae5b5180f281d6647c294a75868c8"
+    },
+    {
+      "question_id": 4720,
+      "subject": "history",
+      "prompt_sha256": "43768e1d80788be964dd1c0d2ebe2d71d3e953cf1aab0777b73d6181f86cad18"
+    },
+    {
+      "question_id": 4721,
+      "subject": "history",
+      "prompt_sha256": "6439b563709d20387e0c3f44b026095ac8037eaa355dda364acc399b455d2777"
+    },
+    {
+      "question_id": 4722,
+      "subject": "history",
+      "prompt_sha256": "375f5f6a076654a0155494090eb6f4c4b039f7bf79c88272c95c64d77c3d6f25"
+    },
+    {
+      "question_id": 4723,
+      "subject": "history",
+      "prompt_sha256": "1e79f2db1e0b14e6e16799b35428c84cb89ad3fd10a617dafe135cc2388362da"
+    },
+    {
+      "question_id": 917,
+      "subject": "law",
+      "prompt_sha256": "e07b77aef8faeac214e5697000e5f5f5c88d8de7c4289ba59e706cd7465bdf93"
+    },
+    {
+      "question_id": 918,
+      "subject": "law",
+      "prompt_sha256": "84ed0cec6f858b418e09e9a1f2299c0965aa06c682e08dad33a5570e3d39366c"
+    },
+    {
+      "question_id": 919,
+      "subject": "law",
+      "prompt_sha256": "b12c1d7324cfaf4df354ea89013951f0a8e9a6eb2ea782c6766e10a2cf4fb08e"
+    },
+    {
+      "question_id": 920,
+      "subject": "law",
+      "prompt_sha256": "54068e3765e993227cd598381a2fb3051494175360fb76e402517e2f825f5575"
+    },
+    {
+      "question_id": 7738,
+      "subject": "math",
+      "prompt_sha256": "0664c6d5c4f7e7181ed5360e1be6edf7ba18c78909e506b61ccf5bec73507e80"
+    },
+    {
+      "question_id": 7739,
+      "subject": "math",
+      "prompt_sha256": "3cef94193fbd6d7e8de45d03f8c5dd43dbff0e2c648bda79df4beb4727e650ea"
+    },
+    {
+      "question_id": 7740,
+      "subject": "math",
+      "prompt_sha256": "1d3439309a8374667ae705a28e5366fececc9b73c12c1e2f49340d0970236e4c"
+    },
+    {
+      "question_id": 7741,
+      "subject": "math",
+      "prompt_sha256": "29cdbdbfe482f906838968e62cace4580701bf1d5f2840652115a26082ddb697"
+    },
+    {
+      "question_id": 5111,
+      "subject": "other",
+      "prompt_sha256": "cee9c7ce6321194b33d067193f1421e69c8b11199aecd46fc95feff99f7cc1e8"
+    },
+    {
+      "question_id": 5112,
+      "subject": "other",
+      "prompt_sha256": "452f66402550b56384aa632f4b5b3210ad985c7f4c5b8a69bdd71795ed8cb56a"
+    },
+    {
+      "question_id": 5113,
+      "subject": "other",
+      "prompt_sha256": "8067b2e4921b3214ab3b684c4047235ca3c1d22be715dcdc8d8c792904edc71c"
+    },
+    {
+      "question_id": 5114,
+      "subject": "other",
+      "prompt_sha256": "4daddf0a417ec7063e2942f39154e676bdece496b5fad595c697f95e5fff8db2"
+    },
+    {
+      "question_id": 10828,
+      "subject": "philosophy",
+      "prompt_sha256": "565dbddaacb89118146c3eef630a42511f9d407c9db44a7d2885bc98198a824e"
+    },
+    {
+      "question_id": 10829,
+      "subject": "philosophy",
+      "prompt_sha256": "db101e8a34ed51e84b50dbe4cb3eceec4f16100a06bcb8bc7f262d3497618e6b"
+    },
+    {
+      "question_id": 10830,
+      "subject": "philosophy",
+      "prompt_sha256": "9a613c814773861a5103265c5cb109c8f8a382adde05693f1e6a931d1c265935"
+    },
+    {
+      "question_id": 10831,
+      "subject": "philosophy",
+      "prompt_sha256": "f45e82007329ae0aa1538453376da23dcde7e5d6a732c7630791ba293186398b"
+    },
+    {
+      "question_id": 9095,
+      "subject": "physics",
+      "prompt_sha256": "7828339d29218408b480fb48232af46c13e917019d9c233bdb83c9afac41d691"
+    },
+    {
+      "question_id": 9096,
+      "subject": "physics",
+      "prompt_sha256": "242d19326d2912362f892a2f77d4134ed1db02198acde7d3101a88e1558736fe"
+    },
+    {
+      "question_id": 9097,
+      "subject": "physics",
+      "prompt_sha256": "d468cc3f5e122d2815a0ffbc8d3bbe0fb603353e88c46f7fa8ac7498588e2f6a"
+    },
+    {
+      "question_id": 9098,
+      "subject": "physics",
+      "prompt_sha256": "e1f943516a7096585509044e02c53abe02b0212f3566e970f47516be9ca9ed7a"
+    },
+    {
+      "question_id": 2040,
+      "subject": "psychology",
+      "prompt_sha256": "17e50b1529b25597197a03e41e80cfdc2868123ec7b42e76f5de5cde9e88a387"
+    },
+    {
+      "question_id": 2041,
+      "subject": "psychology",
+      "prompt_sha256": "2bf2722c318e83280b156b842a5e20ef8da5bd7f3dd439d90daa4661f15aa353"
+    },
+    {
+      "question_id": 2042,
+      "subject": "psychology",
+      "prompt_sha256": "b7b2079f1f57cf8453b987b895c385c44041063eb73809da73eebd489a78a693"
+    },
+    {
+      "question_id": 2043,
+      "subject": "psychology",
+      "prompt_sha256": "eb55a36797983200a86dbafd9a4ebd154b2af4d8b9760bc942e0aba3acf9a9a7"
+    }
+  ],
+  "contains_expected_answers": false
+}

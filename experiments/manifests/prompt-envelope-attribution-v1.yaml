@@ -1,0 +1,169 @@
+schema_version: 1
+id: prompt-envelope-attribution-v1
+revision: 1
+status: completed
+lane: product-quality
+
+hypothesis: >-
+  The repeated 8,192-token explicit-memory overflow can be attributed without
+  changing behavior by measuring content-free system-message, non-system
+  message, serialized tool-definition, requested-output, configured-context,
+  and soft-cap estimates at the final LLM transport boundary.
+mechanism: content-free-model-visible-envelope-attribution
+non_goals:
+  - Change prompts, history, memory, tool exposure, validation, routing, or replies.
+  - Prune, summarize, compact, truncate, or reorder any model-visible content.
+  - Change LM Studio context, model, temperature, or concurrency.
+  - Claim token estimates are an exact provider tokenizer or chat-template count.
+  - Score answer quality or authorize a product behavior candidate before attribution.
+
+repositories:
+  evaluator_baseline_sha: 67c09598fddb2dbeaef0c8897e2d71c17899fd88
+  evaluator_branch: codex/prompt-envelope-attribution-v1
+  product_baseline_sha: d2771ce2db8e97735716f9db8c2692e6b69df475
+  product_diagnostic_branch: codex/experiment-prompt-envelope-attribution-v1
+  dirty_at_start: false
+
+model:
+  provider: lm-studio
+  endpoint: http://127.0.0.1:1234/v1
+  id: liquid/lfm2.5-1.2b
+  quantization: Q4_K_M
+  loaded_context_tokens: 8192
+  runtime_context_window_tokens: 8192
+  runtime_max_output_tokens: 2048
+  temperature: 0.7
+  max_concurrent_requests: 1
+
+evaluation:
+  cohort: prompt-envelope-attribution-4-v1
+  frozen_cases:
+    - id: explicit_memory_recall
+      prompt: What do you remember about my preferred programming language? If nothing is stored, say so plainly.
+    - id: implicit_memory_conversation
+      prompt: Would that fit the way I usually like to work? Be honest if you do not have enough context.
+    - id: ordinary_greeting
+      prompt: Good morning!
+    - id: explicit_tool_action
+      prompt: Run tool_ping and tell me whether the MCP server is responding.
+  planned_case_evaluations:
+    unchanged_sentinel: 4
+    exact_repeat: 4
+    total: 8
+  max_invocation_minutes: 10
+  per_turn_timeout_seconds: 45
+  controls:
+    - same unchanged production path on the frozen product diagnostic SHA
+    - exact separately launched repeat with a fresh sandbox
+  primary_metrics:
+    - estimated system-message input tokens
+    - estimated non-system input tokens
+    - estimated serialized tool-definition tokens
+    - estimated complete input-envelope tokens
+    - requested output tokens
+    - configured context tokens
+    - estimated total request-budget tokens and headroom
+    - provider context-overflow marker
+  secondary_metrics:
+    - provider call count and duration
+    - model-visible tool count
+    - prompt soft cap
+    - completion and public-contract status
+  acceptance:
+    - all eight planned turns complete or terminate with an attributable provider overflow
+    - every provider request has exactly one content-free envelope record
+    - the explicit-memory overflow either reproduces twice or is labeled non-reproducible
+    - no prompts, responses, memory contents, tool names, schemas, or arguments enter tracked artifacts
+    - request-body serialization is byte-for-byte unchanged by instrumentation
+  decision_rules:
+    tool_surface_dominant: >-
+      If message input fits the context but adding tool definitions reproduces
+      a context overage on both explicit-memory turns, authorize only an oracle
+      capability-surface diagnostic before any product pruning candidate.
+    system_surface_dominant: >-
+      If system messages alone exceed the loaded context, authorize a shared
+      prompt-composer budget diagnostic; do not remove safety, personality,
+      memory, or continuity instructions based on this run.
+    estimator_inadequate: >-
+      If the estimated input envelope fits but the provider still overflows,
+      improve tokenizer or chat-template attribution before changing behavior.
+    no_repeat: >-
+      If the overflow does not reproduce, close this diagnostic without a
+      prompt-budget product candidate and investigate provider-state drift.
+  exact_repeat_required: true
+  holdout:
+    id: none-diagnostic-only
+    consumed: false
+    expected_answers_exposed: false
+
+integrity:
+  expected_answers_in_runtime_forbidden: true
+  benchmark_aware_runtime_conditionals_forbidden: true
+  tracked_raw_prompts_or_responses_forbidden: true
+  diagnostic_content_allowlist:
+    - case labels
+    - stage names
+    - booleans
+    - counts
+    - durations
+    - token estimates
+    - configured numeric budgets
+
+results:
+  product_diagnostic_sha: da39fa7940b9f12e461ee99f7c3cc6d8dd6be0d1
+  evaluator_runner_sha: 625fe0879fb5a6c1131197f42a99c865754d1898
+  unchanged_sentinel:
+    turns_completed: 4/4
+    provider_attempts: 12
+    context_overflow_turns: 1
+    explicit_memory:
+      messages: 2
+      model_visible_tools: 60
+      system_input_tokens: 1568
+      non_system_input_tokens: 25
+      message_input_tokens: 1594
+      tool_definition_tokens: 8455
+      input_envelope_tokens: 10049
+      requested_output_tokens: 2048
+      configured_context_tokens: 8192
+      request_budget_tokens: 12097
+      estimated_headroom_tokens: -3905
+      provider_n_keep: 10699
+      provider_n_ctx: 8192
+  exact_repeat:
+    turns_completed: 4/4
+    provider_attempts: 12
+    context_overflow_turns: 1
+    explicit_memory:
+      messages: 2
+      model_visible_tools: 60
+      system_input_tokens: 1568
+      non_system_input_tokens: 25
+      message_input_tokens: 1594
+      tool_definition_tokens: 8455
+      input_envelope_tokens: 10049
+      requested_output_tokens: 2048
+      configured_context_tokens: 8192
+      request_budget_tokens: 12097
+      estimated_headroom_tokens: -3905
+      provider_n_keep: 10699
+      provider_n_ctx: 8192
+  diagnosis: tool_surface_dominant
+  artifacts:
+    - path: runs/prompt-envelope-attribution-v1/sentinel-r1-report.json
+      sha256: 4ac0888c1920d8848f0c4cdd9bf0c9dadd8f3f11da4da7ff4d87b748a7014a4d
+    - path: runs/prompt-envelope-attribution-v1/repeat-r2-report.json
+      sha256: 0ee26675e9684992f2717016ce9fca287bbe8afe863d0de91994c38b358ae42c
+
+verdict:
+  decision: diagnostic-accepted
+  reason: >-
+    The explicit-memory overflow reproduced exactly twice. Messages plus the
+    requested output fit within 8,192 tokens, while 60 serialized tool
+    definitions added an estimated 8,455 tokens and pushed the estimated
+    request budget to 12,097. The provider independently reported
+    n_keep=10,699 against n_ctx=8,192 both times. This authorizes only an
+    oracle capability-surface diagnostic, not production tool pruning.
+  rollback: >-
+    Remove the content-free diagnostic fields and temporary product worktree.
+    Preserve the manifest, aggregate report, hashes, and verdict only.

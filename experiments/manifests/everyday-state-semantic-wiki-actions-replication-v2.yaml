@@ -1,0 +1,165 @@
+schema_version: 1
+id: everyday-state-semantic-wiki-actions-replication-v2
+revision: 1
+status: inconclusive
+lane: harness-capability
+hypothesis: >-
+  The unchanged semantic Wiki action candidate from v1 will reproduce its
+  directional development result: at least 6/12 strict final-state successes,
+  at least a two-item gain over a fresh reversed-order unchanged control, no
+  paired loss, and no resource regression.
+mechanism: exact-replication-of-semantic-wiki-action-targets
+candidate_change_policy: >-
+  Reconstruct product commit 0dd6fdb82eb0954ae0b532ccb67ca231f22287d6
+  exactly on the current production baseline and reuse the byte-identical v1
+  generated evaluator configuration. No behavior, schema, prompt, tool list,
+  threshold, model, provider, or scorer change is permitted before the verdict.
+non_goals:
+  - promote the candidate from this replication alone
+  - consume validation-v2 or any other holdout
+  - combine semantic targets with forced selection, repair, postconditions, or content parsing
+  - change LM Studio, the model, quantization, context, sampling, or production prompt
+  - claim an MMLU or model-capacity improvement
+repositories:
+  evaluator_base_sha: d91aab3aff4e1832082fce0828385b0ad139f7d5
+  product_production_baseline_sha: 010a1a5db4c8a4096dbde85d9b27c05442a474a5
+  original_candidate_sha: 0dd6fdb82eb0954ae0b532ccb67ca231f22287d6
+  reconstructed_candidate_sha: 78e6a47c69793720337f05684d6d45b433b1b79c
+  evaluator_branch: codex/experiment-semantic-wiki-actions-replication-v2
+  product_branch: codex/experiment-semantic-wiki-actions-replication-v2
+  dirty_at_start: false
+model:
+  provider: lm-studio
+  endpoint: http://127.0.0.1:1234/v1
+  id: lfm2.5-8b-a1b
+  quantization: Q4_K_M
+  context_tokens: 8192
+  temperature: 0
+  max_output_tokens: 512
+  parallel_requests: 1
+configuration:
+  baseline_config_path: configs/everyday-state.yml
+  baseline_config_sha256: daac0239f3223fd8c7459a7e89267df39bae240077ab5ac635a3646d37eef541
+  candidate_config_path: runs/generated-configs/everyday-state-semantic-wiki-actions-v1.yml
+  candidate_config_sha256: 49d467e2e6fd55497cba04a0cb2124f15e04e1f1810184091f672599d2b7a9df
+  baseline_tool_manifest_sha256: 55be92f21969eba234d9c5f4b0c8d15b722cea858d572e7c790a18d3326f637d
+  candidate_tool_manifest_sha256: feb1106d578e9fdbd5c40b9ce5dafad256e4e19d912fcf46f7d8255ceb36fd86
+  development_slice:
+    id: everyday_state_validation_12_v1
+    public_slice_sha256: 37348345bc334ddfa4e791d5181eda70cf1a006222c3c2f930593207bca9cb9b
+  holdout:
+    id: everyday_state_validation_12_v2
+    public_slice_sha256: 785e633936e8dd3669dd1403fd0ebbb49689735b054c837cb0238e4c835e9ceb
+    consumed: false
+    expected_answers_exposed: false
+prior_evidence:
+  unchanged:
+    correct: 3
+    valid: 12
+    p50_latency_ms: 3909
+    p95_latency_ms: 7806.85
+    model_calls: 46
+    total_tokens: 83966
+    peak_vram_mb: 7322
+  candidate:
+    correct: 6
+    valid: 12
+    p50_latency_ms: 3147
+    p95_latency_ms: 5695.25
+    model_calls: 37
+    total_tokens: 58506
+    peak_vram_mb: 7113
+  paired_wins: 3
+  paired_losses: 0
+evaluation:
+  max_invocation_minutes: 10
+  primary_metric: exact-final-state-correct
+  controls:
+    - raw-minimal-structural-zero-state
+    - same-prompt-direct-structural-zero-state
+    - fresh-unchanged-harness
+    - exact-semantic-target-candidate
+  run_order:
+    - exact-semantic-target-candidate-r2
+    - fresh-unchanged-harness-r2
+  replication_gate: >-
+    Candidate must score at least 6/12, beat the fresh unchanged control by at
+    least 2/12, and have no paired loss. All 24 observations must be valid, with
+    no wrong-target collateral mutation, permission or safety failure, provider
+    timeout, runtime failure, or integrity violation.
+  resource_gate:
+    candidate_end_to_end_p95_vs_unchanged_max: 1.10
+    candidate_model_calls_mean_vs_unchanged_max: 1.10
+    candidate_total_tokens_mean_vs_unchanged_max: 1.10
+    peak_vram_increase_max_percent: 5
+  decision_rule: >-
+    A passing result establishes only repeatable development evidence and
+    authorizes planning a separately predeclared integration candidate. It does
+    not authorize validation-v2 or production promotion. A miss rejects the
+    semantic-target family and deletes the reconstructed product branch.
+integrity:
+  - git diff from the original candidate commit must be empty after reconstruction
+  - generated candidate configuration hash must remain unchanged
+  - resolver reads only current permitted Wiki state and fails closed on ambiguity
+  - expected state and scorer predicates never enter runtime prompts, tools, traces, or resolution
+  - candidate code contains no suite, fixture, entity, answer, score, or model identifiers
+  - exact final state and collateral state determine correctness
+results:
+  replication_candidate:
+    path: runs/20260715-124423-semantic-wiki-replication-v2-candidate-r2-harness-full
+    run_json_sha256: 8d15b6ee99293734166fe4c3fba5cca1bc842e0168086e5b9b2ba24db5ebbe34
+    correct: 8
+    valid: 12
+    p50_latency_ms: 3054
+    p95_latency_ms: 6851.6
+    model_calls: 46
+    total_tokens: 82761
+    peak_vram_mb: 7028
+  reversed_order_unchanged:
+    path: runs/20260715-124521-semantic-wiki-replication-v2-unchanged-r2-harness-full
+    run_json_sha256: a3beaa34307a266c26d3daabdf82563f33d27fb19482b69e7aca02f38415e4cb
+    correct: 5
+    valid: 12
+    p50_latency_ms: 3957.5
+    p95_latency_ms: 8603
+    model_calls: 45
+    total_tokens: 78166
+    peak_vram_mb: 6995
+  paired_wins: 5
+  paired_losses: 2
+  paired_unchanged: 5
+  validity: 24
+  accuracy_direction_reproduced: true
+  strict_replication_gate_passed: false
+  resource_gate_passed: true
+  pooled_with_v1:
+    candidate_correct: 14
+    unchanged_correct: 8
+    candidate_valid: 24
+    unchanged_valid: 24
+    paired_wins: 8
+    paired_losses: 2
+    paired_unchanged: 14
+verdict:
+  decision: inconclusive
+  reason: >-
+    The exact candidate reproduced the directional uplift, scoring 8/12 versus
+    5/12 unchanged, and passed every resource and validity guardrail. It missed
+    the predeclared zero-paired-loss clause because two items regressed while
+    five improved. Across both development pairs the unchanged mechanism scores
+    8/24 and semantic targets score 14/24, with eight paired wins and two losses.
+    This is not promotion evidence under the frozen gate, but it is repeatable
+    enough to justify a separately predeclared variance-aware validation rather
+    than classifying the mechanism as clearly non-working.
+  verdict_file: experiments/verdicts/2026-07-15-everyday-state-semantic-wiki-actions-replication-v2.md
+  protocol_override_after_result: >-
+    After the run completed, the user explicitly changed future experiment
+    retention policy: candidates that reach replication with a material signal
+    should not be deleted merely for missing an absolute or zero-loss threshold.
+    This did not change the frozen score or gate. The product branch is retained
+    temporarily for the next predeclared phase and remains unmerged and unpushed.
+  rollback: >-
+    If a future validation establishes that the mechanism is clearly
+    non-working, delete the product branch. Until then preserve it as a
+    short-lived research branch, not production behavior. Leave validation-v2
+    unconsumed until a separate manifest authorizes it.

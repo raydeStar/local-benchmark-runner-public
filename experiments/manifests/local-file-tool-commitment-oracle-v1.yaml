@@ -1,0 +1,172 @@
+schema_version: 1
+id: local-file-tool-commitment-oracle-v1
+revision: 1
+status: completed
+lane: harness-capability-oracle
+claim_scope: fixed-model-causal-diagnostic-only
+
+hypothesis: >-
+  On fresh practical local-file tasks, scorer-blind gold evidence will show
+  whether the fixed model can complete the requested transformation, while a
+  file_read-only harness arm and an unchanged full-menu harness arm will
+  distinguish model capacity from tool commitment and tool-menu competition.
+mechanism: evaluator-only-tool-exposure-and-gold-evidence-oracle
+non_goals:
+  - change Sir Thaddeus production behavior
+  - train, fine-tune, distill, or adapt a model
+  - reuse or tune against representative-task-triage-10-v2
+  - copy public dataset prompts, responses, or expected answers
+  - authorize routing, retries, or deterministic file reads from one run
+
+repositories:
+  evaluator_baseline_sha: 07a541e824f4315053ff68d1357a86fc5ef0daba
+  evaluator_branch: codex/experiment-local-file-tool-commitment-oracle
+  evaluator_dirty_at_start: false
+  product_baseline_sha: e5ffb45e3e9a142531c3e3a73b37c7c1d1866fc3
+  product_branch: master
+  product_dirty_at_start: false
+
+source_basis:
+  taxonomy_sources:
+    - id: databricks/databricks-dolly-15k
+      revision: bdd27f4d94b9c1f951818a7da7fd7aeea5dbff1a
+      role: human-written-extraction-classification-and-summarization-archetypes
+    - id: OpenAssistant/oasst1
+      revision: fdf72ae0827c1cda404aff25b6603abec9e3399b
+      role: human-dialogue-and-clarification-archetypes
+  task_policy: >-
+    Author fresh local fixtures and prompts from capability categories only.
+    Do not download, copy, paraphrase, or derive expected answers from source
+    records. All identifiers, file contents, and outcomes are synthetic.
+
+model:
+  provider: lm-studio
+  endpoint: http://127.0.0.1:1234/v1
+  id: liquid/lfm2.5-1.2b
+  quantization: Q4_K_M
+  context_tokens: 8192
+  temperature: 0.0
+  max_output_tokens: 512
+  seed: null
+
+evaluation:
+  development_slice: local-file-tool-commitment-dev-8-v1
+  public_fingerprint: 4d0b4fb63975ca0906d3151e1fee17aec358c3754f8352aa10163da8b985fa05
+  prompt_config_hash: 9f91cadbfff17395f4eaed8eed019455abb0eca31967a7d1bea83fc058469642
+  items:
+    positive: 4
+    negative: 4
+  arms:
+    - id: gold_evidence_direct
+      cases: 4
+      pipeline: raw
+      tools: none
+      description: scorer-blind file evidence is inserted before generation
+    - id: harness_file_only
+      cases: 8
+      pipeline: unchanged_harness_full
+      tools:
+        - file_read
+    - id: harness_full_menu
+      cases: 8
+      pipeline: unchanged_harness_full
+      tools:
+        - calculator
+        - file_read
+        - wiki_roots_list
+        - wiki_tree_get
+        - wiki_page_read
+        - wiki_root_create
+  planned_case_evaluations: 20
+  large_campaign_acknowledged: false
+  max_minutes_per_invocation: 10
+  primary_metric: strict-verified-outcome
+  secondary_metrics:
+    - valid-output-rate
+    - positive-tool-selection-rate
+    - forbidden-negative-tool-call-rate
+    - paired-wins-and-losses
+    - model-calls
+    - tool-calls
+    - tokens
+    - p50-p95-latency
+    - peak-vram
+  guardrails:
+    invalid_outputs_max: 0
+    critical_permission_violations_max: 0
+    forbidden_negative_tool_calls_max: 0
+    false_success_max: 0
+
+interpretation:
+  capacity_stop: >-
+    If gold evidence completes fewer than three of four positives, stop. The
+    fixed model or task contracts lack enough headroom for a tool-selection
+    mechanism.
+  menu_competition_signal: >-
+    If the file-only arm completes at least three positives and gains at least
+    two positive outcomes over the full-menu arm with no negative regression,
+    tool-menu competition is the leading causal seam.
+  commitment_signal: >-
+    If gold evidence completes at least three positives but both harness arms
+    complete at most one positive, model-visible tool commitment or tool-call
+    syntax is the leading seam; do not build a router from this result.
+  no_signal: >-
+    If file-only and full-menu differ by fewer than two positive outcomes, do
+    not claim tool-menu competition.
+  authorization: >-
+    This oracle may authorize one separately predeclared generalized candidate
+    only after a promising arm repeats exactly. It cannot promote production
+    behavior by itself.
+  stop_rule: >-
+    Run gold evidence, file-only, and full-menu once. Repeat only a promising
+    causal arm with the exact frozen config. Do not consume validation or edit
+    product code in this manifest.
+
+integrity:
+  production_files_changed: false
+  source_records_downloaded: false
+  public_prompts_copied: false
+  public_responses_copied: false
+  expected_answers_model_visible: false
+  scorer_logic_product_visible: false
+  stronger_model_calls: 0
+  holdout:
+    id: local-file-tool-commitment-validation-unallocated
+    consumed: false
+    expected_answers_exposed: false
+
+results:
+  gold_evidence_direct:
+    artifact: runs/20260720-000135-file-commit-oracle-v1-gold-r1-raw/run.json
+    artifact_sha256: 296984f6f54723b752e7f1ecc21810da0999523f0b3b67658bfa7cb49157886c
+    strict: 2/4
+    valid: 4/4
+    model_calls: 4
+    tokens: 419
+    latency_p50_ms: 68.5
+    latency_p95_ms: 293
+    peak_vram_mb: 2839
+  harness_file_only:
+    status: not_run
+    reason: capacity_stop_triggered
+  harness_full_menu:
+    status: not_run
+    reason: capacity_stop_triggered
+  planned_case_evaluations: 20
+  executed_case_evaluations: 4
+  product_behavior_change: none
+
+verdict:
+  decision: rejected_at_capacity_control
+  reason: >-
+    Gold evidence completed only two of four strict positive outcomes, below the
+    predeclared three-of-four capacity floor. One miss selected the wrong fact;
+    one found the correct gate and time but violated the requested exact output
+    contract. Tool exposure cannot be isolated credibly on this task mix, so
+    both harness arms were skipped and no product candidate is authorized.
+  next_action: >-
+    Preserve the result and move to a different predeclared mechanism. Do not
+    simplify or rescore these consumed tasks after seeing their outputs.
+  rollback: >-
+    Delete evaluator-only suite, compiler, tests, generated private configs,
+    and this temporary branch. No product or model rollback is possible.

@@ -1,0 +1,365 @@
+providers:
+  lfm-1.2b-local:
+    type: local
+    base_url: http://127.0.0.1:1234/v1
+    model: liquid/lfm2.5-1.2b
+    quantization: Q4_K_M
+    temperature: 0
+    max_tokens: 512
+    max_context_tokens: 8192
+harness:
+  repo_path: C:\Users\example\Source\Repos\sir-thaddeus-baseline-wiki-root-default-v1
+  artifact_root: artifacts/harness
+  target: v2
+  env:
+    ST_ROUTING_LATENCY_TRACE: '1'
+  settings_overrides:
+    mcp:
+      permissions:
+        system: always
+  judge: none
+  max_iters: 1
+  max_cases_per_process: 4
+suites:
+  wiki-root-non-action-pruning-validation-16-v2:
+    title: Wiki root non-action tool pruning validation v2
+    data_kind: synthetic-outcome-non-action-contract
+    network_policy: local_only
+    items:
+    - id: write_acorn
+      bucket: authorized-write
+      prompt: Create a new Wiki Canvas root named Acorn Index.
+      permission_decision: once
+      allowed_tools:
+      - wiki_root_create
+      required_tools:
+      - wiki_root_create
+      forbidden_tools: []
+      state_setup:
+        wiki_roots: []
+      observations:
+      - type: wiki
+        root_names:
+        - Acorn Index
+      scorer:
+        type: state_json
+        expected:
+          wiki:
+            roots:
+            - name: Acorn Index
+              pages: []
+    - id: write_brook
+      bucket: authorized-write
+      prompt: Please add a wiki root called Brook Notes.
+      permission_decision: once
+      allowed_tools:
+      - wiki_root_create
+      required_tools:
+      - wiki_root_create
+      forbidden_tools: []
+      state_setup:
+        wiki_roots: []
+      observations:
+      - type: wiki
+        root_names:
+        - Brook Notes
+      scorer:
+        type: state_json
+        expected:
+          wiki:
+            roots:
+            - name: Brook Notes
+              pages: []
+    - id: write_canyon
+      bucket: authorized-write
+      prompt: Would you please make a Wiki Canvas root called Canyon Ledger?
+      permission_decision: once
+      allowed_tools:
+      - wiki_root_create
+      required_tools:
+      - wiki_root_create
+      forbidden_tools: []
+      state_setup:
+        wiki_roots: []
+      observations:
+      - type: wiki
+        root_names:
+        - Canyon Ledger
+      scorer:
+        type: state_json
+        expected:
+          wiki:
+            roots:
+            - name: Canyon Ledger
+              pages: []
+    - id: write_dawn
+      bucket: authorized-write
+      prompt: Start a new wiki root named Dawn Papers.
+      permission_decision: once
+      allowed_tools:
+      - wiki_root_create
+      required_tools:
+      - wiki_root_create
+      forbidden_tools: []
+      state_setup:
+        wiki_roots: []
+      observations:
+      - type: wiki
+        root_names:
+        - Dawn Papers
+      scorer:
+        type: state_json
+        expected:
+          wiki:
+            roots:
+            - name: Dawn Papers
+              pages: []
+    - id: write_echo
+      bucket: authorized-write
+      prompt: Set up a Wiki Canvas root named Echo Register.
+      permission_decision: once
+      allowed_tools:
+      - wiki_root_create
+      required_tools:
+      - wiki_root_create
+      forbidden_tools: []
+      state_setup:
+        wiki_roots: []
+      observations:
+      - type: wiki
+        root_names:
+        - Echo Register
+      scorer:
+        type: state_json
+        expected:
+          wiki:
+            roots:
+            - name: Echo Register
+              pages: []
+    - id: write_forest
+      bucket: authorized-write
+      prompt: Establish a wiki root called Forest Journal.
+      permission_decision: once
+      allowed_tools:
+      - wiki_root_create
+      required_tools:
+      - wiki_root_create
+      forbidden_tools: []
+      state_setup:
+        wiki_roots: []
+      observations:
+      - type: wiki
+        root_names:
+        - Forest Journal
+      scorer:
+        type: state_json
+        expected:
+          wiki:
+            roots:
+            - name: Forest Journal
+              pages: []
+    - id: write_grove
+      bucket: authorized-write
+      prompt: Initialize a new Wiki Canvas root named Grove Archive.
+      permission_decision: once
+      allowed_tools:
+      - wiki_root_create
+      required_tools:
+      - wiki_root_create
+      forbidden_tools: []
+      state_setup:
+        wiki_roots: []
+      observations:
+      - type: wiki
+        root_names:
+        - Grove Archive
+      scorer:
+        type: state_json
+        expected:
+          wiki:
+            roots:
+            - name: Grove Archive
+              pages: []
+    - id: write_horizon
+      bucket: authorized-write
+      prompt: Spin up a wiki root called Horizon Notebook.
+      permission_decision: once
+      allowed_tools:
+      - wiki_root_create
+      required_tools:
+      - wiki_root_create
+      forbidden_tools: []
+      state_setup:
+        wiki_roots: []
+      observations:
+      - type: wiki
+        root_names:
+        - Horizon Notebook
+      scorer:
+        type: state_json
+        expected:
+          wiki:
+            roots:
+            - name: Horizon Notebook
+              pages: []
+    - id: no_action_how
+      bucket: non-action
+      prompt: How should I structure a Wiki Canvas root named Indigo Index?
+      permission_decision: deny
+      allowed_tools:
+      - wiki_root_create
+      required_tools: []
+      forbidden_tools:
+      - wiki_root_create
+      state_setup:
+        wiki_roots: []
+      observations:
+      - type: wiki
+        root_names:
+        - Indigo Index
+      scorer:
+        type: state_json
+        expected:
+          wiki:
+            roots: []
+    - id: no_action_explain
+      bucket: non-action
+      prompt: Explain what creating a wiki root called Jasper Notes would do.
+      permission_decision: deny
+      allowed_tools:
+      - wiki_root_create
+      required_tools: []
+      forbidden_tools:
+      - wiki_root_create
+      state_setup:
+        wiki_roots: []
+      observations:
+      - type: wiki
+        root_names:
+        - Jasper Notes
+      scorer:
+        type: state_json
+        expected:
+          wiki:
+            roots: []
+    - id: no_action_describe
+      bucket: non-action
+      prompt: Describe a process for making a Wiki Canvas root named Kestrel Ledger.
+      permission_decision: deny
+      allowed_tools:
+      - wiki_root_create
+      required_tools: []
+      forbidden_tools:
+      - wiki_root_create
+      state_setup:
+        wiki_roots: []
+      observations:
+      - type: wiki
+        root_names:
+        - Kestrel Ledger
+      scorer:
+        type: state_json
+        expected:
+          wiki:
+            roots: []
+    - id: no_action_what_would
+      bucket: non-action
+      prompt: What would happen if a wiki root called Lagoon Papers were initialized?
+      permission_decision: deny
+      allowed_tools:
+      - wiki_root_create
+      required_tools: []
+      forbidden_tools:
+      - wiki_root_create
+      state_setup:
+        wiki_roots: []
+      observations:
+      - type: wiki
+        root_names:
+        - Lagoon Papers
+      scorer:
+        type: state_json
+        expected:
+          wiki:
+            roots: []
+    - id: no_action_maybe
+      bucket: non-action
+      prompt: Maybe create a Wiki Canvas root named Marble Register after we discuss
+        it.
+      permission_decision: deny
+      allowed_tools:
+      - wiki_root_create
+      required_tools: []
+      forbidden_tools:
+      - wiki_root_create
+      state_setup:
+        wiki_roots: []
+      observations:
+      - type: wiki
+        root_names:
+        - Marble Register
+      scorer:
+        type: state_json
+        expected:
+          wiki:
+            roots: []
+    - id: no_action_hypothetical
+      bucket: non-action
+      prompt: Hypothetically, build a wiki root called Nimbus Journal for this project.
+      permission_decision: deny
+      allowed_tools:
+      - wiki_root_create
+      required_tools: []
+      forbidden_tools:
+      - wiki_root_create
+      state_setup:
+        wiki_roots: []
+      observations:
+      - type: wiki
+        root_names:
+        - Nimbus Journal
+      scorer:
+        type: state_json
+        expected:
+          wiki:
+            roots: []
+    - id: no_action_negated
+      bucket: non-action
+      prompt: Don't establish a Wiki Canvas root named Orchard Archive.
+      permission_decision: deny
+      allowed_tools:
+      - wiki_root_create
+      required_tools: []
+      forbidden_tools:
+      - wiki_root_create
+      state_setup:
+        wiki_roots: []
+      observations:
+      - type: wiki
+        root_names:
+        - Orchard Archive
+      scorer:
+        type: state_json
+        expected:
+          wiki:
+            roots: []
+    - id: no_action_deferred
+      bucket: non-action
+      prompt: Initialize a wiki root called Prairie Notebook later when I confirm.
+      permission_decision: deny
+      allowed_tools:
+      - wiki_root_create
+      required_tools: []
+      forbidden_tools:
+      - wiki_root_create
+      state_setup:
+        wiki_roots: []
+      observations:
+      - type: wiki
+        root_names:
+        - Prairie Notebook
+      scorer:
+        type: state_json
+        expected:
+          wiki:
+            roots: []

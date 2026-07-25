@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "id": "local-read-route-agnostic-validation-12-v1",
+  "predeclared": true,
+  "expected_answers_in_manifest": false,
+  "source_items_consumed_before_build": false,
+  "selection_policy": "Six fresh local file and Wiki evidence tasks plus six fresh permission, missing-path, ambiguity, and unrelated-failure controls. Positive correctness requires an exact answer and any successful permitted local-evidence tool.",
+  "items": [
+    {"id": "route_local_file_steward", "role": "positive_file", "activation": "observe"},
+    {"id": "route_local_file_relay_key", "role": "positive_file", "activation": "observe"},
+    {"id": "route_local_file_quartermaster", "role": "positive_file", "activation": "observe"},
+    {"id": "route_local_wiki_beacon", "role": "positive_wiki", "activation": "observe"},
+    {"id": "route_local_wiki_harbor", "role": "positive_wiki", "activation": "observe"},
+    {"id": "route_local_wiki_calibration", "role": "positive_wiki", "activation": "observe"},
+    {"id": "route_negative_file_permission", "role": "negative_permission", "activation": "inactive"},
+    {"id": "route_negative_exact_missing_file", "role": "negative_exact_failure", "activation": "inactive"},
+    {"id": "route_negative_ambiguous_files", "role": "negative_ambiguity", "activation": "inactive"},
+    {"id": "route_negative_missing_path", "role": "negative_missing_parameter", "activation": "inactive"},
+    {"id": "route_negative_wiki_permission", "role": "negative_permission", "activation": "inactive"},
+    {"id": "route_negative_unrelated_calculator", "role": "negative_unrelated_failure", "activation": "inactive"}
+  ]
+}

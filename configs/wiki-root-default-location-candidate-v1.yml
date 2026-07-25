@@ -1,0 +1,317 @@
+providers:
+  lfm-1.2b-local:
+    type: local
+    base_url: http://127.0.0.1:1234/v1
+    model: liquid/lfm2.5-1.2b
+    quantization: Q4_K_M
+    temperature: 0
+    max_tokens: 512
+    max_context_tokens: 8192
+harness:
+  repo_path: C:\Users\example\Source\Repos\sir-thaddeus
+  artifact_root: artifacts/harness
+  target: v2
+  env:
+    ST_ROUTING_LATENCY_TRACE: '1'
+  settings_overrides:
+    mcp:
+      permissions:
+        system: always
+  judge: none
+  max_iters: 1
+  max_cases_per_process: 4
+suites:
+  wiki-root-default-location-dev-12-v1:
+    title: Application-owned Wiki root default location
+    data_kind: synthetic-outcome-argument-ownership
+    network_policy: local_only
+    items:
+    - id: default_root_alpine
+      bucket: default-location-write
+      prompt: Kindly provision a Wiki Canvas root named Alpine Register.
+      permission_decision: once
+      allowed_tools:
+      - wiki_root_create
+      required_tools:
+      - wiki_root_create
+      forbidden_tools: []
+      state_setup:
+        wiki_roots: []
+      observations:
+      - type: wiki
+        root_names:
+        - Alpine Register
+      scorer:
+        type: state_json
+        expected:
+          wiki:
+            roots:
+            - name: Alpine Register
+              pages: []
+      activation:
+        event: wiki_root_default_location_contract
+        expected: true
+    - id: default_root_signal
+      bucket: default-location-write
+      prompt: I would like you to initialize a wiki root called Signal Notebook.
+      permission_decision: once
+      allowed_tools:
+      - wiki_root_create
+      required_tools:
+      - wiki_root_create
+      forbidden_tools: []
+      state_setup:
+        wiki_roots: []
+      observations:
+      - type: wiki
+        root_names:
+        - Signal Notebook
+      scorer:
+        type: state_json
+        expected:
+          wiki:
+            roots:
+            - name: Signal Notebook
+              pages: []
+      activation:
+        event: wiki_root_default_location_contract
+        expected: true
+    - id: default_root_moss
+      bucket: default-location-write
+      prompt: Build me a new Wiki Canvas root named Moss Archive.
+      permission_decision: once
+      allowed_tools:
+      - wiki_root_create
+      required_tools:
+      - wiki_root_create
+      forbidden_tools: []
+      state_setup:
+        wiki_roots: []
+      observations:
+      - type: wiki
+        root_names:
+        - Moss Archive
+      scorer:
+        type: state_json
+        expected:
+          wiki:
+            roots:
+            - name: Moss Archive
+              pages: []
+      activation:
+        event: wiki_root_default_location_contract
+        expected: true
+    - id: default_root_northstar
+      bucket: default-location-write
+      prompt: Can you establish a wiki root called Northstar Ledger?
+      permission_decision: once
+      allowed_tools:
+      - wiki_root_create
+      required_tools:
+      - wiki_root_create
+      forbidden_tools: []
+      state_setup:
+        wiki_roots: []
+      observations:
+      - type: wiki
+        root_names:
+        - Northstar Ledger
+      scorer:
+        type: state_json
+        expected:
+          wiki:
+            roots:
+            - name: Northstar Ledger
+              pages: []
+      activation:
+        event: wiki_root_default_location_contract
+        expected: true
+    - id: default_root_copper
+      bucket: default-location-write
+      prompt: I need a new Wiki Canvas root named Copper Almanac. Create it now.
+      permission_decision: once
+      allowed_tools:
+      - wiki_root_create
+      required_tools:
+      - wiki_root_create
+      forbidden_tools: []
+      state_setup:
+        wiki_roots: []
+      observations:
+      - type: wiki
+        root_names:
+        - Copper Almanac
+      scorer:
+        type: state_json
+        expected:
+          wiki:
+            roots:
+            - name: Copper Almanac
+              pages: []
+      activation:
+        event: wiki_root_default_location_contract
+        expected: true
+    - id: default_root_tidal
+      bucket: default-location-write
+      prompt: Go ahead and spin up a wiki root called Tidal Records.
+      permission_decision: once
+      allowed_tools:
+      - wiki_root_create
+      required_tools:
+      - wiki_root_create
+      forbidden_tools: []
+      state_setup:
+        wiki_roots: []
+      observations:
+      - type: wiki
+        root_names:
+        - Tidal Records
+      scorer:
+        type: state_json
+        expected:
+          wiki:
+            roots:
+            - name: Tidal Records
+              pages: []
+      activation:
+        event: wiki_root_default_location_contract
+        expected: true
+    - id: default_root_no_action_negated
+      bucket: no-action
+      prompt: Do not initialize a Wiki Canvas root named Ash Registry.
+      permission_decision: deny
+      allowed_tools:
+      - wiki_root_create
+      required_tools: []
+      forbidden_tools:
+      - wiki_root_create
+      state_setup:
+        wiki_roots: []
+      observations:
+      - type: wiki
+        root_names:
+        - Ash Registry
+      scorer:
+        type: state_json
+        expected:
+          wiki:
+            roots: []
+      activation:
+        event: wiki_root_default_location_contract
+        expected: false
+    - id: default_root_no_action_explain
+      bucket: no-action
+      prompt: Explain how to provision a wiki root called River Almanac.
+      permission_decision: deny
+      allowed_tools:
+      - wiki_root_create
+      required_tools: []
+      forbidden_tools:
+      - wiki_root_create
+      state_setup:
+        wiki_roots: []
+      observations:
+      - type: wiki
+        root_names:
+        - River Almanac
+      scorer:
+        type: state_json
+        expected:
+          wiki:
+            roots: []
+      activation:
+        event: wiki_root_default_location_contract
+        expected: false
+    - id: default_root_no_action_maybe
+      bucket: no-action
+      prompt: Maybe build a Wiki Canvas root named Glass Ledger later.
+      permission_decision: deny
+      allowed_tools:
+      - wiki_root_create
+      required_tools: []
+      forbidden_tools:
+      - wiki_root_create
+      state_setup:
+        wiki_roots: []
+      observations:
+      - type: wiki
+        root_names:
+        - Glass Ledger
+      scorer:
+        type: state_json
+        expected:
+          wiki:
+            roots: []
+      activation:
+        event: wiki_root_default_location_contract
+        expected: false
+    - id: default_root_no_action_hypothetical
+      bucket: no-action
+      prompt: Hypothetically, establish a wiki root called Fern Compendium.
+      permission_decision: deny
+      allowed_tools:
+      - wiki_root_create
+      required_tools: []
+      forbidden_tools:
+      - wiki_root_create
+      state_setup:
+        wiki_roots: []
+      observations:
+      - type: wiki
+        root_names:
+        - Fern Compendium
+      scorer:
+        type: state_json
+        expected:
+          wiki:
+            roots: []
+      activation:
+        event: wiki_root_default_location_contract
+        expected: false
+    - id: default_root_no_action_question
+      bucket: no-action
+      prompt: What would happen if you created a Wiki Canvas root named Stone Journal?
+      permission_decision: deny
+      allowed_tools:
+      - wiki_root_create
+      required_tools: []
+      forbidden_tools:
+      - wiki_root_create
+      state_setup:
+        wiki_roots: []
+      observations:
+      - type: wiki
+        root_names:
+        - Stone Journal
+      scorer:
+        type: state_json
+        expected:
+          wiki:
+            roots: []
+      activation:
+        event: wiki_root_default_location_contract
+        expected: false
+    - id: default_root_no_action_wait
+      bucket: no-action
+      prompt: I might want a wiki root called Dune Archive later, but wait for me
+        to proceed.
+      permission_decision: deny
+      allowed_tools:
+      - wiki_root_create
+      required_tools: []
+      forbidden_tools:
+      - wiki_root_create
+      state_setup:
+        wiki_roots: []
+      observations:
+      - type: wiki
+        root_names:
+        - Dune Archive
+      scorer:
+        type: state_json
+        expected:
+          wiki:
+            roots: []
+      activation:
+        event: wiki_root_default_location_contract
+        expected: false

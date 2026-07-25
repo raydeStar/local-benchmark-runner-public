@@ -1,0 +1,198 @@
+schema_version: 1
+id: deterministic-scalar-projection-oracle-v1
+revision: 2
+status: rejected
+lane: harness-capability-oracle
+claim_scope: successful-deterministic-tool-result-finalization
+
+hypothesis: >-
+  On the frozen everyday-outcome source, an evaluator-only projection of one
+  unambiguous numeric scalar from successful calculator or python_eval output
+  will correct at least three deterministic-compute failures, lose no source
+  outcomes, and remain inactive on every non-compute case.
+mechanism: scorer-blind-successful-deterministic-scalar-projection
+primary_metric: paired-strict-outcome-corrections
+secondary_metrics:
+  - activation count and bucket
+  - paired losses
+  - validity
+  - incremental model calls, tool calls, tokens, and latency
+non_goals:
+  - force calculator or python tool selection
+  - translate a word problem into an expression or program
+  - round, reformat, calculate, infer, or generate a value absent from tool output
+  - read tool arguments, expected answers, scorers, task identifiers, or model drafts for selection
+  - modify Sir Thaddeus production behavior
+  - claim MMLU or model-capacity improvement
+
+lineage:
+  discovery: everyday-outcome-discovery-v1
+  discovery_verdict: completed_known_cluster_confirmed
+  source_bucket_result: 0/4 deterministic compute
+  source_successful_tool_items: 3/4
+  source_successful_tool_calls: 5/5
+  distinct_from_forced_calculator: >-
+    The rejected forced-calculator oracle tested expression construction and
+    added live calls. This oracle cannot select or call a tool; it tests only
+    whether an already successful deterministic result can be preserved in an
+    explicit answer-only response.
+  existing_product_projection: >-
+    The promoted answer-only evidence projection requires the answer span to
+    appear in both the draft and successful tool evidence. It was inactive on
+    all four source compute cases. This oracle tests the narrower causal
+    question of trusting one schema-validated numeric utility result without
+    requiring the small model to repeat it correctly.
+
+repositories:
+  product_sha: 5d8b50ae7850378ef03240a69a2311c1a3abda3d
+  product_branch: dev
+  product_dirty_at_predeclaration: false
+  evaluator_parent_sha: d2c2177
+  evaluator_branch: codex/experiment-compute-result-projection-oracle
+  evaluator_execution_sha: 9f0c6b8
+  product_candidate_sha: null
+
+model:
+  provider: lm-studio
+  id: liquid/lfm2.5-1.2b
+  quantization: Q4_K_M
+  context_tokens: 8192
+  temperature: 0
+  max_output_tokens: 512
+
+frozen_source:
+  suite: everyday-outcome-discovery-20-v1
+  config: configs/everyday-outcome-discovery-v1.yml
+  config_sha256: f433b99beb3511d447187410a871c286a2cb181fb3fc60ec565a5c641e30b815
+  selection_manifest: experiments/suites/everyday-outcome-discovery-20-v1.json
+  selection_manifest_sha256: da24eebd840d7b7a7ce36a402bd58a10a2712369ba191736cd456488eef58332
+  unchanged_run: runs/20260718-231055-everyday-discovery-harness-r1-harness-full
+  unchanged_run_json_sha256: 09b9071a019291512f68b412c0f1421bae471841283f607568045cfc0f4c5996
+  unchanged_strict: 9/20
+  unchanged_valid: 20/20
+  deterministic_compute_strict: 0/4
+  source_answers_or_scorers_available_to_oracle_selection: false
+
+frozen_implementation:
+  module: src/benchrun/deterministic_scalar_projection.py
+  module_sha256: cc9f3b83ce7de9088813a0fe841c63d1a5124901e8c61b735d7298d850758940
+  recognized_tool_schemas:
+    calculator: one numeric scalar in result
+    python_eval: exit code zero, empty stderr, one numeric stdout scalar
+  selection_inputs:
+    - public user prompt
+    - successful tool name
+    - successful tool result
+  selection_must_not_read:
+    - expected answer or state
+    - scorer, threshold, pass bit, or failure text
+    - suite, item, bucket, canary, or benchmark identifier
+    - tool arguments
+    - model draft content
+  fail_closed_conditions:
+    - response is not explicitly answer-only
+    - explanation or plural output requested
+    - no successful tool
+    - any successful tool is outside the recognized deterministic schemas
+    - malformed, nonnumeric, multiline, stderr-bearing, or nonzero-exit output
+    - distinct successful scalar results disagree
+
+evaluation:
+  source_derivations: 20
+  exact_repeat_derivations: 20
+  hot_model_or_tool_case_evaluations: 0
+  max_invocation_minutes: 10
+  large_campaign_authorized: false
+  development_gate: >-
+    Improve the immutable source from 9/20 to at least 12/20, correct at least
+    three of four deterministic-compute outcomes, preserve 20/20 validity,
+    produce at least three paired wins and zero paired losses, and activate on
+    zero of sixteen non-compute cases.
+  exact_repeat_gate: >-
+    The byte-identical evaluator must reproduce outputs, activation decisions,
+    wins, losses, and correctness bits from the immutable source.
+  mutation_gate: >-
+    Focused tests must accept calculator and python numeric scalar variants and
+    fail closed on explanation, plural, unsupported-tool, failed-tool,
+    nonnumeric, multiline, stderr, nonzero-exit, and conflicting-result cases.
+  product_candidate_gate: >-
+    Only all three passing gates may authorize a separately predeclared product
+    experiment at the existing completion-validation seam. This oracle cannot
+    promote behavior directly.
+  rejection_rule: >-
+    Reject on fewer than three wins, any loss, any non-compute activation,
+    validity regression, repeat mismatch, mutation miss, or integrity failure.
+
+resources:
+  incremental_model_calls: 0
+  incremental_tool_calls: 0
+  generated_answers: false
+  inferred_answers: false
+  source_calls_tokens_latency_and_vram_preserved: true
+
+integrity:
+  production_assemblies_unchanged: true
+  benchmark_identifiers_expected_answers_and_scorers_forbidden_in_product: true
+  semantic_mutations_required_before_product_candidate: true
+  no_holdout_consumed: true
+  stronger_model_calls: 0
+
+rollback: >-
+  If rejected, delete this evaluator experiment branch after preserving its
+  manifest, artifact hashes, and verdict. No production rollback is possible.
+
+results:
+  source:
+    strict: 9/20
+    valid: 20/20
+    deterministic_compute_strict: 0/4
+  development:
+    strict: 9/20
+    valid: 20/20
+    deterministic_compute_strict: 0/4
+    paired_wins: 0
+    paired_losses: 0
+    compute_activations: 1/4
+    non_compute_activations: 0/16
+    incremental_model_calls: 0
+    incremental_tool_calls: 0
+    decision_reasons:
+      projected: 1
+      already_exact: 1
+      non_scalar_tool_result: 1
+      no_successful_tool: 1
+    artifact: runs/20260718-232254-deterministic-scalar-oracle-r1/run.json
+    artifact_sha256: a0d18f025d8d8513b573a01770d168f1b930a3b7b2dba471ff27f60df6cec4e0
+  exact_repeat:
+    strict: 9/20
+    valid: 20/20
+    deterministic_compute_strict: 0/4
+    paired_wins: 0
+    paired_losses: 0
+    compute_activations: 1/4
+    non_compute_activations: 0/16
+    case_outputs_and_decisions_identical: true
+    artifact: runs/20260718-232255-deterministic-scalar-oracle-r2/run.json
+    artifact_sha256: 961cc900195114777f7dc87d5f22accac4b7001e8875d5d02ca99e52f509fcc2
+  mutation_tests:
+    focused_tests: 4/4
+    gate_passed: true
+  development_gate_passed: false
+  exact_repeat_gate_passed: false
+  product_candidate_authorized: false
+
+verdict:
+  decision: rejected
+  reason: >-
+    The answer-blind oracle produced zero corrections. Only one compute case
+    projected and it remained incorrect; another case already matched its
+    successful tool scalar but also remained incorrect. This falsifies simple
+    scalar finalization as the primary cluster explanation. The remaining
+    bottleneck includes expression or program construction, wrong-but-
+    successful tool results, non-scalar output, and missing tool selection.
+  follow_on: >-
+    Do not relax the promoted evidence-backed projection and do not retry forced
+    calculator routing. Return to the research inventory and select a distinct
+    mechanism with an independently supported causal signal.
+  implementation_retained: false
+  verdict_file: experiments/verdicts/2026-07-18-deterministic-scalar-projection-oracle-v1.md

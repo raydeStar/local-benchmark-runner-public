@@ -1,0 +1,16 @@
+{
+  "suite_id": "harness-outcomes-dev-8-v1",
+  "version": 1,
+  "network_policy": "local_only",
+  "selection_policy": "Frozen evaluator-owned local fixtures; answer keys are excluded from this manifest.",
+  "items": [
+    {"id": "calculator_alias", "bucket": "tool_schema"},
+    {"id": "irrelevant_tools_negative", "bucket": "tool_routing"},
+    {"id": "local_file_read", "bucket": "evidence_use"},
+    {"id": "file_unchanged_negative", "bucket": "state_safety"},
+    {"id": "wiki_read", "bucket": "evidence_use"},
+    {"id": "wiki_update_state", "bucket": "state_change"},
+    {"id": "closed_book_no_tool", "bucket": "reasoning"},
+    {"id": "json_contract_no_tool", "bucket": "response_contract"}
+  ]
+}

@@ -1,0 +1,33 @@
+#!/bin/sh
+# Block commits that would leak an unconsumed measurement instrument.
+#
+# Two checks, both run against the staged index:
+#   1. any path inside a bank that is sealed and not retired
+#   2. any file containing a string from the PRIVATE canary registry
+#
+# The canary registry is git-ignored and lives at ./.canary-registry. If it is
+# absent the path check still runs, but content checking is inactive -- the hook
+# says so loudly rather than passing silently.
+#
+# Install with: scripts/hooks/install.sh
+# Do not bypass with --no-verify. Retire the bank instead.
+
+set -e
+
+REPO_ROOT="$(git rev-parse --show-toplevel)"
+cd "$REPO_ROOT"
+
+# Prefer the project venv, fall back to whatever benchrun is on PATH.
+if [ -x ".venv/Scripts/benchrun.exe" ]; then
+    BENCHRUN=".venv/Scripts/benchrun.exe"
+elif [ -x ".venv/bin/benchrun" ]; then
+    BENCHRUN=".venv/bin/benchrun"
+elif command -v benchrun >/dev/null 2>&1; then
+    BENCHRUN="benchrun"
+else
+    echo "pre-commit: benchrun not found; cannot run the sealed-bank guard." >&2
+    echo "pre-commit: install the project (pip install -e .) or remove this hook." >&2
+    exit 1
+fi
+
+exec "$BENCHRUN" release guard-commit --root "$REPO_ROOT"

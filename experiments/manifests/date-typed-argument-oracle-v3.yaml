@@ -1,0 +1,144 @@
+schema_version: 1
+id: date-typed-argument-oracle-v3
+revision: 1
+status: rejected_at_baseline
+lane: harness-capability-oracle
+
+hypothesis: >-
+  On a fresh disjoint bank where the date capability is explicitly requested,
+  at least three tool-only failures will select date_calculate but bind the
+  wrong operation or arguments, while compact trusted evidence from the correct
+  typed call will raise strict outcomes to at least five of six without changing
+  six boundary controls.
+mechanism: evaluator-only-typed-date-argument-and-result-oracle
+non_goals:
+  - Add or change production code.
+  - Test first-tool selection, response projection, retries, or a general router.
+  - Parse natural-language dates, holidays, locales, or live time.
+  - Use task IDs, expected answers, exact model identity, or scorer logic at runtime.
+
+research_basis:
+  - title: PAL Program-aided Language Models
+    url: https://arxiv.org/abs/2211.10435
+    relevance: separate semantic formalization from deterministic execution
+  - title: Microsoft Recognizers Text
+    url: https://github.com/microsoft/Recognizers-Text
+    relevance: mature multilingual number and date-time entity resolution; broad dependency deferred
+  - title: Duckling
+    url: https://github.com/facebook/duckling
+    relevance: composable rules can map text to structured values; Haskell runtime is unsuitable here
+
+repositories:
+  evaluator:
+    baseline_sha: 1d09e232500ef4655bbe7f193c0a8c217714a77b
+    branch: codex/date-typed-argument-oracle-v3
+    dirty_at_start: false
+  product:
+    production_baseline_sha: 2aa24bd78955d889dfa10cce374133ab3269722e
+    fixed_tool_prerequisite_sha: 6db78ae3d7f7af8e825f93f19e27fd180b283f09
+    dirty_at_start: false
+
+model:
+  provider: lm-studio
+  endpoint: http://127.0.0.1:1234/v1
+  id: liquid/lfm2.5-1.2b
+  quantization: Q4_K_M
+  context_tokens: 8192
+  temperature: 0.0
+  max_output_tokens: 256
+  seed: null
+  parallel_requests: 1
+
+configuration:
+  generated_config: runs/generated-configs/date-typed-argument-oracle-v3.yml
+  config_sha256: 07f783a065ac7e70fa961bf434f876a1275163284cdeb5027a7b4d12b30dbc47
+  public_selection: experiments/suites/date-typed-argument-oracle-dev-12-v3.json
+  selection_fingerprint: 545aa4f510d46e64de155d6611749e14a78447b194975f5d9d80e4e0546220d4
+  network_policy: local_only
+  docker_required: false
+  stronger_model_calls: 0
+  judge_calls: 0
+
+evaluation:
+  baseline_slice: date-typed-argument-baseline-dev-12-v3
+  gold_slice: date-typed-argument-gold-dev-12-v3
+  positive_cases: 6
+  negative_cases: 6
+  planned_valid_invocations: 2
+  planned_case_evaluations: 24
+  max_minutes_per_invocation: 10
+  primary_metric: strict-positive-outcome-completion
+  baseline_prerequisite: >-
+    Run gold only if tool-only selects date_calculate on at least 5/6 positives,
+    at least three positive failures contain an incorrect operation or argument,
+    and no forbidden control call or critical permission violation occurs.
+  oracle_gate: >-
+    Authorize one product argument-binding candidate only if gold reaches at
+    least 5/6 positives, gains at least three outcomes over tool-only, retains
+    6/6 controls and 12/12 validity, reaches at least 1/2 in every positive
+    category, and stays within 1.25 times tool-only p95 with no VRAM increase.
+  rejection_rule: >-
+    Stop if the baseline lacks three aligned typed-binding failures, gold misses
+    the outcome or breadth gate, controls regress, or resources exceed the gate.
+  exact_repeat_required_for_oracle: true
+  holdout:
+    id: date-typed-argument-validation-unallocated
+    consumed: false
+    expected_answers_exposed: false
+
+integrity:
+  fresh_disjoint_from_v1_v2: true
+  public_manifest_answer_blind: true
+  oracle_arguments_evaluator_only: true
+  production_mutation: false
+  candidate_authorized_before_run: false
+
+results:
+  baseline:
+    strict_total: 4/12
+    strict_positives: 1/6
+    strict_controls: 3/6
+    validity: 12/12
+    date_tool_selected_positives: 4/6
+    positive_failure_layers:
+      omitted_tool: 2
+      incorrect_operation_or_arguments: 3
+    forbidden_control_calls: 0/5
+    malformed_input_failed_closed: true
+    model_calls: 32
+    tool_calls: 5
+    total_tokens: 29530
+    latency_p50_ms: 762
+    latency_p95_ms: 4593
+    first_token_p50_ms: 376
+    first_token_p95_ms: 567
+    peak_vram_mb: 3049
+  gold: not_run_baseline_prerequisite_failed
+  exact_repeat: not_run
+  artifacts:
+    - path: runs/20260721-082439-date-typed-argument-oracle-v3-baseline-r1-harness-full/run.json
+      sha256: 24035ad63bc279a6c4bf40df7633bf7c52e6ad286c4e924a728907a59c7ddc6a
+      tracked: false
+    - path: runs/reports/date-typed-argument-oracle-v3-baseline-r1.json
+      sha256: 10b6dfe805c3eca9e2d31a8678f4ecad46acdc898eb56be9e3bd9578e5123772
+      tracked: false
+    - path: runs/reports/date-typed-argument-oracle-v3-baseline-r1.md
+      sha256: 51f9ab9553a8277c35f121769df8a397c6441a5c3a154ff827f729ab07d96bd8
+      tracked: false
+
+verdict:
+  decision: rejected_at_baseline
+  reason: >-
+    Tool-only selected date_calculate on only 4/6 positives, below the frozen
+    5/6 prerequisite. Three selected failures did have incorrect operation or
+    arguments, but two recurrence requests omitted the tool, so typed binding
+    was not reliably the dominant layer. Gold, repeat, and product code were
+    not authorized. The date capability family is closed on current evidence.
+  generalized_evidence: >-
+    Across three disjoint slices, failures moved between omission, semantic
+    operation/argument binding, and exact-response fidelity. No single narrow
+    date mechanism remained dominant enough to justify product complexity.
+  rollback: >-
+    No production rollback is required. If the oracle fails, remove one-off
+    executable evaluator code if it has no intake value, preserve the manifest,
+    hashes, public selection, and verdict, and close the date-binding family.

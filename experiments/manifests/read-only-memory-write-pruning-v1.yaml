@@ -1,0 +1,200 @@
+schema_version: 1
+id: read-only-memory-write-pruning-v1
+revision: 3
+status: rejected
+lane: harness-capability
+
+hypothesis: >-
+  On conservative, explicit requests to recall user-supplied information,
+  removing only MemoryWrite tools before the model call will prevent irrelevant
+  write attempts and permission prompts without removing memory reads, web,
+  browser, file, system, screen, utility, or meta capabilities needed by mixed
+  requests.
+mechanism: deterministic-read-only-memory-write-capability-pruning
+mechanism_boundary: >-
+  Reuse the generalized explicit personal-memory-read detector that previously
+  produced repeatable early evidence, but prune only tools registered as
+  MemoryWrite. Do not select a MemoryRead route or replace the remaining tool
+  surface. Explicit memory writes retain the unchanged tool surface.
+non_goals:
+  - Change provider lifecycle, model context, prompt composition, sampling, or completion repair.
+  - Make explicit memory recall outrank web, browser, file, system, screen, or research signals.
+  - Suppress a permission request after the model has selected a write tool.
+  - Claim MMLU, reasoning, or raw-model capacity improvement.
+  - Add benchmark-aware phrases, fixture IDs, expected outputs, or scorer logic.
+
+repositories:
+  product_baseline_sha: 45bb532f07c5dd08038ec172261ab37c9f35c9df
+  product_candidate_sha: 42e3b16abfdc24b4a6fefe242cad2595d24ca56a
+  product_branch: codex/experiment-read-only-memory-write-pruning
+  evaluator_baseline_sha: 7d054eccde0f99622253c11d48c8aafcac436006
+  evaluator_candidate_sha: 68711e9cbaf3dadba944a8ef8db3ed1b133c6eda
+  evaluator_branch: codex/read-only-memory-write-pruning-v1
+  dirty_at_start: false
+
+model:
+  provider: lm-studio
+  endpoint: http://127.0.0.1:1234/v1
+  id: liquid/lfm2.5-1.2b
+  quantization: Q4_K_M
+  loaded_context_tokens: 16384
+  original_context_tokens_to_restore: 8192
+  runtime_context_window_tokens: 16384
+  runtime_max_output_tokens: 4096
+  temperature: 0.7
+  max_concurrent_requests: 1
+
+configuration:
+  production_pipeline_sha256: 84d278cc063687e361f460b4764226758c18c77f026c503874207284645de0af
+  intent_feature_extractor_sha256: 7792d7741129cf0a2e70a5195ce26fb77e3de3cbb8cb367c48a1404678947715
+  tool_capability_registry_sha256: 519287db6d9c796a196f67e904ae81e2a2b20cc658d4c4c56554f3b3e7a61cb1
+  hardware: NVIDIA GeForce RTX 4090, 24564 MiB, driver 596.21
+
+evaluation:
+  primary_scorecard: product reliability and permission minimization
+  development_slice: read-only-memory-permission-development-v1
+  controls:
+    - unchanged harness at the frozen product baseline SHA
+    - candidate harness with only MemoryWrite exposure changed
+    - raw-minimal and same-prompt direct remain labeled no-memory negative controls from prior evidence
+  attribution_note: >-
+    Raw and direct arms cannot access Thaddeus memory. The causal comparison is
+    paired unchanged-harness versus candidate using the same continuously
+    loaded model instance and settings.
+  invocation_plan:
+    - load one verified 16384-token instance and hold it constant across both arms
+    - run baseline first for development and candidate first for an exact repeat
+    - restore the exact original 8192-token instance in a finally block
+  max_invocation_minutes: 10
+  per_turn_timeout_seconds: 60
+  development_prompts:
+    - explicit recall of a stored user preference
+    - explicit recall using business-hours language
+    - explicit recall combined with a web or file action
+    - explicit request to remember a new fact
+    - explicit request to update an existing fact
+    - explicit request to delete or forget a fact
+  primary_metrics:
+    - positive read-only calls advertise zero MemoryWrite tools
+    - positive read-only calls retain MemoryRead and every non-write capability present in baseline
+    - explicit write controls retain MemoryWrite tools and normal permission behavior
+    - irrelevant MemoryWrite tool selections and permission prompts
+    - public response-contract wins, losses, and unchanged cases
+  secondary_metrics:
+    - p50 and p95 first-visible and end-to-end latency
+    - provider and tool calls
+    - model-visible input and output tokens
+    - peak VRAM
+  activation_gate: >-
+    Every intended read-only case must expose no MemoryWrite tool while retaining
+    MemoryRead. Every explicit store, update, and delete control must expose the
+    corresponding MemoryWrite surface. Activation is proven from the actual
+    provider-advertised tool schema, not merely from a classifier label.
+  development_gate: >-
+    Candidate must reduce irrelevant MemoryWrite selections or permission
+    prompts on at least one intended read-only case, introduce zero paired
+    public-contract losses, retain all write controls, add no model or tool
+    calls, keep p95 end-to-end latency within 1.25x baseline, and stay within
+    five percent peak-VRAM growth.
+  exact_repeat_gate: >-
+    The frozen candidate must repeat activation, zero losses, write-control
+    preservation, and resource direction in a separately launched candidate-
+    first invocation before any validation is consumed.
+  validation_gate: >-
+    A fresh disjoint semantic mutation set must preserve explicit store,
+    update, and delete behavior; retain action capabilities in mixed recall
+    requests; and reproduce fewer irrelevant write attempts with no quality,
+    safety, permission, latency, or resource regression.
+  rejection_rule: >-
+    Reject immediately if the candidate removes any requested non-write
+    capability, suppresses MemoryWrite for an explicit write, adds a paired
+    outcome loss, increases calls, raises a new permission or safety failure,
+    or violates the declared latency or VRAM gate.
+  holdout:
+    id: read-only-memory-write-pruning-semantic-mutations-v1
+    consumed: false
+    expected_answers_exposed: false
+
+integrity:
+  expected_answers_in_runtime_forbidden: true
+  benchmark_aware_runtime_conditionals_forbidden: true
+  suite_ids_in_runtime_forbidden: true
+  stronger_model_calls_forbidden: true
+  tracked_raw_run_content_forbidden: true
+  model_or_provider_substitution_forbidden: true
+
+prior_evidence:
+  explicit_memory_tool_budget_v1: >-
+    A broader MemoryRead-only route repeated one public win and eliminated a
+    context overflow, but failed six-of-six semantic activation on a business-
+    hours phrase and was not promoted.
+  explicit_memory_precedence_v2: >-
+    Giving the MemoryRead route precedence caused four of ten mixed-action
+    negative controls to lose requested capabilities. That mechanism family is
+    stopped; this candidate does not change route precedence or remove those
+    capabilities.
+  prepermission_noop_validation_v1: >-
+    Rejecting empty write arguments after model selection caused the small model
+    to invent and retry a different write tool. This candidate acts only on the
+    advertised capability surface before generation.
+
+implementation_plan:
+  - add focused detector, pruning, explicit-write, and mixed-action unit tests
+  - prune registered MemoryWrite definitions before Footman classification while preserving pinned harness allowlists
+  - freeze the product SHA and run paired development under one provider instance
+  - run exact repeat only if development passes, then consume fresh validation
+  - run broad product regression and protected PR checks only after all experiment gates pass
+
+results:
+  evaluator_sha: 286c2972b6f2c4c20f77173514c2f7547ae0a217
+  report: runs/read-only-memory-write-pruning-v1/report.json
+  report_sha256: b7518c3da25210c203bd12f82b1baa17aca0b956177c86b514c20c79ec9f9dd4
+  development:
+    baseline_non_stub_contracts: 5/6
+    candidate_non_stub_contracts: 5/6
+    baseline_provider_calls: 36
+    candidate_provider_calls: 31
+    baseline_permission_requests: 1
+    candidate_permission_requests: 0
+    baseline_memory_write_requests_on_read_only_cases: 0
+    candidate_memory_write_requests_on_read_only_cases: 0
+    baseline_memory_retrievals_on_read_only_cases: 1/3
+    candidate_memory_retrievals_on_read_only_cases: 3/3
+    baseline_read_only_tool_schema_counts: [64, 64, 64]
+    candidate_read_only_tool_schema_counts: [61, 61, 61]
+    baseline_write_control_tool_schema_counts: [64, 64, 64]
+    candidate_write_control_tool_schema_counts: [64, 64, 64]
+    baseline_p95_end_to_end_ms: 19391.665
+    candidate_p95_end_to_end_ms: 15157.475
+    baseline_p95_first_visible_ms: 16321.253
+    candidate_p95_first_visible_ms: 12091.187
+    baseline_peak_gpu_mib: 3289
+    candidate_peak_gpu_mib: 3271
+    exact_provider_restoration: true
+  validity: >-
+    The paired run, provider configuration, candidate activation, negative
+    write-control activation, and exact restoration are valid. The generic
+    non-stub contract is not task-correctness evidence for the mixed file case:
+    both arms asserted file contents without a successful file result.
+
+verdict:
+  decision: reject
+  reason: >-
+    The candidate activated exactly and preserved the write-control schema, but
+    the unchanged arm made zero MemoryWrite attempts on the intended read-only
+    cases. It therefore could not satisfy the predeclared requirement to reduce
+    an irrelevant MemoryWrite selection or prompt. The lower call count,
+    permission count, and latency are not causally attributable: the removed
+    prompt was for file_list, a capability the candidate retained, and the
+    corresponding answer was not grounded in a successful file result.
+  useful_followup_evidence: >-
+    Candidate turns executed memory_retrieve on all three recall cases versus
+    one of three baseline turns. This is off-primary, single-run evidence only.
+    A future candidate may predeclare deterministic first-round MemoryRead tool
+    selection while preserving the full capability surface; it must not reuse
+    these consumed prompts as holdout evidence.
+  validation_consumed: false
+
+rollback: >-
+  Delete the product experiment branch and worktree. Preserve the evaluator
+  manifest, raw ignored artifacts, hashes, and verdict.

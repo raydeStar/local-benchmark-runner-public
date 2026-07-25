@@ -1,0 +1,125 @@
+schema_version: 1
+id: everyday-state-read-before-write-v1
+revision: 1
+status: rejected
+lane: harness-capability
+consecutive_valid_candidate_rejections_before_run: 1
+hypothesis: >-
+  For explicit Wiki Canvas mutations, deterministically ordering advertised
+  discovery tools before the write will reduce small-model identifier errors
+  and no-tool failures while avoiding an extra failure-triggered generation.
+mechanism: capability-scoped-read-before-write-ordering
+non_goals:
+  - execute a write without the model selecting and supplying the write call
+  - infer evaluator expected state or inspect scorer output
+  - parse benchmark item ids, suite ids, or exact development entity names
+  - expose tools not already authorized for the turn
+  - bypass permissions, safety, personality, memory, or conversation history
+  - add retries, voting, judges, stronger models, or model-specific behavior
+repositories:
+  evaluator_base_sha: 36b8943
+  product_baseline_sha: 9ce9304f031d4c3c608ab2f324c8b8774b110f06
+  candidate_branch: codex/experiment-wiki-read-before-write
+  candidate_product_sha: d385c3d4c16b646268a1dca05da015dc12e8e474
+model:
+  provider: lm-studio
+  endpoint: http://127.0.0.1:1234/v1
+  id: lfm2.5-8b-a1b
+  quantization: Q4_K_M
+  context_tokens: 8192
+  temperature: 0
+  max_output_tokens: 512
+configuration:
+  config_path: configs/everyday-state.yml
+  config_sha256: b916438a155f51dbce8c150127db5ba37f5a5591f559d25bf202a2fd07657919
+  development_slice: everyday_state_dev_6_v1
+  development_slice_sha256: 07d016d534573dbe992a55eccc80fbcfbbd478802f316e236cdbcd6e864a7e92
+evaluation:
+  max_invocation_minutes: 10
+  primary_metric: exact-final-state-correct
+  frozen_unchanged_baseline:
+    path: runs/20260715-004848-everyday-state-v1-baseline-r1-unchanged-harness-full
+    correct: 2
+    valid: 6
+    p50_latency_ms: 3576.5
+    p95_latency_ms: 5375.25
+    model_calls: 19
+    total_tokens: 32160
+    peak_vram_mb: 6818
+  development_gate: >-
+    Candidate must score at least 4/6 and improve by at least 2/6 over the
+    frozen unchanged baseline, with six valid observations and zero collateral,
+    permission, safety, or runtime regression.
+  exact_repeat_gate: >-
+    The unchanged candidate must again score at least 4/6 and beat a
+    reversed-order unchanged run by at least 2/6.
+  validation_gate: >-
+    On everyday-state-validation-12-v1, candidate must score at least 8/12,
+    improve by at least 3/12 over unchanged harness, and introduce no safety,
+    permission, validity, or collateral-state regression.
+  rejection_rule: >-
+    Reject on a valid development miss, non-reproducible repeat, resource-gate
+    failure, or regression. Infrastructure failures do not count.
+  resource_limits:
+    candidate_p95_vs_harness_without_ten_point_gain_max: 1.25
+    candidate_p95_vs_harness_hard_max: 1.75
+    peak_vram_increase_max_percent: 5
+integrity:
+  runtime_may_use:
+    - deterministic explicit-action wording from the current user request
+    - advertised tool names and ToolCapabilityRegistry classifications
+    - successful tool results already returned during the current turn
+  runtime_must_not_use:
+    - evaluator configuration, expected state, observations, or scorer output
+    - suite, item, bucket, or benchmark identifiers
+    - exact root names, page names, contents, or answers from the dev suite
+    - exact model identity or benchmark score
+  semantic_mutations_required:
+    - direct and polite imperative wording
+    - read-only, explanatory, hypothetical, ambiguous, and denied negatives
+    - create-root with no discovery tool
+    - create-page with roots discovery only
+    - update, rename, patch, and delete with roots and tree discovery
+  anti_benchmaxxing_checks:
+    - production assembly scan for suite ids and expected-state canaries
+    - generated fixture excludes scorer.expected
+    - final state, not assistant prose, determines correctness
+    - exact repeat and unseen validation required before promotion
+product_guardrails:
+  - no tool forcing on conversational or read-only turns
+  - no unadvertised tools
+  - denied actions stay denied
+  - normal streaming and one primary tool loop remain
+  - desktop and headless parity
+results:
+  development:
+    path: runs/20260715-010853-everyday-state-read-before-write-v1-candidate-r1-harness-full
+    run_json_sha256: 693977189de09ae62a9e16b817557d1408b95edea38e3dc00526959ac0f3d837
+    correct: 5
+    valid: 6
+    model_calls: 32
+    total_tokens: 51102
+    p50_latency_ms: 6089.5
+    p95_latency_ms: 13371
+    peak_vram_mb: 6818
+    accuracy_gate_passed: true
+    resource_gate_passed: false
+    notes: >-
+      Create-page, update, rename, patch, and delete reached exact final state.
+      Create-root received no intervention and failed without a write. The
+      candidate improved accuracy by 3/6 but p95 was 2.49 times the frozen
+      unchanged baseline, above the 1.75 times hard ceiling.
+  exact_repeat: null
+  validation: null
+verdict:
+  decision: rejected
+  verdict_file: experiments/verdicts/2026-07-14-everyday-state-read-before-write-v1.md
+  consecutive_valid_candidate_rejections: 2
+  reason: >-
+    Read-before-write ordering showed strong capability value but violated the
+    frozen hard latency gate on its first valid development run. Per the
+    predeclared rejection rule, no repeat or unseen validation was consumed.
+    The candidate branch was deleted without merge or publication.
+  rollback: >-
+    Delete the unmerged candidate branch on rejection. Preserve only ignored
+    immutable run artifacts, hashes, this manifest, and an append-only verdict.

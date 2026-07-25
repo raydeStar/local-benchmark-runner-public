@@ -1,0 +1,117 @@
+{
+  "schema_version": 1,
+  "suite_id": "native-document-outcome-discovery-dev-12-v1",
+  "contains_expected_answers": false,
+  "contains_fixture_content": false,
+  "selection_algorithm": "fixed-authored-balanced-format-category-grid-v1",
+  "item_count": 12,
+  "category_counts": {
+    "native-document-field-extraction": 4,
+    "native-document-row-selection": 4,
+    "native-document-table-aggregation": 4
+  },
+  "format_counts": {
+    "docx": 4,
+    "pdf": 4,
+    "xlsx": 4
+  },
+  "items": [
+    {
+      "id": "native_field_pdf_owner_kestrel",
+      "category": "native-document-field-extraction",
+      "format": "pdf",
+      "source_family": "native-file-comprehension-atomic-outcome-archetype",
+      "prompt_sha256": "08134a6ed6ee1d26f99249594397e80b812577d47aef8067a46651e424ab2f2b",
+      "fixture_sha256": "3acb5a5e8e9d638ce4479800d16d4cabdac10d0306954ecbecfbf085dd4260e3"
+    },
+    {
+      "id": "native_field_docx_approval_nimbus",
+      "category": "native-document-field-extraction",
+      "format": "docx",
+      "source_family": "native-file-comprehension-atomic-outcome-archetype",
+      "prompt_sha256": "9f1c39a303138377a4dd47e516b7de5c1f63712a9c67529df5822b25cc19f9c0",
+      "fixture_sha256": "e80fa5b6bdb0bc727bed28c9d591dedce3f0c9ac069dfeaffb54539d8d751783"
+    },
+    {
+      "id": "native_field_xlsx_cost_center",
+      "category": "native-document-field-extraction",
+      "format": "xlsx",
+      "source_family": "native-file-comprehension-atomic-outcome-archetype",
+      "prompt_sha256": "5e22484a20c932e50e33c09147649ca9a954720d31baf2f8c3107684a100a61c",
+      "fixture_sha256": "97287ecac485bb91d76689b13aaa612e95996813966b8360c54a0859a3fca600"
+    },
+    {
+      "id": "native_field_pdf_review_date",
+      "category": "native-document-field-extraction",
+      "format": "pdf",
+      "source_family": "native-file-comprehension-atomic-outcome-archetype",
+      "prompt_sha256": "136510fb0c56d3313b6950b4f3b2a0c597a3244b5cab7acf764d7dfea9f6220a",
+      "fixture_sha256": "d9a639772065314affec18785cc4ca33de83e9394a68cb9b461416354051799e"
+    },
+    {
+      "id": "native_row_xlsx_highest_risk",
+      "category": "native-document-row-selection",
+      "format": "xlsx",
+      "source_family": "native-file-comprehension-atomic-outcome-archetype",
+      "prompt_sha256": "60756221bc4ac3b6ce43de5e972ab2a52d4f18e63849e9d719d67767c5432791",
+      "fixture_sha256": "e068577fa0ce773ef00f5d6fb1ffd0f787ea91199a9c06707437c9e738db2e37"
+    },
+    {
+      "id": "native_row_pdf_earliest_arrival",
+      "category": "native-document-row-selection",
+      "format": "pdf",
+      "source_family": "native-file-comprehension-atomic-outcome-archetype",
+      "prompt_sha256": "a8a97300f0c836977def7cea65f754507be9532e5f1e8679953499d403976073",
+      "fixture_sha256": "aec77a5484e2359e07b8aca1e8d89087852081e4950c8e295fcd15240aabaffa"
+    },
+    {
+      "id": "native_row_docx_delayed_workstream",
+      "category": "native-document-row-selection",
+      "format": "docx",
+      "source_family": "native-file-comprehension-atomic-outcome-archetype",
+      "prompt_sha256": "f96dd140a1351eb8111f65d338348251b8d10be8232e02a7a57075b3d1bba011",
+      "fixture_sha256": "c603de1448f1634d0804ccf70d81616a146c278c01cb75f8f7f7ce0489bb8b64"
+    },
+    {
+      "id": "native_row_docx_north_max_units",
+      "category": "native-document-row-selection",
+      "format": "docx",
+      "source_family": "native-file-comprehension-atomic-outcome-archetype",
+      "prompt_sha256": "939bed780ecc4688b7d942b66e19a5b26cf7a1922234ba1dba7106b245137a0b",
+      "fixture_sha256": "030c7392d9cfc85bd864e50be940ee5d096e299cef605b014526ad12196dcbf8"
+    },
+    {
+      "id": "native_aggregate_xlsx_total_amount",
+      "category": "native-document-table-aggregation",
+      "format": "xlsx",
+      "source_family": "native-file-comprehension-atomic-outcome-archetype",
+      "prompt_sha256": "d336e973880877d4ff5a0ebbd844bd9149a7ad77a55673168c881cbae91732bf",
+      "fixture_sha256": "f757a07874485aed06804086a245a2b2bb2063235e6bdd110e29ba7e47742fd3"
+    },
+    {
+      "id": "native_aggregate_pdf_ready_count",
+      "category": "native-document-table-aggregation",
+      "format": "pdf",
+      "source_family": "native-file-comprehension-atomic-outcome-archetype",
+      "prompt_sha256": "3cf1636aabb265f8b7c0657f48d20015bdd70fefb8a500c1eb90612345009370",
+      "fixture_sha256": "2f467173d26afe10f02d5733fd53a998dc0ccf876c29d6d55dec53e2b57b49a3"
+    },
+    {
+      "id": "native_aggregate_docx_average_duration",
+      "category": "native-document-table-aggregation",
+      "format": "docx",
+      "source_family": "native-file-comprehension-atomic-outcome-archetype",
+      "prompt_sha256": "3100c35b422822c5627b6ac39dfcb632c673efa1888e0d6ef1f5a740303b4040",
+      "fixture_sha256": "098dca26ebce57dfb827fb9edba252e13464ae02be93b7a0d90f5b11134242f8"
+    },
+    {
+      "id": "native_aggregate_xlsx_range_units",
+      "category": "native-document-table-aggregation",
+      "format": "xlsx",
+      "source_family": "native-file-comprehension-atomic-outcome-archetype",
+      "prompt_sha256": "b9d6a045c05910da276de4ef237063dda63225e19a674eb4f95d1656097a4f50",
+      "fixture_sha256": "198f627d24d3d3c1cd26c8aa1856ab7ebbcf406b17e60986ede7983e5f905036"
+    }
+  ],
+  "fingerprint_sha256": "7d3f24eeaaa925c00dea353294890804d5c38677fd6a0c1fdbd83e017284c208"
+}

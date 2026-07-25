@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "suite_id": "model-visible-search-evidence-dev-6-v1",
+  "contains_expected_answers": false,
+  "item_count": 6,
+  "fingerprint_sha256": "98c51c895726fe374e3be977e3d7e6ddd663bdf1f77c69124b76ced8694619dc",
+  "source": "manually frozen public facts verified against primary authority pages",
+  "selection": "six unused strict-answer searches across literature, music, film, and sports",
+  "items": [
+    {
+      "source_id": "nobel-literature-2024",
+      "prompt_sha256": "91fc94912401e5a83d1050a4541f75067c0e2c1a311710a3831da7fb7a0d480d",
+      "expected_sha256": "0cba6546286bc219e71b0dbc6b0376dd6f7d8fe535470b959596ecb18832f28f",
+      "authority_url_sha256": "6ef3251e3ab8d4c20c9f37e45652c4d3faa96134385a79964229248f05f37ff1"
+    },
+    {
+      "source_id": "booker-2024",
+      "prompt_sha256": "14b0090e86883602c03cbf0a56aa28d31d408ced04f9c453af6bb8af1af91c26",
+      "expected_sha256": "54819b712b64f703ae652b8fcfa09a74ca24eb97005bdad0ead7d561a984f573",
+      "authority_url_sha256": "3572e109a20377ec43988dbeecda09375d68d61ee1b9e7415d5534d53137d49f"
+    },
+    {
+      "source_id": "grammys-album-2025",
+      "prompt_sha256": "161af29fb1becfa0bfd8ad97a7d6f0138dde56cb7d4c35e361303ecb1aef599e",
+      "expected_sha256": "ae00302c9b1cd6f2a09e1676a16b868fb8cd7636f61b19efffd7af1bed0f58b9",
+      "authority_url_sha256": "e94fef59d5eb8201d229d5662d70f95be6579b9f0b7089346f33cac4972ad7ef"
+    },
+    {
+      "source_id": "oscars-actor-2025",
+      "prompt_sha256": "155cf87bffe1fc7e4ccacd9dfdc76cccbc84d38345810359db77faf7cd7683d3",
+      "expected_sha256": "c1becd095181c03b6451f5855828edf70584c870ba32ed8f4290669b29d08747",
+      "authority_url_sha256": "1479fd23528c0155b6367c92a39b12056b195cb4392c16eeba879778e18d9296"
+    },
+    {
+      "source_id": "ucl-2024",
+      "prompt_sha256": "9cf4d62b611965fdc43d5bdde0e307034b7cfac33d5146aa0d21684833fde986",
+      "expected_sha256": "4bea3ac923fc47dcf0b15d66072b29fd13c4b56bf505f806d1517b4aa8d5d20b",
+      "authority_url_sha256": "3ecd46527106735d9dadabd50a263516c529c957af2026a7638135f6e2d2e405"
+    },
+    {
+      "source_id": "world-series-mvp-2024",
+      "prompt_sha256": "9bb1ddc6090b607ac7d03062990991b6673c293e5d9c9e6670cc52dac5a5e586",
+      "expected_sha256": "db5413df09ca4b97819c70b719f201d77c43c8f2794f66e5753590e0d0532efb",
+      "authority_url_sha256": "e2538b2c67c59ed692b93f7bf842b6b13595484a9deb116c1b79a6130796f380"
+    }
+  ]
+}

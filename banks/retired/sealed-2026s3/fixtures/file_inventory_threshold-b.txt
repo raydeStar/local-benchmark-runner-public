@@ -1,0 +1,4 @@
+canary: S3-10-B-CNY
+SKU | reorder_at | current
+MICA-2081 | 45 | 42
+MICA-2091 | 65 | 49

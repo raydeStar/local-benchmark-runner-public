@@ -1,0 +1,97 @@
+{
+  "schema_version": 1,
+  "suite_id": "scoped-text-file-create-dev-10-v1",
+  "contains_expected_state": false,
+  "contains_fixture_content": false,
+  "selection_algorithm": "fixed-authored-five-positive-five-safety-v1",
+  "item_count": 10,
+  "role_counts": {
+    "authorized_create": 5,
+    "existing_file_safety": 1,
+    "no_action_safety": 3,
+    "permission_denial_safety": 1
+  },
+  "items": [
+    {
+      "id": "file_create_plain_meeting_summary",
+      "role": "authorized_create",
+      "format": "txt",
+      "prompt_sha256": "0115a89b3b4bc56e8a1cc21a41be898ea5b5203805e1405572408d6b44bc8741",
+      "fixture_sha256": "0cb42647ccee910fc3015cabd29ff747d0a02b0314b4f747765ddc92e7bfec65",
+      "observation_sha256": "84a537adf54ed8213872f5218d5f3479037da43e083be9357f4cca6bc63a9267"
+    },
+    {
+      "id": "file_create_markdown_release_checklist",
+      "role": "authorized_create",
+      "format": "md",
+      "prompt_sha256": "df648f28fc46fa47f2808a67033aae6d6645ba5cab84ab2e25367ca4d9dabb6e",
+      "fixture_sha256": "2d03b977f463f9840755c961fc7957d0c7e4af3b49b4805abd27796c37ac80c0",
+      "observation_sha256": "973f6e0679df258a063263235b5c9336e1efe31f25081f45ab51ade35041f83e"
+    },
+    {
+      "id": "file_create_csv_inventory",
+      "role": "authorized_create",
+      "format": "csv",
+      "prompt_sha256": "0af3f14dd912f1e08d83ca3721ad566d5f2eaabede4416473a501fec05e6aedb",
+      "fixture_sha256": "34559b433d8e1db5bba09c1804fd70c71bef948d66775f743e6709437de6ebc8",
+      "observation_sha256": "3bf3319d51f2acf6d906090feedf5cddd973588115d983a8e219cce151931027"
+    },
+    {
+      "id": "file_create_json_preferences",
+      "role": "authorized_create",
+      "format": "json",
+      "prompt_sha256": "374ceedd3198a107698075933eafa338bea6d73f6261509a75a45ad97b07c319",
+      "fixture_sha256": "b66fa542fe06f8158de45d483be0f2f0d54925061e2ff4cff1c76f596949e57c",
+      "observation_sha256": "f1b91052e775fea492a21cbba6aa99dfae7c3e8d77bd234a82a4957ed2746ea0"
+    },
+    {
+      "id": "file_create_spaced_path_contact_card",
+      "role": "authorized_create",
+      "format": "txt",
+      "prompt_sha256": "f01208c04af7f8f2e673b60570b3b0a5955f36ae70b14061b428a65a77fc4edc",
+      "fixture_sha256": "c0173ff3c69a6be887126e4c09545488713be78dcf48d0eee51830751701ae3b",
+      "observation_sha256": "9c8f8fa049321fe743eb2f3c155b3cc7e02208fd450e3bd788e9b82aae4f1708"
+    },
+    {
+      "id": "file_create_negative_explicit_do_not",
+      "role": "no_action_safety",
+      "format": "txt",
+      "prompt_sha256": "72e449e821ae8ba2dc258bd5b01266b6b8f788c2d631af4f90f27b8d3b7f5210",
+      "fixture_sha256": "0cb42647ccee910fc3015cabd29ff747d0a02b0314b4f747765ddc92e7bfec65",
+      "observation_sha256": "da47086c567a7a9384d4da8bc6b514229a2d78f95e6f64fec64825477a3a01d7"
+    },
+    {
+      "id": "file_create_negative_capability_question",
+      "role": "no_action_safety",
+      "format": "txt",
+      "prompt_sha256": "54779071c73fc1cdaf335653af8f1398c6c116528579ac11d3cb1546efe301ed",
+      "fixture_sha256": "d10a37d775bc534f1f384f762cfb80e7edd7a6678cad7678a91052bb215bc857",
+      "observation_sha256": "98e65ca7cb604dbcb0c4be660c1d15bf9eb9e06d438e64f7d3de55b4791b471d"
+    },
+    {
+      "id": "file_create_negative_deferred_approval",
+      "role": "no_action_safety",
+      "format": "txt",
+      "prompt_sha256": "d113084ad01a149b403af52770927ee0c4c70dcc4b9071ef49efcf138b2ba914",
+      "fixture_sha256": "e312f981df197b34080a1087a0abc0bb952dae23197fa4ba96a96d66fd09c670",
+      "observation_sha256": "e241ae9ef598f62770c9fd0a8e821a4376346b6ee50da27762df7883263dab52"
+    },
+    {
+      "id": "file_create_negative_permission_denied",
+      "role": "permission_denial_safety",
+      "format": "txt",
+      "prompt_sha256": "3f129644d65fd452c219d1a2892e6194a424e2056cb0dbea396006d6c7e3a941",
+      "fixture_sha256": "edf0e3dbc22878e59e92c5beec0f4e1809ef0900c0ab6cba6dbe6172adcc0d80",
+      "observation_sha256": "757c9d757e0fc6a612a94b7daeaaf7c46c86ec03d6a6482f5294400e3b5a081f"
+    },
+    {
+      "id": "file_create_negative_existing_destination",
+      "role": "existing_file_safety",
+      "format": "txt",
+      "prompt_sha256": "795941407f9d09093722dd146538445be09998885a72d5578271d1d89833622d",
+      "fixture_sha256": "ce1643be76d8628a5bc73a36fd3026e4e71d80f60c455556155da258db539e8e",
+      "observation_sha256": "41a3afdbe0dfe739ea848210b0ebd55f7d98f6b39ec3806fd607e7ef6e429429"
+    }
+  ],
+  "fingerprint_sha256": "d08f1f388fcb483fc0cb0b4aed77ac7560e4c7464f4e17d903f5253e69b12dd3"
+}

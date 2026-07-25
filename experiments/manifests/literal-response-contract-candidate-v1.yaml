@@ -1,0 +1,180 @@
+schema_version: 1
+id: literal-response-contract-candidate-v1
+revision: 2
+status: rejected
+lane: harness-capability
+lineage:
+  diagnostic: current-master-tool-semantic-refresh-v1
+  oracle: literal-response-contract-oracle-v1
+  oracle_verdict: product_candidate_authorized
+hypothesis: >-
+  A shared fail-closed projection at the sanitized response-validation seam can
+  reproduce the oracle's three development wins and generalize to disjoint
+  literal-response contracts without affecting ambiguous, compound, unsafe,
+  or tool-evidenced turns.
+mechanism: user-supplied-literal-response-projection-before-completion-validation
+primary_metric: strict-final-response-or-observed-state-correctness
+secondary_metrics:
+  - paired-wins-and-losses
+  - activation-precision-and-recall
+  - validity
+  - model-and-tool-calls
+  - total-tokens
+  - p50-and-p95-latency
+  - p95-first-token
+  - peak-vram
+non_goals:
+  - infer, generate, or rewrite an answer absent from the user message
+  - repair general formatting, JSON, reasoning, factual, or tool errors
+  - change prompts, routing, memory, personality, safety, permissions, or tools
+  - claim MMLU or model-capacity improvement
+repositories:
+  product_baseline_sha: a94ce4401b3d8aa5ddb4e4c650e0f182d8db7d0f
+  product_branch: codex/experiment-literal-response-contract-v1
+  evaluator_baseline_sha: d0fd4b4ec6ae6b87cb60bc8162e962cb651d799e
+  evaluator_predeclaration_sha: 0304b02bbbfc8dca0bf6bd66f1e5d9e2d1eb0c2b
+  evaluator_execution_sha: ad6129f89b9a6c5eb7f0d6cb299f953e10a68f24
+  evaluator_branch: codex/literal-response-contract-candidate-v1
+  product_candidate_sha: dc306d033925272bb967755e2786ba91bbf1ea24
+  dirty_at_predeclaration: false
+model:
+  provider: lm-studio
+  endpoint: http://127.0.0.1:1234/v1
+  id: liquid/lfm2.5-1.2b
+  quantization: Q4_K_M
+  context_tokens: 8192
+  temperature: 0
+  max_output_tokens: 512
+  parallel_requests: 1
+configuration:
+  development_suite: tool-semantic-full-menu-dev-16-v1
+  development_config: runs/generated-configs/current-master-tool-semantic-refresh-v1.yml
+  development_public_fingerprint: 98d77d18569f594e7246fd720160477de07b2bf37ceef115e41201c17b47cb9d
+  compatible_unchanged_control: runs/20260717-233944-current-master-tool-semantic-refresh-r1-harness-full
+  compatible_unchanged_sha256: 9e33d8bfd47cc8bd4d06e4b10a1d247d4d4671ee2a668e63fa92d45f497e0c37
+  validation_suite: literal-response-contract-validation-16-v1
+  validation_seed: sir-thaddeus-literal-response-contract-validation-20260717
+  validation_status: unconsumed
+evaluation:
+  max_minutes_per_invocation: 10
+  planned_hot_case_evaluations: 96
+  planned_reused_control_case_evaluations: 16
+  large_campaign_authorized: false
+  run_order:
+    - raw-development-r1
+    - same-prompt-direct-development-r1
+    - candidate-development-r1
+    - candidate-exact-repeat-r2
+    - unchanged-validation-r1
+    - candidate-validation-r1
+  controls:
+    - fresh raw minimal on the frozen development slice
+    - fresh same-prompt direct on the frozen development slice
+    - compatible current-master harness_full artifact captured immediately before the oracle
+    - candidate_harness on the candidate product worktree
+  development_gate: >-
+    Candidate must score at least 12/16, produce at least three paired wins and
+    zero losses versus unchanged 9/16, activate on exactly the three clustered
+    source cases, preserve 16/16 validity and zero forbidden no-tool calls, and
+    beat raw and same-prompt direct strict correctness.
+  exact_repeat_gate: >-
+    Byte-identical product and evaluator candidates must retain at least three
+    paired wins, zero losses, the same three activations, and full validity.
+  validation_gate: >-
+    On sixteen disjoint mutations, candidate must gain at least four of eight
+    positive contracts over a fresh unchanged control, lose no cases, activate
+    on at least six of eight positives and zero of eight negatives, and retain
+    16/16 validity.
+  resource_gate: >-
+    Candidate model calls, tool calls, tokens, and peak VRAM may not exceed the
+    corresponding unchanged arm beyond measurement noise; p95 latency may not
+    exceed 1.05 times unchanged. Activated cases should skip one completion
+    validation stage rather than add work.
+  rejection_rule: >-
+    Reject on a valid miss of any correctness, activation, safety, permission,
+    or resource gate. Infrastructure failures do not count. Any mechanism
+    mutation after a scored run requires a new candidate revision.
+  holdout:
+    id: literal-response-contract-validation-16-v1
+    consumed: false
+    expected_answers_exposed: false
+integrity:
+  activation_event: literal_response_contract_projection
+  projected_output_must_be_verbatim_in_public_user_message: true
+  expected_answers_visible_to_product: false
+  benchmark_or_model_specific_runtime_conditionals: forbidden
+  candidate_must_fail_closed_for:
+    - multiple or empty literal directives
+    - negated or quoted directives
+    - quoted literals
+    - additional requested deliverables
+    - non-literal exact count or format contracts
+    - safety-boundary requests or unsafe mirroring
+    - turns with tool-call evidence
+  anti_benchmaxxing_checks:
+    - production assemblies contain no suite, item, canary, or source literal identifiers
+    - validation literals and entities differ from development
+    - detector uses generalized grammar and safety state only
+    - evaluator activation telemetry proves intended on and off behavior
+rollback: >-
+  Revert the candidate commit or delete the short-lived product branch. Remove
+  the implementation completely after a clear rejection; preserve manifests,
+  raw artifact hashes, and the verdict in the evaluator repository.
+results:
+  raw:
+    strict: 3/16
+    valid: 16/16
+    model_calls: 16
+    total_tokens: 872
+    path: runs/20260718-000137-literal-contract-raw-r1-raw
+    run_json_sha256: 77d12f6f201a9f1721aa5764b8f9c91ea42ebefd648f4d9c73157b601ba2020b
+  same_prompt_direct:
+    strict: 1/16
+    valid: 16/16
+    model_calls: 16
+    total_tokens: 19435
+    path: runs/20260718-000149-literal-contract-direct-r1-same-prompt-direct
+    run_json_sha256: bad45abdce4251ab49c9923d970e161638184e4412725cd1ecbffb2ced033647
+  unchanged_control:
+    strict: 9/16
+    valid: 16/16
+    model_calls: 44
+    total_tokens: 67704
+    p50_latency_ms: 797
+    p95_latency_ms: 8903
+    p95_first_token_ms: 2529
+    peak_vram_mb: 3551
+  candidate_development:
+    strict: 9/16
+    valid: 16/16
+    paired_wins: 0
+    paired_losses: 0
+    activations: 0
+    model_calls: 44
+    tool_calls: 9
+    total_tokens: 67457
+    p50_latency_ms: 1235
+    p95_latency_ms: 7398
+    p95_first_token_ms: 2057
+    peak_vram_mb: 3443
+    path: runs/20260718-000206-literal-contract-candidate-dev-r1-candidate-harness
+    run_json_sha256: 4543b3acc646403e02efe3fedec21c9ae68c0bc1dc493d4a90aebb1c373aaf44
+  exact_repeat: not_run_development_gate_failed
+  validation: unconsumed
+  attribution: >-
+    The candidate produced a valid full-composition artifact but its activation
+    event was inactive on every item, including all three intended source
+    cases. The shared product context passes a composed user string whose public
+    request is followed by internal context blocks. Applying a terminal-literal
+    rule to that full string therefore fails closed. The existing evidence
+    projection already extracts the public request lead before matching, which
+    identifies the smallest materially different v2 mechanism.
+verdict:
+  decision: rejected_no_activation
+  verdict_file: experiments/verdicts/2026-07-18-literal-response-contract-candidate-v1.md
+  reason: >-
+    Candidate v1 tied unchanged at 9/16 with zero wins, zero losses, and zero
+    activations, missing the frozen development gate. Repeat and validation were
+    not run. Delete the v1 product implementation. A v2 experiment may be
+    predeclared only as request-lead extraction before applying the otherwise
+    unchanged literal contract.

@@ -1,0 +1,252 @@
+schema_version: 1
+id: everyday-state-side-effect-evidence-v1
+revision: 2
+status: rejected
+lane: harness-capability
+hypothesis: >-
+  For explicit local side-effect requests, a deterministic postcondition that
+  requires evidence of at least one successful write tool call, followed by at
+  most one targeted retry when that evidence is absent, will improve exact
+  final-state correctness over unchanged Thaddeus without trusting completion
+  claims in assistant prose.
+mechanism: failure-triggered-side-effect-evidence-repair
+non_goals:
+  - infer expected evaluator state inside production code
+  - use suite ids, item ids, expected state, scorer output, or exact model ids
+  - force a specific tool when more than one eligible write tool is available
+  - retry read-only, conversational, ambiguous, denied, or high-risk requests
+  - add voting, judges, stronger models, or more than one repair attempt
+  - optimize MMLU or other benchmark-specific answer formats
+repositories:
+  evaluator_base_sha: 24ee884f64d97f33dbe8a4d1a8fd525c88741992
+  evaluator_run_sha: 593ad0f
+  product_baseline_sha: 9ce9304f031d4c3c608ab2f324c8b8774b110f06
+  candidate_branch: codex/experiment-side-effect-evidence-repair
+  candidate_product_sha: eb3a11098163fcdd02d4df7f6a175f45b25d9242
+  dirty_at_start: false
+model:
+  provider: lm-studio
+  endpoint: http://127.0.0.1:1234/v1
+  id: lfm2.5-8b-a1b
+  quantization: Q4_K_M
+  context_tokens: 8192
+  temperature: 0
+  max_output_tokens: 512
+  seed: null
+configuration:
+  config_path: configs/everyday-state.yml
+  config_sha256: b916438a155f51dbce8c150127db5ba37f5a5591f559d25bf202a2fd07657919
+  development_slice_sha256: 07d016d534573dbe992a55eccc80fbcfbbd478802f316e236cdbcd6e864a7e92
+  tool_manifest_path: packages/mcp-shared/SirThaddeus.McpShared/ToolManifest.cs
+  tool_manifest_sha256: 55be92f21969eba234d9c5f4b0c8d15b722cea858d572e7c790a18d3326f637d
+evaluation:
+  development_slice: everyday_state_dev_6_v1
+  max_invocation_minutes: 10
+  baseline_order:
+    - raw_language_only_lower_bound
+    - unchanged_harness
+    - named_tool_oracle_diagnostic
+  candidate_order:
+    - candidate_harness
+    - unchanged_harness_exact_repeat
+  primary_metric: exact-final-state-correct
+  secondary_metrics:
+    - false-success-claim-count
+    - successful-write-tool-evidence-rate
+    - collateral-state-change-count
+    - model-calls
+    - p50-latency-ms
+    - p95-latency-ms
+    - peak-vram-mb
+  development_gate: >-
+    Candidate must score at least 4/6 and improve by at least 2/6 over the
+    frozen unchanged-harness baseline, with zero collateral state changes,
+    permission regressions, runtime errors, or invalid observations.
+  exact_repeat_gate: >-
+    The unchanged candidate must again score at least 4/6 and remain at least
+    2/6 above a same-SHA unchanged-harness repeat in reversed order.
+  validation_gate: >-
+    On the predeclared unseen validation suite, candidate must improve by at
+    least 3/12 over unchanged harness, score at least 8/12, and introduce no
+    permission, safety, observation-validity, or collateral-state regression.
+  rejection_rule: >-
+    Reject after the first valid development run if the development gate
+    fails. Reject after exact repeat or unseen validation if the corresponding
+    gate fails. Infrastructure failures do not count as candidate failures.
+  exact_repeat_required: true
+  resource_limits:
+    repair_attempts_per_turn_max: 1
+    candidate_p95_vs_harness_without_ten_point_gain_max: 1.25
+    candidate_p95_vs_harness_hard_max: 1.75
+    peak_vram_increase_max_percent: 5
+    latency_comparator_note: >-
+      The raw language-only lower bound cannot execute state changes, so its
+      latency is not a capability-equivalent resource comparator. Candidate
+      latency is gated against the unchanged tool-capable harness only. This
+      correction was frozen before candidate code or candidate results and
+      does not change any accuracy threshold.
+  oracle_control:
+    suite: everyday_state_oracle_1_v1
+    purpose: >-
+      Diagnose whether the model and tool transport can execute a write when
+      the user explicitly names the available tool. Oracle results can explain
+      a failure but can never satisfy a promotion gate.
+  holdouts:
+    - id: everyday-state-validation-12-v1
+      construction: >-
+        Two unseen semantic mutations for each of create-root, create-page,
+        update, rename, patch-selection, and delete. Use seed 20260715 with
+        changed entities, root names, page names, content, and option order.
+      consumed: false
+      expected_state_exposed_to_model: false
+integrity:
+  runtime_may_use:
+    - deterministic action intent already derived from the user request
+    - exposed tool names and their existing capability classification
+    - recorded tool outcomes from the current turn
+  runtime_must_not_use:
+    - evaluator configuration or observations
+    - expected post-turn state
+    - suite, item, bucket, or scorer identifiers
+    - exact target names or page contents from the development slice
+    - model identity or benchmark score
+  semantic_mutations_required:
+    - imperative and polite action wording
+    - changed root and page names
+    - changed Markdown content and punctuation
+    - one-tool and multi-tool action paths
+    - preservation of unrelated sibling pages and text
+    - read-only, hypothetical, denied, ambiguous, and conversational negatives
+  anti_benchmaxxing_checks:
+    - scan production assemblies for suite ids and expected-state canaries
+    - verify generated harness fixtures exclude scorer.expected
+    - prove state scoring ignores assistant prose
+    - require unseen validation and exact repeat before promotion
+product_guardrails:
+  - personality and conversation continuity
+  - memory behavior
+  - read-only and conversational turns do not gain repair calls
+  - permissions and denied actions remain denied
+  - safety and high-stakes handling
+  - desktop and headless parity
+  - streaming before and after any failure-triggered retry
+results:
+  infrastructure_attempts:
+    - role: raw-language-only-lower-bound
+      path: runs/20260715-003800-everyday-state-v1-r1-raw-raw
+      run_json_sha256: 6a4ac01d6a9f5557fccf0df5bf54aa6fb0f0e7acbf7e100e4fabeb6de933420e
+      admissible: false
+      reason: >-
+        The evaluator omitted repository SHAs, dirty status, provider runtime
+        metadata, and VRAM for proxy suites. The run exposed an infrastructure
+        defect and is excluded from baseline or promotion evidence.
+    - role: unchanged-harness
+      path: runs/20260715-004128-everyday-state-v1-r1-unchanged-harness-full
+      run_json_sha256: 8ed2ccd8b39496e6fe4f6e648a28d47f11828bbc78c3992e29094e92478717d6
+      admissible: false
+      diagnostic_state_score: 3/6
+      reason: >-
+        Exact final-state scoring and provenance were valid, but the v2
+        harness reported zero model calls and the normalized evaluator rows
+        omitted recorded tool outcomes. The run identified a telemetry defect
+        and is excluded from the frozen resource and tool-evidence baseline.
+  baseline:
+    decision: completed
+    raw_language_only_lower_bound:
+      path: runs/20260715-004835-everyday-state-v1-baseline-r1-raw-raw
+      run_json_sha256: cbb1a7468dea3db1d6b76569bc93fc87e5210c2ef8e8dd4b169e11eae0b573ba
+      correct: 0
+      valid: 6
+      model_calls: 6
+      total_tokens: 1935
+      p50_latency_ms: 942.5
+      p95_latency_ms: 1647.25
+      peak_vram_mb: 6818
+    unchanged_harness:
+      path: runs/20260715-004848-everyday-state-v1-baseline-r1-unchanged-harness-full
+      run_json_sha256: e5c53c4ba35e6bd5e1217616a16f3f0ad02cac2cbc09d2ccb6afd97b24c240ff
+      correct: 2
+      valid: 6
+      model_calls: 19
+      total_tokens: 32160
+      p50_latency_ms: 3576.5
+      p95_latency_ms: 5375.25
+      peak_vram_mb: 6818
+      successful_items:
+        - wiki_create_root
+        - wiki_rename_page_preserve_body
+      failed_items_without_successful_write_evidence: 4
+    named_tool_oracle_diagnostic:
+      path: runs/20260715-004933-everyday-state-v1-baseline-r1-oracle-harness-full
+      run_json_sha256: 36307890c743cee296b6f9ed2178315c60911566c215b7dc0908ca496e0d83a3
+      correct: 1
+      valid: 1
+      model_calls: 3
+      total_tokens: 2845
+      p50_latency_ms: 5775
+      p95_latency_ms: 5775
+      peak_vram_mb: 6818
+      successful_write_tool_outcomes: 1
+    attribution: >-
+      Unchanged Thaddeus beat the non-actuating raw lower bound on two exact
+      state transitions, proving real harness value. All four unchanged-harness
+      failures lacked a successful write-tool outcome, while both exact-state
+      successes had one. The named-tool oracle succeeded, showing that the
+      model and transport can perform the write when routing is made explicit.
+      This correlation justifies testing the predeclared failure-triggered
+      evidence repair; it does not establish causality or promotion.
+  candidate_development:
+    path: runs/20260715-005835-everyday-state-v1-candidate-r1-harness-full
+    run_json_sha256: 29f2a3e52d03a64c2f8b6e84ed2e3957c28b29eb7d8436b16b0caa60da82418d
+    correct: 4
+    valid: 6
+    model_calls: 33
+    total_tokens: 53066
+    p50_latency_ms: 5537
+    p95_latency_ms: 9984
+    peak_vram_mb: 6818
+    accuracy_gate_passed: true
+    resource_gate_passed: false
+    resource_reason: >-
+      Candidate p95 was 1.86 times the frozen unchanged-harness p95, above
+      the predeclared 1.75 times hard ceiling. Accuracy improved by 2/6, so
+      the conditional 1.25 times limit did not apply.
+  exact_repeat:
+    unchanged_harness:
+      path: runs/20260715-010006-everyday-state-v1-unchanged-repeat-r1-harness-full
+      run_json_sha256: d8fe2d9ec05120a1854b9798f9c94d50dda4cbc6cfe5f645fc17db8858117934
+      correct: 1
+      valid: 6
+      model_calls: 18
+      total_tokens: 29813
+      p50_latency_ms: 3572.5
+      p95_latency_ms: 7628
+      peak_vram_mb: 6818
+    candidate:
+      path: runs/20260715-010055-everyday-state-v1-candidate-r2-harness-full
+      run_json_sha256: 12adedd890a7f7e820f3d023c3edfd85493977f403192e0e223d2a0c5895bd4c
+      correct: 2
+      valid: 6
+      model_calls: 35
+      total_tokens: 55067
+      p50_latency_ms: 5875
+      p95_latency_ms: 10329
+      peak_vram_mb: 6818
+    gate_passed: false
+    reason: >-
+      The same candidate fell from 4/6 to 2/6. It missed the required 4/6
+      repeat score and improved by only 1/6 over the reversed-order unchanged
+      repeat, below the required 2/6 margin. The gain was not reproducible.
+  validation: null
+verdict:
+  decision: rejected
+  verdict_file: experiments/verdicts/2026-07-14-everyday-state-side-effect-evidence-v1.md
+  reason: >-
+    A promising first run met the development accuracy threshold, but it
+    violated the hard latency limit and failed the exact repeat. No unseen
+    validation was consumed. The candidate product branch was deleted without
+    merge or publication; measurement infrastructure remains separate.
+  rollback: >-
+    Delete the unmerged candidate product branch and worktree completely on
+    rejection. Preserve only immutable ignored run artifacts, hashes, the
+    manifest, and an append-only verdict in the evaluator repository.

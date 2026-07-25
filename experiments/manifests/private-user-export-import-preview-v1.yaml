@@ -1,0 +1,100 @@
+schema_version: 1
+id: private-user-export-import-preview-v1
+revision: 1
+status: completed
+lane: harness-capability-diagnostic
+claim_scope: evaluator-infrastructure-only
+
+hypothesis: >-
+  An explicit-consent local importer can extract only user-authored messages
+  from common manually exported conversation formats, keep raw content under
+  ignored runs/, and produce a content-free preview summary that reduces the
+  work required to assemble the forty-request everyday scorecard.
+mechanism: private-explicit-export-normalization
+non_goals:
+  - read application chat history, telemetry, browser state, or account data automatically
+  - upload, transmit, score, de-identify, or approve messages without owner review
+  - change Sir Thaddeus production behavior
+  - run a model, tool backend, benchmark, or holdout
+  - infer observed prevalence from an unreviewed export
+
+repositories:
+  evaluator_baseline_sha: 9c83e9de04ab6ae901be2f5a6c67ce636eb6c1aa
+  evaluator_branch: codex/private-export-import-preview-v1
+  evaluator_dirty_at_start: false
+  product_baseline_sha: e5ffb45e3e9a142531c3e3a73b37c7c1d1866fc3
+  product_branch: master
+  product_dirty_at_start: false
+
+evaluation:
+  planned_model_calls: 0
+  planned_case_evaluations: 0
+  max_hot_minutes: 0
+  input_boundary: one file explicitly supplied by the owner
+  supported_formats_planned:
+    - ChatGPT conversations JSON
+    - Claude conversations JSON
+    - generic role/content JSON or JSONL
+    - role/content CSV
+    - user-attributed HTML
+    - role-marked plain text
+  primary_metric: correct-user-message-extraction-on-synthetic-fixtures
+  acceptance:
+    - import requires an explicit owner-confirmed-export flag
+    - only user or human authored messages are retained
+    - assistant, system, tool, and hidden branch messages are excluded
+    - duplicate messages inside one source conversation are removed conservatively
+    - raw normalized output inside the evaluator repository is restricted to ignored runs/
+    - summary output contains counts, dates, lengths, and warning totals but no message text
+    - likely coding, benchmark-administration, and sensitive-material hints are labels only
+    - unsupported or ambiguous structures fail closed rather than treating all text as user input
+    - focused and full evaluator tests pass
+  rejection_rule: >-
+    Do not merge if any parser imports assistant/system text as user text, writes
+    raw content to a tracked location, emits message text in the summary, or
+    permits import without explicit owner confirmation.
+  later_scorecard_freeze_requires_owner_review: true
+  holdout:
+    id: none-import-infrastructure-only
+    consumed: false
+    expected_answers_exposed: false
+
+integrity:
+  production_files_changed: false
+  background_telemetry: forbidden
+  automatic_chat_log_reading: forbidden
+  source_export_uploaded: false
+  stronger_model_calls: 0
+  external_search_calls: 0
+
+results:
+  implementation: >-
+    Added an explicit-consent offline importer for ChatGPT, Claude, generic
+    JSON/JSONL, CSV, HTML, and role-marked text. Raw candidates can only be
+    written beneath ignored runs/ when inside the evaluator repository.
+  focused_tests:
+    command: .\.venv\Scripts\python.exe -m pytest tests/test_everyday_export_import.py -q
+    result: 12 passed
+  full_tests:
+    command: .\.venv\Scripts\python.exe -m pytest -q -ra
+    result: 402 passed, 1 skipped integration smoke by explicit environment gate
+  static_checks:
+    command: ruff check src/benchrun/everyday_export_import.py src/benchrun/everyday_scorecard.py src/benchrun/cli.py tests/test_everyday_export_import.py
+    result: passed
+  model_calls: 0
+  private_messages_imported: 0
+  product_behavior_change: none
+
+verdict:
+  decision: accepted-evaluator-infrastructure
+  reason: >-
+    Synthetic fixtures prove user-only extraction, active-branch handling,
+    explicit consent, tracked-path refusal, supported-format parsing, and a
+    content-free summary. This does not establish harness capability or alter
+    product behavior.
+  next_action: >-
+    When the owner supplies a manually exported file, run the preview locally,
+    then require human review and de-identification before scorecard intake.
+  rollback: >-
+    Revert the evaluator-only importer, tests, documentation, and manifest. No
+    product rollback is possible.

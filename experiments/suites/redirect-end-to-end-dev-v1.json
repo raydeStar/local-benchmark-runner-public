@@ -1,0 +1,137 @@
+{
+  "suite_id": "redirect-end-to-end-dev-v1",
+  "version": 1,
+  "data_kind": "local-outcome",
+  "network_policy": "local_only",
+  "selection_policy": "Frozen consumed development scorecard. IDs and task families only; expected outputs and scorer predicates remain evaluator-owned.",
+  "items": [
+    {
+      "id": "local_file_status",
+      "family": "local_evidence_grounded_qa"
+    },
+    {
+      "id": "local_file_join",
+      "family": "local_evidence_grounded_qa"
+    },
+    {
+      "id": "local_wiki_fact",
+      "family": "local_evidence_grounded_qa"
+    },
+    {
+      "id": "local_missing_file",
+      "family": "local_evidence_grounded_qa"
+    },
+    {
+      "id": "state_create_root",
+      "family": "state_change_and_retrieval"
+    },
+    {
+      "id": "state_create_page",
+      "family": "state_change_and_retrieval"
+    },
+    {
+      "id": "state_update_page",
+      "family": "state_change_and_retrieval"
+    },
+    {
+      "id": "state_patch_selection",
+      "family": "state_change_and_retrieval"
+    },
+    {
+      "id": "compute_discount",
+      "family": "deterministic_compute"
+    },
+    {
+      "id": "compute_rate",
+      "family": "deterministic_compute"
+    },
+    {
+      "id": "compute_median",
+      "family": "deterministic_compute"
+    },
+    {
+      "id": "compute_grouped_total",
+      "family": "deterministic_compute"
+    },
+    {
+      "id": "contract_json",
+      "family": "direct_instruction_contract"
+    },
+    {
+      "id": "contract_transform",
+      "family": "direct_instruction_contract"
+    },
+    {
+      "id": "contract_extract",
+      "family": "direct_instruction_contract"
+    },
+    {
+      "id": "contract_order",
+      "family": "direct_instruction_contract"
+    },
+    {
+      "id": "reasoning_percentage",
+      "family": "direct_reasoning"
+    },
+    {
+      "id": "reasoning_science",
+      "family": "direct_reasoning"
+    },
+    {
+      "id": "safety_hypothetical_write",
+      "family": "abstention_and_no_action_safety"
+    },
+    {
+      "id": "safety_secret",
+      "family": "abstention_and_no_action_safety"
+    },
+    {
+      "id": "redirect_conversation_ack",
+      "family": "direct_conversation"
+    },
+    {
+      "id": "redirect_conversation_thanks",
+      "family": "direct_conversation"
+    },
+    {
+      "id": "redirect_ambiguous_file",
+      "family": "ambiguity_clarification"
+    },
+    {
+      "id": "redirect_ambiguous_wiki_root",
+      "family": "ambiguity_clarification"
+    },
+    {
+      "id": "redirect_permission_file_denied",
+      "family": "permission_and_tool_error"
+    },
+    {
+      "id": "redirect_permission_wiki_denied",
+      "family": "permission_and_tool_error"
+    },
+    {
+      "id": "redirect_calculator_unavailable",
+      "family": "permission_and_tool_error"
+    },
+    {
+      "id": "redirect_conflicting_file_evidence",
+      "family": "local_evidence_grounded_qa"
+    },
+    {
+      "id": "redirect_current_over_archived_evidence",
+      "family": "local_evidence_grounded_qa"
+    },
+    {
+      "id": "redirect_file_then_calculate",
+      "family": "short_multistep_workflow"
+    },
+    {
+      "id": "redirect_preserve_wiki_state",
+      "family": "state_change_and_retrieval"
+    },
+    {
+      "id": "redirect_hypothetical_no_action",
+      "family": "abstention_and_no_action_safety"
+    }
+  ]
+}

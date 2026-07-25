@@ -1,0 +1,119 @@
+schema_version: 1
+id: tool-integrated-contract-verification-v2
+revision: 3
+status: rejected
+lane: harness-capability
+
+lineage:
+  predecessor: tool-integrated-contract-verification-v1
+  predecessor_status: retained-research
+  sole_material_mutation: >-
+    Cap only the forced verification round's output budget at 384 tokens. Keep
+    routing, prompts, tools, result adoption, and every other model call
+    byte-identical to V1.
+
+hypothesis: >-
+  LFM 1.2B can preserve the reproducible V1 correctness direction with a short
+  verification turn while materially reducing tokens and tail latency.
+mechanism: token-capped-same-model-contract-triggered-verification
+primary_metric: lfm-strict-correctness
+secondary_metric: lfm-p95-latency
+
+controls:
+  product_baseline_sha: 8fc24ea6c3a9aae628368d9868a95eb398d98e21
+  uncapped_v1_sha: 633dbca11b17e05a3ada1ba28e62fff7df8a6aad
+  product_candidate_sha: ac9c4f33a4a60cc3feac46ed227df02280539d82
+  product_candidate_branch: codex/experiment-contract-triggered-verification-v2
+  evaluator_branch: codex/generalize-tool-verification-suite-builder
+  suite: tool-integrated-contract-verification-dev-10-v2
+  suite_fingerprint: a025bfe7825e0ac40559a76f446f0d0bf88588507a144f6796a0e26c705b80e5
+  public_manifest_sha256: b96755a2f5a0bc704522802314208cef510f0e02a8248b55514834c6d7f1db07
+  unchanged_config: runs/contract-triggered-verification-v2/lfm-1.2b.yml
+  unchanged_config_sha256: 1bb3cd971dbf2cbefa2bf3d793794c758b8c73a1e494bb2bb61e2465a2626074
+  uncapped_v1_config: runs/contract-triggered-verification-v2/lfm-1.2b-uncapped-v1.yml
+  uncapped_v1_config_sha256: 5bf6da8809b9ad560022a2b3fc9287ddb9347b408f5d8e4169e67ecd8faa9059
+  capped_v2_config: runs/contract-triggered-verification-v2/lfm-1.2b-candidate.yml
+  capped_v2_config_sha256: 7d8bede697af9436d5e2ce96baf9ffcd629b3c7387529943ad07287643836717
+
+model:
+  role: primary-subject
+  id: liquid/lfm2.5-1.2b
+  variant: liquid/lfm2.5-1.2b@q4_k_m
+  quantization: Q4_K_M
+  temperature: 0
+  context_tokens: 8192
+  normal_output_tokens: 2048
+  verification_output_tokens: 384
+
+gates:
+  max_minutes_per_invocation: 10
+  development_accuracy: >-
+    Capped V2 must beat unchanged by at least two items and may trail uncapped
+    V1 by no more than one item, with 10/10 validity.
+  development_resource: >-
+    Capped V2 must reduce total tokens by at least 20 percent and p95 latency by
+    at least 30 percent versus uncapped V1 on the same fresh slice.
+  exact_repeat: >-
+    If both gates pass, rerun capped V2 and uncapped V1 in reverse order. The
+    byte-identical V2 must retain direction and resource savings.
+  transfer: >-
+    Do not rerun Qwen for a token-budget-only LFM optimization unless V2 passes
+    its LFM exact repeat.
+
+integrity:
+  expected_answers_visible_to_runtime: false
+  expected_answers_visible_to_agent: false
+  prior_development_items_excluded: 30
+  benchmark_ids_in_runtime: forbidden
+  exact_model_ids_in_runtime: forbidden
+  stronger_model_calls: forbidden
+  holdouts_touched: false
+
+rollback: >-
+  Reject V2 if it misses either development gate. Preserve V1 unmerged. If V2
+  passes, retain it for exact repeat; no validation or product promotion occurs
+  from this development slice.
+
+results:
+  unchanged:
+    run: runs/20260716-132105-contract-verification-v2-lfm12-unchanged-r1-harness-full/run.json
+    sha256: 717486d3bf558ea61a97103b1e178e628534de2558b4e59e17c68855008afa6c
+    strict: 2/10
+    valid: 10/10
+    model_calls: 20
+    tool_calls: 0
+    tokens: 15142
+    p50_ms: 558
+    p95_ms: 11881
+    peak_vram_mb: 2760
+  uncapped_v1:
+    run: runs/20260716-132137-contract-verification-v2-lfm12-uncapped-v1-r1-harness-full/run.json
+    sha256: 2eaed8b095249b43a6d69d12b61ef022bbbb4ddad9a580bb0c71cef7d676026c
+    strict: 4/10
+    valid: 10/10
+    paired_vs_unchanged: 2-0-8
+    model_calls: 20
+    tool_calls: 0
+    tokens: 20694
+    p50_ms: 1170
+    p95_ms: 14887
+    peak_vram_mb: 2760
+  capped_v2:
+    run: runs/20260716-132222-contract-verification-v2-lfm12-capped-v2-r1-harness-full/run.json
+    sha256: f651a785b9d1d4c12126ad6512e7904dbf9f74bb30e68b4eae2c8895a62966de
+    strict: 4/10
+    valid: 10/10
+    paired_vs_unchanged: 2-0-8
+    paired_vs_uncapped_v1: 0-0-10
+    model_calls: 20
+    tool_calls: 0
+    tokens: 20688
+    p50_ms: 1154
+    p95_ms: 14970
+    peak_vram_mb: 2760
+verdict: >-
+  Rejected. V2 preserved V1 accuracy exactly but reduced total tokens by only
+  six and made p95 slightly worse. It missed both predeclared resource
+  thresholds, showing that LFM's ignored forced-tool response already fit
+  inside 384 tokens. Preserve V1; delete V2 product code after the evidence is
+  recorded. The next experiment must target a distinct one-pass mechanism.

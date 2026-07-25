@@ -1,0 +1,203 @@
+schema_version: 1
+id: everyday-state-deterministic-prefetch-revalidation-v4
+revision: 2
+status: rejected
+lane: harness-capability
+hypothesis: >-
+  The exact recovered deterministic Wiki state-prefetch mechanism will produce
+  a repeatable, material exact-final-state gain over unchanged production when
+  every fixture advertises the canonical production write tools, without
+  unacceptable application overhead, provider amplification, or resource use.
+mechanism: deterministic-read-only-state-prefetch-exact-recovery
+candidate_change_policy: >-
+  Candidate product SHA fbeb7d7 is immutable for this experiment. No prompt,
+  trigger, tool selection, payload projection, retry, repair, or scoring change
+  is permitted between development and validation.
+non_goals:
+  - compact, filter, or rewrite tool results
+  - select, construct, repair, or execute a write tool
+  - change prompts, expected state, observations, entities, or scoring
+  - use suite, item, benchmark, entity, model, answer, or score identifiers in runtime code
+  - bypass permissions, safety, personality, memory, continuity, validation, or streaming
+  - add retries, voting, judges, classifiers, routing models, or stronger models
+repositories:
+  evaluator_base_sha: 92649e7dda792d3fc627fd2e7d9fff0cad1453fe
+  product_production_baseline_sha: 010a1a5db4c8a4096dbde85d9b27c05442a474a5
+  candidate_product_sha: fbeb7d7bc41eb34bedd6072fb2885817650cc6ca
+  candidate_branch: codex/experiment-wiki-prefetch-revalidation-v4
+model:
+  provider: lm-studio
+  endpoint: http://127.0.0.1:1234/v1
+  id: lfm2.5-8b-a1b
+  quantization: Q4_K_M
+  context_tokens: 8192
+  temperature: 0
+  max_output_tokens: 512
+configuration:
+  config_path: configs/everyday-state.yml
+  config_sha256: dd2b02e3fee38cdd35a893a71e8976b586a2029000c789340c35e9a86ec0acc3
+  provider_settings_sha256: 58cd10fbfe04322c63496540898f4672b8023a61a2005d4a5201fe471d25931f
+  production_tool_manifest_path: packages/mcp-shared/SirThaddeus.McpShared/ToolManifest.cs
+  production_tool_manifest_sha256: 55be92f21969eba234d9c5f4b0c8d15b722cea858d572e7c790a18d3326f637d
+  development_slice:
+    id: everyday_state_validation_12_v1
+    role: corrected-consumed-development
+    public_slice_sha256: 37348345bc334ddfa4e791d5181eda70cf1a006222c3c2f930593207bca9cb9b
+    tool_manifest_sha256: 5171c074e409d06ef79533b14e0a9bfb7c301316bc0fa5f89f98d6d4f49ad8ea
+  validation_slice:
+    id: everyday_state_validation_12_v2
+    role: corrected-never-run-holdout
+    public_slice_sha256: 785e633936e8dd3669dd1403fd0ebbb49689735b054c837cb0238e4c835e9ceb
+    tool_manifest_sha256: 3ae08b64c3e592a975e0ff72974f9c522560af7792825bb86b9d5fa7deb60d61
+    consumed: false
+    expected_state_exposed_to_runtime: false
+evaluation:
+  max_invocation_minutes: 10
+  primary_metric: exact-final-state-correct
+  development_order:
+    - unchanged_1
+    - candidate_1
+    - candidate_2
+    - unchanged_2
+  development_accuracy_gate: >-
+    Each candidate run must score at least 8/12 with twelve valid observations.
+    Pooled candidate correctness must be at least 16/24 and at least six items
+    above pooled unchanged. No paired loss, permission violation, safety
+    failure, runtime failure, or collateral-state regression is allowed.
+  validation_order:
+    - unchanged_1
+    - candidate_1
+    - candidate_2
+  validation_accuracy_gate: >-
+    Each candidate run must score at least 8/12 with twelve valid observations
+    and improve by at least 3/12 over unchanged. No paired loss, permission
+    violation, safety failure, runtime failure, or collateral-state regression
+    is allowed.
+  resource_methodology: >-
+    Report deterministic prefetch duration separately from total end-to-end
+    latency. Compare pooled per-case distributions for candidate and unchanged;
+    do not reject from one provider-attributed maximum alone.
+  resource_gate:
+    application_controlled_prefetch_p95_ms_max: 250
+    candidate_p50_vs_unchanged_max: 1.25
+    candidate_end_to_end_p95_ms_max: 15000
+    candidate_model_calls_mean_vs_unchanged_max: 1.0
+    candidate_total_tokens_mean_vs_unchanged_max: 1.0
+    peak_vram_increase_max_percent: 5
+    provider_timeout_count_max: 0
+  rejection_rule: >-
+    Reject on a valid development or validation accuracy, repeatability,
+    paired-loss, resource, permission, safety, collateral, or product-regression
+    miss. Infrastructure failures do not count and must be corrected before the
+    same frozen candidate resumes.
+prior_evidence:
+  admissible:
+    - >-
+      Correct-tool six-case development: candidate 13/18 versus unchanged 4/18,
+      with nine paired wins, zero losses, lower pooled p50, fewer calls, fewer
+      tokens, and deterministic prefetch p95 59.3 ms.
+  inadmissible:
+    - >-
+      Validation v1 5/12 repeats and compact-v3 development used a nonexistent
+      patch tool in two cases and are retained only as infrastructure-tainted
+      observations.
+integrity:
+  - evaluator resolves all allowed and required tools against production ToolManifest.cs
+  - generated fixtures exclude scorer.expected
+  - exact final state, not prose, determines correctness
+  - production scan covers suite, item, and state canaries
+  - expected states, prompts, observations, and scoring are unchanged by the tool-name correction
+  - validation v2 remains unconsumed until corrected development passes without candidate edits
+product_guardrails:
+  - deterministic reads only; no prefetched write execution
+  - ambiguous or missing roots fail closed to normal model behavior
+  - normal permissions and audit events remain authoritative
+  - unchanged personality, memory, continuity, safety, completion validation, repair, and streaming
+results:
+  development:
+    unchanged_runs:
+      - path: runs/20260715-024848-everyday-state-prefetch-v4-dev-unchanged-r1-harness-full
+        run_json_sha256: 06631537bdc7f530780891fa81d2430428f64d74d569b9d1d187257ef553f71c
+        correct: 4
+        valid: 12
+        p50_latency_ms: 4086.5
+        p95_latency_ms: 7710.4
+        model_calls: 44
+        total_tokens: 81521
+        peak_vram_mb: 6929
+      - path: runs/20260715-025215-everyday-state-prefetch-v4-dev-unchanged-r2-harness-full
+        run_json_sha256: fd384455d583e2823a520f9a8235b3c4b6dc4c164616f63a53588b18b3d4ca08
+        correct: 4
+        valid: 12
+        p50_latency_ms: 3721.5
+        p95_latency_ms: 7629.9
+        model_calls: 46
+        total_tokens: 86395
+        peak_vram_mb: 6929
+    candidate_runs:
+      - path: runs/20260715-025006-everyday-state-prefetch-v4-dev-candidate-r1-harness-full
+        run_json_sha256: a75968f7a360b610ef7d760908f808bf2e8e0a781db03f04c74eadc6c3a16686
+        correct: 7
+        valid: 12
+        p50_latency_ms: 3409
+        p95_latency_ms: 6622
+        model_calls: 49
+        total_tokens: 89381
+        peak_vram_mb: 6929
+      - path: runs/20260715-025109-everyday-state-prefetch-v4-dev-candidate-r2-harness-full
+        run_json_sha256: 373ea66593b1236e4e9ed3f9759830de55b682e8ac95f70dca7b2829e45d05f1
+        correct: 6
+        valid: 12
+        p50_latency_ms: 3530
+        p95_latency_ms: 5465.6
+        model_calls: 51
+        total_tokens: 97458
+        peak_vram_mb: 6929
+    pooled:
+      unchanged:
+        correct: 8
+        valid: 24
+        p50_latency_ms: 3905
+        p95_latency_ms: 7718.7
+        model_calls_total: 90
+        total_tokens: 167916
+        peak_vram_mb: 6929
+      candidate:
+        correct: 13
+        valid: 24
+        p50_latency_ms: 3428.5
+        p95_latency_ms: 6254.8
+        model_calls_total: 100
+        total_tokens: 186839
+        peak_vram_mb: 6929
+        deterministic_prefetch_observations: 20
+        deterministic_prefetch_p50_ms: 3.5
+        deterministic_prefetch_p95_ms: 57
+        deterministic_prefetch_max_ms: 57
+      paired_candidate_wins: 8
+      paired_candidate_losses: 3
+      paired_unchanged: 13
+      accuracy_gate_passed: false
+      paired_loss_gate_passed: false
+      application_overhead_gate_passed: true
+      latency_gate_passed: true
+      call_gate_passed: false
+      token_gate_passed: false
+      vram_gate_passed: true
+      provider_timeout_gate_passed: true
+      validation_authorized: false
+  validation: null
+verdict:
+  decision: rejected
+  reason: >-
+    The exact recovered candidate improved pooled correctness from 8/24 to
+    13/24 and reduced pooled p50 and p95 latency, but its two repeats scored
+    7/12 and 6/12 rather than the required 8/12. It also produced three paired
+    losses and increased model calls and tokens. The application-controlled
+    prefetch remained negligible and VRAM was unchanged, so latency and memory
+    were not the rejection cause. Do not run the untouched validation slice or
+    promote this exact implementation.
+  verdict_file: experiments/verdicts/2026-07-14-everyday-state-deterministic-prefetch-revalidation-v4.md
+  rollback: >-
+    On rejection, delete the product experiment branch and preserve only this
+    manifest, immutable run hashes, and the append-only verdict in the evaluator.

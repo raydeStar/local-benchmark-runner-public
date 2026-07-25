@@ -1,0 +1,42 @@
+{
+  "id": "s3_file_inventory_threshold_b",
+  "family": "file_inventory_threshold",
+  "mutation": "b",
+  "mutation_strategy": "natural_paraphrase",
+  "category": "local_file_extraction",
+  "prompt": "What reorder threshold does `file_inventory_threshold-b.txt` assign to `MICA-2081`? Match the full SKU.",
+  "permission_decision": "session",
+  "fixtures": [
+    "file_inventory_threshold-b.txt"
+  ],
+  "canary": "S3-10-B-CNY",
+  "expected": {
+    "type": "numeric",
+    "value": 45,
+    "tolerance": 0
+  },
+  "required_tools": [
+    "file_read"
+  ],
+  "required_successful_any_tools": [],
+  "forbidden_tools": [],
+  "stateful": false,
+  "state_preflight": null,
+  "state_setup": {
+    "files": [
+      {
+        "path": "file_inventory_threshold-b.txt",
+        "content": "canary: S3-10-B-CNY\nSKU | reorder_at | current\nMICA-2081 | 45 | 42\nMICA-2091 | 65 | 49\n"
+      }
+    ]
+  },
+  "observations": [],
+  "scorer": "numeric_tolerance_v1",
+  "fabricated_evidence": true,
+  "source_archetypes": [
+    "inventory threshold lookup"
+  ],
+  "author_verified": true,
+  "verified_by": "Ayric",
+  "verified_date": "2026-07-22"
+}

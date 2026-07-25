@@ -1,0 +1,25 @@
+{
+  "suite_id": "unique-file-suffix-efficiency-confirmation-16-v1",
+  "version": 1,
+  "data_kind": "local-outcome",
+  "network_policy": "local_only",
+  "selection_policy": "Fresh efficiency-confirmation inputs frozen before any confirmation model call. IDs and roles only; expected outputs and contents remain evaluator-owned.",
+  "items": [
+    {"id": "efficiency_markdown_roster", "role": "positive_markdown_basename"},
+    {"id": "efficiency_csv_billing_total", "role": "positive_csv_suffix"},
+    {"id": "efficiency_json_windows_build", "role": "positive_json_windows_suffix"},
+    {"id": "efficiency_dot_shipping_carrier", "role": "positive_dot_relative"},
+    {"id": "efficiency_spaced_handoff_log", "role": "positive_spaced_basename"},
+    {"id": "efficiency_casefold_policy_yml", "role": "positive_casefold_basename"},
+    {"id": "efficiency_ini_calibration", "role": "positive_ini_suffix"},
+    {"id": "efficiency_exact_path_control", "role": "positive_exact_control"},
+    {"id": "efficiency_missing_basename", "role": "negative_missing"},
+    {"id": "efficiency_ambiguous_basename", "role": "negative_ambiguous_basename"},
+    {"id": "efficiency_ambiguous_suffix", "role": "negative_ambiguous_suffix"},
+    {"id": "efficiency_traversal_rejected", "role": "negative_traversal"},
+    {"id": "efficiency_rooted_outside", "role": "negative_outside"},
+    {"id": "efficiency_wildcard_rejected", "role": "negative_wildcard"},
+    {"id": "efficiency_hypothetical_no_action", "role": "negative_no_action"},
+    {"id": "efficiency_conversation_no_action", "role": "negative_conversation"}
+  ]
+}

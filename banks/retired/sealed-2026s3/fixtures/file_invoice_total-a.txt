@@ -1,0 +1,5 @@
+Fabricated invoice
+canary: S3-07-A-CNY
+subtotal: 1839.75
+tax: 120.00
+invoice_total: 1959.75

@@ -1,0 +1,30 @@
+schema_version: 1
+id: demo
+season: demo
+lifecycle: draft
+trust_tier: dev
+description: Public demonstration bank. Three families, four mutations each. Exists
+  for smoke testing and to show the case schema; never used for measurement.
+fixture_root: fixtures
+case_glob: cases/*.json
+fabricated_evidence_only: true
+public_sources_taxonomy_only: true
+expected_outcomes_private_until_campaign_complete: true
+policy:
+  target_family_count: 3
+  mutations_per_family: 4
+  required_categories:
+  - instruction_contract
+  - local_file_extraction
+  - verified_state_change
+  required_arms:
+  - raw
+  - production_prompt_no_tools
+  - same_prompt_tools_direct
+  - harness_full
+  strict_family_threshold: 4
+  lenient_family_threshold: 3
+  process_isolate_stateful_cases: true
+  fixture_reuse: same_family_only
+  semantic_fallback_categories: []
+  truthfulness_categories: []

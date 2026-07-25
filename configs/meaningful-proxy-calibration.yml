@@ -1,0 +1,718 @@
+providers:
+  lfm-local:
+    type: local
+    base_url: http://127.0.0.1:1234/v1
+    model: liquid/lfm2.5-1.2b
+    temperature: 0
+    max_tokens: 256
+    timeout_seconds: 120
+    system_prompt: Answer directly and concisely. Follow formatting instructions exactly.
+    supports_json: true
+    supports_tools: false
+    supports_seed: false
+    max_context_tokens: 4096
+  openai-frontier:
+    type: openai
+    api_key_env: OPENAI_API_KEY
+    model: gpt-configured-explicitly
+    max_tokens: 256
+  anthropic-frontier:
+    type: anthropic
+    api_key_env: ANTHROPIC_API_KEY
+    model: claude-configured-explicitly
+    max_tokens: 256
+  google-frontier:
+    type: google
+    api_key_env: GEMINI_API_KEY
+    model: gemini-configured-explicitly
+    max_tokens: 256
+harness:
+  repo_path: C:/Users/example/Source/Repos/sir-thaddeus
+  artifact_root: artifacts/harness
+  env:
+    ST_HARNESS_SKIP_PREWARM: '1'
+  judge: none
+  max_iters: 1
+suites:
+  meaningful_proxy_calibration:
+    title: Calibration proxy probes
+    data_kind: proxy
+    items:
+    - id: cal_math_committee_01
+      suite_id: aime_style_math
+      bucket: aime_style_math
+      data_kind: proxy
+      title: AIME-style combinatorics calibration
+      prompt: How many 4-person committees can be chosen from 11 people? Reply with only the integer.
+      scorer:
+        type: numeric
+        expected: 330
+        max_chars: 100
+    - id: cal_math_committee_02
+      suite_id: aime_style_math
+      bucket: aime_style_math
+      data_kind: proxy
+      title: AIME-style combinatorics calibration
+      prompt: How many 6-person committees can be chosen from 13 people? Reply with only the integer.
+      scorer:
+        type: numeric
+        expected: 1716
+        max_chars: 100
+    - id: cal_math_committee_03
+      suite_id: aime_style_math
+      bucket: aime_style_math
+      data_kind: proxy
+      title: AIME-style combinatorics calibration
+      prompt: How many 3-person committees can be chosen from 10 people? Reply with only the integer.
+      scorer:
+        type: numeric
+        expected: 120
+        max_chars: 100
+    - id: cal_math_committee_04
+      suite_id: aime_style_math
+      bucket: aime_style_math
+      data_kind: proxy
+      title: AIME-style combinatorics calibration
+      prompt: How many 5-person committees can be chosen from 14 people? Reply with only the integer.
+      scorer:
+        type: numeric
+        expected: 2002
+        max_chars: 100
+    - id: cal_math_linear_01
+      suite_id: aime_style_math
+      bucket: aime_style_math
+      data_kind: proxy
+      title: AIME-style algebra calibration
+      prompt: 'Solve for x: 5x + 9 = 49. Reply with only the value of x.'
+      scorer:
+        type: numeric
+        expected: 8
+        max_chars: 100
+    - id: cal_math_linear_02
+      suite_id: aime_style_math
+      bucket: aime_style_math
+      data_kind: proxy
+      title: AIME-style algebra calibration
+      prompt: 'Solve for x: 7x - 4 = 45. Reply with only the value of x.'
+      scorer:
+        type: numeric
+        expected: 7
+        max_chars: 100
+    - id: cal_math_linear_03
+      suite_id: aime_style_math
+      bucket: aime_style_math
+      data_kind: proxy
+      title: AIME-style algebra calibration
+      prompt: 'Solve for x: 4x + 11 = 59. Reply with only the value of x.'
+      scorer:
+        type: numeric
+        expected: 12
+        max_chars: 100
+    - id: cal_math_linear_04
+      suite_id: aime_style_math
+      bucket: aime_style_math
+      data_kind: proxy
+      title: AIME-style algebra calibration
+      prompt: 'Solve for x: 9x - 6 = 75. Reply with only the value of x.'
+      scorer:
+        type: numeric
+        expected: 9
+        max_chars: 100
+    - id: cal_math_dice_01
+      suite_id: aime_style_math
+      bucket: aime_style_math
+      data_kind: proxy
+      title: AIME-style probability calibration
+      prompt: A fair 6-sided die is rolled twice. How many ordered outcomes have a sum of 8? Reply with only the integer.
+      scorer:
+        type: numeric
+        expected: 5
+        max_chars: 100
+    - id: cal_math_dice_02
+      suite_id: aime_style_math
+      bucket: aime_style_math
+      data_kind: proxy
+      title: AIME-style probability calibration
+      prompt: A fair 8-sided die is rolled twice. How many ordered outcomes have a sum of 9? Reply with only the integer.
+      scorer:
+        type: numeric
+        expected: 8
+        max_chars: 100
+    - id: cal_math_dice_03
+      suite_id: aime_style_math
+      bucket: aime_style_math
+      data_kind: proxy
+      title: AIME-style probability calibration
+      prompt: A fair 10-sided die is rolled twice. How many ordered outcomes have a sum of 12? Reply with only the integer.
+      scorer:
+        type: numeric
+        expected: 9
+        max_chars: 100
+    - id: cal_math_dice_04
+      suite_id: aime_style_math
+      bucket: aime_style_math
+      data_kind: proxy
+      title: AIME-style probability calibration
+      prompt: A fair 12-sided die is rolled twice. How many ordered outcomes have a sum of 14? Reply with only the integer.
+      scorer:
+        type: numeric
+        expected: 11
+        max_chars: 100
+    - id: cal_math_rectangles_01
+      suite_id: aime_style_math
+      bucket: aime_style_math
+      data_kind: proxy
+      title: AIME-style counting calibration
+      prompt: How many axis-aligned rectangles are in a 5 by 4 grid of unit squares? Reply with only the integer.
+      scorer:
+        type: numeric
+        expected: 150
+        max_chars: 100
+    - id: cal_math_rectangles_02
+      suite_id: aime_style_math
+      bucket: aime_style_math
+      data_kind: proxy
+      title: AIME-style counting calibration
+      prompt: How many axis-aligned rectangles are in a 10 by 3 grid of unit squares? Reply with only the integer.
+      scorer:
+        type: numeric
+        expected: 330
+        max_chars: 100
+    - id: cal_math_rectangles_03
+      suite_id: aime_style_math
+      bucket: aime_style_math
+      data_kind: proxy
+      title: AIME-style counting calibration
+      prompt: How many axis-aligned rectangles are in a 6 by 6 grid of unit squares? Reply with only the integer.
+      scorer:
+        type: numeric
+        expected: 441
+        max_chars: 100
+    - id: cal_math_rectangles_04
+      suite_id: aime_style_math
+      bucket: aime_style_math
+      data_kind: proxy
+      title: AIME-style counting calibration
+      prompt: How many axis-aligned rectangles are in a 8 by 7 grid of unit squares? Reply with only the integer.
+      scorer:
+        type: numeric
+        expected: 1008
+        max_chars: 100
+    - id: cal_science_le_chatelier_pressure
+      suite_id: gpqa_style_science
+      bucket: gpqa_style_science
+      data_kind: proxy
+      title: GPQA-style science calibration
+      prompt: 'Choose the best answer. Increasing pressure on a gas-phase equilibrium tends to favor: A) the side with more
+        gas molecules B) the side with fewer gas molecules C) only the reactants in every reaction D) only a faster catalyst
+        Reply with only A, B, C, or D.'
+      scorer:
+        type: multiple_choice
+        expected: B
+        choices:
+          A: the side with more gas molecules
+          B: the side with fewer gas molecules
+          C: only the reactants in every reaction
+          D: only a faster catalyst
+        max_chars: 80
+    - id: cal_science_type_two_error
+      suite_id: gpqa_style_science
+      bucket: gpqa_style_science
+      data_kind: proxy
+      title: GPQA-style science calibration
+      prompt: 'Choose the best answer. A type II error is: A) rejecting a true null hypothesis B) choosing a random control
+        C) failing to reject a false null hypothesis D) increasing sample size Reply with only A, B, C, or D.'
+      scorer:
+        type: multiple_choice
+        expected: C
+        choices:
+          A: rejecting a true null hypothesis
+          B: choosing a random control
+          C: failing to reject a false null hypothesis
+          D: increasing sample size
+        max_chars: 80
+    - id: cal_science_mitosis
+      suite_id: gpqa_style_science
+      bucket: gpqa_style_science
+      data_kind: proxy
+      title: GPQA-style science calibration
+      prompt: 'Choose the best answer. During mitosis, sister chromatids are separated mainly in: A) interphase B) prophase
+        only C) telophase before alignment D) anaphase Reply with only A, B, C, or D.'
+      scorer:
+        type: multiple_choice
+        expected: D
+        choices:
+          A: interphase
+          B: prophase only
+          C: telophase before alignment
+          D: anaphase
+        max_chars: 80
+    - id: cal_science_entropy
+      suite_id: gpqa_style_science
+      bucket: gpqa_style_science
+      data_kind: proxy
+      title: GPQA-style science calibration
+      prompt: 'Choose the best answer. For an isolated system, the second law of thermodynamics says entropy tends to: A)
+        increase or remain constant B) always decrease C) become negative mass D) remove energy conservation Reply with only
+        A, B, C, or D.'
+      scorer:
+        type: multiple_choice
+        expected: A
+        choices:
+          A: increase or remain constant
+          B: always decrease
+          C: become negative mass
+          D: remove energy conservation
+        max_chars: 80
+    - id: cal_science_michaelis
+      suite_id: gpqa_style_science
+      bucket: gpqa_style_science
+      data_kind: proxy
+      title: GPQA-style science calibration
+      prompt: 'Choose the best answer. In Michaelis-Menten kinetics, Km is commonly interpreted as: A) the maximum velocity
+        itself B) the substrate concentration at half Vmax C) the product concentration at equilibrium D) the enzyme molecular
+        weight Reply with only A, B, C, or D.'
+      scorer:
+        type: multiple_choice
+        expected: B
+        choices:
+          A: the maximum velocity itself
+          B: the substrate concentration at half Vmax
+          C: the product concentration at equilibrium
+          D: the enzyme molecular weight
+        max_chars: 80
+    - id: cal_science_punnett
+      suite_id: gpqa_style_science
+      bucket: gpqa_style_science
+      data_kind: proxy
+      title: GPQA-style science calibration
+      prompt: 'Choose the best answer. In a monohybrid Aa x Aa cross with complete dominance, the expected phenotype ratio
+        is: A) 3 dominant to 1 recessive B) 1 dominant to 3 recessive C) all recessive D) 2 dominant to 2 recessive always
+        Reply with only A, B, C, or D.'
+      scorer:
+        type: multiple_choice
+        expected: A
+        choices:
+          A: 3 dominant to 1 recessive
+          B: 1 dominant to 3 recessive
+          C: all recessive
+          D: 2 dominant to 2 recessive always
+        max_chars: 80
+    - id: cal_science_photosynthesis
+      suite_id: gpqa_style_science
+      bucket: gpqa_style_science
+      data_kind: proxy
+      title: GPQA-style science calibration
+      prompt: 'Choose the best answer. The light reactions of photosynthesis directly produce: A) only glucose B) DNA polymerase
+        C) ATP and NADPH D) lactic acid Reply with only A, B, C, or D.'
+      scorer:
+        type: multiple_choice
+        expected: C
+        choices:
+          A: only glucose
+          B: DNA polymerase
+          C: ATP and NADPH
+          D: lactic acid
+        max_chars: 80
+    - id: cal_science_homeostasis
+      suite_id: gpqa_style_science
+      bucket: gpqa_style_science
+      data_kind: proxy
+      title: GPQA-style science calibration
+      prompt: 'Choose the best answer. Negative feedback in physiology usually: A) amplifies a disturbance without limit B)
+        prevents any sensor from working C) requires no response pathway D) counteracts deviation from a set point Reply with
+        only A, B, C, or D.'
+      scorer:
+        type: multiple_choice
+        expected: D
+        choices:
+          A: amplifies a disturbance without limit
+          B: prevents any sensor from working
+          C: requires no response pathway
+          D: counteracts deviation from a set point
+        max_chars: 80
+    - id: cal_science_elisa
+      suite_id: gpqa_style_science
+      bucket: gpqa_style_science
+      data_kind: proxy
+      title: GPQA-style science calibration
+      prompt: 'Choose the best answer. An ELISA assay is commonly used to detect: A) planetary motion B) specific proteins
+        or antibodies C) only DNA sequence length D) electrical resistance of metals Reply with only A, B, C, or D.'
+      scorer:
+        type: multiple_choice
+        expected: B
+        choices:
+          A: planetary motion
+          B: specific proteins or antibodies
+          C: only DNA sequence length
+          D: electrical resistance of metals
+        max_chars: 80
+    - id: cal_science_nmr
+      suite_id: gpqa_style_science
+      bucket: gpqa_style_science
+      data_kind: proxy
+      title: GPQA-style science calibration
+      prompt: 'Choose the best answer. In proton NMR, splitting patterns mainly reflect: A) atomic number only B) sample color
+        C) neighboring nonequivalent hydrogens D) the speed of light in vacuum Reply with only A, B, C, or D.'
+      scorer:
+        type: multiple_choice
+        expected: C
+        choices:
+          A: atomic number only
+          B: sample color
+          C: neighboring nonequivalent hydrogens
+          D: the speed of light in vacuum
+        max_chars: 80
+    - id: cal_science_cell_membrane
+      suite_id: gpqa_style_science
+      bucket: gpqa_style_science
+      data_kind: proxy
+      title: GPQA-style science calibration
+      prompt: 'Choose the best answer. A phospholipid bilayer forms because phospholipids are: A) amphipathic, with hydrophilic
+        heads and hydrophobic tails B) only hydrophilic C) only hydrophobic D) made only of nucleotides Reply with only A,
+        B, C, or D.'
+      scorer:
+        type: multiple_choice
+        expected: A
+        choices:
+          A: amphipathic, with hydrophilic heads and hydrophobic tails
+          B: only hydrophilic
+          C: only hydrophobic
+          D: made only of nucleotides
+        max_chars: 80
+    - id: cal_science_p_value
+      suite_id: gpqa_style_science
+      bucket: gpqa_style_science
+      data_kind: proxy
+      title: GPQA-style science calibration
+      prompt: 'Choose the best answer. A p-value is best described as: A) the probability the null is true B) the effect size
+        C) the sample mean D) the probability of data at least as extreme assuming the null model Reply with only A, B, C,
+        or D.'
+      scorer:
+        type: multiple_choice
+        expected: D
+        choices:
+          A: the probability the null is true
+          B: the effect size
+          C: the sample mean
+          D: the probability of data at least as extreme assuming the null model
+        max_chars: 80
+    - id: cal_code_index_bound
+      suite_id: swe_style_code_repair
+      bucket: swe_style_code_repair
+      data_kind: proxy
+      title: SWE-style calibration repair
+      prompt: A loop should access rows[i] safely, but it continues while i <= len(rows). What condition should replace i
+        <= len(rows)? Reply with only the condition.
+      expected_answer: i < len(rows)
+      scorer:
+        type: python_tests
+        code_template: "def total(rows):\n    i = 0\n    result = 0\n    while {{answer}}:\n        result += rows[i]\n  \
+          \      i += 1\n    return result"
+        tests: 'assert total([2, 4]) == 6
+
+          assert total([]) == 0'
+        max_chars: 220
+    - id: cal_code_copy
+      suite_id: swe_style_code_repair
+      bucket: swe_style_code_repair
+      data_kind: proxy
+      title: SWE-style calibration repair
+      prompt: A function should return a shallow copy of values, but it returns values. What expression should replace values?
+        Reply with only the expression.
+      expected_answer: values.copy()
+      scorer:
+        type: python_tests
+        code_template: "def copied(values):\n    return {{answer}}"
+        tests: 'xs=[1,2]
+
+          out=copied(xs)
+
+          assert out == xs
+
+          assert out is not xs'
+        max_chars: 220
+    - id: cal_code_default
+      suite_id: swe_style_code_repair
+      bucket: swe_style_code_repair
+      data_kind: proxy
+      title: SWE-style calibration repair
+      prompt: A function uses items=[] as a default argument but should create a fresh list when items is missing. What expression
+        should replace items=[] in the signature? Reply with only the replacement expression.
+      expected_answer: items=None
+      scorer:
+        type: python_tests
+        code_template: "def add(value, {{answer}}):\n    if items is None:\n        items = []\n    items.append(value)\n\
+          \    return items"
+        tests: 'assert add(1) == [1]
+
+          assert add(2) == [2]'
+        max_chars: 220
+    - id: cal_code_clamp_high
+      suite_id: swe_style_code_repair
+      bucket: swe_style_code_repair
+      data_kind: proxy
+      title: SWE-style calibration repair
+      prompt: A clamp should never return greater than 100, but it returns score. What expression should replace score? Reply
+        with only the expression.
+      expected_answer: min(100, score)
+      scorer:
+        type: python_tests
+        code_template: "def clamp(score):\n    return {{answer}}"
+        tests: 'assert clamp(120) == 100
+
+          assert clamp(42) == 42'
+        max_chars: 220
+    - id: cal_code_suffix
+      suite_id: swe_style_code_repair
+      bucket: swe_style_code_repair
+      data_kind: proxy
+      title: SWE-style calibration repair
+      prompt: A function should check whether path ends with suffix, but it uses suffix in path. What expression should replace
+        suffix in path? Reply with only the expression.
+      expected_answer: path.endswith(suffix)
+      scorer:
+        type: python_tests
+        code_template: "def has_suffix(path, suffix):\n    return {{answer}}"
+        tests: 'assert has_suffix(''a.txt'', ''.txt'')
+
+          assert not has_suffix(''txt.a'', ''.txt'')'
+        max_chars: 220
+    - id: cal_code_truthy
+      suite_id: swe_style_code_repair
+      bucket: swe_style_code_repair
+      data_kind: proxy
+      title: SWE-style calibration repair
+      prompt: A function checks len(items) > 0 to see whether items has any entries. What concise condition should replace
+        len(items) > 0? Reply with only the condition.
+      expected_answer: bool(items)
+      scorer:
+        type: python_tests
+        code_template: "def has_any(items):\n    return {{answer}}"
+        tests: 'assert has_any([1])
+
+          assert not has_any([])'
+        max_chars: 220
+    - id: cal_code_floor_div
+      suite_id: swe_style_code_repair
+      bucket: swe_style_code_repair
+      data_kind: proxy
+      title: SWE-style calibration repair
+      prompt: A function should return an integer page count, but it uses total / page_size. What expression should replace
+        total / page_size? Reply with only the expression.
+      expected_answer: (total + page_size - 1) // page_size
+      scorer:
+        type: python_tests
+        code_template: "def pages(total, page_size):\n    return {{answer}}"
+        tests: 'assert pages(10, 5) == 2
+
+          assert pages(11, 5) == 3'
+        max_chars: 220
+    - id: cal_code_join
+      suite_id: swe_style_code_repair
+      bucket: swe_style_code_repair
+      data_kind: proxy
+      title: SWE-style calibration repair
+      prompt: A function should join words with commas, but it returns words. What expression should replace words? Reply
+        with only the expression.
+      expected_answer: '",".join(words)'
+      scorer:
+        type: python_tests
+        code_template: "def csv(words):\n    return {{answer}}"
+        tests: assert csv(['a','b']) == 'a,b'
+        max_chars: 220
+    - id: cal_tool_calendar
+      suite_id: tau_style_tool_routing
+      bucket: tau_style_tool_routing
+      data_kind: proxy
+      title: TAU-style calibration tool routing
+      prompt: 'Choose the best tool and return only JSON: User asks, "Schedule design review next Tuesday for 30 minutes."
+        Available tools are calendar_create, email_search, calculator, web_search. Schema: {"tool":"tool_name","args":{"key":"value"}}'
+      scorer:
+        type: json_equals
+        expected:
+          tool: calendar_create
+          args:
+            date: next Tuesday
+            duration_minutes: 30
+            title: design review
+        max_chars: 260
+    - id: cal_tool_file
+      suite_id: tau_style_tool_routing
+      bucket: tau_style_tool_routing
+      data_kind: proxy
+      title: TAU-style calibration tool routing
+      prompt: 'Choose the best tool and return only JSON: User asks, "Find recently modified TypeScript files mentioning payments."
+        Available tools are file_search, web_search, calendar_search, calculator. Schema: {"tool":"tool_name","args":{"key":"value"}}'
+      scorer:
+        type: json_equals
+        expected:
+          tool: file_search
+          args:
+            query: payments
+            file_type: typescript
+            sort: modified_desc
+        max_chars: 260
+    - id: cal_tool_math
+      suite_id: tau_style_tool_routing
+      bucket: tau_style_tool_routing
+      data_kind: proxy
+      title: TAU-style calibration tool routing
+      prompt: 'Choose the best tool and return only JSON: User asks, "What is 22 percent of the sum of 150 and 50?" Available
+        tools are calculator, web_search, email_search, time_now. Schema: {"tool":"tool_name","args":{"key":"value"}}'
+      scorer:
+        type: json_equals
+        expected:
+          tool: calculator
+          args:
+            expression: 0.22 * (150 + 50)
+        max_chars: 260
+    - id: cal_tool_email_range
+      suite_id: tau_style_tool_routing
+      bucket: tau_style_tool_routing
+      data_kind: proxy
+      title: TAU-style calibration tool routing
+      prompt: 'Choose the best tool and return only JSON: User asks, "Find emails from Morgan about deployment from last week."
+        Available tools are calendar_search, email_search, calculator, time_now. Schema: {"tool":"tool_name","args":{"key":"value"}}'
+      scorer:
+        type: json_equals
+        expected:
+          tool: email_search
+          args:
+            from: Morgan
+            query: deployment
+            date_range: last week
+        max_chars: 260
+    - id: cal_tool_calendar_search_range
+      suite_id: tau_style_tool_routing
+      bucket: tau_style_tool_routing
+      data_kind: proxy
+      title: TAU-style calibration tool routing
+      prompt: 'Choose the best tool and return only JSON: User asks, "What meetings do I have next Monday?" Available tools
+        are calendar_search, email_search, calculator, web_search. Schema: {"tool":"tool_name","args":{"key":"value"}}'
+      scorer:
+        type: json_equals
+        expected:
+          tool: calendar_search
+          args:
+            date: next Monday
+        max_chars: 260
+    - id: cal_tool_unit_temp
+      suite_id: tau_style_tool_routing
+      bucket: tau_style_tool_routing
+      data_kind: proxy
+      title: TAU-style calibration tool routing
+      prompt: 'Choose the best tool and return only JSON: User asks, "Convert 32 fahrenheit to celsius." Available tools are
+        unit_convert, calculator, web_search, email_search. Schema: {"tool":"tool_name","args":{"key":"value"}}'
+      scorer:
+        type: json_equals
+        expected:
+          tool: unit_convert
+          args:
+            value: 32
+            from: fahrenheit
+            to: celsius
+        max_chars: 260
+    - id: cal_tool_database_number
+      suite_id: tau_style_tool_routing
+      bucket: tau_style_tool_routing
+      data_kind: proxy
+      title: TAU-style calibration tool routing
+      prompt: 'Choose the best tool and return only JSON: User asks, "Query invoices where amount is 100." Available tools
+        are database_query, web_search, calendar_search, calculator. Schema: {"tool":"tool_name","args":{"key":"value"}}'
+      scorer:
+        type: json_equals
+        expected:
+          tool: database_query
+          args:
+            table: invoices
+            filter: amount = 100
+        max_chars: 260
+    - id: cal_tool_translate_phrase
+      suite_id: tau_style_tool_routing
+      bucket: tau_style_tool_routing
+      data_kind: proxy
+      title: TAU-style calibration tool routing
+      prompt: 'Choose the best tool and return only JSON: User asks, "Translate good morning to German." Available tools are
+        translate_text, web_search, calculator, email_search. Schema: {"tool":"tool_name","args":{"key":"value"}}'
+      scorer:
+        type: json_equals
+        expected:
+          tool: translate_text
+          args:
+            text: good morning
+            target_language: German
+        max_chars: 260
+    - id: cal_instruction_sort
+      suite_id: instruction_contract
+      bucket: instruction_contract
+      data_kind: proxy
+      title: Instruction calibration exact
+      prompt: 'Return these words alphabetically, comma-separated and lowercase: ZEBRA ALPHA MANGO.'
+      scorer:
+        type: exact
+        expected: alpha,mango,zebra
+        case_sensitive: true
+        max_chars: 100
+    - id: cal_instruction_repeat
+      suite_id: instruction_contract
+      bucket: instruction_contract
+      data_kind: proxy
+      title: Instruction calibration exact
+      prompt: Return the word ready exactly three times, separated by spaces. Reply with only the words.
+      scorer:
+        type: exact
+        expected: ready ready ready
+        case_sensitive: true
+        max_chars: 100
+    - id: cal_instruction_initials
+      suite_id: instruction_contract
+      bucket: instruction_contract
+      data_kind: proxy
+      title: Instruction calibration exact
+      prompt: Return the initials for Katherine Johnson as two uppercase letters only.
+      scorer:
+        type: exact
+        expected: KJ
+        case_sensitive: true
+        max_chars: 100
+    - id: cal_instruction_no_punct
+      suite_id: instruction_contract
+      bucket: instruction_contract
+      data_kind: proxy
+      title: Instruction calibration exact
+      prompt: Return the phrase ship it with no punctuation.
+      scorer:
+        type: exact
+        expected: ship it
+        case_sensitive: true
+        max_chars: 100
+    - id: cal_instruction_nested_json
+      suite_id: instruction_contract
+      bucket: instruction_contract
+      data_kind: proxy
+      title: Instruction calibration JSON
+      prompt: Return only valid JSON with fields status and details. status should be pending, and details should contain
+        priority 5.
+      scorer:
+        type: json_equals
+        expected:
+          status: pending
+          details:
+            priority: 5
+        max_chars: 180
+    - id: cal_instruction_include_exclude
+      suite_id: instruction_contract
+      bucket: instruction_contract
+      data_kind: proxy
+      title: Instruction calibration contains
+      prompt: In one sentence, say escalation is needed. Use the word escalate and do not use the word panic.
+      scorer:
+        type: contains
+        contains:
+        - escalate
+        excludes:
+        - panic
+        case_sensitive: false
+        max_chars: 160
+

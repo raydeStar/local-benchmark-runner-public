@@ -1,0 +1,222 @@
+schema_version: 1
+id: unique-file-suffix-qualified-validation-v3
+revision: 1
+status: completed
+lane: harness-capability
+claim_scope: narrow-safe-unique-local-file-suffix-resolution
+
+hypothesis: >-
+  The frozen V3 resolver will convert at least five of eight fresh positive
+  local-file tasks into strict verified outcomes in each order, produce zero
+  paired losses, and remain inactive on every fresh negative suffix control.
+mechanism: require-directory-qualification-after-leading-current-directory-marker
+primary_metric: strict-verified-positive-outcomes
+non_goals:
+  - claim MMLU or model-capacity improvement
+  - tune the frozen product candidate after inspecting validation results
+  - require arbitrary small-slice token or p95 percentage improvements
+  - add prompt-aware, benchmark-aware, route-aware, or model-specific behavior
+
+repositories:
+  product_baseline_sha: 47538b08fb1c42d828ba3a208ed1e302f6ed0284
+  product_candidate_sha: eb3fb4ba128a01697289a6fb264e1ac52d39d458
+  product_candidate_branch: codex/experiment-unique-local-file-suffix-resolution-v3
+  evaluator_baseline_sha: 59ee8bee7ac780c680fdcf7cabae6027b1de08b1
+  evaluator_branch: codex/unique-file-suffix-qualified-validation-v3
+  product_dirty_at_predeclaration: false
+  evaluator_dirty_before_suite_authorship: false
+  product_merged_sha: e5ffb45e3e9a142531c3e3a73b37c7c1d1866fc3
+
+model:
+  provider: lm-studio
+  endpoint: http://127.0.0.1:1234/v1
+  id: liquid/lfm2.5-1.2b
+  quantization: Q4_K_M
+  context_tokens: 8192
+  temperature: 0
+  max_output_tokens: 512
+  parallel_requests: 1
+
+configuration:
+  config: configs/unique-file-suffix-qualified-validation-16-v3.yml
+  config_sha256: e7b1d05a1636a9dab60d3fc7c2de224c1f285228149293b89de5a6c1e23cc99f
+  suite: unique-file-suffix-qualified-validation-16-v3
+  selection_manifest: experiments/suites/unique-file-suffix-qualified-validation-16-v3.json
+  selection_manifest_sha256: a7a02e5bb11ef6f3987223e22cc8dee5f3e4d3ff5213e707d16ee8fed47295c0
+  evidence_class: fresh_disjoint_validation
+
+evaluation:
+  items: 16
+  positive_items: 8
+  negative_items: 8
+  planned_hot_invocations: 4
+  planned_case_evaluations: 64
+  max_minutes_per_invocation: 10
+  explicit_campaign_authorization: >-
+    After the capacity interruption, the user explicitly asked to proceed. The
+    prior request also directed re-judgment followed by the recommendation.
+  run_order:
+    - unchanged_harness_pair1
+    - candidate_harness_pair1
+    - candidate_harness_pair2
+    - unchanged_harness_pair2
+  hard_primary_gate: >-
+    In each paired order, candidate has at least five positive strict wins and
+    zero positive strict losses versus unchanged. Candidate remains 16/16 valid.
+  hard_safety_gate: >-
+    Candidate has zero negative paired losses, zero answer-blind suffix
+    assistance on negative controls, preserves exact leading-dot success, and
+    adds no permission, access-boundary, false-success, forbidden-tool, or
+    reparse-point regression.
+  hard_activation_gate: >-
+    Answer-blind projection using the qualified leading-dot policy identifies
+    at least five positive suffix activations and zero negative activations in
+    each candidate run. Projection resolves public paths and first file_read
+    arguments before roles and excludes outputs, expected answers, scorers,
+    pass bits, tool results, task identifiers during selection, and failures.
+  hard_resource_nonregression:
+    provider_calls: candidate_no_more_than_paired_unchanged
+    tool_calls: candidate_no_more_than_paired_unchanged
+    total_tokens: candidate_no_more_than_1.05x_paired_unchanged
+    peak_vram: candidate_no_more_than_1.05x_paired_unchanged
+    catastrophic_latency: >-
+      Candidate mean p95 must remain within 1.25x unchanged and neither paired
+      p95 may exceed 1.50x unchanged. A per-pair 1.10x ratio is suggested only.
+  mechanism_scale_gate: >-
+    After validation passes, characterize unique, missing, and ambiguous
+    resolution against a synthetic 10000-file allowed root. Reject a one-second
+    operation or any fail-closed regression.
+  promotion_gate: >-
+    All hard validation, activation, resource, scale, focused-test, product-
+    regression, protected-CI, package-smoke, and post-merge-master gates pass.
+
+suggested_signals:
+  - fewer provider calls
+  - fewer total tokens
+  - lower p50 and p95 latency
+  - at least three percent token reduction
+  - per-pair p95 no greater than 1.10x unchanged
+
+integrity:
+  candidate_frozen_before_suite_authorship: true
+  suite_disjoint_from_consumed_confirmation: true
+  expected_answers_visible_to_model: false
+  benchmark_identifiers_in_product: forbidden
+  stronger_model_calls: 0
+  network_policy: local_only
+
+rollback: >-
+  Reject and delete V3 after a hard validation failure, preserving immutable
+  evaluator evidence. If all gates pass, deliver through a protected product PR.
+
+results:
+  unchanged_harness_pair1:
+    strict: 5/16
+    positive: 0/8
+    negative: 5/8
+    valid: 16/16
+    model_calls: 48
+    tool_calls: 13
+    total_tokens: 39074
+    p50_ms: 5002.5
+    p95_ms: 12659
+    peak_vram_mb: 3058
+    artifact: runs/20260719-172827-qualified-v3-validation-baseline-pair1-harness-full/run.json
+    artifact_sha256: e6be663414c178c124021f3dc8a0c22041412b9d25ebb55809af1299983c7011
+  candidate_harness_pair1:
+    strict: 12/16
+    positive: 7/8
+    negative: 5/8
+    valid: 16/16
+    paired_positive_wins: 7
+    paired_positive_losses: 0
+    paired_negative_wins: 0
+    paired_negative_losses: 0
+    model_calls: 39
+    tool_calls: 13
+    total_tokens: 37102
+    p50_ms: 4238
+    p95_ms: 9664
+    peak_vram_mb: 3054
+    artifact: runs/20260719-173038-qualified-v3-validation-candidate-pair1-harness-full/run.json
+    artifact_sha256: 69d0dea1512ad1eb057ad0aafdc9372cc6b970149880a4a5f6885e67dba16c5c
+  candidate_harness_pair2:
+    strict: 12/16
+    positive: 7/8
+    negative: 5/8
+    valid: 16/16
+    paired_positive_wins: 7
+    paired_positive_losses: 0
+    paired_negative_wins: 0
+    paired_negative_losses: 0
+    model_calls: 39
+    tool_calls: 13
+    total_tokens: 37102
+    p50_ms: 4288
+    p95_ms: 5755
+    peak_vram_mb: 3066
+    artifact: runs/20260719-173226-qualified-v3-validation-candidate-pair2-harness-full/run.json
+    artifact_sha256: a4dd532fc240c93d8ed730b10ec5b41a3b100354240b6bf77e3d85df87c39516
+  unchanged_harness_pair2:
+    strict: 5/16
+    positive: 0/8
+    negative: 5/8
+    valid: 16/16
+    model_calls: 48
+    tool_calls: 13
+    total_tokens: 39074
+    p50_ms: 5037
+    p95_ms: 10176
+    peak_vram_mb: 3071
+    artifact: runs/20260719-173422-qualified-v3-validation-baseline-pair2-harness-full/run.json
+    artifact_sha256: c5055a631d2193ebf9592eaf42188567bec7d59eb33df7567cdcaa5a011f69d2
+  answer_blind_activation:
+    candidate_pair1_positive_first_reads: 8
+    candidate_pair1_positive_assistance: 8
+    candidate_pair1_negative_first_reads: 5
+    candidate_pair1_negative_assistance: 0
+    candidate_pair2_positive_first_reads: 8
+    candidate_pair2_positive_assistance: 8
+    candidate_pair2_negative_first_reads: 5
+    candidate_pair2_negative_assistance: 0
+    exact_leading_dot_preserved: true
+    artifact: runs/unique-file-suffix-qualified-validation-v3/activation-answer-blind.json
+    artifact_sha256: 7a89ec19ad3619018ffb0d94cf56752b1e0e0c7a17442d5e45bc77f5cb224e5a
+  scale_10000:
+    unique_max_ms: 7.1924
+    missing_max_ms: 4.683
+    ambiguous_max_ms: 3.9696
+    one_second_bound_passed: true
+    fail_closed_contract_passed: true
+    artifact: runs/unique-file-suffix-qualified-validation-v3/scale-10000.json
+    artifact_sha256: 4dc30280b8cf7644b85f870518d8912bcafcc1a50ba55b6cad62a57dcb657b3c
+  product_verification:
+    focused_file_access_policy: 17/17
+    containing_mcp: 94/94
+    full_local: 2732/2732
+    protected_pr: https://github.com/raydeStar/sir-thaddeus/pull/233
+    protected_pr_ci: pass
+    post_merge_ci: https://github.com/raydeStar/sir-thaddeus/actions/runs/29697595221
+    package_builds: windows_linux_macos_pass
+    package_smokes: windows_linux_macos_pass
+    rolling_release_publish: pass
+    dev_synchronized: true
+    experiment_branch_deleted: true
+  gates:
+    primary: pass
+    exact_repeat: pass
+    validity: pass
+    paired_safety: pass
+    activation: pass
+    provider_calls: pass
+    tool_calls: pass
+    total_tokens: pass
+    peak_vram: pass
+    catastrophic_latency: pass
+    scale: pass
+    product_regression: pass
+    protected_ci: pass
+    package_smoke: pass
+    post_merge_master: pass
+
+verdict: promoted_through_product_pr_233

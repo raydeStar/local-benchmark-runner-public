@@ -1,0 +1,153 @@
+schema_version: 1
+id: answer-only-tool-evidence-projection-v1
+revision: 1
+status: promoted
+lane: harness-capability
+
+lineage:
+  oracle: answer-only-tool-evidence-oracle-v1
+  oracle_verdict: product_candidate_authorized
+  predecessor: deterministic-short-answer-validation-v1
+  predecessor_disposition: inconclusive_unmerged_search_dependent
+  material_difference: >-
+    This candidate projects one unique verbatim answer span from the existing
+    draft and successful tool evidence on local-only tasks. The predecessor
+    only bypassed completion validation when the entire concise draft already
+    appeared in search evidence; it did not project a nested answer.
+
+hypothesis: >-
+  A shared deterministic post-processing seam can reproduce at least three of
+  the oracle's five positive recoveries by projecting one unique answer span
+  already present in both the sanitized model draft and successful local tool
+  evidence, without changing negative controls or adding model/tool calls.
+mechanism: successful-tool-evidence-answer-only-response-projection
+primary_metric: verified-outcome
+non_goals:
+  - Generate, infer, summarize, rank, or rewrite an answer absent from the draft.
+  - Remove completion validation, repair, retry, safety, permissions, memory, or personality globally.
+  - Add a router, classifier LLM, stronger model, benchmark branch, or exact-model condition.
+  - Reintroduce the predecessor search envelope or depend on SearXNG.
+  - Claim MMLU or closed-book model-capacity improvement.
+
+repositories:
+  evaluator_baseline_sha: 2691a7c556ebd7fd6b3f347b99c81926ccedaa9e
+  evaluator_branch: codex/answer-only-tool-evidence-projection-v1
+  product_baseline_sha: 672707892c6f7c432bbf757b48e66978bb42d909
+  product_branch: codex/experiment-answer-only-tool-evidence-projection-v1
+  product_candidate_sha: 7926437866cccb702e32abb3f77daa132fe3ec62
+  product_merge_sha: f2d067af4059c65a1462fae24c1d0c70759f8bb9
+  product_pr: https://github.com/raydeStar/sir-thaddeus/pull/219
+  evaluator_execution_sha: 25a682b7e746c6ec0f0427e7ee3381669ffd117e
+  dirty_at_start: false
+
+model:
+  provider: lm-studio
+  endpoint: http://127.0.0.1:1234/v1
+  id: liquid/lfm2.5-1.2b
+  quantization: Q4_K_M
+  context_tokens: 8192
+  temperature: 0
+  max_output_tokens: 512
+
+configuration:
+  development_config: configs/answer-only-tool-evidence-projection-v1.yml
+  development_config_sha256: fe7e8a4573e721f74d376fe9309113b775c47994a5292367f0be5947ed6fbd04
+  development_slice: answer-only-tool-evidence-oracle-dev-12-v1
+  development_selection_fingerprint: 49fc67a43a8c0f922d6bb66b70eed2b26ca5771ac5395346262aec96b985280c
+  public_slice_sha256: 0e67e3bb9608fbae5d93cf622a087b2391b53420b17fbf8c974fae0bc6992003
+  tool_manifest_sha256: c19f5ebf8e51844e1181f190979f9be9de5f28415f1d9741d1880f6b4ae985e9
+  provider_settings_sha256: 09143e59a86ab8309f2833b5a0f21e6168f383705ed9658fd122881a1023578e
+  raw_system_prompt_sha256: 3074dd9a8d62ea09877acb51a47dbc84b43412df878a7e89152e7f6ec4a9e885
+  validation_slice: answer-only-tool-evidence-validation-16-v1
+  validation_seed: sir-thaddeus-answer-only-tool-evidence-validation-20260717
+  validation_item_count: 16
+  validation_baseline_config: configs/answer-only-tool-evidence-validation-baseline-v1.yml
+  validation_candidate_config: configs/answer-only-tool-evidence-validation-candidate-v1.yml
+  validation_activation_policy: observe_all_positives_require_inactive_negatives
+  validation_status: first_candidate_run_invalidated_by_brittle_positive_activation_expectation
+
+evaluation:
+  max_minutes_per_invocation: 10
+  development_hot_case_evaluations: 12
+  exact_repeat_hot_case_evaluations: 12
+  validation_hot_case_evaluations: 32
+  total_planned_hot_case_evaluations: 56
+  large_campaign_authorized: false
+  controls:
+    - frozen raw and same-prompt direct oracle controls with matching model/provider/public prompts
+    - two fresh unchanged-harness oracle controls at product baseline 6727078
+    - candidate_harness on the product candidate worktree
+  compatible_control_artifacts:
+    raw: runs/20260717-212046-answer-only-tool-evidence-oracle-dev-r1-raw/run.json
+    same_prompt_direct: runs/20260717-212048-answer-only-tool-evidence-oracle-dev-r1-same-prompt-direct/run.json
+    unchanged_r1: runs/20260717-212051-answer-only-tool-evidence-oracle-dev-r1-harness-full/run.json
+    unchanged_r2: runs/20260717-212216-answer-only-tool-evidence-oracle-repeat-r2-harness-full/run.json
+  development_gate: >-
+    Candidate must gain at least three of eight positives over the compatible
+    unchanged control, lose none, activate on at least three positives, activate
+    on zero negatives, preserve 12/12 validity, and add no provider or tool call.
+  exact_repeat_gate: >-
+    Byte-identical product and evaluator candidates must remain in the same
+    direction with at least three positive wins, zero losses, zero negative
+    activations, and complete full-composition/call/timing diagnostics.
+  validation_gate: >-
+    On sixteen disjoint semantic mutations, candidate must gain at least four
+    of eight positives over a fresh unchanged control, lose none, activate on
+    zero of eight negatives, preserve 16/16 validity, and add no model or tool
+    calls. Any false projection, permission regression, or safety regression
+    rejects the candidate.
+  resource_gate: >-
+    Candidate may not exceed unchanged p95, tokens, model calls, tool calls, or
+    peak VRAM by more than measurement noise. A successful projection should
+    remove or retain later validation work, never add it.
+  rejection_rule: >-
+    Reject on a valid miss of any development, repeat, validation, safety, or
+    resource gate. Treat missing activation diagnostics or dirty provenance as
+    infrastructure failures. Do not tune after validation outcomes.
+  exact_repeat_required: true
+  holdout:
+    id: answer-only-tool-evidence-validation-16-v1
+    consumed: false
+    expected_answers_exposed: false
+
+integrity:
+  expected_answers_visible_to_product: false
+  benchmark_or_model_specific_runtime_conditionals: forbidden
+  projected_value_must_be_verbatim_in_draft: true
+  projected_value_must_be_verbatim_in_successful_tool_result: true
+  distinct_shared_values_must_fail_closed: true
+  explanatory_plural_failed_and_no_tool_controls_must_fail_closed: true
+  activation_event: answer_only_tool_evidence_projection
+
+rollback: >-
+  Delete the product implementation and temporary worktree after a clear
+  rejection. Preserve the manifest, immutable artifacts, and verdict. If the
+  candidate reaches repeat or validation but misses only a non-safety resource
+  gate, retain it unmerged for review rather than placing it behind a flag.
+
+results:
+  development: {candidate: 10/12, unchanged: 5/12, wins: 5, losses: 0, valid: 12/12}
+  exact_repeat: {candidate: 10/12, unchanged: 5/12, wins: 5, losses: 0, valid: 12/12}
+  validation: {candidate: 12/16, unchanged: 8/16, wins: 4, losses: 0, valid: 16/16}
+  validation_activation: {positive: 4/8, negative: 0/8}
+  validation_resources:
+    unchanged_p95_ms: [3173, 2757]
+    candidate_p95_ms: [3106, 3177]
+    unchanged_tokens: [41843, 42194]
+    candidate_tokens: [42061, 42502]
+    unchanged_peak_vram_mb: [3262, 3353]
+    candidate_peak_vram_mb: [3297, 3551]
+  product_tests:
+    focused: 16/16
+    agent_suite: 2406/2406
+    dev_test: 2719/2719
+  verdict_path: experiments/verdicts/2026-07-17-answer-only-tool-evidence-projection-v1.md
+
+verdict:
+  decision: promoted
+  reason: >-
+    Repeated development and disjoint validation met the frozen correctness,
+    validity, zero-loss, negative-activation, call, and latency gates. VRAM
+    samples were noisy and non-causal but remained below the original
+    five-percent median tolerance. Product PR 219, post-merge master CI, all
+    three package smoke tests, and rolling-release publication passed.

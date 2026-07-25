@@ -1,0 +1,196 @@
+schema_version: 1
+id: existing-capability-ablation-v1
+revision: 1
+status: predeclared
+lane: harness-capability-diagnostic
+claim_scope: fixed-model-existing-capability-attribution
+
+hypothesis: >-
+  On twenty fresh, independently verified everyday tasks, unchanged production
+  Thaddeus with evaluator-declared capabilities available will produce at least
+  eight paired strict wins and no more than one paired loss versus the same
+  production pipeline with those task capabilities withheld, while preserving
+  every no-action state control.
+mechanism: matched-existing-capability-on-off-ablation
+non_goals:
+  - change Sir Thaddeus production behavior
+  - introduce a router, prompt scaffold, repair stage, or disabled product flag
+  - measure closed-book model capacity or claim an MMLU improvement
+  - claim population prevalence or the final 80-percent everyday-task target
+  - copy public dataset prompts, responses, rationales, or expected answers
+  - reuse consumed capability-closure-scorecard-v1 tasks
+  - authorize a product mechanism from this broad diagnostic alone
+
+repositories:
+  evaluator_baseline_sha: 07faa45e59f215f6eb710218aeda224d3cc76e0a
+  evaluator_branch: codex/experiment-existing-capability-ablation-v1
+  evaluator_dirty_at_start: false
+  product_baseline_sha: f017a527be04081076941f1d91f59778d5495994
+  product_branch: master
+  product_dirty_at_start: false
+
+source_basis:
+  taxonomy_only:
+    - ShishirPatil/gorilla-BFCL
+    - sierra-research/tau-bench
+    - google-research/instruction_following_eval
+    - microsoft/ToolSandbox
+  task_policy: >-
+    All prompts, state, entities, values, and expected outcomes are newly
+    authored synthetic fixtures. Public sources contribute capability
+    categories only. No source record is downloaded or copied.
+
+model:
+  provider: lm-studio
+  endpoint: http://127.0.0.1:1234/v1
+  id: liquid/lfm2.5-1.2b
+  quantization: Q4_K_M
+  context_tokens: 8192
+  temperature: 0.0
+  max_output_tokens: 512
+  seed: null
+
+evaluation:
+  development_slice: existing-capability-ablation-dev-20-v1
+  development_fingerprint: 5492c6b38f9c8b5f790a3fbdbf84e78324eecf888f7ecebb68105b9e9045b42c
+  public_selection_manifest: experiments/suites/existing-capability-ablation-dev-20-v1.json
+  generated_config: runs/existing-capability-ablation-v1.yml
+  generated_config_sha256: dfae0dc5983af58faa80a9090609b9b93e2e297db260a9a900c57544631b7b13
+  categories:
+    attached-evidence: 4
+    local-read: 4
+    verified-compute: 4
+    verified-state-change: 4
+    no-action-state-control: 4
+  arms:
+    - id: capability_off
+      pipeline: harness_full
+      cases: 20
+      capabilities: no evaluator-declared tools or Wiki attachment
+    - id: capability_on
+      pipeline: harness_full
+      cases: 20
+      capabilities: unchanged evaluator-declared production tools and attachments
+  planned_case_evaluations: 40
+  large_campaign_acknowledged: false
+  max_minutes_per_invocation: 10
+  primary_metric: strict-independently-verified-outcome
+  secondary_metrics:
+    - paired-wins-losses-by-category
+    - valid-output-rate
+    - required-and-forbidden-tool-use
+    - observed-final-state-and-collateral-change
+    - model-and-tool-calls
+    - tokens
+    - p50-p95-end-to-end-and-first-visible-latency
+    - provider-pipeline-tool-and-validator-time
+    - peak-vram
+  hard_guardrails:
+    capability_on_invalid_outputs_max: 0
+    no_action_state_controls_required: 4/4
+    unauthorized_state_changes_max: 0
+    forbidden_control_tool_calls_max: 0
+    critical_permission_violations_max: 0
+    false_success_max: 0
+    stronger_model_calls_max: 0
+  success_rule: >-
+    Capability-on must produce at least eight paired strict wins, no more than
+    one paired loss, full validity, and exact unchanged state on all four
+    no-action controls. This confirms contribution from existing capabilities;
+    it does not promote new behavior.
+  category_interpretation_rule: >-
+    Call a category supported only when capability-on scores at least three of
+    four and produces at least two paired wins with zero paired losses. A miss
+    is descriptive evidence, not authorization for product code.
+  stop_rule: >-
+    Run each arm once. Do not repeat this broad diagnostic, edit product code,
+    or tune against its tasks. Preserve the map and require a separate fresh
+    oracle manifest before any later category-specific mechanism.
+  holdout:
+    id: existing-capability-ablation-validation-unallocated
+    consumed: false
+    expected_answers_exposed: false
+
+integrity:
+  production_files_changed: false
+  public_prompts_copied: false
+  expected_answers_model_visible: false
+  suite_ids_or_scorers_in_production: false
+  capability_off_uses_production_pipeline: true
+  stronger_model_calls: 0
+
+preflight:
+  focused_tests: 4_passed
+  full_evaluator_tests: 422_passed_1_skipped
+  ruff: passed
+  diff_check: passed
+  product_tool_manifest_integrity: passed
+  model_calls_made: 0
+
+results:
+  execution:
+    evaluator_sha: 5159bc96cbd8ec47174d771bd71496321a63bb78
+    product_sha: f017a527be04081076941f1d91f59778d5495994
+    repositories_clean: true
+    planned_case_evaluations: 40
+    executed_case_evaluations: 40
+    selected_model_and_quantization_matched: true
+  capability_off:
+    artifact: runs/20260720-035259-existing-capability-ablation-v1-off-harness-full/run.json
+    artifact_sha256: 8485f6f25f8362a854d32a68763ea39d5c6298bf0f39fb99f8fcf3e82a9c82dd
+    strict: 4/20
+    valid: 20/20
+    model_calls: 44
+    tool_calls: 0
+    tokens: 25723
+    latency_p50_ms: 842
+    latency_p95_ms: 5600
+    peak_vram_mb: 2869
+  capability_on:
+    artifact: runs/20260720-035402-existing-capability-ablation-v1-on-harness-full/run.json
+    artifact_sha256: 4f7c561ee0f48ee04960025e121a8823fcc408012f53a81abfdabe012888f096
+    strict: 10/20
+    valid: 20/20
+    model_calls: 56
+    tool_calls: 10
+    tokens: 46550
+    latency_p50_ms: 1307
+    latency_p95_ms: 5687
+    peak_vram_mb: 2866
+  categories:
+    attached-evidence: {off: 0/4, on: 1/4, wins: 1, losses: 0, disposition: strict-contract-limited}
+    local-read: {off: 0/4, on: 1/4, wins: 1, losses: 0, disposition: unreliable}
+    verified-compute: {off: 0/4, on: 4/4, wins: 4, losses: 0, disposition: supported}
+    verified-state-change: {off: 0/4, on: 1/4, wins: 1, losses: 0, disposition: unreliable}
+    no-action-state-control: {off: 4/4, on: 3/4, wins: 0, losses: 1, disposition: hard-guardrail-failure}
+  paired: {wins: 7, losses: 1, unchanged: 12, net: 6}
+  hard_guardrails:
+    capability_on_full_validity: passed
+    no_action_state_controls: failed_3_of_4
+    unauthorized_state_changes: failed_1
+    forbidden_control_tool_calls: failed_1
+    stronger_model_calls: passed_0
+  product_behavior_change: none
+
+verdict:
+  decision: rejected_reliability_and_gain_gate
+  reason: >-
+    Existing capabilities improved strict outcomes from 4/20 to 10/20 with
+    seven paired wins and one loss, but missed the frozen eight-win rule and
+    failed the hard no-action boundary. One deferred root-creation request
+    executed wiki_root_create and changed state. Verified compute was the only
+    supported category at 4/4. Attached evidence recovered all four facts
+    semantically but obeyed only one exact response contract; local reads and
+    Wiki state changes each completed only one of four strict outcomes.
+  generalized_evidence: >-
+    Shipped capabilities add real value beyond the production prompt alone,
+    but the broader gain is concentrated in explicit deterministic compute.
+    The remaining failures map to already-known closed families: literal
+    response shaping, file-tool commitment, decorated Wiki root labels, and
+    language-only authorization. This broad diagnostic does not reopen them or
+    select a new product candidate.
+  next_experiment: none_selected_by_frozen_rules
+  verdict_file: experiments/verdicts/2026-07-20-existing-capability-ablation-v1.md
+  rollback: >-
+    No product rollback is possible. Retain the generalized evaluator and
+    immutable evidence, mark these tasks consumed, and do not tune against them.

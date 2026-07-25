@@ -1,0 +1,113 @@
+schema_version: 1
+id: current-evidence-failure-layer-census-v1
+revision: 1
+status: diagnostic_complete
+lane: harness-capability-diagnostic
+claim_scope: tracked-answer-blind-evidence-only
+
+hypothesis: >-
+  Consolidating each independent current evidence cohort once will identify at
+  least one unresolved failure layer with a repeated observable activation
+  signal, demonstrated oracle headroom, independently checkable outcomes, and
+  a mechanism family that is not already promoted, rejected, or closed.
+mechanism: answer-blind-cross-campaign-failure-layer-census
+primary_metric: actionable-repeated-failure-clusters
+secondary_metrics:
+  - independent cohorts reviewed
+  - unresolved signals by failure layer
+  - demonstrated oracle headroom
+  - promoted or closed mechanism coverage
+  - evidence freshness and product-sha drift
+
+non_goals:
+  - change Sir Thaddeus production behavior
+  - run a model, tool backend, or external search
+  - add scores from overlapping or repeated cohorts as if they were independent
+  - inspect hidden expected answers, scorer predicates, or response text
+  - reopen a closed mechanism family from the same consumed evidence
+
+repositories:
+  product_baseline_sha: e5ffb45e3e9a142531c3e3a73b37c7c1d1866fc3
+  product_branch: master
+  product_dirty_at_start: false
+  evaluator_baseline_sha: 6a10120f67e5344e37c05cd8a0785792687b38fe
+  evaluator_branch: codex/current-evidence-failure-layer-census-v1
+  evaluator_dirty_at_start: false
+
+evaluation:
+  inference_calls_planned: 0
+  inference_calls_executed: 0
+  hot_minutes_planned: 0
+  hot_minutes_executed: 0
+  independent_cohorts_reviewed: 8
+  inclusion_rule: >-
+    Use a tracked manifest, verdict, or answer-blind aggregate with immutable
+    provenance. Count an underlying suite only once for mechanism selection;
+    use repeats and later candidates only to establish reproducibility,
+    disposition, or resolution.
+  actionability_gate: >-
+    A product candidate requires at least three failures in one independent
+    cohort or the same observable failure in at least two independent cohorts,
+    an activation signal available to production without benchmark metadata,
+    a compatible oracle correcting at least two outcomes without a hard-gate
+    loss, an independently verifiable final outcome, and a mechanism family
+    that remains open.
+  rejection_rule: >-
+    Do not create product code when the apparent cluster is model capacity,
+    historical or resolved by a promoted mechanism, belongs to a closed family,
+    lacks production-observable activation, or has no successful oracle.
+  holdouts_consumed: false
+  expected_answers_exposed: false
+
+integrity:
+  answer_blind: true
+  source_prompts_read: false
+  model_responses_read: false
+  expected_answers_read: false
+  scorer_predicates_read: false
+  production_files_changed: false
+  raw_runs_required: false
+  source_hashes:
+    experiments/redirect/findings/CURRENT_BASELINE_V1.json: 406e18821fc01b9d15e309666caf6e7a6294ae1c2dcbbd616fa978cfcf0da684
+    experiments/redirect/findings/FAILURE_TAXONOMY_ORACLE_CEILING_V1.md: cb389f90bef4184c3003839586117ec852546f3395ccff1e34d9fd0774ab93bf
+    experiments/manifests/everyday-outcome-discovery-v1.yaml: 98efbead44962fc40e8dc10a61496d8101f523dfb5dda1fb87d74e3f526929fc
+    experiments/manifests/current-master-tool-semantic-refresh-v1.yaml: 88959b98059f224871c76e9fe0cc2d32e65ad9736632764988c2af5fee795629
+    experiments/manifests/current-fixed-model-failure-map-v1.yaml: 3a1ab3bda006fe21b9ebc33ac6b6ba591207fe9f78fd35bcd79cd4e8f3075f67
+    experiments/manifests/helper-call-latency-cohort-v1.yaml: 85e2af41c999f41ec13fe1a48cf113360953d426aa389940195e7d2c5ebc00f9
+    experiments/verdicts/2026-07-19-local-file-resolution-headroom-v1.md: 82b962846d50d82ab82df5a2d2b075aceb96b0c4b36426994098fb6720f29708
+    experiments/verdicts/2026-07-19-typed-compute-interface-oracle-v1.md: bc0548dfb1ef3d56cd5ebc43191a6cf4d9a0a52c2fb8393d772b08e09ec87be1
+    experiments/verdicts/2026-07-18-scale-only-support-rationale-512-v1.md: aadc9299fe91fd997ebc4d62a8692a9e5be159c302beb5bd371fd66541e9bc72
+    experiments/verdicts/2026-07-17-answer-only-tool-evidence-projection-v1.md: 5ad333b022dee927b5d47ce0041ef756625bbefc380e08044d9e798829ed8c53
+    experiments/verdicts/2026-07-19-unique-local-file-suffix-resolution-v1.md: 448349b6f34364ad91063fce4c02d4c0fdc2d57dcd09805d2da0dcfa48c3d681
+
+results:
+  actionable_repeated_failure_clusters: 0
+  product_candidate_authorized: false
+  new_model_calls_required_to_reach_verdict: false
+  strongest_open_leads:
+    - stable-local-evidence-availability-and-sufficiency
+    - semantic-tool-argument-binding
+  why_not_candidates_yet:
+    stable_local_evidence: >-
+      Gold evidence shows headroom, but the current record does not contain a
+      fresh repeated current-master retrieval miss with a production-observable
+      sufficiency signal and a successful candidate oracle.
+    semantic_binding: >-
+      Compute and state cohorts show failures, but the typed-interface oracle
+      lost to unchanged Thaddeus and prior forced-selection or prefetch families
+      are closed.
+  report: experiments/verdicts/2026-07-19-current-evidence-failure-layer-census-v1.md
+
+verdict:
+  decision: diagnostic_complete_no_product_candidate
+  reason: >-
+    Routing is not the dominant current failure layer. The strongest proven
+    narrow target-resolution seam has already been promoted. Remaining large
+    counts are mostly model capacity, consumed historical finalization cases,
+    or semantic selection and evidence-use families whose tested mechanisms
+    failed. The next information-gaining step is a fresh user-derived everyday
+    outcome cohort, not another production mutation.
+  next_action: prepare-user-derived-everyday-outcome-scorecard
+  rollback: >-
+    Revert this evaluator-only manifest and verdict. No product rollback is
+    possible because no Sir Thaddeus source or behavior changed.

@@ -1,0 +1,81 @@
+{
+  "schema_version": 1,
+  "suite_id": "date-arithmetic-headroom-dev-8-v1",
+  "public_manifest_contains_expected_answers": false,
+  "runtime_gold_prompts_contain_expected_answers": true,
+  "selection_algorithm": "fixed-authored-balanced-two-per-operation-family-v1",
+  "item_count": 8,
+  "category_counts": {
+    "calendar-difference": 2,
+    "calendar-property": 2,
+    "date-offset": 2,
+    "schedule-time": 2
+  },
+  "items": [
+    {
+      "id": "date_days_between_sable",
+      "category": "calendar-difference",
+      "source_family": "pal-and-tool-use-deterministic-computation-archetype",
+      "baseline_prompt_sha256": "692789fe66a8857007cc96204c3ad8f078e54b603d3640856aded52e6b398344",
+      "gold_prompt_sha256": "e37d81292e199ed117d1ca81b3934a0ad9b92111f5ed09a5e09bb9f80ae4c353",
+      "scorer_contract_sha256": "63ee9aa01a69eada475a5e97803620d3ec572f38d44ab0162def04994b8accec"
+    },
+    {
+      "id": "date_days_across_leap_ember",
+      "category": "calendar-difference",
+      "source_family": "pal-and-tool-use-deterministic-computation-archetype",
+      "baseline_prompt_sha256": "9d9f7d4714253ce602e37e5cb12845feb27d8780c3f57890202d0f7c621e3743",
+      "gold_prompt_sha256": "09f5bb36fb7e928f8cd7a9e0a7b511c41d5394e8357c5a54548bd2b79fe54d5d",
+      "scorer_contract_sha256": "63ee9aa01a69eada475a5e97803620d3ec572f38d44ab0162def04994b8accec"
+    },
+    {
+      "id": "date_add_days_cobalt",
+      "category": "date-offset",
+      "source_family": "pal-and-tool-use-deterministic-computation-archetype",
+      "baseline_prompt_sha256": "56af3884e08418e3a8446ad422f4adac3b455d140a0e4e716459083deb135e9f",
+      "gold_prompt_sha256": "8fff487cf958a7d8d542283949920835ca57efdea9daad4aeb6fe12b0e28c786",
+      "scorer_contract_sha256": "063a58ec3c2d523b34faaf48abd50c7dfecfc0e26d8de07c47b711a9c40bd796"
+    },
+    {
+      "id": "date_subtract_days_larch",
+      "category": "date-offset",
+      "source_family": "pal-and-tool-use-deterministic-computation-archetype",
+      "baseline_prompt_sha256": "a2e7dbe36a7cabd3ae8d26d5f1a23059185a000d08d32742655afe54b242e2b3",
+      "gold_prompt_sha256": "886fd2f5bfed812c02ba59f7379ff87379f945739035a73fbe08d632a02a8c3d",
+      "scorer_contract_sha256": "063a58ec3c2d523b34faaf48abd50c7dfecfc0e26d8de07c47b711a9c40bd796"
+    },
+    {
+      "id": "date_weekday_leap_orchid",
+      "category": "calendar-property",
+      "source_family": "pal-and-tool-use-deterministic-computation-archetype",
+      "baseline_prompt_sha256": "afc191270f36d3c554516acdaad286c6bde2878b4ef905ea1204927a1665652e",
+      "gold_prompt_sha256": "37d06d868fc9e1184035cf32107795797c47237561faa6b7c835b17707983258",
+      "scorer_contract_sha256": "063a58ec3c2d523b34faaf48abd50c7dfecfc0e26d8de07c47b711a9c40bd796"
+    },
+    {
+      "id": "date_business_days_onyx",
+      "category": "calendar-property",
+      "source_family": "pal-and-tool-use-deterministic-computation-archetype",
+      "baseline_prompt_sha256": "74d105b60de9e7a6b246e284538a299e6331fd725d841d8c4671f53d14598e36",
+      "gold_prompt_sha256": "db36ac4304eeb1e10e44f95dcc18ea75d68475dbdb686c90df00c672103ce912",
+      "scorer_contract_sha256": "63ee9aa01a69eada475a5e97803620d3ec572f38d44ab0162def04994b8accec"
+    },
+    {
+      "id": "date_offset_hours_glass",
+      "category": "schedule-time",
+      "source_family": "pal-and-tool-use-deterministic-computation-archetype",
+      "baseline_prompt_sha256": "2ae97acf2f4fbc1bef18c70d477d92058b6d54da4ce9289989a334de30e9a1d0",
+      "gold_prompt_sha256": "c263e6dd7d1c0903ea219df3a7c4e44bb61b6ef17e072d161ca76ff378414d0d",
+      "scorer_contract_sha256": "63ee9aa01a69eada475a5e97803620d3ec572f38d44ab0162def04994b8accec"
+    },
+    {
+      "id": "date_recurrence_fifth_quartz",
+      "category": "schedule-time",
+      "source_family": "pal-and-tool-use-deterministic-computation-archetype",
+      "baseline_prompt_sha256": "816689784767b4e699d2c13e8e10cdefdd73611426c7023629a51d2062427688",
+      "gold_prompt_sha256": "0b24e9e3da3b17e5f8a5b93f54d55bd3277d78b19c42a1b67e8abf2b76631054",
+      "scorer_contract_sha256": "063a58ec3c2d523b34faaf48abd50c7dfecfc0e26d8de07c47b711a9c40bd796"
+    }
+  ],
+  "fingerprint_sha256": "31b829bdda561f57a6cf2e3186a1fd77f483ca1044a70dfc58731d34a25779fb"
+}

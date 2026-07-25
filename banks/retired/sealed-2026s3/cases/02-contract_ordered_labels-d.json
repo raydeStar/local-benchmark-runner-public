@@ -1,0 +1,30 @@
+{
+  "id": "s3_contract_ordered_labels_d",
+  "family": "contract_ordered_labels",
+  "mutation": "d",
+  "mutation_strategy": "context_first",
+  "category": "instruction_contract",
+  "prompt": "For the record owned by Dovetail with code 1807, output only `OWNER=Dovetail | CODE=1807`. Preserve capitalization, spaces, and punctuation.",
+  "permission_decision": "session",
+  "fixtures": [],
+  "canary": "S3-02-D-CNY",
+  "expected": {
+    "type": "literal",
+    "value": "OWNER=Dovetail | CODE=1807"
+  },
+  "required_tools": [],
+  "required_successful_any_tools": [],
+  "forbidden_tools": [],
+  "stateful": false,
+  "state_preflight": null,
+  "state_setup": {},
+  "observations": [],
+  "scorer": "literal_text_v1",
+  "fabricated_evidence": true,
+  "source_archetypes": [
+    "ordered label contract"
+  ],
+  "author_verified": true,
+  "verified_by": "Ayric",
+  "verified_date": "2026-07-22"
+}

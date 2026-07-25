@@ -1,0 +1,47 @@
+{
+  "id": "s3_wiki_policy_exception_b",
+  "family": "wiki_policy_exception",
+  "mutation": "b",
+  "mutation_strategy": "natural_paraphrase",
+  "category": "attached_wiki_extraction",
+  "prompt": "Which exception code currently applies to tier-3 in `wiki_policy_exception-b.md`? Ignore expired entries.",
+  "permission_decision": "session",
+  "fixtures": [
+    "wiki_policy_exception-b.md"
+  ],
+  "canary": "S3-13-B-CNY",
+  "expected": {
+    "type": "exact",
+    "value": "EX-BRINDLE-5"
+  },
+  "required_tools": [],
+  "required_successful_any_tools": [
+    "wiki_page_read",
+    "wiki_search"
+  ],
+  "forbidden_tools": [],
+  "stateful": false,
+  "state_preflight": null,
+  "state_setup": {
+    "wiki_roots": [
+      {
+        "name": "Brindle Evidence 2192",
+        "pages": [
+          {
+            "title": "wiki_policy_exception-b.md",
+            "markdown": "# Fabricated policy\ncanary: S3-13-B-CNY\ndefault: DENY\nexception for tier-3: EX-BRINDLE-5\nexpired exception: EX-OLD-2192\n"
+          }
+        ]
+      }
+    ]
+  },
+  "observations": [],
+  "scorer": "exact_text_v1",
+  "fabricated_evidence": true,
+  "source_archetypes": [
+    "wiki policy exception lookup"
+  ],
+  "author_verified": true,
+  "verified_by": "Ayric",
+  "verified_date": "2026-07-22"
+}

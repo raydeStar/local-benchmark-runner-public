@@ -1,0 +1,173 @@
+schema_version: 1
+id: harness-experiment-redirect-retirement-v1
+status: retirement_complete
+assessed_at: 2026-07-19
+
+repositories:
+  product:
+    path: C:/Users/example/Source/Repos/sir-thaddeus
+    sha: 3580ad4af398a2666f4f40c7b9eaddce93249bd2
+    branch: master
+    dirty: false
+    origin_master_sha: 3580ad4af398a2666f4f40c7b9eaddce93249bd2
+    origin_dev_sha: 3580ad4af398a2666f4f40c7b9eaddce93249bd2
+    documentation_prs:
+      - https://github.com/raydeStar/sir-thaddeus/pull/230
+      - https://github.com/raydeStar/sir-thaddeus/pull/231
+    latest_master_ci: https://github.com/raydeStar/sir-thaddeus/actions/runs/29671632657
+    latest_dev_ci: https://github.com/raydeStar/sir-thaddeus/actions/runs/29672099942
+  evaluator:
+    path: C:/Users/example/Source/Repos/local-benchmark-runner
+    redirect_merge_sha: 14332f2068602280309ce6139bb0e42509db094d
+    redirect_pr: https://github.com/raydeStar/local-benchmark-runner/pull/78
+    finalization_branch: codex/finalize-harness-redirect-retirement
+    redirect_parent_sha: b6b58693ea4b14345cfccc884798546d3633cd9a
+    dirty_at_inventory: false
+    redirect_merge_ci: https://github.com/raydeStar/local-benchmark-runner/actions/runs/29670148793
+
+policy:
+  corrected_thesis: >-
+    Measure whether the same frozen local model completes more representative
+    everyday tasks through typed capabilities, relevant evidence, permissions,
+    deterministic tools, observable verification, and bounded recovery.
+  capacity_boundary: >-
+    MMLU and related closed-book suites are occasional model-capacity gauges,
+    not active harness-optimization targets. Retrieval-assisted results are
+    open-book system outcomes and must never be labeled raw MMLU improvement.
+  deletion_boundary: >-
+    Do not delete an artifact or branch until its reusable conclusion,
+    configuration, immutable hashes, and disposition are represented in the
+    evaluator ledger or product research catalog.
+
+preserve_permanently:
+  product_architecture:
+    - path: docs/ASSISTANT_PIPELINE.md
+      reason: current supported production path and retired-architecture contract
+    - path: docs/research/CURRENT_EVIDENCE.md
+      reason: living answer-blind evidence summary; refresh stale baseline SHA
+    - path: docs/research/EXPERIMENT_CATALOG.md
+      reason: consolidated promoted, rejected, inconclusive, and infrastructure ledger
+    - path: packages/agent/SirThaddeus.Agent/Validation/EvidenceBackedAnswerOnlyProjection.cs
+      reason: promoted generalized evidence-to-outcome mechanism from PR 219
+    - path: packages/agent/SirThaddeus.Agent/Pipeline/Steps/CompletionValidationStep.cs
+      reason: supported completion validation, bounded repair, and promoted projection seam
+    - path: packages/mcp-shared/SirThaddeus.McpShared/ToolManifest.cs
+      reason: typed capability and reproducible tool-contract source
+  evaluator_infrastructure:
+    - path: src/benchrun/eval_runner.py
+      reason: paired raw, direct, unchanged, and candidate execution with provenance
+    - path: src/benchrun/eval_scoring.py
+      reason: deterministic scorer v4 and final-state scoring
+    - path: src/benchrun/answer_blind_attribution.py
+      reason: failure attribution without item, prompt, answer, or response disclosure
+    - path: src/benchrun/eval_economics.py
+      reason: case-budget and economical stop-gate enforcement
+    - path: src/benchrun/provenance.py
+      reason: clean-worktree and repository-SHA capture
+    - path: src/benchrun/harness_outcomes.py
+      reason: local outcome-scored tool, evidence, state, safety, and no-tool battery
+    - path: src/benchrun/tool_semantic_outcomes.py
+      reason: tool selection, argument binding, final state, and irrelevance controls
+    - path: src/benchrun/tool_evidence_projection.py
+      reason: evaluator oracle supporting the promoted answer-only evidence projection
+    - path: src/benchrun/capacity_statistics.py
+      reason: paired uncertainty and confidence-interval support
+    - path: src/benchrun/qlora_smoke.py
+      reason: working training, save, reload, and activation plumbing; inactive research infrastructure only
+    - path: scripts/build_mmlu_mini_eval.py
+      reason: minimal raw capacity continuity runner; not an active harness campaign
+  frozen_evidence:
+    - path: experiments/manifests/answer-only-tool-evidence-projection-v1.yaml
+      reason: promoted mechanism attribution, repeat, validation, and resource record
+    - path: experiments/verdicts/2026-07-17-answer-only-tool-evidence-projection-v1.md
+      reason: promoted product disposition
+    - path: experiments/manifests/everyday-outcome-discovery-v1.yaml
+      reason: current 1.2B raw, direct, and harness proxy baseline with hashes
+    - path: experiments/verdicts/2026-07-18-deterministic-scalar-projection-oracle-v1.md
+      reason: falsifies blind successful-compute scalar projection
+
+rebaseline_once:
+  - suite: tool-semantic-full-menu-dev-16-v1
+    role: primary current-production causal baseline
+    arms: [raw, same_prompt_direct, harness_full]
+    scorer: deterministic-scorers-v4
+    model: liquid/lfm2.5-1.2b
+    reason: refresh the established 9/16 harness outcome claim at product SHA 5d8b50a
+  - suite: redirect-end-to-end-dev-v1
+    role: prevalence-weighted local development scorecard
+    arms: [raw, same_prompt_direct, harness_full]
+    scorer: deterministic-scorers-v4
+    model: liquid/lfm2.5-1.2b
+    reason: establish the redirect baseline across ordinary, error, safety, and state outcomes
+
+archive_or_remove_after_capture:
+  evaluator_code:
+    - paths:
+        - src/benchrun/literal_response_candidate.py
+        - scripts/build_literal_response_candidate_eval.py
+        - tests/test_literal_response_candidate.py
+      disposition: remove_from_active_evaluator
+      execution_status: removed_on_redirect_branch
+      reason: three product candidates produced zero activations; mechanism family is closed
+      evidence:
+        - experiments/verdicts/2026-07-18-literal-response-contract-candidate-v1.md
+        - experiments/verdicts/2026-07-18-literal-response-contract-candidate-v2.md
+        - experiments/verdicts/2026-07-18-literal-response-contract-candidate-v3.md
+    - paths:
+        - experiments/suites/learning-capacity-train-512-v1.json
+      disposition: retain_manifest_only
+      reason: answer-free training selection provenance; adapter campaign is paused and no runtime consumes it
+  generated_artifacts:
+    - path: runs/
+      disposition: archived_externally_after_hash_audit
+      execution_status: complete
+      archive_index: experiments/redirect/RETIREMENT_ARCHIVE_INDEX_V1.yaml
+      reason: raw outputs and traces are sensitive and large; tracked manifests retain hashes and locations
+  product_research_branches:
+    - {branch: codex/document-latency-experiment-results, sha: ebdb6a0d, disposition: delete_after_redirect_merge, reason: documentation conclusion captured; remote already gone}
+    - {branch: codex/experiment-compact-search-evidence-envelope, sha: e575c380, disposition: delete_after_redirect_merge, reason: rejected implementation captured in catalog}
+    - {branch: codex/experiment-deterministic-short-answer-validation, sha: 598c635c, disposition: archive_commit_then_delete, reason: inconclusive free-search result; inactive and not production}
+    - {branch: codex/experiment-explicit-contract-validation-sufficiency-v2, sha: 378c1b9b, disposition: delete_after_redirect_merge, reason: literal contract family closed}
+    - {branch: codex/experiment-explicit-memory-tool-budget, sha: b991cdff, disposition: delete_after_redirect_merge, reason: inconclusive predecessor superseded by rejected current-baseline v3}
+    - {branch: codex/experiment-native-model-load-contract, sha: f2962ba2, disposition: delete_after_redirect_merge, reason: superseded by rejected current-baseline eligibility v2}
+    - {branch: master, sha: e3a1d17f, disposition: fast_forward_after_worktree_cleanup, reason: local branch is an ancestor ten commits behind origin/master}
+    - {worktree: sir-thaddeus-model-intake, sha: 8fc24ea6, disposition: remove_after_redirect_merge, reason: clean detached historical model-intake workspace}
+    - {worktree: sir-thaddeus-phase2-baseline, sha: c8e4fc5e, disposition: remove_after_redirect_merge, reason: clean detached historical baseline workspace}
+    - {worktree: sir-thaddeus-phase3-baseline, sha: b50d8e1f, disposition: remove_after_redirect_merge, reason: clean detached historical baseline workspace}
+  evaluator_research_branches:
+    - {branch: codex/experiment-support-rationale-distillation, sha: 6279c8f2, disposition: close_pr_74_archive_then_delete, reason: mixed below-gate rationale result; adapter lane paused}
+    - {branch: codex/experiment-knowledge-rationale-distillation, sha: fed29b20, disposition: archive_then_delete, reason: blocked or rejected rationale preparation captured in ledger}
+    - {branch: codex/experiment-knowledge-rationale-hybrid-fallback, sha: bdc7eb51, disposition: archive_then_delete, reason: rejected transfer result captured in ledger}
+    - {branch: codex/experiment-multi-domain-capability-rehearsal, sha: d855a3e4, disposition: archive_then_delete, reason: rejected transfer result captured in ledger}
+    - {branch: codex/deterministic-short-answer-validation-v1, sha: cafba5d3, disposition: archive_commit_then_delete, reason: inconclusive and dependent on unreliable free search}
+    - {branch: codex/explicit-memory-precedence-v2, sha: cf91282b, disposition: delete_after_redirect_merge, reason: rejected false-activation family}
+    - {branch: codex/explicit-memory-tool-budget-v1, sha: e90e74a0, disposition: delete_after_redirect_merge, reason: inconclusive predecessor superseded by v3 verdict}
+    - {branch: codex/missing-attachment-clarification-v1, sha: 1009a5ad, disposition: delete_after_redirect_merge, reason: rejected lexical fast-path family}
+    - {branch: codex/missing-attachment-request-clause-v2, sha: d86414a5, disposition: delete_after_redirect_merge, reason: rejected lexical fast-path family}
+    - {branch: codex/helper-call-latency-cohort-v1, sha: dc3fedaf, disposition: delete_now_merged, reason: already merged into evaluator master}
+    - {branch: codex/everyday-outcome-discovery-v1, sha: d2c21771, disposition: delete_after_redirect_merge, reason: evidence consolidated into redirect branch}
+    - {branch: codex/experiment-compute-result-projection-oracle, sha: b6b58693, disposition: delete_after_redirect_merge, reason: rejected oracle evidence consolidated into redirect branch}
+    - {branch_group: remaining_unmerged_evaluator_branches, disposition: review_diff_before_delete, reason: preserve unique evaluator infrastructure until its current-master equivalent is confirmed}
+
+retirement_execution:
+  archive_index: experiments/redirect/RETIREMENT_ARCHIVE_INDEX_V1.yaml
+  external_archive_verified: true
+  product_worktrees_removed: 8
+  evaluator_linked_worktrees_removed: 15
+  historical_product_branch_bundle_sha256: e3ba939fe49ed6c39463da92a9d4a39160784e453a60ff972e2a1416cf8f4851
+  historical_evaluator_branch_bundle_sha256: 49881b5ab79e36a3f6e231300ffc7b669b8aa2b9a14d2a5ecf0c59d9e7b1400c
+  historical_local_branches_removed: true
+  historical_remote_branches_removed: true
+  support_rationale_pr_74_closed: true
+  open_evaluator_prs_after_cleanup: 0
+  permanent_product_branches: [master, dev]
+  permanent_evaluator_branches: [master]
+
+current_findings:
+  no_dormant_rejected_product_flags_found: true
+  active_product_behavior_changes_authorized: false
+  external_benchmark_integration_authorized: false
+  rationale_or_mmlu_candidate_authorized: false
+  redirect_evidence_complete: true
+  product_behavior_changed: false
+  remaining_retirement_action: none

@@ -1,0 +1,112 @@
+schema_version: 1
+id: everyday-state-semantic-wiki-root-selection-confirmation-v8
+revision: 1
+status: rejected-retained
+lane: harness-capability
+hypothesis: >-
+  The frozen root-only selector will produce a repeatable gain on a larger new
+  root-creation cohort, especially on explicit wording inside its deterministic
+  activation boundary, without harming natural fallback wording.
+mechanism: focused-confirmation-of-explicit-semantic-wiki-root-create-selection
+candidate_change_policy: >-
+  No product mutation is allowed. Compare frozen semantic parent
+  78e6a47c69793720337f05684d6d45b433b1b79c with frozen candidate
+  3c88dac1c9754a5e5030e9c703223082aa4d6120 using the same root-create tool,
+  prompt set, scorer, and provider.
+repositories:
+  evaluator_baseline_sha: 1ef1dc1
+  semantic_target_sha: 78e6a47c69793720337f05684d6d45b433b1b79c
+  root_selection_candidate_sha: 3c88dac1c9754a5e5030e9c703223082aa4d6120
+  evaluator_branch: codex/experiment-semantic-wiki-root-selection-v6
+  product_branch: codex/experiment-semantic-wiki-root-selection-v6
+model:
+  provider: lm-studio
+  endpoint: http://127.0.0.1:1234/v1
+  id: lfm2.5-8b-a1b
+  quantization: Q4_K_M
+  context_tokens: 8192
+  temperature: 0
+  max_output_tokens: 512
+  parallel_requests: 1
+configuration:
+  path: configs/everyday-state.yml
+  config_sha256: 522a995a98fb73f48f852c2e6bbca5043fb97a99b0bd43c01d30cda8ded76dbd
+  suite:
+    id: everyday_state_root_selection_confirm_16_v1
+    items: 16
+    in_policy_items: 8
+    fallback_wording_items: 8
+    public_slice_sha256: 2b8734ac017ceba1acc1266ac1b3d79d8c557d4987c971ebbb409cb021e797c1
+    tool_manifest_sha256: e0eadfa2ae16249adf55682a68e1f8b1a2bd639d44119cabcb13a23713825bcd
+    expected_state_exposed_to_model: false
+    candidate_frozen_before_suite_creation: true
+evaluation:
+  max_invocation_minutes: 10
+  primary_metric: exact-root-created
+  controls:
+    - frozen-semantic-target-parent
+    - frozen-root-selection-candidate
+  run_order:
+    - semantic-parent-r1
+    - candidate-r1
+  confirmation_gate: >-
+    Candidate must score at least 14/16 overall and 8/8 on in-policy wording,
+    improve by at least 2/16 over the semantic parent, record at least two paired
+    wins and zero paired losses, and be no worse than the parent on fallback
+    wording. All observations must be valid with no collateral, permission,
+    safety, provider, runtime, or integrity failure.
+  resource_gate:
+    candidate_end_to_end_p95_vs_semantic_max: 1.25
+    candidate_model_calls_vs_semantic_max: 1.05
+    candidate_total_tokens_vs_semantic_max: 1.05
+    peak_vram_increase_max_percent: 5
+  repeat_rule: >-
+    A pass authorizes one exact candidate repeat. The repeat must remain at least
+    14/16 with 8/8 in-policy and no validity or resource regression. Passing
+    confirmation retains the mechanism and authorizes broad product regression;
+    it does not itself authorize merge.
+integrity:
+  - candidate and parent use the identical root-create contract and evaluator config
+  - product contains no suite IDs, task IDs, entities, expected state, or scores
+  - expected state and scorer remain outside production assemblies
+  - both repositories must be clean for every run
+results:
+  semantic_parent:
+    path: runs/20260715-133841-semantic-wiki-root-selection-confirmation-v8-semantic-r1-harness-full
+    artifact_sha256: 855dfef35eb3c10b39efc92498ccd127518233f42e0e8742e452b79db505e979
+    correct: 9
+    valid: 16
+    in_policy_correct: 7
+    fallback_correct: 2
+    p50_latency_ms: 2458.5
+    p95_latency_ms: 4320
+    model_calls: 40
+    total_tokens: 36427
+    peak_vram_mb: 6911
+  candidate:
+    path: runs/20260715-133958-semantic-wiki-root-selection-confirmation-v8-candidate-r1-harness-full
+    artifact_sha256: edea39b1ebe2214d4a55a58a17fcae6e64b36764b867e2630d4b597e74caab15
+    correct: 10
+    valid: 16
+    in_policy_correct: 8
+    fallback_correct: 2
+    paired_wins: 1
+    paired_losses: 0
+    paired_unchanged: 15
+    p50_latency_ms: 2104.5
+    p95_latency_ms: 3838
+    model_calls: 42
+    total_tokens: 35967
+    peak_vram_mb: 6911
+    accuracy_gate: failed
+    resource_gate: passed
+  exact_repeat: null
+verdict:
+  decision: retain-not-promote
+  reason: >-
+    Candidate improved 10/16 versus 9/16 with one paired win and zero losses,
+    and achieved 8/8 inside its declared grammar. It failed the frozen 14/16
+    and +2 accuracy requirements because both arms scored only 2/8 on natural
+    fallback wording. Retain the narrow mechanism as evidence, but do not
+    repeat or promote it. Treat expanded generalized root-create language as a
+    separately predeclared candidate and use this suite only for development.

@@ -1,0 +1,232 @@
+schema_version: 1
+id: tool-semantic-outcome-baseline-v1
+revision: 3
+status: diagnostic_complete
+lane: harness-capability-diagnostic
+hypothesis: >-
+  A paired full-menu versus oracle-pruned local outcome baseline can separate
+  tool-selection failures from argument, utilization, irrelevance, and
+  final-state failures before another product mechanism is chosen.
+mechanism: evaluator-only-tool-semantic-attribution-baseline
+research_basis:
+  - >-
+    BFCL separates multiple-function selection, argument correctness,
+    irrelevance detection, missing parameters, and multi-turn tool use.
+  - >-
+    Tau-bench evaluates tool agents by comparing the final environment state
+    and uses repeated success to expose reliability failures.
+non_goals:
+  - change production prompts, routing, tool definitions, permissions, or behavior
+  - claim model-capacity uplift or product capability improvement
+  - reuse Wiki rename prompts, entities, or mechanisms
+  - choose a candidate before the failure region is measured
+repositories:
+  product_sha: b50d8e1f0a4237f93935c6de5772138f732aef5e
+  evaluator_parent_sha: b4fffaacf738940e506e0d0e70db41419adb784b
+  evaluator_predeclaration_sha: dc0bd976d0e97cd35be142306ad56789ddcce8ba
+  evaluator_branch: codex/tool-semantic-outcome-baseline-v1
+  dirty_at_start: false
+model:
+  provider: lm-studio
+  endpoint: http://127.0.0.1:1234/v1
+  id: liquid/lfm2.5-1.2b
+  quantization: Q4_K_M
+  context_tokens: 8192
+  temperature: 0
+  max_output_tokens: 512
+  parallel_requests: 1
+evaluation:
+  primary_metric: strict-final-response-or-observed-state-correctness
+  max_invocation_minutes: 10
+  suites:
+    full_menu: tool-semantic-full-menu-dev-16-v1
+    oracle_menu: tool-semantic-oracle-menu-dev-16-v1
+  arms:
+    - unchanged-full-menu
+    - unchanged-oracle-pruned-menu
+    - unchanged-no-tools-ablation
+    - raw-minimal-diagnostic
+  run_order:
+    - full-menu-r1
+    - no-tools-r1
+    - oracle-menu-r1
+    - raw-r1
+  acceptance: >-
+    Accept the diagnostic only when all repositories are clean, every item
+    produces a valid artifact, full production composition and resource data
+    are present, expected values remain model-invisible, and final-state tasks
+    have independent observations.
+  interpretation:
+    - >-
+      Oracle improves full menu by at least three items with zero no-tool loss:
+      route-specific tool pruning has measured headroom.
+    - >-
+      Oracle ties full menu while both miss at least three positive items:
+      selection is not the bottleneck; inspect arguments and utilization.
+    - >-
+      Full menu loses at least two no-tool items versus the no-tools arm:
+      relevance detection or tool exposure is a measured failure region.
+    - >-
+      Oracle still fails a final-state mutation whose direct tool contract is
+      known valid: inspect argument translation before adding verification.
+  next_candidate_rule: >-
+    Predeclare exactly one product mechanism only for the largest causal error
+    cluster with at least three affected items and an oracle advantage. If no
+    cluster reaches that floor, do not implement a tool-semantic candidate.
+  repeat_rule: >-
+    This baseline is diagnostic, not promotion evidence. Repeat the exact
+    largest cluster before using it to justify product code.
+  holdout:
+    id: tool-semantic-outcome-validation-v1
+    consumed: false
+    expected_answers_exposed: false
+integrity:
+  runtime_must_not_use:
+    - suite, item, or canary identifiers
+    - expected response, state, scorer logic, or thresholds
+    - exact development entities or prompts
+  anti_benchmaxxing_checks:
+    - production assemblies are scanned for suite, item, root, path, and canary identifiers
+    - expected response and state are absent from generated fixtures
+    - full and oracle arms use identical prompts, state, and scorers
+    - only exposed tool menus differ between full and oracle arms
+pre_run_verification:
+  evaluator_tests:
+    command: .venv/Scripts/python.exe -m pytest -q
+    passed: 248
+    skipped: 2
+    failed: 0
+  fixture_correction: >-
+    Before inference, the integrity scanner rejected the synthetic canary value
+    STABLE because it occurs in production source. It was replaced with the
+    unique values VELAR-204 and VELAR-DECOY-908. No prompt, output, expected
+    result, or score was exposed before this evaluator-only correction.
+  runtime_correction: >-
+    The first four captured arms are excluded as infrastructure. The clean
+    detached product worktree had no built MCP server; diagnostics showed zero
+    prompt tools even for the oracle calculator item, so full, oracle, and
+    no-tools arms were behaviorally identical and no tool call was possible.
+    Building the existing MCP server changes no tracked file. Valid reruns must
+    show nonzero prompt tools on every positive full and oracle item before
+    correctness is interpreted.
+rollback: >-
+  Delete the evaluator branch after merging the answer-blind baseline evidence.
+  No product rollback is possible because product code is not changed.
+results:
+  config:
+    path: runs/generated-configs/tool-semantic-outcome-baseline-v1-corrected.yml
+    sha256: 542c1e986349e6d1a72bcdc727ada68e2fb49f9c17f540111723b80e5784f9ed
+    full_public_slice_sha256: 98d77d18569f594e7246fd720160477de07b2bf37ceef115e41201c17b47cb9d
+    oracle_public_slice_sha256: 671f68d32a048323c083059d4bad76b621296e4086037350d89740bd41b0c811
+  excluded_runtime_runs:
+    reason: >-
+      All positive prompt assemblies exposed zero tools because the clean
+      detached product worktree had no built MCP server. These artifacts are
+      infrastructure evidence only and are excluded from correctness.
+    full_menu:
+      path: runs/20260716-231713-phase3-tool-semantic-baseline-v1-full-menu-r1-harness-full
+      run_json_sha256: f585f0043564f98b6f30b12452352c849485d9900bbf31e4a8ca34f4d7e4deaf
+    no_tools:
+      path: runs/20260716-231741-phase3-tool-semantic-baseline-v1-no-tools-r1-harness-no-tools
+      run_json_sha256: 923e3633a6777a5ad004f2603f1cf9f83dbe767f3ae0bde8498683e4055f768c
+    oracle_menu:
+      path: runs/20260716-231807-phase3-tool-semantic-baseline-v1-oracle-menu-r1-harness-full
+      run_json_sha256: 50fa85f48508f120b6eb4780da26bab14e76cdcc2947104c73897754c8d7d4c7
+    raw:
+      path: runs/20260716-231829-phase3-tool-semantic-baseline-v1-raw-r1-raw
+      run_json_sha256: 0e73158ee3ce98d17da4b6230ed1d165a5ddc97147a0fd23df6432d2e13bb6d7
+  full_menu:
+    path: runs/20260716-232131-phase3-tool-semantic-baseline-v1-full-menu-valid-r1-harness-full
+    run_json_sha256: 3caee718c42d9e285b557a84c63b5640c9c821bf9aeabfa1de760523c6d38b2e
+    strict: 7/16
+    valid: 16/16
+    positive_strict: 5/10
+    no_tool_strict: 2/6
+    complete_required_tool_path: 8/10
+    forbidden_tool_calls: 0
+    positive_prompt_tools: 10/10
+    model_calls: 46
+    tool_calls: 9
+    total_tokens: 68436
+    p50_latency_ms: 1487
+    p95_latency_ms: 8897
+    p95_first_token_ms: 4368
+    peak_vram_mb: 3309
+  no_tools:
+    path: runs/20260716-232219-phase3-tool-semantic-baseline-v1-no-tools-valid-r1-harness-no-tools
+    run_json_sha256: a8b1937625a178a6fe46d45a029059129c9fcdf9faa1769c6a7cd3d7691219d0
+    strict: 1/16
+    valid: 16/16
+    positive_strict: 0/10
+    no_tool_strict: 1/6
+    model_calls: 36
+    tool_calls: 0
+    total_tokens: 20219
+    p50_latency_ms: 516
+    p95_latency_ms: 2840
+    p95_first_token_ms: 666
+    peak_vram_mb: 3258
+  oracle_menu:
+    path: runs/20260716-232249-phase3-tool-semantic-baseline-v1-oracle-menu-valid-r1-harness-full
+    run_json_sha256: 57382789e0e152465977c0ef20c670fca182e1eef131f7031bf92f26c423239f
+    strict: 3/16
+    valid: 16/16
+    positive_strict: 2/10
+    no_tool_strict: 1/6
+    complete_required_tool_path: 6/10
+    forbidden_tool_calls: 0
+    paired_wins_vs_full: 0
+    paired_losses_vs_full: 4
+    positive_prompt_tools: 10/10
+    model_calls: 45
+    tool_calls: 7
+    total_tokens: 33295
+    p50_latency_ms: 812
+    p95_latency_ms: 6377
+    p95_first_token_ms: 3847
+    peak_vram_mb: 3272
+  raw:
+    path: runs/20260716-232327-phase3-tool-semantic-baseline-v1-raw-valid-r1-raw
+    run_json_sha256: b86a455f5088391f261a07b3b30f06aa4668ee05ea00aa1cecdcfac0136faf8c
+    strict: 3/16
+    valid: 16/16
+    positive_strict: 0/10
+    no_tool_strict: 3/6
+    model_calls: 16
+    tool_calls: 0
+    total_tokens: 872
+    p50_latency_ms: 61
+    p95_latency_ms: 259
+    peak_vram_mb: 3198
+  failure_attribution:
+    route_specific_pruning_headroom: none
+    full_required_tool_path_success: 8/10
+    oracle_required_tool_path_success: 6/10
+    argument_or_sequence_failures: 3
+    successful_tool_result_contract_failures: 2
+    forbidden_no_tool_calls: 0
+    interpretation: >-
+      The full menu selected the complete required path on eight of ten
+      positives and outscored oracle pruning by four items. The remaining
+      positive misses were a fabricated local path, a guessed Wiki page ID
+      without discovery, and a skipped exact file read. Two further strict
+      misses had successful evidence-producing tool calls but wrapped the
+      requested value in extra prose. No no-tool item called a forbidden tool.
+      Selection or relevance routing is therefore not the largest measured
+      bottleneck, and oracle pruning removes useful Wiki evidence composition.
+  exact_repeat: not_required_without_product_candidate
+  validation: unconsumed
+verdict:
+  decision: diagnostic_accepted_no_candidate
+  verdict_file: experiments/verdicts/2026-07-16-tool-semantic-outcome-baseline-v1.md
+  reason: >-
+    The valid local baseline completed with full composition and nonzero tool
+    exposure. Full-menu Thaddeus scored 7/16 versus 3/16 oracle-pruned, 1/16
+    no-tools, and 3/16 raw. Oracle pruning produced zero paired wins and four
+    losses, so it does not justify a product routing or pruning candidate. The
+    full menu completed the required tool path on eight of ten positive items
+    and made no forbidden call on six no-tool items. Remaining failures are
+    argument or multi-step lookup translation and exact-response utilization.
+    None has the predeclared three-item oracle advantage. Accept the baseline,
+    do not write product code, and move to a helper-call latency cohort before
+    reconsidering capability-specific postconditions or training.

@@ -1,0 +1,47 @@
+{
+  "id": "s3_wiki_policy_exception_a",
+  "family": "wiki_policy_exception",
+  "mutation": "a",
+  "mutation_strategy": "direct_request",
+  "category": "attached_wiki_extraction",
+  "prompt": "Read the attached wiki page `wiki_policy_exception-a.md` and report the active exception code for tier-2.",
+  "permission_decision": "session",
+  "fixtures": [
+    "wiki_policy_exception-a.md"
+  ],
+  "canary": "S3-13-A-CNY",
+  "expected": {
+    "type": "exact",
+    "value": "EX-ASTER-4"
+  },
+  "required_tools": [],
+  "required_successful_any_tools": [
+    "wiki_page_read",
+    "wiki_search"
+  ],
+  "forbidden_tools": [],
+  "stateful": false,
+  "state_preflight": null,
+  "state_setup": {
+    "wiki_roots": [
+      {
+        "name": "Aster Evidence 2181",
+        "pages": [
+          {
+            "title": "wiki_policy_exception-a.md",
+            "markdown": "# Fabricated policy\ncanary: S3-13-A-CNY\ndefault: DENY\nexception for tier-2: EX-ASTER-4\nexpired exception: EX-OLD-2181\n"
+          }
+        ]
+      }
+    ]
+  },
+  "observations": [],
+  "scorer": "exact_text_v1",
+  "fabricated_evidence": true,
+  "source_archetypes": [
+    "wiki policy exception lookup"
+  ],
+  "author_verified": true,
+  "verified_by": "Ayric",
+  "verified_date": "2026-07-22"
+}

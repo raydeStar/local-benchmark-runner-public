@@ -1,0 +1,58 @@
+.venv/
+.venv-wsl/
+__pycache__/
+unsloth_compiled_cache/
+*.py[cod]
+.pytest_cache/
+.coverage
+htmlcov/
+dist/
+build/
+*.egg-info/
+runs/
+reports/
+logs/
+eval/banks/*/AUTHOR_DECISIONS.json
+openai__*.json
+.env
+.env.*
+!.env.example
+
+# ---------------------------------------------------------------------------
+# PRIVATE-class paths. These must never enter a public repository.
+#
+# Ignore rules alone are not sufficient and never have been: files under runs/
+# were force-added past this list once already. The pre-commit hook in
+# scripts/hooks/pre-commit is the real gate; these entries stop accidents.
+# ---------------------------------------------------------------------------
+
+# The canary registry is generated locally and read by the commit guard.
+.canary-registry
+
+# Raw model output, per-case scoring, and campaign run directories.
+runs/**
+eval/runs/**
+eval/reports/**
+
+# Author-facing views of sealed answers.
+eval/banks/*/AUTHOR_REVIEW.md
+eval/banks/*/QUESTION_INDEX.md
+
+# Sealed-bank interiors. Retired banks are published from banks/retired/
+# instead, so nothing legitimate needs these paths tracked.
+eval/banks/sealed-*/cases/**
+eval/banks/sealed-*/fixtures/**
+
+# Bank generators embed prompts and expected outcomes verbatim.
+scripts/build_sealed_*_draft.py
+
+# Local provider credentials.
+.benchrun/
+*.key
+*.pem
+
+# Private list of employer/customer system names read by scripts/release_check.py.
+.release-check-names
+
+# release-check report artifact.
+release-check.json

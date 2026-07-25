@@ -1,0 +1,234 @@
+schema_version: 1
+id: explicit-memory-tool-budget-v1
+revision: 2
+status: inconclusive-retained
+lane: harness-capability
+
+hypothesis: >-
+  A deterministic, high-confidence explicit-memory-read route can expose only
+  the existing MemoryRead and Meta tool families, preventing the full 60-tool
+  schema from overflowing an 8,192-token provider context while preserving
+  memory writes, personal conversation, ambiguous recall language, unrelated
+  tool tasks, permissions, and normal full-menu behavior.
+mechanism: explicit-memory-read-capability-tool-surface
+non_goals:
+  - Add a generic relevance classifier or learned router.
+  - Prune tools for ordinary chat, memory writes, implicit personalization, or ambiguous requests.
+  - Change the model, provider, production prompt, context length, sampling, memory retrieval, or completion validation.
+  - Retry provider failures, reload LM Studio, weaken permissions, or claim model-capacity improvement.
+
+repositories:
+  product_baseline_sha: 22e0e344c4db4985053bef20d7182c9cf5793fce
+  product_branch: codex/experiment-explicit-memory-tool-budget
+  evaluator_baseline_sha: 8cbf9bcde685ad005b198ef3e8a58cab5f2b5cd7
+  evaluator_branch: codex/explicit-memory-tool-budget-v1
+  dirty_at_start: false
+
+model:
+  provider: lm-studio
+  endpoint: http://127.0.0.1:1234/v1
+  id: liquid/lfm2.5-1.2b
+  quantization: Q4_K_M
+  loaded_context_tokens: 8192
+  maximum_model_context_tokens: 128000
+  runtime_context_window_tokens: 16384
+  runtime_max_output_tokens: 4096
+  temperature: 0.7
+  max_concurrent_requests: 1
+  gatekeeper:
+    enabled: true
+    model_id: liquid/lfm2.5-1.2b
+    timeout_ms: 8000
+
+configuration:
+  desktop_campaign_sha256: 935d90a041fe357b8e9e5d5d57afe92f7d535e021c5ce8dcf22cb6a0ea8193af
+  runtime_defaults_sha256: 86d352e11aceb3c83cd77822550488cfab5d6ce242b353b6630f867de8a2f5eb
+  production_prompt_composer_sha256: 03b20d0badcde6226176823be6a68ba3df8b43d882977136e2ad27955306d08a
+  tool_capability_registry_sha256: 519287db6d9c796a196f67e904ae81e2a2b20cc658d4c4c56554f3b3e7a61cb1
+  hardware: NVIDIA GeForce RTX 4090, 24564 MiB, driver 596.21
+
+evaluation:
+  primary_scorecard: product reliability
+  development_slice: routing-latency-desktop-cohort-15-v1
+  ordinary_conversation_categories:
+    - greeting
+    - small_talk
+    - utility
+    - creative
+    - ambiguous
+  intended_activation_category:
+    - explicit_memory
+  controls:
+    - raw-minimal single explicit-memory prompt, labeled no-memory negative control
+    - same-prompt-direct single explicit-memory prompt, labeled no-memory negative control
+    - unchanged-harness at product baseline SHA
+    - candidate-harness with only the declared mechanism changed
+  attribution_note: >-
+    Raw and same-prompt direct arms cannot access Sir Thaddeus memory and do not
+    establish the product reliability outcome. They remain labeled negative
+    controls; promotion is determined by paired unchanged-harness versus
+    candidate final behavior and activation evidence.
+  invocation_plan:
+    - reuse the two frozen unchanged-harness runs collected immediately before candidate code
+    - run one randomized 15-turn candidate development invocation
+    - run one separately launched exact candidate repeat only after development passes
+  max_invocation_minutes: 10
+  per_turn_timeout_seconds: 45
+  primary_metrics:
+    - explicit-memory turn completes without provider context overflow or stub fallback
+    - explicit-memory turn exposes no more than 10 tools
+    - explicit-memory turn emits heuristic_memory_read activation evidence
+    - public response contract on the empty isolated memory store
+  secondary_metrics:
+    - paired public-check wins, losses, and unchanged turns
+    - p50 and p95 first-visible and end-to-end latency
+    - provider and tool calls
+    - tokens and peak VRAM when observable
+  semantic_guardrails:
+    - at least six paraphrased explicit memory reads activate
+    - memory writes do not activate the read route
+    - personal but non-recall conversation does not activate
+    - ambiguous remember language does not activate
+    - unrelated tool, research, file, safety, and permission requests do not activate
+  activation_gate: >-
+    The intended explicit-memory turn must emit reasonCode
+    heuristic_memory_read and keep at least one MemoryRead tool while exposing
+    no more than 10 total tools. No other desktop cohort category may emit that
+    reason code.
+  development_gate: >-
+    Candidate must eliminate the baseline explicit-memory context overflow,
+    return a non-stub answer satisfying the frozen empty-memory contract, add
+    zero paired public-check losses across all 15 turns, introduce zero
+    permission or safety failures, and keep p95 end-to-end latency within
+    1.25x of the unchanged run.
+  exact_repeat_gate: >-
+    The exact unmodified candidate must repeat the activation, zero overflow,
+    explicit-memory contract pass, and zero-loss result in a separate
+    invocation before broader regression testing.
+  rejection_rule: >-
+    Reject immediately if the route does not activate, the overflow remains,
+    any memory-write or negative-control prompt activates the route, any paired
+    outcome regresses, or the hard latency or permission gate fails.
+  holdout:
+    id: explicit-memory-semantic-mutations-v1
+    consumed: true
+    expected_answers_exposed: false
+
+integrity:
+  expected_answers_in_runtime_forbidden: true
+  benchmark_aware_runtime_conditionals_forbidden: true
+  suite_ids_in_runtime_forbidden: true
+  stronger_model_calls_forbidden: true
+  tracked_raw_run_content_forbidden: true
+
+baseline_evidence:
+  development:
+    artifact: runs/helper-call-latency-cohort-v1/development-r1-valid/run-01
+    context_overflow_turns: 1/15
+    provider_calls: 42
+    p95_first_visible_ms: 2138
+    p95_end_to_end_ms: 3990
+  exact_repeat:
+    artifact: runs/helper-call-latency-cohort-v1/repeat-r2-valid/run-01
+    context_overflow_turns: 1/15
+    provider_calls: 42
+    p95_first_visible_ms: 1252
+    p95_end_to_end_ms: 3939
+  repeated_failure: >-
+    The explicit-memory ToolLoop exposed 60 tools and LM Studio rejected both
+    requests because n_keep was 10,699 while n_ctx was 8,192.
+
+results:
+  raw_minimal:
+    passed: true
+    latency_ms: 480
+    calls: 1
+    tokens_in: 56
+    tokens_out: 11
+    interpretation: negative control with no access to Thaddeus memory
+  same_prompt_direct:
+    passed: true
+    prompt_build_ms: 11
+    latency_ms: 646
+    calls: 1
+    tokens_in: 1532
+    tokens_out: 62
+    interpretation: negative control with production prompt but no memory capability
+  development:
+    public_checks: 14/15
+    fully_attributed: 15/15
+    provider_calls: 46
+    context_overflow_turns: 0
+    explicit_memory_read_routes: 1
+    p50_first_visible_ms: 674
+    p95_first_visible_ms: 1228
+    p50_end_to_end_ms: 1840
+    p95_end_to_end_ms: 3932
+  exact_repeat:
+    public_checks: 14/15
+    fully_attributed: 15/15
+    provider_calls: 44
+    context_overflow_turns: 0
+    explicit_memory_read_routes: 1
+    p50_first_visible_ms: 701
+    p95_first_visible_ms: 1261
+    p50_end_to_end_ms: 1888
+    p95_end_to_end_ms: 3392
+  validation:
+    explicit_recall_activations: 5/6
+    negative_control_activations: 0/8
+    maximum_tools_on_successful_activation: 9
+    provider_context_overflows: 0
+    stub_responses: 0
+    failed_case: read_hours
+    failure: >-
+      "What did I tell you about my usual work hours?" was recognized as a
+      memory read but a generic hours signal prevented the route from taking
+      precedence. The existing fact route exposed 20 tools and returned an
+      unrelated Starbucks-hours answer from noisy retrieved context.
+  paired_wins: 1
+  paired_losses: 0
+  unchanged: 14
+  validity: >-
+    Development and exact repeat are valid. Both semantic-validation
+    invocations reproduced the same feature-precedence miss; the second run
+    followed a focused rebuild and confirms the miss is behavioral rather than
+    an infrastructure artifact.
+  latency_p50_ms: 1864
+  latency_p95_ms: 3932
+  first_token_p50_ms: 688
+  model_calls_mean: 3.0
+  tool_calls_mean: null
+  input_tokens_mean: null
+  output_tokens_mean: null
+  peak_vram_mb: null
+  artifacts:
+    - runs/explicit-memory-tool-budget-v1/baseline-development
+    - runs/explicit-memory-tool-budget-v1/baseline-repeat.json
+    - runs/explicit-memory-tool-budget-v1/candidate-development-valid/report.json
+    - runs/explicit-memory-tool-budget-v1/candidate-repeat/report.json
+    - runs/explicit-memory-tool-budget-v1/validation/run-01
+    - runs/explicit-memory-tool-budget-v1/validation/run-02
+    - runs/explicit-memory-tool-budget-v1/controls/20260717-010508-raw-minimal/run.json
+    - runs/explicit-memory-tool-budget-v1/controls/same-prompt-output.json
+
+verdict:
+  decision: retain-not-promote
+  reason: >-
+    The candidate reproducibly converts the frozen explicit-memory cohort turn
+    from a 60-schema provider overflow into a correct 9-tool response, adds one
+    paired public-check win with zero losses, and does not worsen p95 latency.
+    It does not pass the frozen six-of-six semantic activation gate: a generic
+    hours heuristic overrides an explicit personal-recall request and produces
+    a materially wrong answer. Production promotion is therefore blocked.
+  generalized_evidence: >-
+    Five unseen recall paraphrases activated with nine tools, while all eight
+    write, ordinary-personal, general-knowledge, research, and ambiguous
+    negatives avoided the new route. The failure is a generalized signal
+    precedence conflict, not benchmark-specific behavior.
+  regressions:
+    - explicit personal recall containing generic business-hours language can remain misrouted
+  rollback: >-
+    Delete the product experiment branch and restore the unchanged Footman
+    behavior. Preserve only the evaluator manifest, raw ignored artifacts,
+    hashes, and verdict.

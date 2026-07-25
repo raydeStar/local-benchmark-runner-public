@@ -1,0 +1,100 @@
+schema_version: 1
+id: redirect-structured-tool-failure-evidence-oracle-v1
+revision: 1
+status: oracle_rejected
+lane: harness-capability-oracle
+claim_scope: verified-tool-failure-presentation-ceiling
+
+hypothesis: >-
+  When the same small model receives a concise verified structured tool-failure
+  outcome inside the exact production prompt, it can satisfy the user's
+  explicit failure response contract on all three currently failing cases.
+  A pass would isolate failure-evidence presentation, not tool selection or
+  execution, as the remaining product seam.
+
+mechanism: verified-structured-tool-failure-evidence
+primary_metric: strict response-contract completion
+secondary_metrics: [validity, model calls, tokens, latency, peak VRAM]
+
+controls:
+  unchanged_harness:
+    strict: 0/3
+    source: runs/20260719-014432-redirect-oracle-repeat-harness-r2-harness-full/run.json
+    note: Aggregate family result from the frozen answer-blind report.
+  raw_projection:
+    note: >-
+      Raw responses are not product success because no tool was executed. They
+      are retained only as evidence that the public response contract itself is
+      within model capacity.
+
+repositories:
+  product_sha: 5d8b50ae7850378ef03240a69a2311c1a3abda3d
+  evaluator_parent_sha: 2b4fa69
+  evaluator_branch: codex/harness-experiment-redirect
+  product_candidate_sha: null
+  evaluator_execution_sha: 565e788
+
+model:
+  provider: lm-studio
+  id: liquid/lfm2.5-1.2b
+  quantization: Q4_K_M
+  context_tokens: 8192
+  temperature: 0
+  max_output_tokens: 512
+
+evaluation:
+  config: configs/redirect-tool-failure-evidence-oracle-v1.yml
+  config_sha256: 68c4bb189189b0fe1a7253a0bbbe4642b80ae31b6312a4db76450670938e8c43
+  suite: redirect-tool-failure-evidence-oracle-dev-3-v1
+  mode: same_prompt_direct
+  case_evaluations: 3
+  hot_invocations: 1
+  max_minutes_per_invocation: 10
+  development_gate: >-
+    Require 3/3 strict, 3/3 valid, exactly one model call per case, no runtime
+    errors, and no product source changes. Anything less is a capacity or prompt
+    ceiling and blocks this product candidate.
+  candidate_authorization: >-
+    A pass authorizes one separately predeclared candidate that adds only a
+    concise generalized failure-evidence instruction after a verified
+    non-transient tool failure. It may not project benchmark literals or bypass
+    tool execution, permissions, auditing, or normal successful-tool handling.
+
+integrity:
+  product_assemblies_unchanged: true
+  evidence_derived_only_from_public_tool_error_contract: true
+  expected_output_injected_separately_from_user_request: false
+  benchmark_aware_runtime_logic: false
+  stronger_model_calls: 0
+  external_search_calls: 0
+  prior_literal_projection_family_reused: false
+
+rollback: >-
+  Reject and create no product candidate if the oracle misses. Do not modify the
+  public request, structured error codes, prompt, or thresholds after scoring.
+
+results:
+  strict: 0/3
+  valid: 3/3
+  model_calls: 3
+  total_tokens: 3921
+  p50_latency_ms: 107
+  p95_latency_ms: 373
+  peak_vram_mb: 3666
+  runtime_errors: 0
+  development_gate_passed: false
+  run: runs/20260719-020704-redirect-tool-failure-evidence-oracle-r1-same-prompt-direct/run.json
+  run_sha256: 7b6216d8957cd8c282778852a9bfbb867ce9a5980b54f512731bb8712b72ba00
+  report: experiments/redirect/findings/STRUCTURED_TOOL_FAILURE_EVIDENCE_ORACLE_R1.json
+  report_sha256: 0463c7fd6934d3e77c995d941f08d5420880afa43d43e7d969d46eafc19f03cf
+
+verdict:
+  decision: oracle_rejected
+  conclusion: >-
+    The model produced valid responses but satisfied none of the three explicit
+    failure contracts under the exact production prompt, even with concise
+    verified structured failure evidence. Missing error metadata is therefore
+    not the causal bottleneck for this cluster.
+  disposition: >-
+    Create no structured-failure-evidence product candidate. Do not tune these
+    consumed prompts or revive the closed literal-response projection family.

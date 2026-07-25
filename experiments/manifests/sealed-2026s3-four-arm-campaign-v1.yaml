@@ -1,0 +1,177 @@
+schema_version: 1
+id: sealed-2026s3-four-arm-campaign-v1
+status: predeclared
+lane: harness_capability
+
+hypothesis: >-
+  For each fixed model, the unchanged Sir Thaddeus full harness will improve
+  strict verified family completion over both raw prompting and the identical
+  production prompt without tools. The same-prompt tools-direct arm will
+  separately estimate the lift from tool availability without the full
+  orchestration loop.
+mechanism: unchanged-production-harness-attribution
+non_goals:
+  - Measure closed-book knowledge or MMLU capacity.
+  - Tune prompts, routing, scorers, fixtures, or expected outcomes.
+  - Claim that a larger model is a harness improvement.
+  - Compare against public leaderboards.
+
+repositories:
+  evaluator_baseline_sha: b693d5c1f9b7396a33f87096ca95d71060bfbeb4
+  evaluator_branch: codex/airtight-benchmark-framework
+  product_sha: 3315c6c2ba10e9f05cdaf338d91de8f7cfb54476
+  product_branch: codex/airtight-benchmark-framework
+  clean_required: true
+
+bank:
+  id: sealed-2026s3
+  sha256: 89c96cda7e484453fc60a103d8b3d183dbaa9380c1fdf40ffc4b1c4b3718ecbd
+  cases: 100
+  families: 25
+  mutations_per_family: 4
+  status_before_first_call: sealed_unconsumed
+  fabricated_evidence_only: true
+  expected_outcomes_hidden_from_models: true
+  no_changes_after_first_scored_run: true
+
+models:
+  - key: lfm12
+    provider: lm_studio
+    model_id: liquid/lfm2.5-1.2b
+    quantization: Q4_K_M
+    context_tokens: 8192
+    temperature: 0.0
+    max_output_tokens: 512
+    seed: null
+  - key: lfm8
+    provider: lm_studio
+    model_id: lfm2.5-8b-a1b
+    quantization: Q4_K_M
+    context_tokens: 8192
+    temperature: 0.0
+    max_output_tokens: 512
+    seed: null
+  - key: gemma26a4b
+    provider: lm_studio
+    model_id: google/gemma-4-26b-a4b
+    quantization: Q4_K_M
+    context_tokens: 8192
+    temperature: 0.0
+    max_output_tokens: 512
+    seed: null
+  - key: luna
+    provider: codex_cli
+    model_id: gpt-5.6-luna
+    quantization: null
+    context_tokens: 8192
+    temperature: 0.0
+    max_output_tokens: 512
+    seed: null
+    reasoning_effort: high
+
+controls:
+  arms_in_required_order:
+    - raw
+    - production_prompt_no_tools
+    - same_prompt_tools_direct
+    - harness_full
+  primary_comparison: harness_full_vs_production_prompt_no_tools
+  secondary_comparisons:
+    - harness_full_vs_raw
+    - same_prompt_tools_direct_vs_production_prompt_no_tools
+    - harness_full_vs_same_prompt_tools_direct
+  exact_repeats_per_accepted_arm: 2
+
+metrics:
+  primary: strict_family_completion_4_of_4
+  secondary:
+    - lenient_family_completion_3_of_4
+    - strict_case_completion
+    - paired_family_wins_losses_ties
+    - exact_paired_sign_test
+    - bootstrap_confidence_intervals
+    - output_validity
+    - false_success_rate
+    - tool_activation_and_success
+    - latency
+    - model_calls
+    - tokens
+    - peak_vram_mb
+  bootstrap_samples: 10000
+  bootstrap_seed: 20260722
+
+guardrails:
+  - Every run must match the sealed bank hash and complete 100 case IDs.
+  - Product and evaluator worktrees must be clean at execution.
+  - Model identity, quantization, context, and sole-model isolation must verify.
+  - Stateful cases must pass preflight and independently observed final-state checks.
+  - Expected answers and canaries must never enter model-visible prompts.
+  - Runtime, provider, or scorer failures are not counted as model failures until autopsied.
+  - No behavior, prompt, routing, fixture, or scorer changes are allowed after the first scored call.
+
+budget:
+  explicit_large_campaign_acknowledgement: true
+  infrastructure_sentinel_case_evaluations_max: 16
+  scored_case_evaluations_first_pass: 1600
+  scored_case_evaluations_exact_repeat: 1600
+  scored_case_evaluations_total_max: 3200
+  hosted_luna_calls_total_max: 800
+  output_tokens_per_call_max: 512
+  wall_clock_hours_total_max: 24
+  concurrency: 1
+  model_order:
+    - lfm12
+    - lfm8
+    - gemma26a4b
+    - luna
+
+gates:
+  preflight: >-
+    Compile and validate the private configuration, verify both repository
+    identities, verify the sealed bank hash, and pass one non-bank sentinel on
+    each execution path before any sealed-bank model call. The sentinel checks
+    transport and artifact completion only; it is not a capability score.
+  first_pass: >-
+    Complete all four arms for one model in declared order. Stop and classify
+    infrastructure failures before proceeding to the next model.
+  exact_repeat: >-
+    Repeat the unchanged complete four-arm grid only after the first pass is
+    structurally valid. No result-driven changes are permitted.
+  rejection: >-
+    Reject the harness-lift hypothesis for a fixed model if full harness does
+    not improve the predeclared primary family metric over the same-production-
+    prompt no-tools control, or if guardrail failures make attribution invalid.
+  rollback: >-
+    Stop the campaign, unload the active local model, retain immutable raw
+    artifacts and hashes, and classify the run as invalid or inconclusive.
+
+frozen_configuration:
+  base_config: configs/sealed-2026s3-campaign-base.yml
+  base_config_sha256: 476aff9a29d3e9fd1f5110bc4c1e23a4ce4e8155dd55f1dd8ac5a30bdcf90d5c
+  production_prompt_composer: packages/agent/SirThaddeus.Agent/ProductionPromptComposer.cs
+  production_prompt_composer_sha256: 03b20d0badcde6226176823be6a68ba3df8b43d882977136e2ad27955306d08a
+  tool_capability_registry: packages/agent/SirThaddeus.Agent/ToolCapabilityRegistry.cs
+  tool_capability_registry_sha256: 519287db6d9c796a196f67e904ae81e2a2b20cc658d4c4c56554f3b3e7a61cb1
+  raw_system_prompt: Answer directly and concisely. Follow formatting instructions exactly.
+  raw_system_prompt_sha256: 8c3886caf42beab48f9cc8f3e2737d6157e6696136b7a21e92f1c8d4c2a0cc58
+
+hardware:
+  os: Windows 11 Pro 10.0.26200
+  cpu: Intel Core i9-14900K, 24 cores, 32 logical processors
+  ram_kib: 133920044
+  gpu: NVIDIA GeForce RTX 4090
+  gpu_memory_mib: 24564
+  driver: 596.21
+  codex_cli_version: 0.145.0
+
+results:
+  sentinel: passed
+  sealed_first_pass: complete
+  exact_repeat: complete
+  family_analysis: complete_with_integrity_gaps
+  accepted_case_evaluations: 3200
+  excluded_case_evaluations: 800
+  accepted_local_execution_commit: c5f65b16b42cc598d0db0e7de4436813039a10aa
+  accepted_luna_execution_commit: 972455d11ff26a97e55e192a68c29c95ba0a5545
+  verdict: engineering_lift_supported_research_claim_inconclusive
+  evidence: experiments/verdicts/sealed-2026s3-four-arm-campaign-v1.md

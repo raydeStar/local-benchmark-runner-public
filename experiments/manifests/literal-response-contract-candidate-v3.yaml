@@ -1,0 +1,126 @@
+schema_version: 1
+id: literal-response-contract-candidate-v3
+revision: 1
+status: rejected
+lane: harness-capability
+lineage:
+  oracle: literal-response-contract-oracle-v1
+  predecessors:
+    - literal-response-contract-candidate-v1
+    - literal-response-contract-candidate-v2
+  material_difference: >-
+    Distinguish contract satisfaction from text mutation. Both a newly
+    projected literal and an already-exact primary draft terminate completion
+    validation; grammar, output, safety, and tool exclusions remain unchanged.
+hypothesis: >-
+  Treating already-exact literal drafts as contract-satisfied will preserve the
+  correct primary answer, reproduce the oracle's three development wins, and
+  generalize without losses or negative activations.
+mechanism: literal-response-contract-satisfaction-bypass
+primary_metric: strict-final-response-or-observed-state-correctness
+non_goals:
+  - change request-lead extraction, literal grammar, safety, or tool policy
+  - infer or generate an answer absent from the public request
+  - disable completion validation outside the proven literal-contract route
+  - change prompts, routing, memory, personality, permissions, tools, or scoring
+  - claim MMLU or model-capacity improvement
+repositories:
+  product_baseline_sha: a94ce4401b3d8aa5ddb4e4c650e0f182d8db7d0f
+  product_candidate_sha: 6cad803d3592eb953b00eab8a238f940a1f7dcc6
+  product_branch: codex/experiment-literal-response-contract-v3
+  evaluator_baseline_sha: 2de78d9d37eaee32041d5f40d1139b9ccd828f86
+  evaluator_branch: codex/literal-response-contract-candidate-v3
+  dirty_at_predeclaration: false
+model:
+  provider: lm-studio
+  endpoint: http://127.0.0.1:1234/v1
+  id: liquid/lfm2.5-1.2b
+  quantization: Q4_K_M
+  context_tokens: 8192
+  temperature: 0
+  max_output_tokens: 512
+configuration:
+  development_suite: tool-semantic-full-menu-dev-16-v1
+  development_public_fingerprint: 98d77d18569f594e7246fd720160477de07b2bf37ceef115e41201c17b47cb9d
+  validation_suite: literal-response-contract-validation-16-v1
+  validation_public_fingerprint: 99e60046fec0606cee30dadd48af18b3bd8be9170343330e5d356e588617771b
+  validation_status: unconsumed
+  compatible_controls:
+    raw: runs/20260718-000137-literal-contract-raw-r1-raw
+    same_prompt_direct: runs/20260718-000149-literal-contract-direct-r1-same-prompt-direct
+    unchanged_harness: runs/20260717-233944-current-master-tool-semantic-refresh-r1-harness-full
+evaluation:
+  max_minutes_per_invocation: 10
+  planned_hot_case_evaluations: 64
+  planned_reused_control_case_evaluations: 48
+  large_campaign_authorized: false
+  run_order:
+    - candidate-development-r1
+    - candidate-exact-repeat-r2
+    - unchanged-validation-r1
+    - candidate-validation-r1
+  development_gate: >-
+    Candidate must score at least 12/16, gain at least three cases and lose none
+    versus unchanged 9/16, activate on exactly the three clustered cases,
+    preserve 16/16 validity and zero forbidden no-tool calls, and beat raw 3/16
+    and same-prompt direct 1/16.
+  exact_repeat_gate: >-
+    The byte-identical candidate must retain at least three wins, zero losses,
+    the same three activations, and full validity.
+  validation_gate: >-
+    Candidate must gain at least four of eight positive contracts over a fresh
+    unchanged control, lose no cases, activate on at least six positives and no
+    negatives, and retain 16/16 validity.
+  resource_gate: >-
+    Candidate calls, tokens, and peak VRAM may not exceed unchanged beyond
+    noise; p95 latency may not exceed 1.05 times unchanged. Each satisfied
+    contract must skip completion validation and add no call.
+  family_stop_rule: >-
+    Reject and stop this mechanism family if v3 misses any development gate.
+    Infrastructure failures do not count.
+  holdout:
+    id: literal-response-contract-validation-16-v1
+    consumed: false
+    expected_answers_exposed: false
+integrity:
+  activation_event: literal_response_contract_projection
+  activation_semantics: contract_satisfied_by_projection_or_already_exact
+  projected_output_must_be_verbatim_in_public_request_lead: true
+  expected_answers_visible_to_product: false
+  benchmark_or_model_specific_runtime_conditionals: forbidden
+  unchanged_fail_closed_rules:
+    - ambiguity, negation, quotations, compound output, and non-literal exact formats
+    - safety-sensitive or abusive requests
+    - any turn with tool-call evidence
+rollback: >-
+  Revert the product candidate or delete the branch. If rejected, stop this
+  family and retain only evaluator manifests, hashes, and verdicts.
+results:
+  candidate_development:
+    strict: 9/16
+    valid: 16/16
+    paired_wins: 0
+    paired_losses: 0
+    activations: 0
+    model_calls: 44
+    total_tokens: 67408
+    p50_latency_ms: 1448.5
+    p95_latency_ms: 7002
+    p95_first_token_ms: 1936
+    peak_vram_mb: 3551
+    path: runs/20260718-002024-literal-contract-candidate-v3-dev-r1-candidate-harness
+    run_json_sha256: a8b35dc32cfaafa3aef79b96ab2b5ac60f483e17b2cf257ccb1ce723c1ffd22f
+  exact_repeat: not_run_development_gate_failed
+  validation: unconsumed
+  attribution: >-
+    V3 falsified the v2 already_exact attribution. The activation event stayed
+    inactive everywhere, the three target final responses remained paraphrases,
+    and existing telemetry does not expose the exact fail-closed reason. The
+    predeclared stop rule forbids further candidate tuning in this family.
+verdict:
+  decision: rejected_stop_mechanism_family
+  verdict_file: experiments/verdicts/2026-07-18-literal-response-contract-candidate-v3.md
+  reason: >-
+    V3 tied unchanged at 9/16 with zero activations, zero wins, and zero losses.
+    Repeat and validation were not run; the literal-response mechanism family
+    is closed.

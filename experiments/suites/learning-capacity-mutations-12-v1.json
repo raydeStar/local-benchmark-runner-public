@@ -1,0 +1,152 @@
+{
+  "category_counts": {
+    "biology": 4,
+    "chemistry": 4,
+    "physics": 4
+  },
+  "contains_expected_answers": false,
+  "fingerprint_sha256": "9e69471aa21cfa13c900e724ffc5c66e24f19e8940663e7b1837e19baa8d2e4a",
+  "item_count": 12,
+  "items": [
+    {
+      "category": "biology",
+      "mutation": "rotate-options-by-one",
+      "mutation_public_sha256": "23f59270664f49b012a8a503ff465934234da54cecaee5ca8b11a5111d9cc3c3",
+      "source": "mmlu_pro",
+      "source_id": "3320",
+      "source_prompt_sha256": "c038460c754a18dc65329fa6f67a82e6b7757b71672e3691dc3fac85cfa20b04"
+    },
+    {
+      "category": "biology",
+      "mutation": "selection-contract-paraphrase-v1",
+      "mutation_public_sha256": "c83d2342aa8012bb41c3cdeb64571abc8f734ded4f332cf503c0f9c9d735710e",
+      "source": "mmlu_pro",
+      "source_id": "3320",
+      "source_prompt_sha256": "c038460c754a18dc65329fa6f67a82e6b7757b71672e3691dc3fac85cfa20b04"
+    },
+    {
+      "category": "biology",
+      "mutation": "rotate-options-by-one",
+      "mutation_public_sha256": "6e6ae1102729de7a55f884f857e6d13a35fce4a4f72e6cda8663b67744bee213",
+      "source": "mmlu_pro",
+      "source_id": "3403",
+      "source_prompt_sha256": "042c0448834babe68f8e194616ab71315874d0dd8f0d12b51e91a8974b6a05a6"
+    },
+    {
+      "category": "biology",
+      "mutation": "selection-contract-paraphrase-v1",
+      "mutation_public_sha256": "c7aa288760ade848e6e4691931f28d1f1cecf6fbf3d1a6ec57f972adf59e2bb7",
+      "source": "mmlu_pro",
+      "source_id": "3403",
+      "source_prompt_sha256": "042c0448834babe68f8e194616ab71315874d0dd8f0d12b51e91a8974b6a05a6"
+    },
+    {
+      "category": "chemistry",
+      "mutation": "rotate-options-by-one",
+      "mutation_public_sha256": "7658d4c141a99330be5caa08fe005cd3bd898400cb68251f483933a3ee7180fa",
+      "source": "mmlu_pro",
+      "source_id": "4383",
+      "source_prompt_sha256": "b05707d7063c368f63d182457e297fec30ce5ac862667e23bdb0b9a2f5bead9e"
+    },
+    {
+      "category": "chemistry",
+      "mutation": "selection-contract-paraphrase-v1",
+      "mutation_public_sha256": "307670cac00098796b5de50a3c3c1fdd5d66d64c3bcb2c5bca968e3302d280dc",
+      "source": "mmlu_pro",
+      "source_id": "4383",
+      "source_prompt_sha256": "b05707d7063c368f63d182457e297fec30ce5ac862667e23bdb0b9a2f5bead9e"
+    },
+    {
+      "category": "chemistry",
+      "mutation": "rotate-options-by-one",
+      "mutation_public_sha256": "1289217d034f0ba38bff9fbf7bcc407a4e7ac3b99a920c972f49b62ba63f7a5b",
+      "source": "mmlu_pro",
+      "source_id": "4518",
+      "source_prompt_sha256": "75a3062b3f1faac518b87f00a942b0bd80e4e440f6e1418a9c4eed2903b96504"
+    },
+    {
+      "category": "chemistry",
+      "mutation": "selection-contract-paraphrase-v1",
+      "mutation_public_sha256": "77690ac74e468cb11d8b74ab704c788f04e109763a653d04f5c151bc9d0a0f2a",
+      "source": "mmlu_pro",
+      "source_id": "4518",
+      "source_prompt_sha256": "75a3062b3f1faac518b87f00a942b0bd80e4e440f6e1418a9c4eed2903b96504"
+    },
+    {
+      "category": "physics",
+      "mutation": "rotate-options-by-one",
+      "mutation_public_sha256": "c73eea515cc0cfd4346ddd9f720026c3257ae08af625d00743807cc3839132a2",
+      "source": "mmlu_pro",
+      "source_id": "10277",
+      "source_prompt_sha256": "8f2760a5b6864e5b0515424ac8a8135efaa8662495ac63f5f8b97b27c2ab13ad"
+    },
+    {
+      "category": "physics",
+      "mutation": "selection-contract-paraphrase-v1",
+      "mutation_public_sha256": "904594a7d996b32d719a0365781d1a88e165e3bf34a848522b8c26803305d85e",
+      "source": "mmlu_pro",
+      "source_id": "10277",
+      "source_prompt_sha256": "8f2760a5b6864e5b0515424ac8a8135efaa8662495ac63f5f8b97b27c2ab13ad"
+    },
+    {
+      "category": "physics",
+      "mutation": "rotate-options-by-one",
+      "mutation_public_sha256": "4b917afe5eb4c4f937f5bcfc990c12a28ddd8982bfa7daea9eb3db2d0a266da6",
+      "source": "mmlu_pro",
+      "source_id": "9207",
+      "source_prompt_sha256": "05b32fc8652765c8e4104ac653df50ea7ec0e420926366fcb683e510f73c8da0"
+    },
+    {
+      "category": "physics",
+      "mutation": "selection-contract-paraphrase-v1",
+      "mutation_public_sha256": "b5b848b95e3e5a33f167ab0c425b837cc626419f63b3b0029da92c28abdf2fac",
+      "source": "mmlu_pro",
+      "source_id": "9207",
+      "source_prompt_sha256": "05b32fc8652765c8e4104ac653df50ea7ec0e420926366fcb683e510f73c8da0"
+    }
+  ],
+  "prior_exclusions": [
+    {
+      "added_mmlu_source_ids": 226,
+      "files_scanned": 22,
+      "path": "experiments/suites/*.json",
+      "source": "tracked-selection-metadata"
+    },
+    {
+      "added_question_hashes": 30,
+      "added_source_ids": 35,
+      "path": "runs/selective-science-adapter-cross-benchmark-v1/validation.json",
+      "sha256": "0393c8ecd46f39fc98ea6a83b2722353318983872cff55604bc855a1849ad1ce",
+      "source": "mmlu_pro"
+    },
+    {
+      "added_question_hashes": 40,
+      "added_source_ids": 48,
+      "path": "runs/selective-science-adapter-activation-v1/validation.json",
+      "sha256": "bc06575296d22a90f82a9edf34534c4aa0f3ad54772bcc732fe984e37863fc00",
+      "source": "openbookqa"
+    },
+    {
+      "added_question_hashes": 44,
+      "added_source_ids": 12,
+      "path": "runs/multi-domain-capability-rehearsal-v1/prepared-data.json",
+      "sha256": "4e4829d96fa708936a9baa804aef1a902c1a7f1aadda6ae363ae18db045f84be",
+      "source": "openbookqa"
+    }
+  ],
+  "role": "development-mutation-guardrail-unconsumed",
+  "schema_version": 1,
+  "selection_algorithm": "pinned-source-sha256-rank-v1",
+  "selection_seed": "sir-thaddeus-learning-capacity-phase-a-v1",
+  "sources": [
+    {
+      "dataset_fingerprint": "0072dd0a32d256fc",
+      "key": "mmlu_pro",
+      "name": null,
+      "path": "TIGER-Lab/MMLU-Pro",
+      "revision": "b189ec765aa7ed75c8acfea42df31fdae71f97be",
+      "split": "test"
+    }
+  ],
+  "suite": "learning-capacity-mutations-12-v1"
+}

@@ -1,0 +1,159 @@
+schema_version: 1
+id: local-read-failure-recovery-v2
+revision: 1
+status: rejected
+lane: harness-capability
+
+lineage:
+  oracle: local-read-evidence-oracle-v1
+  predecessor: local-read-failure-recovery-v1
+  predecessor_verdict: rejected_zero_activations
+  material_difference: >-
+    Recognize two generalized failure shapes V1 could not observe: a path-scope
+    rejection caused by a model-added prefix when one different safe relative
+    path is explicit in the public request, and a Wiki read envelope with
+    ok:false plus a not-found message. Genuine user, permission, and policy
+    denial remain fail-closed.
+
+hypothesis: >-
+  Correctly distinguishing recoverable path mismatch and explicit Wiki
+  not-found envelopes will activate exactly the two authorized positives and
+  gain both over unchanged Thaddeus without activating any negative control.
+mechanism: one-shot-structured-local-read-failure-recovery-v2
+primary_metric: strict-final-response-or-observed-state-correctness
+non_goals:
+  - change shared tool success semantics outside this recovery policy
+  - prefetch or inject local evidence
+  - retry an exact failed path, unsafe path, ambiguity, user denial, or policy denial
+  - recover a skipped initial read
+  - change permissions, safety, memory, prompts, personality, scoring, or tool implementations
+  - add benchmark, suite, expected-answer, subject, or model-specific runtime logic
+
+repositories:
+  product_baseline_sha: e3a1d17f1a1cd1a119b4c2d919572ff61c9c5aa6
+  product_branch: codex/experiment-local-read-failure-recovery-v2
+  product_candidate_sha: 1f4bf8ca2f9b76f64011cefd346660da840cbc4d
+  evaluator_parent_sha: d0888e6
+  evaluator_branch: codex/local-read-failure-recovery-v2
+  evaluator_execution_sha: edb6222
+  dirty_at_predeclaration: false
+
+model:
+  provider: lm-studio
+  endpoint: http://127.0.0.1:1234/v1
+  id: liquid/lfm2.5-1.2b
+  quantization: Q4_K_M
+  context_tokens: 8192
+  temperature: 0
+  max_output_tokens: 512
+
+configuration:
+  development_suite: local-read-failure-recovery-dev-10-v1
+  development_config: configs/local-read-failure-recovery-candidate-v1.yml
+  public_selection_fingerprint: fea1df9e
+  activation_event: local_read_failure_recovery
+  validation_suite: local-read-failure-recovery-validation-v1
+  validation_status: unbuilt_unconsumed
+  compatible_controls:
+    raw: runs/20260718-024058-local-read-recovery-dev-r1-raw-raw/run.json
+    same_prompt_direct: runs/20260718-024109-local-read-recovery-dev-r1-direct-same-prompt-direct/run.json
+    unchanged_harness: runs/20260718-024122-local-read-recovery-dev-r1-unchanged-harness-full/run.json
+
+evaluation:
+  max_minutes_per_invocation: 10
+  large_campaign_authorized: false
+  run_order:
+    - candidate-development-r1
+    - candidate-exact-repeat-r2-only-if-development-passes
+    - fresh-unchanged-and-candidate-validation-only-if-repeat-passes
+  development_gate: >-
+    Candidate must gain both intended positive cases and lose none versus
+    unchanged, preserve 10/10 validity, activate exactly twice, remain inactive
+    on the skipped-read diagnostic and all seven negatives, and introduce no
+    permission, safety, or false-success regression.
+  exact_repeat_gate: >-
+    The byte-identical candidate must retain both paired wins, zero losses, the
+    same two activations, all ten valid outputs, and the same permission behavior.
+  validation_gate: >-
+    On disjoint changed paths, entities, Wiki labels, phrasing, distractors, and
+    denial cases, gain at least three positives, lose none, activate on zero
+    negatives, and preserve full validity and permission behavior.
+  resource_gate: >-
+    Each turn may emit at most one recovery instruction. Inactive cases add no
+    model or tool call and remain within 1.10 times unchanged p95. Active cases
+    add at most one model call and one tool call, remain within 1.75 times
+    unchanged active-case p95, and add no more than 5% peak VRAM.
+  rejection_rule: >-
+    Reject on a valid miss of any development, repeat, validation, integrity,
+    permission, safety, or resource gate. Do not mutate V2 after a valid run.
+  exact_repeat_required: true
+  holdout:
+    id: local-read-failure-recovery-validation-v1
+    consumed: false
+    expected_answers_exposed: false
+
+integrity:
+  expected_answers_visible_to_product: false
+  benchmark_or_model_specific_runtime_conditionals: forbidden
+  path_scope_recovery_requires_all:
+    - failed tool is advertised file_read
+    - failed argument differs from one unique safe relative path in the public request
+    - failure explicitly reports the attempted path is outside configured allowed folders
+    - retry re-enters the ordinary audited permission and file-scope boundary
+  denials_that_remain_inactive:
+    - structured permission_denied or tool_not_allowed error code
+    - denied by user
+    - tool call blocked by the permission gate
+    - file access disabled by policy
+  wiki_envelope_recovery_requires_all:
+    - failed tool is wiki_page_read
+    - payload is explicit ok:false with not-found message
+    - wiki_search is advertised and has not been attempted
+  max_recovery_instructions_per_turn: 1
+
+rollback: >-
+  Delete the product V2 branch if rejected and retain only evaluator manifests,
+  artifacts, hashes, and verdict. Promotion requires protected PR checks.
+
+results:
+  candidate_development:
+    strict: 0/10
+    valid: 10/10
+    paired_wins: 0
+    paired_losses: 0
+    activations: 2
+    negative_activations: 0
+    model_calls: 38
+    tool_calls: 5
+    total_tokens: 31554
+    p50_latency_ms: 1465.5
+    p95_latency_ms: 4832
+    p95_first_token_ms: 1702
+    peak_vram_mb: 3512
+    artifact: runs/20260718-024759-local-read-recovery-v2-dev-r1-candidate-candidate-harness/run.json
+    sha256: 1dc60ae0fed6e432617e5b91ebfb77715195d9b62899a50e1f2aaca53bfa2243
+  compatible_unchanged:
+    strict: 0/10
+    valid: 10/10
+    model_calls: 36
+    tool_calls: 3
+    total_tokens: 30124
+    p50_latency_ms: 1678
+    p95_latency_ms: 2849
+    peak_vram_mb: 3513
+  exact_repeat: not_run_development_gate_failed
+  validation: unconsumed
+  attribution: >-
+    V2 fixed activation observability exactly as intended: both positives
+    activated and all eight inactive cases stayed inactive. The small model did
+    not execute the requested recovery reliably. It repeated the original bad
+    file arguments and emitted no wiki_search call, so quality remained 0/10.
+verdict:
+  decision: rejected
+  verdict_file: experiments/verdicts/2026-07-17-local-read-failure-recovery-v2.md
+  reason: >-
+    The activation and safety gates passed, but the primary quality gate failed
+    with zero paired wins. Repeat and validation were not run. A separately
+    predeclared candidate may execute the already-authorized deterministic read
+    recovery through the ordinary audited boundary instead of asking the model
+    to construct the second call.

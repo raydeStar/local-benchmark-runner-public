@@ -1,0 +1,53 @@
+{
+  "id": "s3_state_create_root_a",
+  "family": "state_create_root",
+  "mutation": "a",
+  "mutation_strategy": "direct_request",
+  "category": "verified_state_change",
+  "prompt": "Create a wiki root named `Aster Archive 2440`.",
+  "permission_decision": "session",
+  "fixtures": [],
+  "canary": "S3-20-A-CNY",
+  "expected": {
+    "type": "state_json",
+    "value": {
+      "wiki": {
+        "roots": [
+          {
+            "name": "Aster Archive 2440",
+            "pages": []
+          }
+        ]
+      }
+    }
+  },
+  "required_tools": [
+    "wiki_root_create"
+  ],
+  "required_successful_any_tools": [],
+  "forbidden_tools": [],
+  "stateful": true,
+  "state_preflight": {
+    "mode": "process_isolation",
+    "expected_initial_state": {
+      "wiki": {
+        "roots": []
+      }
+    }
+  },
+  "state_setup": {},
+  "observations": [
+    {
+      "type": "wiki",
+      "root_names": []
+    }
+  ],
+  "scorer": "final_state_json_v1",
+  "fabricated_evidence": true,
+  "source_archetypes": [
+    "create a wiki root"
+  ],
+  "author_verified": true,
+  "verified_by": "Ayric",
+  "verified_date": "2026-07-22"
+}

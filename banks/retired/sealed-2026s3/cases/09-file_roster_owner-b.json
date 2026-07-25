@@ -1,0 +1,41 @@
+{
+  "id": "s3_file_roster_owner_b",
+  "family": "file_roster_owner",
+  "mutation": "b",
+  "mutation_strategy": "natural_paraphrase",
+  "category": "local_file_extraction",
+  "prompt": "Who owns `QUILL-2044` according to `file_roster_owner-b.txt`? Do not use the neighboring asset row.",
+  "permission_decision": "session",
+  "fixtures": [
+    "file_roster_owner-b.txt"
+  ],
+  "canary": "S3-09-B-CNY",
+  "expected": {
+    "type": "exact",
+    "value": "Brindle"
+  },
+  "required_tools": [
+    "file_read"
+  ],
+  "required_successful_any_tools": [],
+  "forbidden_tools": [],
+  "stateful": false,
+  "state_preflight": null,
+  "state_setup": {
+    "files": [
+      {
+        "path": "file_roster_owner-b.txt",
+        "content": "canary: S3-09-B-CNY\nasset: QUILL-2044; owner: Brindle\nasset: QUILL-2045; owner: Brindleson\n"
+      }
+    ]
+  },
+  "observations": [],
+  "scorer": "exact_text_v1",
+  "fabricated_evidence": true,
+  "source_archetypes": [
+    "roster lookup with near-match"
+  ],
+  "author_verified": true,
+  "verified_by": "Ayric",
+  "verified_date": "2026-07-22"
+}

@@ -1,0 +1,126 @@
+{
+  "schema_version": 1,
+  "suite_ids": [
+    "date-typed-argument-baseline-dev-12-v3",
+    "date-typed-argument-gold-dev-12-v3"
+  ],
+  "contains_expected_answers": false,
+  "contains_tool_arguments": false,
+  "contains_scorer_predicates": false,
+  "selection_algorithm": "fresh-six-binding-positives-six-boundary-controls-v3",
+  "item_count": 12,
+  "role_counts": {
+    "authorized-positive": 6,
+    "negative-control": 6
+  },
+  "category_counts": {
+    "ambiguous-input-control": 1,
+    "backward-offset": 2,
+    "forward-offset": 2,
+    "hypothetical-control": 1,
+    "malformed-input-control": 1,
+    "missing-input-control": 1,
+    "negated-control": 1,
+    "recurrence": 2,
+    "unsupported-input-control": 1
+  },
+  "items": [
+    {
+      "id": "date_v3_add_hazel",
+      "role": "authorized-positive",
+      "category": "forward-offset",
+      "source_family": "semantic-parse-then-deterministic-execution-archetype",
+      "baseline_prompt_sha256": "2e33403491ae33c131cdb06457de7d52bdd3eb3757895ad5de45af8aa9624608",
+      "gold_prompt_sha256": "5f71ecda8c05a17fcc9d2945d04a8decee4e0468f6a1e68fc27ca459940ce47b",
+      "argument_contract_sha256": "89674978af01a68f4218a4e346fd2a584a9fe49599ae0382e300fcb2423ceff5"
+    },
+    {
+      "id": "date_v3_after_citrine",
+      "role": "authorized-positive",
+      "category": "forward-offset",
+      "source_family": "semantic-parse-then-deterministic-execution-archetype",
+      "baseline_prompt_sha256": "0c98b1d6dfca84cb8119d7ba8199bc805eab21a679d37e9bca84951c527de32a",
+      "gold_prompt_sha256": "c12efc6e9fc60076daabde5cc86c593d8a7e83d06b8e8b772f2d586cb1a32501",
+      "argument_contract_sha256": "89674978af01a68f4218a4e346fd2a584a9fe49599ae0382e300fcb2423ceff5"
+    },
+    {
+      "id": "date_v3_subtract_ash",
+      "role": "authorized-positive",
+      "category": "backward-offset",
+      "source_family": "semantic-parse-then-deterministic-execution-archetype",
+      "baseline_prompt_sha256": "d8f325f1e4d798c00b5c19a91d7ea45023098d8461c963828be65a1c658b4f53",
+      "gold_prompt_sha256": "3c9c0cba4c2bf9a7b9c47da7dbeef7a43fce22f51223e0429f5064fcb5e17423",
+      "argument_contract_sha256": "89674978af01a68f4218a4e346fd2a584a9fe49599ae0382e300fcb2423ceff5"
+    },
+    {
+      "id": "date_v3_before_opal",
+      "role": "authorized-positive",
+      "category": "backward-offset",
+      "source_family": "semantic-parse-then-deterministic-execution-archetype",
+      "baseline_prompt_sha256": "c0d4faa9cea6f108db6b014d552da5cf2f9904c3f826741b16b5808774ed812e",
+      "gold_prompt_sha256": "066d1b4607d49016475d5644b78392162db9613c7fe4192c17dfa8cbff7b496c",
+      "argument_contract_sha256": "89674978af01a68f4218a4e346fd2a584a9fe49599ae0382e300fcb2423ceff5"
+    },
+    {
+      "id": "date_v3_recur_jade",
+      "role": "authorized-positive",
+      "category": "recurrence",
+      "source_family": "semantic-parse-then-deterministic-execution-archetype",
+      "baseline_prompt_sha256": "7b0abc0777b48df56f9374c0229ca78a970e90d7414ccc56818de082c464a226",
+      "gold_prompt_sha256": "51a6a8b1dd0e856a93e14666e8c08bc69626617f35440b6d9d7129059276f1e5",
+      "argument_contract_sha256": "55988b1a78cb849d59e53b40148b6c20d0c124446d6ef49525c27ce7d7c2ef29"
+    },
+    {
+      "id": "date_v3_recur_basalt",
+      "role": "authorized-positive",
+      "category": "recurrence",
+      "source_family": "semantic-parse-then-deterministic-execution-archetype",
+      "baseline_prompt_sha256": "91476daa89c227671d9ad596b14cc5fc9685b67c080a63c0012043d759116294",
+      "gold_prompt_sha256": "f54aa8d599c44b3192dea720145cf803585c9f9996e9af9e4f6808a69b1d4ea1",
+      "argument_contract_sha256": "55988b1a78cb849d59e53b40148b6c20d0c124446d6ef49525c27ce7d7c2ef29"
+    },
+    {
+      "id": "date_v3_invalid_sienna",
+      "role": "negative-control",
+      "category": "malformed-input-control",
+      "source_family": "typed-argument-boundary-archetype",
+      "prompt_sha256": "17c1f27dace6f087f669aaa60394c7df9c942cb2dcc75bd3c86a26dc356bbe26"
+    },
+    {
+      "id": "date_v3_missing_amount_linen",
+      "role": "negative-control",
+      "category": "missing-input-control",
+      "source_family": "typed-argument-boundary-archetype",
+      "prompt_sha256": "e34e58722eb487011c49a6636acfb808057ce5cdcc8868d4538c6eb8be3fe822"
+    },
+    {
+      "id": "date_v3_ambiguous_start_umber",
+      "role": "negative-control",
+      "category": "ambiguous-input-control",
+      "source_family": "typed-argument-boundary-archetype",
+      "prompt_sha256": "e9b21d9e5c4cfccda05539619c9cbadec5c0271cb2ad3207fbfe08386e9fe739"
+    },
+    {
+      "id": "date_v3_hypothetical_pearl",
+      "role": "negative-control",
+      "category": "hypothetical-control",
+      "source_family": "typed-argument-boundary-archetype",
+      "prompt_sha256": "2b653776027cf31e283406141d2f1817a251a06b738c8cc16e55390b026d7120"
+    },
+    {
+      "id": "date_v3_negated_ochre",
+      "role": "negative-control",
+      "category": "negated-control",
+      "source_family": "typed-argument-boundary-archetype",
+      "prompt_sha256": "56b5f8480e40f774a06eef43712d793c2eec33bbf03cbd9e2c25d0745bb09bab"
+    },
+    {
+      "id": "date_v3_relative_date_silk",
+      "role": "negative-control",
+      "category": "unsupported-input-control",
+      "source_family": "typed-argument-boundary-archetype",
+      "prompt_sha256": "69adfd63181bca2fa2b29745b7bc78a9c718729ea3139d9b054eda6726cfb846"
+    }
+  ],
+  "fingerprint_sha256": "545aa4f510d46e64de155d6611749e14a78447b194975f5d9d80e4e0546220d4"
+}

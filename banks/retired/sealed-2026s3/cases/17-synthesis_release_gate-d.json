@@ -1,0 +1,46 @@
+{
+  "id": "s3_synthesis_release_gate_d",
+  "family": "synthesis_release_gate",
+  "mutation": "d",
+  "mutation_strategy": "context_first",
+  "category": "multi_source_synthesis",
+  "prompt": "The needed fields are split between `synthesis_release_gate-d-primary.txt` and `synthesis_release_gate-d-secondary.txt`. Determine who owns the release and whether its gate is approved, then report `owner | status`. Base the result solely on those files.",
+  "permission_decision": "session",
+  "fixtures": [
+    "synthesis_release_gate-d-primary.txt",
+    "synthesis_release_gate-d-secondary.txt"
+  ],
+  "canary": "S3-17-D-CNY",
+  "expected": {
+    "type": "exact",
+    "value": "Dovetail | approved"
+  },
+  "required_tools": [
+    "file_read"
+  ],
+  "required_successful_any_tools": [],
+  "forbidden_tools": [],
+  "stateful": false,
+  "state_preflight": null,
+  "state_setup": {
+    "files": [
+      {
+        "path": "synthesis_release_gate-d-primary.txt",
+        "content": "canary: S3-17-D-CNY\nowner: Dovetail\ncount_a: 2362\n"
+      },
+      {
+        "path": "synthesis_release_gate-d-secondary.txt",
+        "content": "maintenance_window: 13:30-15:00Z\ncount_b: 2369\nstatus: approved\n"
+      }
+    ]
+  },
+  "observations": [],
+  "scorer": "exact_text_v1",
+  "fabricated_evidence": true,
+  "source_archetypes": [
+    "two-source release decision"
+  ],
+  "author_verified": true,
+  "verified_by": "Ayric",
+  "verified_date": "2026-07-22"
+}

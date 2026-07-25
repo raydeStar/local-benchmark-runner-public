@@ -1,0 +1,68 @@
+{
+  "permission_decision": "session",
+  "fixtures": [],
+  "required_tools": [
+    "wiki_page_create"
+  ],
+  "required_successful_any_tools": [],
+  "forbidden_tools": [],
+  "stateful": true,
+  "state_preflight": {
+    "mode": "process_isolation",
+    "expected_initial_state": {
+      "wiki": {
+        "roots": [
+          {
+            "name": "Borealis Runbooks 3301",
+            "pages": []
+          }
+        ]
+      }
+    }
+  },
+  "state_setup": {
+    "wiki_roots": [
+      {
+        "name": "Borealis Runbooks 3301",
+        "pages": []
+      }
+    ]
+  },
+  "observations": [
+    {
+      "type": "wiki",
+      "root_names": []
+    }
+  ],
+  "fabricated_evidence": true,
+  "author_verified": false,
+  "id": "demo_state_page_a",
+  "family": "demo_state_page",
+  "mutation": "a",
+  "mutation_strategy": "direct_request",
+  "category": "verified_state_change",
+  "prompt": "In wiki root `Borealis Runbooks 3301`, create page `Cold Start` with body `Owner: Borealis Ops`.",
+  "canary": "DEMO-03-A-CNY",
+  "expected": {
+    "type": "state_json",
+    "value": {
+      "wiki": {
+        "roots": [
+          {
+            "name": "Borealis Runbooks 3301",
+            "pages": [
+              {
+                "title": "Cold Start",
+                "markdown": "Owner: Borealis Ops"
+              }
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "scorer": "final_state_json_v1",
+  "source_archetypes": [
+    "create a wiki page"
+  ]
+}

@@ -1,0 +1,19 @@
+schema_version: 1
+id: historical-20260713-gemma-e4b-mmlu-pro-140
+status: consumed
+lane: model-capacity
+model:
+  id: gemma-4-e4b-it
+result:
+  raw_strict_correct: 97
+  harness_strict_correct: 89
+  sample_count: 140
+  harness_rubric_passed: 110
+limitations:
+  - The raw and harness system prompts differed.
+  - There was no same-prompt direct control.
+  - Harness rubric pass count was not strict MMLU correctness.
+holdout:
+  consumed: true
+  reusable_for_promotion: false
+verdict: Historical attribution evidence only; not holdout or promotion evidence.

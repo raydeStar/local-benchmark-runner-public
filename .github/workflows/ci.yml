@@ -1,0 +1,94 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+      - master
+
+permissions:
+  contents: read
+
+# Actions are pinned by commit SHA, not by tag. A tag is mutable: whoever
+# controls the action repository can move v7 to point at different code, and
+# these jobs check out this repository. The trailing comment records which
+# release each SHA corresponded to when it was pinned.
+env:
+  PYTHON_VERSION: "3.12"
+
+jobs:
+  lint:
+    name: Lint
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+          cache: pip
+      - name: Install
+        run: python -m pip install -e ".[dev]"
+      - name: Ruff
+        run: python -m ruff check src tests scripts
+
+  test:
+    name: Tests (Python ${{ matrix.python-version }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.11", "3.12"]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
+        with:
+          python-version: ${{ matrix.python-version }}
+          cache: pip
+      - name: Install
+        run: python -m pip install -e ".[dev]"
+      - name: Test
+        # No secrets required. The eval pipeline is exercised through the mock
+        # provider, and the one test that needs an unreachable endpoint uses a
+        # reserved local port rather than the network.
+        run: python -m pytest -q
+
+  release-check:
+    name: Release check
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+          cache: pip
+      - name: Install
+        run: python -m pip install -e ".[dev]"
+
+      - name: Verify published bank hashes
+        # The credibility claim, re-checked on every PR: the released bank must
+        # keep hashing to the value predeclared before measurement.
+        run: |
+          python -m benchrun.cli bank verify banks/retired/sealed-2026s3
+          python -m benchrun.cli bank validate banks/demo
+
+      - name: Release check
+        # Strict profile: no tracked private-class paths, no registered canaries,
+        # no credentials, no absolute developer paths, no employer or customer
+        # system names, and the sealed-bank export refusal must actually refuse.
+        #
+        # This is correct for the PUBLIC repository, where no private bank exists.
+        # It will fail in the private tree by design -- there the sealed bank is
+        # legitimately tracked, and `make release-check-private` is the local
+        # equivalent that demotes those expected hits to warnings. A failure here
+        # on a private mirror means "this tree is not a release candidate", which
+        # is true and worth saying out loud rather than configuring away.
+        run: python scripts/release_check.py --root . --profile candidate --json-out release-check.json
+
+      - name: Upload release-check report
+        if: always()
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          name: release-check-report
+          path: release-check.json
+          if-no-files-found: ignore

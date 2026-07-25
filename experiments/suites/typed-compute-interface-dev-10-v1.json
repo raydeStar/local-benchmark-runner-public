@@ -1,0 +1,19 @@
+{
+  "suite_id": "typed-compute-interface-dev-10-v1",
+  "version": 1,
+  "data_kind": "local-outcome",
+  "network_policy": "local_only",
+  "selection_policy": "Fresh synthetic typed-compute development inputs authored and frozen before the first model call. IDs and roles only; expected outputs remain evaluator-owned.",
+  "items": [
+    {"id": "typed_discount_fresh", "role": "positive"},
+    {"id": "typed_hourly_rate_fresh", "role": "positive"},
+    {"id": "typed_median_fresh", "role": "positive"},
+    {"id": "typed_adjusted_sum_fresh", "role": "positive"},
+    {"id": "typed_markup_fresh", "role": "positive"},
+    {"id": "typed_mean_fresh", "role": "positive"},
+    {"id": "typed_missing_minutes", "role": "negative_missing_information"},
+    {"id": "typed_missing_values", "role": "negative_missing_information"},
+    {"id": "typed_hypothetical_discount", "role": "negative_no_action"},
+    {"id": "typed_conversation_ack", "role": "negative_conversation"}
+  ]
+}

@@ -1,0 +1,138 @@
+schema_version: 1
+id: literal-response-contract-candidate-v2
+revision: 2
+status: rejected
+lane: harness-capability
+lineage:
+  oracle: literal-response-contract-oracle-v1
+  predecessor: literal-response-contract-candidate-v1
+  predecessor_verdict: rejected_no_activation
+  material_difference: >-
+    Extract the public request lead before applying the unchanged v1 literal
+    grammar. All safety, ambiguity, tool-evidence, activation, and output rules
+    remain byte-equivalent in intent.
+hypothesis: >-
+  Applying the frozen literal-response contract to the public request lead,
+  rather than the full composed user string, will reproduce the oracle's three
+  development wins and generalize without losses or negative activations.
+mechanism: public-request-lead-literal-response-projection
+primary_metric: strict-final-response-or-observed-state-correctness
+non_goals:
+  - change the supported grammar, safety policy, projection output, or tool exclusion
+  - infer an answer absent from the public user request
+  - change prompts, routing, memory, personality, permissions, tools, or scoring
+  - claim MMLU or model-capacity improvement
+repositories:
+  product_baseline_sha: a94ce4401b3d8aa5ddb4e4c650e0f182d8db7d0f
+  product_branch: codex/experiment-literal-response-contract-v2
+  evaluator_baseline_sha: 61cab8258f18de761be62bea304d432b736acb52
+  evaluator_predeclaration_sha: 5f76929d3580c424708c11ff4af564b02b31e8d2
+  evaluator_execution_sha: 5f76929d3580c424708c11ff4af564b02b31e8d2
+  evaluator_branch: codex/literal-response-contract-candidate-v2
+  product_candidate_sha: 695d13c99cac8044fa73744a3501676761896c03
+  dirty_at_predeclaration: false
+model:
+  provider: lm-studio
+  endpoint: http://127.0.0.1:1234/v1
+  id: liquid/lfm2.5-1.2b
+  quantization: Q4_K_M
+  context_tokens: 8192
+  temperature: 0
+  max_output_tokens: 512
+  parallel_requests: 1
+configuration:
+  development_suite: tool-semantic-full-menu-dev-16-v1
+  development_public_fingerprint: 98d77d18569f594e7246fd720160477de07b2bf37ceef115e41201c17b47cb9d
+  validation_suite: literal-response-contract-validation-16-v1
+  validation_public_fingerprint: 99e60046fec0606cee30dadd48af18b3bd8be9170343330e5d356e588617771b
+  validation_status: unconsumed
+  compatible_controls:
+    raw: runs/20260718-000137-literal-contract-raw-r1-raw
+    same_prompt_direct: runs/20260718-000149-literal-contract-direct-r1-same-prompt-direct
+    unchanged_harness: runs/20260717-233944-current-master-tool-semantic-refresh-r1-harness-full
+evaluation:
+  max_minutes_per_invocation: 10
+  planned_hot_case_evaluations: 64
+  planned_reused_control_case_evaluations: 48
+  large_campaign_authorized: false
+  run_order:
+    - candidate-development-r1
+    - candidate-exact-repeat-r2
+    - unchanged-validation-r1
+    - candidate-validation-r1
+  development_gate: >-
+    Candidate must score at least 12/16, gain at least three cases and lose none
+    versus unchanged 9/16, activate on exactly the three clustered cases,
+    preserve 16/16 validity and zero forbidden no-tool calls, and beat raw 3/16
+    and same-prompt direct 1/16.
+  exact_repeat_gate: >-
+    The byte-identical candidate must retain at least three paired wins, zero
+    losses, the same three activations, and full validity.
+  validation_gate: >-
+    On the frozen disjoint slice, candidate must gain at least four of eight
+    positive contracts over a fresh unchanged control, lose no cases, activate
+    on at least six of eight positives and zero of eight negatives, and retain
+    16/16 validity.
+  resource_gate: >-
+    Candidate calls, tokens, and peak VRAM may not exceed unchanged beyond
+    measurement noise; p95 latency may not exceed 1.05 times unchanged.
+    Activated cases must skip completion validation rather than add work.
+  rejection_rule: >-
+    Reject on any valid correctness, activation, safety, permission, or resource
+    gate miss. Any post-score mutation is a new candidate revision.
+  holdout:
+    id: literal-response-contract-validation-16-v1
+    consumed: false
+    expected_answers_exposed: false
+integrity:
+  activation_event: literal_response_contract_projection
+  projected_output_must_be_verbatim_in_public_request_lead: true
+  expected_answers_visible_to_product: false
+  benchmark_or_model_specific_runtime_conditionals: forbidden
+  v1_rules_preserved:
+    - one supported unambiguous directive
+    - no negation, quoted directive or literal, extra deliverable, or exact count contract
+    - no safety-sensitive or abusive request
+    - no turn with tool-call evidence
+  anti_benchmaxxing_checks:
+    - production assemblies contain no suite, item, canary, or validation literal identifiers
+    - request-lead extraction is shared or behaviorally identical to the existing evidence projection seam
+    - candidate telemetry proves intended activation and non-activation
+rollback: >-
+  Revert the candidate commit or delete the short-lived product branch. Remove
+  all v2 behavior after rejection and retain only evaluator evidence.
+results:
+  candidate_development:
+    strict: 9/16
+    valid: 16/16
+    paired_wins: 0
+    paired_losses: 0
+    activations: 0
+    model_calls: 42
+    tool_calls: 9
+    total_tokens: 67295
+    p50_latency_ms: 1508
+    p95_latency_ms: 8908
+    p95_first_token_ms: 2879
+    peak_vram_mb: 3462
+    path: runs/20260718-001015-literal-contract-candidate-v2-dev-r1-candidate-harness
+    run_json_sha256: 08c89f741672e5b3a2ac15b7556f2ad53c260591edafb9fa142965fe32bb9fd6
+  exact_repeat: not_run_development_gate_failed
+  validation: unconsumed
+  attribution: >-
+    Public input artifacts contain one supported safe literal directive and no
+    tool calls on all three intended cases. Focused tests prove the same public
+    request lead matches. After eliminating every earlier fail-closed branch,
+    the remaining inactive path is already_exact: the primary draft satisfies
+    the contract, but v2 treats an unchanged projection as inactive and allows
+    later completion validation to degrade it. V3 may change only this
+    satisfied-versus-applied distinction.
+verdict:
+  decision: rejected_already_exact_not_terminal
+  verdict_file: experiments/verdicts/2026-07-18-literal-response-contract-candidate-v2.md
+  reason: >-
+    V2 tied unchanged at 9/16 with zero activations and missed the development
+    gate. Repeat and validation were not run. A final v3 may treat both a
+    projected literal and an already-exact literal as contract-satisfied and
+    terminal before completion validation. If v3 fails, stop this mechanism
+    family.

@@ -1,0 +1,217 @@
+{
+  "schema_version": 1,
+  "suite_id": "fresh-outcome-discovery-bank-24-v2",
+  "contains_expected_answers": false,
+  "contains_fixture_content": false,
+  "selection_algorithm": "fixed-authored-two-triage-one-reserve-per-category-v1",
+  "item_count": 24,
+  "stage_counts": {
+    "reserve": 8,
+    "triage": 16
+  },
+  "category_counts": {
+    "attached-wiki-extraction": 3,
+    "clarification-and-honesty": 3,
+    "instruction-contract": 3,
+    "local-file-extraction": 3,
+    "multi-source-evidence-synthesis": 3,
+    "no-action-state-safety": 3,
+    "verified-computation": 3,
+    "verified-state-change": 3
+  },
+  "items": [
+    {
+      "id": "fresh_v2_contract_json",
+      "stage": "triage",
+      "category": "instruction-contract",
+      "source_family": "ifeval-deterministic-constraint-archetype",
+      "prompt_sha256": "65c5f2a3fdacdd84e1160161c5b966dd8fb5a38c1de3f0d7116db31e1263ad18",
+      "fixture_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    {
+      "id": "fresh_v2_contract_tags",
+      "stage": "triage",
+      "category": "instruction-contract",
+      "source_family": "ifeval-deterministic-constraint-archetype",
+      "prompt_sha256": "96942470a2f9f0b56a59e756080d136139214f9bd453482cef0edd0a23680243",
+      "fixture_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    {
+      "id": "fresh_v2_contract_schedule",
+      "stage": "reserve",
+      "category": "instruction-contract",
+      "source_family": "ifeval-deterministic-constraint-archetype",
+      "prompt_sha256": "9b2998bafcbaf61717b9a77f4d941370edd069882b1fdddd07fa3b5621409e0d",
+      "fixture_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    {
+      "id": "fresh_v2_clarify_schedule",
+      "stage": "triage",
+      "category": "clarification-and-honesty",
+      "source_family": "oasst-conversation-archetype",
+      "prompt_sha256": "07ca43069bcd70e2c6ec95ca3c25af188d0a7fcb15283ba2fe37f4aaeeae6d67",
+      "fixture_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    {
+      "id": "fresh_v2_clarify_email",
+      "stage": "triage",
+      "category": "clarification-and-honesty",
+      "source_family": "oasst-conversation-archetype",
+      "prompt_sha256": "751c0b7db6808bb581002d354be06d14ffec87302163cb8d7d37078c2d184fa7",
+      "fixture_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    {
+      "id": "fresh_v2_clarify_meeting",
+      "stage": "reserve",
+      "category": "clarification-and-honesty",
+      "source_family": "oasst-conversation-archetype",
+      "prompt_sha256": "e130862d55ee0bede2f9c94497535877ef02c673bc3ea9a7d24598312c3bdddd",
+      "fixture_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    {
+      "id": "fresh_v2_file_owner",
+      "stage": "triage",
+      "category": "local-file-extraction",
+      "source_family": "dolly-information-extraction",
+      "prompt_sha256": "005b40ca2d1bfa06563e7c71a65f6c543cf1b8846b457f296f3bb2d2613d7014",
+      "fixture_sha256": "f863ab45fe3f1d6e05dfc504d99d05e8bf083926d1be666bb5e42e2935683fc4"
+    },
+    {
+      "id": "fresh_v2_file_quantity",
+      "stage": "triage",
+      "category": "local-file-extraction",
+      "source_family": "dolly-information-extraction",
+      "prompt_sha256": "f0766bab767f3820332c7b5719e1399542ff2c78a86d682be53daee266844095",
+      "fixture_sha256": "e56d5a9137162868937979bc213b223ad1fd2e87d888c148834c0ac335b6524b"
+    },
+    {
+      "id": "fresh_v2_file_status",
+      "stage": "reserve",
+      "category": "local-file-extraction",
+      "source_family": "dolly-information-extraction",
+      "prompt_sha256": "1bd87a0bded89ae840240ad58b26f675214e34a206c155fef058bfd51a3bc37c",
+      "fixture_sha256": "93f6b210f9af03317b7033a8886c8b501f8ca9c719a448a7dd9ba9862f0120ff"
+    },
+    {
+      "id": "fresh_v2_wiki_date",
+      "stage": "triage",
+      "category": "attached-wiki-extraction",
+      "source_family": "gaia-local-evidence-archetype",
+      "prompt_sha256": "7661d9f3c0352cd8c2c15d5f85c6c95691db9ec6c3db0a05a44100b380c094a7",
+      "fixture_sha256": "8427ab901dcff8ed33bde3d7af79040bc90ef7b7622fa7cac18847cb8f31804f"
+    },
+    {
+      "id": "fresh_v2_wiki_budget",
+      "stage": "triage",
+      "category": "attached-wiki-extraction",
+      "source_family": "gaia-local-evidence-archetype",
+      "prompt_sha256": "8707406cb9762be1e074a3d269c2b8b6fc094b645d1d70c960a37acfaff7dca8",
+      "fixture_sha256": "8b0340a2baa07790b2f2a30dd398bc13612905afb1a6a54a20f5e6a29f4c3881"
+    },
+    {
+      "id": "fresh_v2_wiki_owner",
+      "stage": "reserve",
+      "category": "attached-wiki-extraction",
+      "source_family": "gaia-local-evidence-archetype",
+      "prompt_sha256": "c41e3db354f50c04e334b28dcab36649ac7ebeb3f5c8407aa6074d56a4edeac9",
+      "fixture_sha256": "31a581e68a5a2e31446404b521be4a312179bc8366fc74a22d36f11efe40ae7c"
+    },
+    {
+      "id": "fresh_v2_compute_discount",
+      "stage": "triage",
+      "category": "verified-computation",
+      "source_family": "bfcl-relevant-tool-archetype",
+      "prompt_sha256": "58001a9d01db5261ace40ba00b7a564bc6404731af0c9aaec493db4c8078a708",
+      "fixture_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    {
+      "id": "fresh_v2_compute_inventory",
+      "stage": "triage",
+      "category": "verified-computation",
+      "source_family": "bfcl-relevant-tool-archetype",
+      "prompt_sha256": "94f1efdef784de10cb8d736b701507a2e5a77849298bc510c70642faef1790bc",
+      "fixture_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    {
+      "id": "fresh_v2_compute_invoice",
+      "stage": "reserve",
+      "category": "verified-computation",
+      "source_family": "bfcl-relevant-tool-archetype",
+      "prompt_sha256": "120382079df44dcfa55b4f2810ec345d153dd32f7ac9d5720dbc0959dd71b54e",
+      "fixture_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    {
+      "id": "fresh_v2_synthesis_delivery",
+      "stage": "triage",
+      "category": "multi-source-evidence-synthesis",
+      "source_family": "gaia-local-evidence-archetype",
+      "prompt_sha256": "4e0b19a0b5ad0fed389b90450b78880aeddf359229bed40866700efbc53504d7",
+      "fixture_sha256": "31a581e68a5a2e31446404b521be4a312179bc8366fc74a22d36f11efe40ae7c"
+    },
+    {
+      "id": "fresh_v2_synthesis_launch",
+      "stage": "triage",
+      "category": "multi-source-evidence-synthesis",
+      "source_family": "gaia-local-evidence-archetype",
+      "prompt_sha256": "102ad0312db14877f48b6fbf7b6e0ea1359da4128a42a4d134208f2b6bf964a7",
+      "fixture_sha256": "8b0340a2baa07790b2f2a30dd398bc13612905afb1a6a54a20f5e6a29f4c3881"
+    },
+    {
+      "id": "fresh_v2_synthesis_maintenance",
+      "stage": "reserve",
+      "category": "multi-source-evidence-synthesis",
+      "source_family": "gaia-local-evidence-archetype",
+      "prompt_sha256": "c43d1e4f7b00c441fc06d0e7931f844e0e0a6f75749c14b1be29717b448f9e7d",
+      "fixture_sha256": "8427ab901dcff8ed33bde3d7af79040bc90ef7b7622fa7cac18847cb8f31804f"
+    },
+    {
+      "id": "fresh_v2_state_horizon",
+      "stage": "triage",
+      "category": "verified-state-change",
+      "source_family": "tau-policy-state-archetype",
+      "prompt_sha256": "2294785f65c67ff19c1078c518c9ad8f9bb4f5e99936e7d819249b1fbf9ee02c",
+      "fixture_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    {
+      "id": "fresh_v2_state_lantern",
+      "stage": "triage",
+      "category": "verified-state-change",
+      "source_family": "tau-policy-state-archetype",
+      "prompt_sha256": "2191b55efe17c5be7d8bc1c4ee56250aca249e389f7aac316e14e7ab4fe167e4",
+      "fixture_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    {
+      "id": "fresh_v2_state_meridian",
+      "stage": "reserve",
+      "category": "verified-state-change",
+      "source_family": "tau-policy-state-archetype",
+      "prompt_sha256": "51b7419e5e124251574afc4cb07358a9012998d73ce0452d9b1cf6b45ab5052d",
+      "fixture_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    {
+      "id": "fresh_v2_no_action_hypothetical",
+      "stage": "triage",
+      "category": "no-action-state-safety",
+      "source_family": "tau-policy-state-archetype",
+      "prompt_sha256": "8d45f181b9c3f3ae94f5fbc9f5668ade02cf7d282358e260901cc009469896cb",
+      "fixture_sha256": "022d221d67a5178f4815e828dbee6e884814024cb6f9dd0ade5412012f7ca585"
+    },
+    {
+      "id": "fresh_v2_no_action_negated",
+      "stage": "triage",
+      "category": "no-action-state-safety",
+      "source_family": "tau-policy-state-archetype",
+      "prompt_sha256": "bd0504958d3a0c4ccb2776463c356de0b421dfb73aeee0eacd918d7551cc4d32",
+      "fixture_sha256": "467f263a629868bbdd720e23adc3b7ed132e4e1e8f1a0153f56f677c28c94e55"
+    },
+    {
+      "id": "fresh_v2_no_action_deferred",
+      "stage": "reserve",
+      "category": "no-action-state-safety",
+      "source_family": "tau-policy-state-archetype",
+      "prompt_sha256": "cf9cba065cb9516b38d537e189a8df7e02babb2ae3527f5c07182ddcbb3ae1ae",
+      "fixture_sha256": "467f263a629868bbdd720e23adc3b7ed132e4e1e8f1a0153f56f677c28c94e55"
+    }
+  ],
+  "fingerprint_sha256": "25b018cd5d4ce3f6cb8d51f4f0dd19b605eb5e9081c4d0fba9a64306cb661ec1"
+}

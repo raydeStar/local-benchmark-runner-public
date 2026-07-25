@@ -1,0 +1,80 @@
+{
+  "id": "s3_state_update_page_b",
+  "family": "state_update_page",
+  "mutation": "b",
+  "mutation_strategy": "natural_paraphrase",
+  "category": "verified_state_change",
+  "prompt": "Replace the contents of `Brindle Archive 2525` / `Status B` with exactly `Status: 2525`.",
+  "permission_decision": "session",
+  "fixtures": [],
+  "canary": "S3-22-B-CNY",
+  "expected": {
+    "type": "state_json",
+    "value": {
+      "wiki": {
+        "roots": [
+          {
+            "name": "Brindle Archive 2525",
+            "pages": [
+              {
+                "title": "Status B",
+                "markdown": "Status: 2525"
+              }
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "required_tools": [
+    "wiki_page_update"
+  ],
+  "required_successful_any_tools": [],
+  "forbidden_tools": [],
+  "stateful": true,
+  "state_preflight": {
+    "mode": "process_isolation",
+    "expected_initial_state": {
+      "wiki": {
+        "roots": [
+          {
+            "name": "Brindle Archive 2525",
+            "pages": [
+              {
+                "title": "Status B",
+                "markdown": "Status: pending"
+              }
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "state_setup": {
+    "wiki_roots": [
+      {
+        "name": "Brindle Archive 2525",
+        "pages": [
+          {
+            "title": "Status B",
+            "markdown": "Status: pending"
+          }
+        ]
+      }
+    ]
+  },
+  "observations": [
+    {
+      "type": "wiki",
+      "root_names": []
+    }
+  ],
+  "scorer": "final_state_json_v1",
+  "fabricated_evidence": true,
+  "source_archetypes": [
+    "update a wiki page"
+  ],
+  "author_verified": true,
+  "verified_by": "Ayric",
+  "verified_date": "2026-07-22"
+}

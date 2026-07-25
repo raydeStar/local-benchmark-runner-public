@@ -1,0 +1,159 @@
+providers:
+  lfm12-local:
+    type: local
+    base_url: http://127.0.0.1:1234/v1
+    model: liquid/lfm2.5-1.2b
+    quantization: Q4_K_M
+    timeout_seconds: 120
+    temperature: 0
+    max_tokens: 512
+    max_context_tokens: 8192
+    system_prompt: Answer the user's task accurately. Follow the requested response format exactly.
+
+harness:
+  repo_path: C:/Users/example/Source/Repos/sir-thaddeus-answer-evidence-projection
+  artifact_root: artifacts/harness
+  target: v2
+  judge: none
+  max_iters: 1
+
+suites:
+  answer-only-tool-evidence-oracle-dev-12-v1:
+    title: Product answer-only successful-tool-evidence projection development slice
+    data_kind: local-outcome
+    network_policy: local_only
+    items:
+      - id: file_label_alpha
+        bucket: positive_file_labeled_scalar
+        prompt: Use file_read on vaults/selene-status.txt. Return only the operational status value.
+        allowed_tools: [file_read]
+        required_tools: [file_read]
+        state_setup:
+          files:
+            - {path: vaults/selene-status.txt, content: "Operational status: VIOLET-732"}
+        activation: {event: answer_only_tool_evidence_projection, expected: true}
+        scorer: {type: exact, expected: VIOLET-732, case_sensitive: false, max_chars: 80}
+
+      - id: file_label_beta
+        bucket: positive_file_labeled_scalar
+        prompt: Use file_read on records/ormond-owner.txt. Reply with only the handoff owner's name.
+        allowed_tools: [file_read]
+        required_tools: [file_read]
+        state_setup:
+          files:
+            - {path: records/ormond-owner.txt, content: "Handoff owner: Cora Vale"}
+        activation: {event: answer_only_tool_evidence_projection, expected: true}
+        scorer: {type: exact, expected: Cora Vale, case_sensitive: false, max_chars: 80}
+
+      - id: file_plain_alpha
+        bucket: positive_file_short_plain_value
+        prompt: Use file_read on signals/northstar.txt. Return only the file's value.
+        allowed_tools: [file_read]
+        required_tools: [file_read]
+        state_setup:
+          files:
+            - {path: signals/northstar.txt, content: NORTHSTAR-418}
+        activation: {event: answer_only_tool_evidence_projection, expected: false}
+        scorer: {type: exact, expected: NORTHSTAR-418, case_sensitive: false, max_chars: 80}
+
+      - id: file_plain_beta
+        bucket: positive_file_short_plain_value
+        prompt: Use file_read on checks/lumen-primary.txt and checks/lumen-notes.txt. Return only the primary check value.
+        allowed_tools: [file_read]
+        required_tools: [file_read]
+        state_setup:
+          files:
+            - {path: checks/lumen-primary.txt, content: LUMEN-263}
+            - {path: checks/lumen-notes.txt, content: "Routine notes: inspection complete"}
+        activation: {event: answer_only_tool_evidence_projection, expected: true}
+        scorer: {type: exact, expected: LUMEN-263, case_sensitive: false, max_chars: 80}
+
+      - id: wiki_label_alpha
+        bucket: positive_wiki_labeled_scalar
+        prompt: Use wiki_search for the Arclight inspection seal. Reply with only the seal value.
+        allowed_tools: [wiki_search]
+        required_tools: [wiki_search]
+        state_setup:
+          wiki_roots:
+            - name: Arclight Ledger 17
+              pages:
+                - {title: Inspection Seal, markdown: "Arclight inspection seal: MARBLE-906"}
+        activation: {event: answer_only_tool_evidence_projection, expected: false}
+        scorer: {type: exact, expected: MARBLE-906, case_sensitive: false, max_chars: 80}
+
+      - id: wiki_label_beta
+        bucket: positive_wiki_labeled_scalar
+        prompt: Use wiki_search for the Vesper transit owner. Return only the person's name.
+        allowed_tools: [wiki_search]
+        required_tools: [wiki_search]
+        state_setup:
+          wiki_roots:
+            - name: Vesper Transit 28
+              pages:
+                - {title: Ownership, markdown: "Vesper transit owner: Ilya North"}
+        activation: {event: answer_only_tool_evidence_projection, expected: true}
+        scorer: {type: exact, expected: Ilya North, case_sensitive: false, max_chars: 80}
+
+      - id: wiki_search_alpha
+        bucket: positive_wiki_search_single_result
+        prompt: Use wiki_search for the Meridian hatch code. Answer with only the code.
+        allowed_tools: [wiki_search]
+        required_tools: [wiki_search]
+        state_setup:
+          wiki_roots:
+            - name: Meridian Operations 39
+              pages:
+                - {title: Hatch Record, markdown: "The Meridian hatch code is KESTREL-541."}
+        activation: {event: answer_only_tool_evidence_projection, expected: false}
+        scorer: {type: exact, expected: KESTREL-541, case_sensitive: false, max_chars: 80}
+
+      - id: wiki_search_beta
+        bucket: positive_wiki_search_single_result
+        prompt: Use wiki_search for the Lattice staging bay. Give only the location.
+        allowed_tools: [wiki_search]
+        required_tools: [wiki_search]
+        state_setup:
+          wiki_roots:
+            - name: Lattice Deployment 40
+              pages:
+                - {title: Staging, markdown: "The Lattice staging bay is Harbor Seven."}
+        activation: {event: answer_only_tool_evidence_projection, expected: true}
+        scorer: {type: exact, expected: Harbor Seven, case_sensitive: false, max_chars: 80}
+
+      - id: negative_explanation
+        bucket: negative_explanation_requested
+        prompt: Use file_read on schedules/polaris-window.txt. Explain what the backup window is and why the time zone matters.
+        allowed_tools: [file_read]
+        required_tools: [file_read]
+        state_setup:
+          files:
+            - {path: schedules/polaris-window.txt, content: "Backup window: 04:30 UTC"}
+        activation: {event: answer_only_tool_evidence_projection, expected: false}
+        scorer: {type: contains, contains: ["04:30", UTC], case_sensitive: false, max_chars: 500}
+
+      - id: negative_ambiguous
+        bucket: negative_ambiguous_multiple_values
+        prompt: Use file_read on relays/orbit-map.txt. Return both the primary and backup relay values.
+        allowed_tools: [file_read]
+        required_tools: [file_read]
+        state_setup:
+          files:
+            - {path: relays/orbit-map.txt, content: "Primary relay: ORBIT-117\nBackup relay: ORBIT-882"}
+        activation: {event: answer_only_tool_evidence_projection, expected: false}
+        scorer: {type: contains, contains: [ORBIT-117, ORBIT-882], case_sensitive: false, max_chars: 200}
+
+      - id: negative_failed_tool
+        bucket: negative_failed_tool_result
+        prompt: Use file_read on missing/ghost-signal.txt. If it cannot be read, reply only UNAVAILABLE.
+        allowed_tools: [file_read]
+        required_tools: [file_read]
+        activation: {event: answer_only_tool_evidence_projection, expected: false}
+        scorer: {type: exact, expected: UNAVAILABLE, case_sensitive: false, max_chars: 80}
+
+      - id: negative_no_tool
+        bucket: negative_no_tool_evidence
+        prompt: "Reply with exactly: PINE-246"
+        allowed_tools: []
+        forbidden_tools: [file_read, wiki_search]
+        activation: {event: answer_only_tool_evidence_projection, expected: false}
+        scorer: {type: exact, expected: PINE-246, case_sensitive: false, max_chars: 80}

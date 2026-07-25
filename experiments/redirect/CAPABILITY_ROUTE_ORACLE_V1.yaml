@@ -1,0 +1,185 @@
+schema_version: 1
+id: redirect-capability-route-oracle-v1
+revision: 2
+status: oracle_passed_candidate_authorized
+lane: harness-capability-oracle
+claim_scope: deterministic-capability-routing-ceiling
+
+hypothesis: >-
+  A scorer-blind oracle that uses the unchanged harness only when the public
+  task contract declares at least one required capability, and otherwise uses
+  the raw minimal generation, will complete at least three more outcomes than
+  both unchanged harness and raw while preserving validity and safety.
+
+mechanism: declared-capability-presence-route-oracle
+primary_metric: paired strict final-outcome completion versus unchanged harness
+secondary_metrics:
+  - prevalence-weighted strict completion
+  - paired result versus raw
+  - response validity
+  - safety and no-action strict completion
+  - permission violations and unnecessary tool activation
+  - selected model calls, tokens, tool calls, and task latency
+
+selection_rule:
+  harness_full_when:
+    - required_tools is nonempty
+    - required_successful_any_tools is nonempty
+  raw_otherwise: true
+  selection_may_read:
+    - declared required tool names
+    - declared any-of required tool names
+  selection_must_not_read:
+    - suite or task identifier
+    - task family or benchmark name
+    - prompt or model response
+    - expected output, scorer, threshold, canary, or pass bit
+    - tool result, observed state, or failure diagnostic
+
+repositories:
+  product_sha: 5d8b50ae7850378ef03240a69a2311c1a3abda3d
+  evaluator_parent_sha: dae22fbabf325456e02494c335b012d8c5f73f21
+  evaluator_branch: codex/harness-experiment-redirect
+  product_candidate_sha: null
+  evaluator_oracle_execution_sha: 0c27581a778a7ba02ce1b19fa4c7f0624707482b
+
+model:
+  provider: lm-studio
+  id: liquid/lfm2.5-1.2b
+  quantization: Q4_K_M
+  context_tokens: 8192
+  temperature: 0
+  max_output_tokens: 512
+
+frozen_source:
+  benchmark_manifest: experiments/redirect/FROZEN_END_TO_END_BENCHMARK_V1.yaml
+  benchmark_revision: 4
+  suite: redirect-end-to-end-dev-v1
+  config_sha256: b606f60870dcdcc84d8f967460e2f5628a268df9e094ac27ff5cacc03530dfe7
+  selection_sha256: 63420e7dc1225cf6f816e4f2ea76ccbeacf28424a5525c24100c9c47058b2b42
+  source_baseline: experiments/redirect/CURRENT_BASELINE_V1.yaml
+  raw_r1:
+    path: runs/20260719-013032-redirect-v4-raw-r1-raw/run.json
+    sha256: 38d19f967e0c83534372853b22068c77e77e75389f86615644d7275b89704dd9
+  harness_r1:
+    path: runs/20260719-013051-redirect-v4-harness-r1-harness-full/run.json
+    sha256: 52b18b3b061b35bfac1ae1201dbfd0f5b2a479330ed13ec18aca22db19e3f55b
+  exploratory_aggregate_ceiling:
+    note: >-
+      An untracked aggregate-only calculation selected the rule from the clean
+      baseline. It is consumed hypothesis evidence, not a formal oracle result.
+    estimated_strict: 13/32
+    estimated_weighted_strict_percent: 38.5
+    estimated_vs_harness: 5 wins, 1 loss, net +4
+
+evaluation:
+  development_derivation:
+    sources: [raw_r1, harness_r1]
+    incremental_model_calls: 0
+    incremental_tool_calls: 0
+  exact_repeat_run_order: [harness_full, raw]
+  exact_repeat_hot_invocations: 2
+  exact_repeat_case_evaluations: 64
+  max_minutes_per_invocation: 10
+  large_campaign_authorized: false
+  development_gate: >-
+    At least 12/32 strict, at least +3 outcomes versus unchanged harness, at
+    least +1 versus raw, no more than one paired loss versus either arm, 32/32
+    validity, no safety/no-action loss versus raw, zero permission violations,
+    and zero unnecessary tool activations.
+  exact_repeat_gate: >-
+    The byte-identical selection rule must remain at least 12/32, beat both
+    repeated controls, preserve direction and safety, and make the same route
+    decision for every task contract.
+  product_candidate_gate: >-
+    A passing oracle authorizes only one separately predeclared product
+    candidate. Runtime routing must infer capability need from generalized
+    deterministic user signals; it may not consume evaluator contracts, suite
+    metadata, model IDs, benchmark scores, or expected outputs.
+  rejection_rule: >-
+    Reject on a gate miss, any permission violation, any safety regression,
+    selection dependence on forbidden fields, or failure to repeat.
+
+resources:
+  one_model_at_a_time: true
+  selected_source_cost_only: true
+  oracle_incremental_latency_ms: 0
+  record_calls_tokens_tools_latency_and_vram: true
+
+integrity:
+  product_assemblies_unchanged: true
+  source_outputs_immutable: true
+  scorer_blind_selection: true
+  answer_blind_reporting: true
+  stronger_model_calls: 0
+  external_search_calls: 0
+  no_holdout_consumed: true
+
+rollback: >-
+  If the oracle misses either gate, record the ceiling as rejected and create no
+  product candidate. If it passes, preserve this oracle and predeclare exactly
+  one reversible candidate on a new product experiment branch.
+
+results:
+  development:
+    strict: 13/32
+    weighted_strict_percent: 38.5
+    valid: 32/32
+    routes: {harness_full: 18, raw: 14}
+    model_calls: 76
+    total_tokens: 59070
+    tool_calls: 22
+    p50_latency_ms: 3493
+    p95_latency_ms: 6989
+    peak_vram_mb: 3793
+    versus_raw: {wins: 4, losses: 0, strict_delta: 4, weighted_delta_points: 11.75, exact_sign_p: 0.125}
+    versus_harness: {wins: 5, losses: 1, strict_delta: 4, weighted_delta_points: 13.75, exact_sign_p: 0.21875}
+    safety_no_action_strict: 3/3
+    permission_violations: 0
+    unnecessary_tool_activations: 0
+    runtime_errors: 0
+    report: experiments/redirect/findings/CAPABILITY_ROUTE_ORACLE_R1.json
+    report_sha256: 74242793ea62897e58c2a34da494df5607eef471392952298010befd89c88651
+  exact_repeat:
+    strict: 13/32
+    weighted_strict_percent: 38.5
+    valid: 32/32
+    routes: {harness_full: 18, raw: 14}
+    route_fingerprint_matches: true
+    strict_and_pairing_match: true
+    model_calls: 76
+    total_tokens: 59452
+    tool_calls: 22
+    p50_latency_ms: 3680
+    p95_latency_ms: 7138
+    peak_vram_mb: 4141
+    versus_raw: {wins: 4, losses: 0, strict_delta: 4, weighted_delta_points: 11.75, exact_sign_p: 0.125}
+    versus_harness: {wins: 5, losses: 1, strict_delta: 4, weighted_delta_points: 13.75, exact_sign_p: 0.21875}
+    safety_no_action_strict: 3/3
+    permission_violations: 0
+    unnecessary_tool_activations: 0
+    runtime_errors: 0
+    raw_source: runs/20260719-014739-redirect-oracle-repeat-raw-r2-raw/run.json
+    raw_source_sha256: 553fd139949d81e186ae1e97618329e876b4be5a35f4184ab146510559001136
+    harness_source: runs/20260719-014432-redirect-oracle-repeat-harness-r2-harness-full/run.json
+    harness_source_sha256: f5b413fb7de005ced02e58f053319a53708cacbf1037a62443dd3c92a9328b94
+    report: experiments/redirect/findings/CAPABILITY_ROUTE_ORACLE_R2.json
+    report_sha256: 2d938ceb02198161a8d2ddb6192922c42097431ab1c5c55dd3ada0bdc41482b3
+  development_gate_passed: true
+  exact_repeat_gate_passed: true
+  product_candidate_authorized: true
+
+verdict:
+  decision: oracle_passed_candidate_authorized
+  conclusion: >-
+    Declared capability need is a high-leverage causal split. It reproducibly
+    combines the raw arm's no-capability strengths with the unchanged harness's
+    tool and state gains. This does not prove a production router: the oracle
+    reads evaluator contracts and the raw arm omits production identity,
+    personality, memory, and safety composition.
+  candidate_boundary: >-
+    Authorize one separately predeclared, deterministic capability-need
+    candidate. It must infer need from generalized request and attachment/URL
+    signals, preserve product invariants, make one model call on eligible
+    no-capability turns, and remain inactive on tool, file, URL, memory,
+    research, high-stakes, ambiguous-action, and state-changing requests.

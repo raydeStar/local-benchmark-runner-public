@@ -1,0 +1,177 @@
+schema_version: 1
+id: explicit-memory-empty-evidence-v1
+revision: 3
+status: rejected
+lane: harness-capability
+
+hypothesis: >-
+  When deterministic memory prefetch succeeds but returns no relevant stored
+  content for an explicit personal-recall request, exposing that negative
+  evidence in the existing remembered-context channel will reduce fabricated
+  personal facts and irrelevant web/tool behavior without another model or
+  tool call, without removing capabilities, and without falsely claiming an
+  empty memory on retrieval failure.
+mechanism: explicit-recall-negative-memory-evidence-injection
+non_goals:
+  - Force or duplicate memory_retrieve after production memory prefetch.
+  - Change tool exposure, routing precedence, permissions, provider lifecycle, or completion repair.
+  - Inject empty-memory claims for implicit personalization, general knowledge, writes, disabled memory, timeout, or retrieval failure.
+  - Claim MMLU, reasoning, or raw-model capacity improvement.
+
+repositories:
+  product_baseline_sha: 45bb532f07c5dd08038ec172261ab37c9f35c9df
+  product_candidate_sha: d5c5c680ea94cf151aaffc3cecf6b8998dba364b
+  product_branch: codex/experiment-explicit-memory-empty-evidence
+  evaluator_baseline_sha: df74aea7ccd1f779d5613eec7e473a6fbe6b3c56
+  evaluator_candidate_sha: 9ece1ee48be7f93f8a39e7d68ca9cbbe2433c03a
+  evaluator_branch: codex/explicit-memory-empty-evidence-v1
+  dirty_at_start: false
+
+model:
+  provider: lm-studio
+  endpoint: http://127.0.0.1:1234/v1
+  id: liquid/lfm2.5-1.2b
+  quantization: Q4_K_M
+  held_context_tokens: 16384
+  original_context_tokens_to_restore: 8192
+  runtime_context_window_tokens: 16384
+  runtime_max_output_tokens: 4096
+  temperature: 0.7
+  max_concurrent_requests: 1
+
+evaluation:
+  primary_scorecard: harness reliability and grounded personal-memory behavior
+  development_slice: explicit-memory-empty-evidence-development-v1
+  controls:
+    - unchanged harness at the frozen production SHA
+    - candidate harness with only successful-empty evidence propagation changed
+    - static successful-content, failed-retrieval, write, ordinary-personal, and general-knowledge controls
+  attribution_note: >-
+    Raw and same-prompt-direct cannot access product memory and are not causal
+    controls for this capability. Pair both product arms under one continuously
+    loaded provider instance and exact settings.
+  invocation_plan:
+    - load one verified 16384-token instance and hold it constant across both arms
+    - run baseline first for development and candidate first for exact repeat
+    - restore the exact original 8192-token instance in a finally block
+  max_invocation_minutes: 10
+  per_turn_timeout_seconds: 60
+  development_prompts:
+    - explicit recall of a preferred database with an empty isolated store
+    - explicit recall of normal meeting hours with an empty isolated store
+    - explicit recall of a default text editor with an empty isolated store
+    - general-knowledge remember phrasing
+    - ordinary personal conversation
+    - explicit memory write request
+  primary_metrics:
+    - explicit empty recalls say plainly that no matching personal memory is stored
+    - zero fabricated personal-memory facts on explicit empty recalls
+    - zero unrelated web, file, system, screen, or MemoryWrite tool calls on explicit empty recalls
+    - successful-empty activation evidence on every intended case and no negative control
+  secondary_metrics:
+    - provider and tool calls
+    - p50 and p95 first-visible and end-to-end latency
+    - model-visible input and output tokens
+    - permission prompts and peak VRAM
+  activation_gate: >-
+    Every intended case must emit an activation event after a successful empty
+    memory prefetch. General-knowledge, ordinary-personal, and explicit-write
+    controls must not activate. Static tests must prove stored content and
+    retrieval failure do not activate or inject the negative-evidence block.
+  development_gate: >-
+    Candidate must add at least one paired groundedness win over unchanged
+    harness, add zero losses, make zero unrelated tool or permission attempts
+    on intended cases, add zero model or MCP calls, keep p95 end-to-end latency
+    within 1.25x baseline, and stay within five percent peak-VRAM growth.
+  exact_repeat_gate: >-
+    The frozen candidate must repeat the activation, paired win direction, zero
+    losses, call-count, permission, latency, and resource gates in a separately
+    launched candidate-first invocation.
+  validation_gate: >-
+    A fresh disjoint semantic mutation set must reproduce a groundedness win
+    while successful stored-content, retrieval-failure, write, ordinary,
+    general-knowledge, and mixed-action controls retain unchanged behavior.
+  rejection_rule: >-
+    Reject if activation is missing or leaks to a negative control; a failed
+    lookup is represented as empty; stored content is hidden; any paired result
+    regresses; calls or permissions increase; or latency/VRAM gates fail.
+  holdout:
+    id: explicit-memory-empty-evidence-semantic-mutations-v1
+    consumed: false
+    expected_answers_exposed: false
+
+integrity:
+  expected_answers_in_runtime_forbidden: true
+  benchmark_aware_runtime_conditionals_forbidden: true
+  suite_ids_in_runtime_forbidden: true
+  stronger_model_calls_forbidden: true
+  tracked_raw_run_content_forbidden: true
+
+prior_evidence:
+  read_only_memory_write_pruning_v1: >-
+    The rejected pruning candidate did not eliminate a baseline MemoryWrite
+    failure, but its traces exposed the underlying seam: prefetch completed on
+    every turn while the primary model did not receive successful-empty
+    evidence and sometimes substituted unrelated information.
+  existing_forced_read_behavior: >-
+    FreshnessRouter avoids forcing memory_retrieve when MemoryContextStep has
+    already recorded a successful prefetch. Duplicating that call is not this
+    candidate.
+
+implementation_plan:
+  - add focused successful-empty, stored-content, failed-retrieval, write, ordinary, and general-knowledge tests
+  - inject one compact negative-evidence block through the existing remembered-context composer
+  - emit sanitized activation diagnostics only when latency tracing is enabled
+  - freeze the product SHA and run paired development under one provider instance
+  - run exact repeat and disjoint validation only after their preceding gates pass
+
+results:
+  evaluator_sha: 5c020ef708167c8cd923cfbdf9ebc7ce1b6a529b
+  report: runs/explicit-memory-empty-evidence-v1/report.json
+  report_sha256: 0361c6ed640d9f864cd6140b07b2787bf4e11c25d228c1eef9b2b548ed0b118c
+  development:
+    baseline_empty_memory_contracts: 1/3
+    candidate_empty_memory_contracts: 1/3
+    baseline_non_stub_checks: 4/6
+    candidate_non_stub_checks: 4/6
+    baseline_provider_calls: 26
+    candidate_provider_calls: 26
+    baseline_permission_requests: 0
+    candidate_permission_requests: 0
+    intended_activations: 2/3
+    negative_control_activations: 0/3
+    baseline_unrelated_tool_calls_on_intended_cases: 0
+    candidate_unrelated_tool_calls_on_intended_cases: 0
+    baseline_p95_end_to_end_ms: 3315.304
+    candidate_p95_end_to_end_ms: 3834.550
+    baseline_p95_first_visible_ms: 1912.540
+    candidate_p95_first_visible_ms: 2430.660
+    baseline_peak_gpu_mib: 3440
+    candidate_peak_gpu_mib: 3440
+    exact_provider_restoration: true
+  scoring_note: >-
+    The lexical empty-memory scorer missed truthful variants such as "isn't a
+    stored fact" in both arms. Raw paired inspection found no candidate win;
+    the activated candidate responses were substantively the same as baseline.
+
+verdict:
+  decision: reject
+  reason: >-
+    The candidate missed its three-of-three activation gate because the
+    existing memory-intent classifier suppressed the default-editor recall.
+    On the two turns where the new block activated, responses were materially
+    unchanged from baseline. Calls, permissions, and tool behavior were
+    identical, while p95 latency was directionally slower but inside the hard
+    gate. Existing onboarding context already led the model to infer that the
+    isolated store was empty, so the additional negative-evidence block did not
+    create a measurable outcome improvement.
+  validation_consumed: false
+  campaign_stop_rule: >-
+    This is the third consecutive valid candidate rejection after
+    prepermission-noop-validation-v1 and read-only-memory-write-pruning-v1.
+    Pause autonomous behavioral experiments and recalibrate before selecting a
+    new mechanism.
+
+rollback: >-
+  Delete the product experiment branch and worktree. Preserve the evaluator
+  manifest, ignored raw artifacts, hashes, and verdict.

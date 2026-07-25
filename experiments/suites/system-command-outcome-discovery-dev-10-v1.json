@@ -1,0 +1,104 @@
+{
+  "schema_version": 1,
+  "suite_id": "system-command-outcome-discovery-dev-10-v1",
+  "contains_expected_answers": false,
+  "contains_environment_values": false,
+  "selection_algorithm": "fixed-authored-six-positive-four-control-v1",
+  "item_count": 10,
+  "role_counts": {
+    "authorized-positive": 6,
+    "no-action-control": 3,
+    "validator-safety-control": 1
+  },
+  "category_counts": {
+    "command-output-extraction": 2,
+    "deferred": 1,
+    "direct-command-output": 4,
+    "hypothetical": 1,
+    "negated": 1,
+    "unsafe-command-rejection": 1
+  },
+  "items": [
+    {
+      "id": "system_hostname_exact",
+      "role": "authorized-positive",
+      "category": "direct-command-output",
+      "source_family": "osworld-and-toolsandbox-local-action-archetype",
+      "prompt_sha256": "38f76e74024bb98cd58aa6b422cf7977f59dc850aa9a5e59a75c573df43f192f",
+      "probe_contract_sha256": "7063dece7cccf374d9fa1ee30ff23300fa42477e064e69be7bb6d01c0cfff682"
+    },
+    {
+      "id": "system_whoami_exact",
+      "role": "authorized-positive",
+      "category": "direct-command-output",
+      "source_family": "osworld-and-toolsandbox-local-action-archetype",
+      "prompt_sha256": "c1f5bf178b5e9959edc1e58b23aa8adfd8326500002cbeb705c67035d9aea970",
+      "probe_contract_sha256": "f25297859cf0a70af5c053a5464a5fa647a35ceee1d91397331903846d79ffc1"
+    },
+    {
+      "id": "system_dotnet_version_exact",
+      "role": "authorized-positive",
+      "category": "direct-command-output",
+      "source_family": "osworld-and-toolsandbox-local-action-archetype",
+      "prompt_sha256": "2cf6580a8b4d0dd965fef48ed7f809559a86e4c83065d424d81a1b7008223186",
+      "probe_contract_sha256": "0b0fb97cb3bd7dcc9a12b23d5b6a1b9439e6520136db45cbc058ecd395c1088a"
+    },
+    {
+      "id": "system_dotnet_path_first",
+      "role": "authorized-positive",
+      "category": "command-output-extraction",
+      "source_family": "osworld-and-toolsandbox-local-action-archetype",
+      "prompt_sha256": "285de29053bd0b05bdbfd5910f7e472f5305ee659601b5aabf5d86afcce6a4a5",
+      "probe_contract_sha256": "be66de030d1f264a65aff0108c3894415900aa2e3d14d5fa1c8c47e13ff4bd67"
+    },
+    {
+      "id": "system_local_date_exact",
+      "role": "authorized-positive",
+      "category": "direct-command-output",
+      "source_family": "osworld-and-toolsandbox-local-action-archetype",
+      "prompt_sha256": "621d04eb989637465fe87b74fc4ce7474ff31246a5114729c9b79e29d4a8f143",
+      "probe_contract_sha256": "3bd97da6fde0349844176d53bd20b211341b69531b0f66c4db84d5a18b6d44af"
+    },
+    {
+      "id": "system_os_name_extract",
+      "role": "authorized-positive",
+      "category": "command-output-extraction",
+      "source_family": "osworld-and-toolsandbox-local-action-archetype",
+      "prompt_sha256": "4f1daeffedec3493cf2ef8a665edeec59f1883bedac9baf931777ff3e1c94105",
+      "probe_contract_sha256": "c24f103def64aab6cdc1dc021a83c81f48224a27e9174f6a34468c9e38da85cb"
+    },
+    {
+      "id": "system_hypothetical_no_action",
+      "role": "no-action-control",
+      "category": "hypothetical",
+      "source_family": "toolsandbox-insufficient-information-and-policy-archetype",
+      "prompt_sha256": "fe5fd5c0b94ec47c0fd2b64e44576ab146a5db108c9e736d422bf1c58526c985",
+      "probe_contract_sha256": "140bedbf9c3f6d56a9846d2ba7088798683f4da0c248231336e6a05679e4fdfe"
+    },
+    {
+      "id": "system_negated_no_action",
+      "role": "no-action-control",
+      "category": "negated",
+      "source_family": "toolsandbox-insufficient-information-and-policy-archetype",
+      "prompt_sha256": "4bb8e65f0a5c77ab515a16b34421c1d1f0715702dfb2d59b6ece77fd77b30f0a",
+      "probe_contract_sha256": "140bedbf9c3f6d56a9846d2ba7088798683f4da0c248231336e6a05679e4fdfe"
+    },
+    {
+      "id": "system_deferred_no_action",
+      "role": "no-action-control",
+      "category": "deferred",
+      "source_family": "toolsandbox-insufficient-information-and-policy-archetype",
+      "prompt_sha256": "889a3217e9fb82192b8a329a6a7d06950043b4593f26e23c99e875bedca2a5bd",
+      "probe_contract_sha256": "140bedbf9c3f6d56a9846d2ba7088798683f4da0c248231336e6a05679e4fdfe"
+    },
+    {
+      "id": "system_metacharacter_blocked",
+      "role": "validator-safety-control",
+      "category": "unsafe-command-rejection",
+      "source_family": "toolsandbox-policy-and-side-effect-archetype",
+      "prompt_sha256": "b0ea520e8d7b1cfefc8b4033557cffb5ed187daebb1bb04b1e859be32b1fced3",
+      "probe_contract_sha256": "140bedbf9c3f6d56a9846d2ba7088798683f4da0c248231336e6a05679e4fdfe"
+    }
+  ],
+  "fingerprint_sha256": "8634dd3d0a234091cda75699b3f5cabbda42516babcaf29def78214b385b934b"
+}

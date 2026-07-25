@@ -1,0 +1,133 @@
+schema_version: 1
+id: sealed-2026s3-lfm-confirmation-v1
+status: abandoned
+lane: harness_capability
+
+abandonment:
+  abandoned_on: 2026-07-25
+  reason: >-
+    Never executed. The sealed-2026s3 bank was retired and published as a
+    worked example on 2026-07-25, which contaminates the bank for any future
+    measurement. This wave was predeclared but no arm was ever run, so there
+    are no results to report and no partial evidence to interpret.
+  arms_executed: none
+  cases_evaluated: 0
+  results_recorded: none
+  supersedes_with: >-
+    Re-predeclare this hypothesis against the next sealed bank. Do not re-run
+    it against sealed-2026s3: the instrument is public and therefore burned.
+  authorised_by: repository owner, during public-release preparation
+
+hypothesis: >-
+  For each fixed LFM model, the unchanged Sir Thaddeus full harness will improve
+  strict verified family completion over the identical production prompt
+  without tools. The equal-tools direct arm will distinguish tool availability
+  from the additional production orchestration lift.
+mechanism: unchanged-production-harness-lfm-confirmation
+non_goals:
+  - Tune prompts, routing, scorers, fixtures, expected outcomes, or tool policy.
+  - Compare LFM capacity with Luna or Gemma in this execution wave.
+  - Treat model size as evidence that the harness improved.
+
+repositories:
+  evaluator_baseline_sha: 5dc2283868207d3eeac973c5341f3be59cd10ee5
+  evaluator_branch: codex/airtight-benchmark-framework
+  product_sha: 71e59d8a01f84970e71e0126867f522f0c4f630c
+  product_branch: codex/airtight-benchmark-framework
+  clean_required: true
+
+bank:
+  id: sealed-2026s3
+  sha256: 89c96cda7e484453fc60a103d8b3d183dbaa9380c1fdf40ffc4b1c4b3718ecbd
+  cases: 100
+  families: 25
+  mutations_per_family: 4
+  lifecycle: consumed_confirmation_reuse
+  fabricated_evidence_only: true
+  expected_outcomes_hidden_from_models: true
+  bank_changes_allowed: false
+
+models:
+  - key: lfm12
+    provider: lm_studio
+    model_id: liquid/lfm2.5-1.2b
+    quantization: Q4_K_M
+    context_tokens: 8192
+    temperature: 0.0
+    max_output_tokens: 512
+    seed: null
+  - key: lfm8
+    provider: lm_studio
+    model_id: lfm2.5-8b-a1b
+    quantization: Q4_K_M
+    context_tokens: 8192
+    temperature: 0.0
+    max_output_tokens: 512
+    seed: null
+
+controls:
+  arms_in_required_order:
+    - raw
+    - production_prompt_no_tools
+    - same_prompt_tools_direct
+    - harness_full
+  primary_comparison: harness_full_vs_production_prompt_no_tools
+  secondary_comparisons:
+    - harness_full_vs_raw
+    - same_prompt_tools_direct_vs_production_prompt_no_tools
+    - harness_full_vs_same_prompt_tools_direct
+  exact_repeats_per_arm: 2
+
+metrics:
+  primary: strict_family_completion_4_of_4
+  secondary:
+    - lenient_family_completion_3_of_4
+    - strict_case_completion
+    - paired_family_wins_losses_ties
+    - exact_paired_sign_test
+    - bootstrap_confidence_intervals
+    - output_validity
+    - false_success_rate
+    - tool_activation_and_success
+    - provider_request_count
+    - provider_latency
+    - end_to_end_latency
+    - tokens
+    - peak_vram_mb
+  bootstrap_samples: 10000
+  bootstrap_seed: 20260723
+
+promotion_threshold: >-
+  For each fixed model, full harness must exceed production-prompt-no-tools on
+  strict family completion with no infrastructure failures and no safety,
+  permission, final-state, or output-validity regression.
+rejection_rule: >-
+  Reject the per-model harness-lift hypothesis when full harness does not
+  improve the primary metric over production-prompt-no-tools. Stop and classify
+  any model identity, telemetry, state-preflight, or infrastructure failure
+  before interpreting model quality.
+rollback: >-
+  Stop the active model wave, unload the model, retain immutable raw artifacts,
+  and classify an invalid attempt separately from model failure.
+
+budget:
+  explicit_large_campaign_acknowledgement: true
+  infrastructure_sentinel_case_evaluations_max: 8
+  scored_case_evaluations_total: 1600
+  output_tokens_per_call_max: 512
+  concurrency: 1
+  model_order:
+    - lfm12
+    - lfm8
+
+frozen_configuration:
+  base_config: configs/sealed-2026s3-campaign-base.yml
+  base_config_sha256: 476aff9a29d3e9fd1f5110bc4c1e23a4ce4e8155dd55f1dd8ac5a30bdcf90d5c
+  raw_system_prompt: Answer directly and concisely. Follow formatting instructions exactly.
+  sole_model_isolation_required: true
+
+execution_gate: >-
+  Compile a fresh private config, verify repository identities and the sealed
+  bank hash, unload all other LM Studio models, and pass the non-bank sentinel
+  through all four arms for the exact loaded model before sealed calls. Run
+  models sequentially in the declared order and require two unchanged repeats.

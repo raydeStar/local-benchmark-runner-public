@@ -1,0 +1,140 @@
+schema_version: 1
+id: everyday-state-semantic-wiki-root-selection-v6
+revision: 1
+status: active-retained
+lane: harness-capability
+hypothesis: >-
+  On top of semantic Wiki targets, deterministically selecting wiki_root_create
+  for an explicit unambiguous root-creation request will recover the repeated
+  root-creation miss without the page-mutation regressions caused by broader
+  first-call forcing.
+mechanism: explicit-semantic-wiki-root-create-selection
+candidate_change_policy: >-
+  Starting from the frozen semantic-target parent, select wiki_root_create on
+  the first model call only when the current request explicitly asks to create
+  a Wiki Canvas root and that tool is advertised. Do not select page mutation
+  tools, discover state, infer arguments, execute writes, retry, or repair.
+non_goals:
+  - modify or salvage the retained broad selector branch
+  - force page create, update, rename, patch, or delete operations
+  - alter semantic resolvers, tool schemas, prompts, scoring, model, or provider
+  - claim validation from the consumed v1 or v3 slices
+repositories:
+  evaluator_baseline_sha: 5e100178906221d3254855928842ec5a987a8d0f
+  product_production_baseline_sha: 010a1a5db4c8a4096dbde85d9b27c05442a474a5
+  semantic_target_baseline_sha: 78e6a47c69793720337f05684d6d45b433b1b79c
+  product_candidate_sha: 3c88dac
+  evaluator_branch: codex/experiment-semantic-wiki-root-selection-v6
+  product_branch: codex/experiment-semantic-wiki-root-selection-v6
+  dirty_at_start: false
+model:
+  provider: lm-studio
+  endpoint: http://127.0.0.1:1234/v1
+  id: lfm2.5-8b-a1b
+  quantization: Q4_K_M
+  context_tokens: 8192
+  temperature: 0
+  max_output_tokens: 512
+  parallel_requests: 1
+configuration:
+  path: runs/generated-configs/everyday-state-semantic-wiki-actions-v1.yml
+  config_sha256: 3d30d5492a60d49cfab1b21fc1cc61d0455a4a932888d4b374d8872efb81775a
+  development_slice:
+    id: everyday_state_validation_12_v1
+    consumed: true
+    use: development-only
+    semantic_control:
+      path: runs/20260715-124423-semantic-wiki-replication-v2-candidate-r2-harness-full
+      correct: 8
+      valid: 12
+      p50_latency_ms: 3054
+      p95_latency_ms: 6851.6
+      model_calls: 46
+      total_tokens: 82761
+      peak_vram_mb: 7028
+  diagnostic_slice:
+    id: everyday_state_validation_12_v3
+    consumed: true
+    use: hypothesis-generation-only
+  future_validation:
+    id: everyday_state_root_selection_validation_8_v4
+    consumed: true
+    manifest: experiments/manifests/everyday-state-semantic-wiki-root-selection-validation-v7.yaml
+    result: candidate-5-semantic-5-unchanged-4-root-bucket-4-vs-3
+evaluation:
+  max_invocation_minutes: 10
+  primary_metric: exact-final-state-correct
+  controls:
+    - frozen-semantic-target-parent
+    - root-selection-candidate
+  development_order:
+    - candidate-r1
+  development_gate: >-
+    Candidate must score at least 9/12, improve by at least 1/12 over the frozen
+    semantic parent, have at least one paired win and zero paired losses, and
+    preserve 12/12 validity with no collateral, permission, safety, runtime, or
+    integrity failure.
+  resource_gate:
+    candidate_end_to_end_p95_vs_semantic_max: 1.25
+    candidate_model_calls_vs_semantic_max: 1.05
+    candidate_total_tokens_vs_semantic_max: 1.05
+    peak_vram_increase_max_percent: 5
+  repeat_rule: >-
+    A pass authorizes one exact repeat. A repeated pass retains the candidate and
+    authorizes construction of a new unseen v4 slice; it does not authorize a
+    merge. Delete only on a clear non-working, harmful, integrity, safety, or
+    resource result. Otherwise retain as step-two evidence.
+integrity:
+  - runtime contains no suite IDs, task IDs, entities, expected state, or scores
+  - policy uses only current public user text and advertised tool definitions
+  - semantic target behavior and tool schemas remain unchanged
+  - expected state and scorer remain outside production assemblies
+results:
+  development:
+    path: runs/20260715-132458-semantic-wiki-root-selection-v6-candidate-r1-harness-full
+    artifact_sha256: 3c00150794c449542667bc762152e557baebd6c59123d26b88449adf1236433a
+    correct: 9
+    valid: 12
+    versus_semantic:
+      delta_correct: 1
+      paired_wins: 1
+      paired_losses: 0
+      paired_unchanged: 11
+    p50_latency_ms: 3325.5
+    p95_latency_ms: 6182.35
+    model_calls: 46
+    total_tokens: 82850
+    peak_vram_mb: 6911
+    gate: passed
+  exact_repeat:
+    path: runs/20260715-132616-semantic-wiki-root-selection-v6-candidate-r2-harness-full
+    artifact_sha256: 39383433b5a22290d09abcd54ff463b9c5ba7e6db5b5c525228859ed9fa0ecfe
+    correct: 9
+    valid: 12
+    versus_semantic:
+      delta_correct: 1
+      paired_wins: 1
+      paired_losses: 0
+      paired_unchanged: 11
+    versus_development:
+      paired_wins: 0
+      paired_losses: 0
+      paired_unchanged: 12
+    p50_latency_ms: 3380.5
+    p95_latency_ms: 5145.5
+    model_calls: 47
+    total_tokens: 86485
+    peak_vram_mb: 6911
+    gate: passed
+verdict:
+  decision: retain-not-promote
+  reason: >-
+    The root-only candidate scored 9/12 twice with identical outcomes, one
+    paired win and zero losses versus the 8/12 semantic parent. It passed all
+    validity and resource gates. Subsequent focused confirmation scored 10/16
+    versus 9/16 but failed its 14/16 and +2 gates because fallback wording
+    remained weak. Retain outside production as evidence for an expanded,
+    separately predeclared grammar candidate.
+  confirmation:
+    manifest: experiments/manifests/everyday-state-semantic-wiki-root-selection-confirmation-v8.yaml
+    result: candidate-10-semantic-9-in-policy-8-of-8-fallback-2-of-8

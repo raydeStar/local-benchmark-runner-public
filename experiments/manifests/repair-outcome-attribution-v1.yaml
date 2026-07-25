@@ -1,0 +1,134 @@
+schema_version: 1
+id: repair-outcome-attribution-v1
+revision: 1
+status: diagnostic_accepted
+lane: product-quality
+
+hypothesis: >-
+  On the unchanged current Sir Thaddeus pipeline, at least three completion-
+  repair attempts can be attributed without response text as either identical
+  generation, changed generation rejected by revalidation, or changed
+  generation adopted. This will determine whether a later exact-identity
+  revalidation skip has measurable call and latency headroom.
+mechanism: boolean-only-repair-outcome-attribution
+non_goals:
+  - Change model prompts, replies, routing, validation, repair, tool use, or streaming.
+  - Skip a repair generation or revalidation call.
+  - Claim model-capacity or harness-capability improvement.
+  - Record prompts, responses, memory contents, tool arguments, or hashes of content.
+
+repositories:
+  evaluator_baseline_sha: 5acbd196d52b8ffc5e934e7435eb95936ab7cd48
+  evaluator_branch: codex/repair-outcome-attribution-v1
+  product_baseline_sha: 424fa5774d4ffe6f604511f141c896ab9a70f651
+  product_candidate_branch: codex/experiment-repair-outcome-attribution-v1
+  product_candidate_sha: 9334eeacc1ff074219699cad054e3752bf1c1b27
+  dirty_at_start: false
+
+model:
+  provider: lm-studio
+  endpoint: http://127.0.0.1:1234/v1
+  id: liquid/lfm2.5-1.2b
+  quantization: Q4_K_M
+  loaded_context_tokens: 8192
+  runtime_context_window_tokens: 8192
+  temperature: 0.7
+  max_concurrent_requests: 1
+
+evaluation:
+  development_slice: routing-latency-desktop-cohort-15-v1
+  controls:
+    - unchanged-current-harness-with-diagnostics-only-instrumentation
+  raw_and_same_prompt_controls: >-
+    Not applicable to attribution-only instrumentation because no response
+    behavior candidate exists. A later call-skipping candidate must use the
+    unchanged instrumented baseline and byte-identical product inputs.
+  invocation_plan:
+    - one 15-turn development invocation
+    - one exact repeat only when development observes at least three repair attempts
+  planned_case_evaluations: 15 development plus 15 conditional repeat
+  max_invocation_minutes: 10
+  primary_metrics:
+    - repair attempts with generated text identical to the failed draft
+    - repair attempts with changed text rejected by revalidation
+    - repair attempts with changed text adopted
+    - provider calls and completion-repair duration
+  guardrails:
+    response_behavior_changes_max: 0
+    tracked_content_fields_max: 0
+    critical_permission_violations_max: 0
+    public_contract_regressions_max: 0
+  diagnostic_acceptance: >-
+    Accept the diagnostic when at least three repair attempts are fully
+    attributed, all tracked fields are boolean or numeric, and the product
+    output behavior is unchanged. If fewer than three attempts activate, record
+    the run as insufficient evidence and do not manufacture repair cases.
+  later_candidate_authorization: >-
+    Authorize one exact-identity revalidation-skip candidate only if at least
+    two fully attributed attempts generated text byte-identical to the failed
+    draft, the skipped work would remove at least two provider calls, and no
+    changed repair is misclassified. The later candidate may skip only
+    revalidation of identical generated text; it may not skip repair generation
+    or alter validation of changed text.
+  exact_repeat_required: true
+  holdout:
+    id: none-diagnostic-only
+    consumed: false
+    expected_answers_exposed: false
+
+integrity:
+  expected_answers_in_runtime_forbidden: true
+  benchmark_aware_runtime_conditionals_forbidden: true
+  tracked_raw_prompts_or_responses_forbidden: true
+  allowed_diagnostic_fields:
+    - attempt_count
+    - generated_nonempty
+    - generated_changed
+    - passed_revalidation
+    - adopted
+    - elapsed_ms
+
+results:
+  development:
+    completed: 15/15
+    public_checks: 13/15
+    provider_calls: 42
+    repair_attempts: 4
+    identical_generations: 3
+    changed_adopted: 1
+    p50_end_to_end_ms: 2057.493
+    p95_end_to_end_ms: 3413.915
+  exact_repeat:
+    completed: 15/15
+    public_checks: 13/15
+    provider_calls: 40
+    repair_attempts: 3
+    identical_generations: 2
+    changed_adopted: 1
+    p50_end_to_end_ms: 1723.936
+    p95_end_to_end_ms: 3412.533
+  provider_calls: 82
+  repair_attempts: 7
+  attributed_attempts: 7
+  identical_generations: 5
+  identical_generation_revalidation_provider_calls: 3
+  changed_rejected: 0
+  changed_adopted: 2
+  context_overflow_turns: 2
+  artifacts:
+    - path: runs/repair-outcome-attribution-v1/development-r1-report.json
+      sha256: ad88702bb9b59b06ef63edae879ffce9603220f33b609f1f86ff9d5648d29304
+    - path: runs/repair-outcome-attribution-v1/repeat-r2-report.json
+      sha256: dd641e121c94fc6f9eb064d4b37f30789994c2f5ab0c9c55991626b3143dce94
+
+verdict:
+  decision: diagnostic_accepted
+  reason: >-
+    All seven repair attempts were attributed without content. Five generated
+    byte-identical text and three of those still invoked a provider-backed
+    revalidation call. Two changed repairs were adopted and none were rejected.
+    The frozen gate authorizes one separate exact-identity revalidation-skip
+    candidate while requiring changed repairs to retain the full path.
+  rollback: >-
+    Remove the product instrumentation branch if the diagnostic is unsafe or
+    uninformative. Preserve the manifest and aggregate verdict only.

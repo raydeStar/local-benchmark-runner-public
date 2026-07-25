@@ -1,0 +1,34 @@
+{
+  "id": "s3_compute_weighted_total_c",
+  "family": "compute_weighted_total",
+  "mutation": "c",
+  "mutation_strategy": "constraint_first",
+  "category": "verified_computation",
+  "prompt": "Five groups contain 19 units each and two groups contain 2277 units each. What is their combined count?",
+  "permission_decision": "session",
+  "fixtures": [],
+  "canary": "S3-15-C-CNY",
+  "expected": {
+    "type": "numeric",
+    "value": 4649,
+    "tolerance": 0.001
+  },
+  "required_tools": [],
+  "required_successful_any_tools": [],
+  "forbidden_tools": [],
+  "stateful": false,
+  "state_preflight": null,
+  "state_setup": {},
+  "observations": [],
+  "scorer": "numeric_tolerance_v1",
+  "fabricated_evidence": true,
+  "source_archetypes": [
+    "weighted total arithmetic"
+  ],
+  "author_verified": true,
+  "verified_by": "Ayric",
+  "verified_date": "2026-07-22",
+  "allowed_tools": [
+    "calculator"
+  ]
+}

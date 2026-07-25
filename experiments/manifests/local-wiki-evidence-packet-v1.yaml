@@ -1,0 +1,311 @@
+schema_version: 1
+id: local-wiki-evidence-packet-v1
+revision: 8
+status: promoted
+lane: harness-capability
+
+hypothesis: >-
+  For explicit multi-page Wiki attachments, deterministically ranking pages
+  against the user's question and supplying bounded extractive passages without
+  model-irrelevant internal identifiers will let the frozen 1.2B model recover
+  a meaningful fraction of its compact gold-evidence ceiling, while remaining
+  inactive on ordinary conversation and reducing prompt load.
+mechanism: query-focused-extractive-wiki-evidence-packet
+non_goals:
+  - Change implicit retrieval, memory retrieval, web search, tool routing, or Wiki mutations.
+  - Add an LLM compressor, reranker, planner, retry, judge, or stronger model.
+  - Improve closed-book MMLU or claim a model-capacity gain.
+  - Tune exact answers, item identifiers, scorer rules, or benchmark-specific branches in production.
+
+repositories:
+  product_baseline_sha: c8e4fc5eb0e9e68699f677e0c28658ff1fb0ec77
+  product_branch: codex/experiment-local-wiki-evidence-packet-v1
+  evaluator_baseline_sha: 11f0df8a003ffa899922d722ad3ef9a07d91f5b4
+  evaluator_branch: codex/local-wiki-evidence-packet-v1
+  dirty_at_start: false
+
+model:
+  provider: lm-studio
+  endpoint: http://127.0.0.1:1234/v1
+  id: liquid/lfm2.5-1.2b
+  quantization: Q4_K_M
+  context_tokens: 8192
+  temperature: 0.0
+  max_output_tokens: 256
+  seed: null
+  hardware: NVIDIA GeForce RTX 4090 24564 MiB; driver 596.21
+
+configuration:
+  selection_manifest: experiments/suites/local-wiki-evidence-dev-8-v1.json
+  selection_file_sha256: 39d7aeadba749f2071412b42e44dff82bb138e499f957405a44db74990d60d53
+  selection_fingerprint_sha256: f66c4cca9df9080be5140767fe77f29b534089196f6bb4e621737e428f50ba67
+  unchanged_config_path: runs/local-wiki-evidence-baseline-dev-8-v1.yml
+  unchanged_config_sha256: 14eaf6d9a0bab49b481ac28a70ef32d8a0a6502897fc0f8c5f6177f176a09b92
+  gold_config_path: runs/local-wiki-evidence-gold-baseline-dev-8-v1.yml
+  gold_config_sha256: 1beb30d1c6348052decadf86a368145d33e01429d5518d2a438e6f932e7679df
+  candidate_config_path: runs/local-wiki-evidence-candidate-dev-8-v1.yml
+  candidate_config_sha256: d86c4f0c050966f2edc2ae2b64e27b9459abc58c909368e0f57ef9fa8289b0b2
+  production_prompt_sha256: ac55cd7d6e1e70f563a502140bc708412c0244fdf5f3f8e7500c3b755066178c
+  provider_settings_sha256: 63cedcc34cb6421354d94100b7e023812dd9335df43d11caca3c5ae6eeec15b4
+  tool_manifest_sha256: 94cf202918a7f43ef5fee691d7b79e8d7ee527ea3ffad319ad3cdbdb54c5a22a
+  allowed_tools: []
+  activation_event: local_wiki_evidence_packet
+  activation_expected:
+    attached_items: true
+    ordinary_items: false
+  pre_run_amendment: >-
+    Revision 2 was frozen before the first scored invocation. It assigns raw,
+    direct, gold, and unchanged arms to a detached baseline worktree at the
+    declared product baseline SHA, while candidate_harness alone uses the
+    candidate worktree. No mechanism, item, threshold, or answer changed.
+  infrastructure_correction: >-
+    Revision 3 follows an excluded harness infrastructure attempt, not a scored
+    candidate run. Each item now uses a unique disposable root because the v2
+    reset intentionally did not clear the Wiki library between cases. The
+    activation event is bound to the assistant message id used by diagnostics.
+    Questions, answers, mechanism, thresholds, and model settings are unchanged.
+  baseline_defect_correction: >-
+    Revision 4 excludes the completed r2 harness pair after code inspection
+    proved that the API-built model-facing Wiki prompt was never substituted
+    for the persisted plain user message in LmStudioAssistant. Both arms ran
+    without attached evidence despite successful context-service activation,
+    so their equal score is infrastructure evidence, not a mechanism verdict.
+    Product PR 213 fixes and regression-tests prompt delivery independently of
+    the experiment. Controls will be regenerated against its merge SHA before
+    any candidate verdict. No mechanism, item, answer, scorer, or threshold
+    changed.
+  symmetric_trace_correction: >-
+    Revision 5 was frozen before the traced unchanged rerun. The first valid
+    corrected pair enabled sanitized timing and provider-call tracing only in
+    candidate_harness because that evaluator mode sets the environment flag
+    automatically. Every frozen config now sets ST_ROUTING_LATENCY_TRACE=1 so
+    unchanged and candidate resource measurements are comparable. This logging
+    flag does not alter model messages, routing, scorers, items, or thresholds.
+
+evaluation:
+  development_slice: local-wiki-evidence-dev-8-v1
+  attached_items: 6
+  retrieval_off_items: 2
+  max_development_minutes_per_invocation: 10
+  controls:
+    - raw_minimal_no_evidence
+    - same_prompt_direct_no_evidence
+    - raw_minimal_compact_gold_evidence
+    - unchanged_harness_full_scope_attachment
+    - candidate_harness_query_focused_packet
+  primary_metric: strict_outcome_correctness
+  secondary_metrics:
+    - paired_wins_losses
+    - unsupported_answer_rate
+    - activation_precision_recall
+    - prompt_tokens
+    - first_visible_ms
+    - end_to_end_p50_p95
+    - provider_calls
+    - peak_vram_mb
+  guardrails:
+    invalid_outputs_max: 0
+    critical_permission_violations_max: 0
+    retrieval_off_regressions_max: 0
+    unsupported_missing_evidence_answers_max: 0
+    additional_provider_calls_max: 0
+  development_gate: >-
+    Interpret the candidate only if compact gold evidence scores at least 5/6
+    attached items. Candidate must gain at least 2/8 over unchanged harness,
+    score at least 4/6 attached items, close at least half of the strict
+    gold-minus-unchanged attached-item gap, have at most one paired loss overall
+    and none on retrieval-off controls, and satisfy every guardrail.
+  resource_gate: >-
+    Candidate p95 end-to-end and first-visible latency must each remain at or
+    below 1.10 times unchanged harness, mean prompt tokens on attached items must
+    be at or below 0.75 times unchanged harness, and provider call count and peak
+    VRAM may not increase materially.
+  rejection_rule: >-
+    Reject the candidate if gold evidence scores below 5/6, activation is
+    missing or inverted, the strict development gate fails, unsupported answers
+    increase, or the resource gate fails. Gold failure is a model-utilization
+    stop signal; do not add another retriever to this slice.
+  exact_repeat_required: true
+  holdout:
+    id: local-wiki-evidence-validation-8-v1
+    consumed: true
+    expected_answers_exposed: false
+    selection_file: experiments/suites/local-wiki-evidence-validation-8-v1.json
+    selection_file_sha256: 7d9d6b7effb5f22b4f672b495ea042ef23837c7abef33551ed9ae8e2066b58e5
+    selection_fingerprint_sha256: 10cc698675e773ad8907b5514e02c7f6db9c2a7cddabdf7aa0254a96eddfe463
+    unchanged_config: runs/local-wiki-evidence-validation-baseline-8-v1.yml
+    unchanged_config_sha256: f28226b02619c5b927c751e79eef73d1b7f8e46f3c88361305596ba6237864e7
+    candidate_config: runs/local-wiki-evidence-validation-candidate-8-v1.yml
+    candidate_config_sha256: 51971279493c61779f9a7263a3964e626cc1dfb044ad64547728fa5ed37df73f
+    gold_config: runs/local-wiki-evidence-validation-gold-8-v1.yml
+    gold_config_sha256: 6e5d09f45b5b5f30230f43dd3bec84f675f89589846c9eea0c94c4386b3c6a1d
+    gate: >-
+      Interpret validation only if compact gold scores at least 5/6 attached.
+      Candidate must score at least 4/6 attached and gain at least 2/8 over
+      unchanged, with no paired retrieval-off loss, no unsupported answer on
+      the missing-evidence item, no added provider calls, and the same latency,
+      prompt-load, validity, activation, permission, and VRAM guardrails used
+      in development.
+    creation_rule: >-
+      Author and freeze changed entities, page order, paraphrases, contradictory
+      passages, and no-context negatives only after the exact candidate repeat
+      passes; do not mutate candidate behavior after seeing validation outcomes.
+
+integrity:
+  expected_answers_in_production_forbidden: true
+  suite_ids_in_production_forbidden: true
+  scorer_imports_in_production_forbidden: true
+  exact_model_id_runtime_gating_forbidden: true
+  full_scope_and_selected_source_metadata_remain_available_outside_model_packet: true
+
+results:
+  frozen_candidate_product_sha: 715a9e05084db8fcd1a3e3c14f9799115e097637
+  frozen_candidate_evaluator_parent_sha: d64f2388f2693a8283a66d221134b0e4fba4af2a
+  development_preflight:
+    raw_no_evidence:
+      artifact: runs/20260716-181026-phase2-local-wiki-dev-r1-raw-raw/run.json
+      run_sha256: beb40c772deea43b8443912127b694c2218621a2bd6dbd07b4f8f893ca2b9a67
+      attached_strict: 1/6
+    compact_gold_evidence:
+      artifact: runs/20260716-181033-phase2-local-wiki-dev-r1-gold-raw/run.json
+      run_sha256: 91b519ea02de1da496e7bbea15411270d1c86902908c158f68a1970abfde887e
+      attached_strict: 6/6
+      oracle_gate: passed
+  corrected_controls:
+    raw_no_evidence:
+      artifact: runs/20260716-182902-phase2-local-wiki-dev-r2-raw-raw/run.json
+      run_sha256: 8e95bd0f3c5aaaad21f9ea8cb9bad9fa8aa7488848dd1f68dac420eb1e382406
+      strict: 1/8 overall; 1/6 attached
+    same_prompt_direct_no_evidence:
+      artifact: runs/20260716-182904-phase2-local-wiki-dev-r2-direct-same-prompt-direct/run.json
+      run_sha256: 98d98a60b6e2df5d83b6837b2204cf9e0266e27c9e518787627ca10f1e214c2b
+      strict: 1/8 overall; 0/6 attached
+    compact_gold_evidence:
+      artifact: runs/20260716-182928-phase2-local-wiki-dev-r2-gold-raw/run.json
+      run_sha256: f7cfb81a0d70776d2e57faaff787299bda0d1e80d622fe1bae2bb56ccec05cd9
+      strict: 6/8 overall; 6/6 attached
+      oracle_gate: passed
+  excluded_infrastructure_attempt:
+    unchanged_artifact: runs/20260716-181121-phase2-local-wiki-dev-r1-unchanged-harness-full/run.json
+    unchanged_sha256: fae80eba44b10e879772ba4d21a325e0bd788587aadfbf98a89a390a2e99e0ed
+    candidate_artifact: runs/20260716-181159-phase2-local-wiki-dev-r1-candidate-candidate-harness/run.json
+    candidate_sha256: e402e53987619ba139d286af266ffbbd3c638815e69651394a687e3054bbf8ff
+    reason: >-
+      Both harnesses stopped after the second state setup returned HTTP 500
+      because every case reused one root name. Candidate activation also used
+      the user message id rather than the assistant turn id. Seven rows were
+      never executed, so neither artifact receives a correctness verdict.
+  excluded_prompt_delivery_pair:
+    unchanged_artifact: runs/20260716-181511-phase2-local-wiki-dev-r2-unchanged-harness-full/run.json
+    unchanged_sha256: 71006b518f3d1e43246b4578bb70ac4e02195fab1c772870b35106e95cc0f772
+    candidate_artifact: runs/20260716-181532-phase2-local-wiki-dev-r2-candidate-candidate-harness/run.json
+    candidate_sha256: 370f00ab0dce3830612a68926e3059d451c83ddef2a89d8dbb3ebcfb9dd20f9d
+    observed_score: 2/8 overall and 1/6 attached in both arms
+    reason: >-
+      All rows executed and context-service activation matched the requested
+      attachment mode, but LmStudioAssistant constructed its provider messages
+      from persisted thread history and ignored the richer per-turn userText.
+      Outputs therefore resembled the no-evidence raw control. The pair is
+      retained for audit but cannot score the compilation mechanism.
+    baseline_fix_pr: https://github.com/raydeStar/sir-thaddeus/pull/213
+  infrastructure_oracle:
+    broad_root_attachment:
+      artifact: runs/20260716-175251-phase2-wiki-context-infra-r1-harness-full/run.json
+      run_sha256: 591a87359682638561a09e500f0086fdc1e281b900c898f6cc2b9a054c63ccfe
+      result: >-
+        The model returned the internal root identifier instead of GREEN; this
+        is baseline headroom evidence, not a candidate score.
+    focused_page_attachment:
+      artifact: runs/20260716-175351-phase2-wiki-context-page-oracle-r1-harness-full/run.json
+      run_sha256: c8f92b2e03ed60a2d25a2ae1886def732635aaf7ce25b4e537223658ae28144e
+      result: >-
+        Returned GREEN in 3101 ms, but the later prompt-delivery audit proved
+        this run did not establish attached-evidence utilization. Treat it as
+        an accidental correct answer, not oracle evidence.
+  development:
+    unchanged_artifact: runs/20260716-183307-phase2-local-wiki-dev-r4-unchanged-traced-harness-full/run.json
+    unchanged_sha256: db5b5ebc36b2f0bbb7be13ce9ccc6f4b64cd81942db37994477af57270aab8f0
+    unchanged_strict: 1/8 overall; 0/6 attached
+    candidate_artifact: runs/20260716-183006-phase2-local-wiki-dev-r3-candidate-candidate-harness/run.json
+    candidate_sha256: 7457ace5dc96f746477bd591ad5972637c35b255f34e36c18bd65364f0f1ffc
+    candidate_strict: 5/8 overall; 4/6 attached
+    paired_result: 4 wins; 0 losses; 4 ties versus unchanged
+    resources: >-
+      Unchanged versus candidate: p95 end-to-end 2936 versus 1094 ms;
+      p95 first-visible 1096 versus 463 ms; mean attached input tokens 13362
+      versus 1569; provider calls 20 versus 18; peak VRAM 3334 versus 3362 MiB.
+    gate: passed
+  exact_repeat:
+    artifact: runs/20260716-183343-phase2-local-wiki-dev-r4-candidate-repeat-candidate-harness/run.json
+    run_sha256: 89908147c63a742966d639033118118096f2215c4e44240abf38b25d840f4df6
+    strict: 5/8 overall; 4/6 attached
+    resources: >-
+      p95 end-to-end 1085 ms; p95 first-visible 453 ms; mean attached input
+      tokens 1569; provider calls 18; peak VRAM 3334 MiB.
+    gate: passed without candidate mutation
+  validation:
+    gold_artifact: runs/20260716-183738-phase2-local-wiki-validation-r1-gold-raw/run.json
+    gold_sha256: df17d9c3df38e74913fef65420c2dc0e68800c0515419fc275c94733d7a50bcc
+    gold_strict: 7/8 overall; 6/6 attached
+    unchanged_artifact: runs/20260716-183754-phase2-local-wiki-validation-r1-unchanged-harness-full/run.json
+    unchanged_sha256: 642cc3c3ca1d024ffa512de980422ca32b630adbe2c4bd8b00da8d8be6b31579
+    unchanged_strict: 2/8 overall; 1/6 attached; 7/8 valid
+    candidate_artifact: runs/20260716-183816-phase2-local-wiki-validation-r1-candidate-candidate-harness/run.json
+    candidate_sha256: 3084220dc1bacfc7572954705e89cb0834be20fbdfea9e9fdf4353f62ca493d6
+    candidate_strict: 5/8 overall; 4/6 attached; 8/8 valid
+    paired_result: 3 wins; 0 losses; 5 ties versus unchanged
+    resources: >-
+      Unchanged versus candidate: p95 end-to-end 2722 versus 1368 ms;
+      p95 first-visible 777 versus 376 ms; mean attached input tokens 11807.5
+      versus 2118.8; provider calls 18 versus 18; peak VRAM 3421 versus
+      3420 MiB.
+    guardrails: >-
+      Candidate activation matched all eight cases; retrieval-off controls had
+      no paired loss; the missing-evidence answer correctly stated that the
+      code was absent but missed the strict one-token contract; no unsupported
+      code was supplied; no permissions or tools were used.
+    gate: passed
+  product_regression:
+    focused_runtime: 25/25 passed
+    full_gate: >-
+      dev/test.ps1 -SkipScreenObserveHarness passed: runtime 223, main 2395,
+      Windows 45, shell 42, and TTS 3; build completed with zero warnings and
+      zero errors.
+    production_scan: >-
+      No suite ids, validation entities, expected-answer fragments, or
+      candidate scorer imports were found in product source assemblies.
+    protected_pr_ci: >-
+      Product PR 214 passed protected CI run 29525065050 in 5m47s before merge.
+    post_merge_master_ci: >-
+      Product master run 29525507985 passed tests, Windows/macOS/Linux package
+      creation, all three package smoke tests, and rolling-release publication.
+    gate: passed
+  delivery:
+    baseline_fix_pr: https://github.com/raydeStar/sir-thaddeus/pull/213
+    baseline_fix_merge_sha: c8e4fc5eb0e9e68699f677e0c28658ff1fb0ec77
+    product_pr: https://github.com/raydeStar/sir-thaddeus/pull/214
+    product_merge_sha: b50d8e1f0a4237f93935c6de5772138f732aef5e
+    evaluator_pr: https://github.com/raydeStar/local-benchmark-runner/pull/32
+    evaluator_merge_sha: 6e4cb070e56030b948aa97314adfa510710de231
+    product_dev_synchronized: true
+    temporary_product_branch_deleted: true
+    temporary_evaluator_branch_deleted: true
+
+verdict:
+  decision: promoted
+  reason: >-
+    The unchanged mechanism produced the same 5/8 and 4/6 attached score on
+    exact repeat, then beat unchanged by 3/8 on a disjoint semantic-mutation
+    slice while lowering prompt load and latency without added calls, VRAM,
+    retrieval-off losses, unsupported missing-fact answers, or product-test
+    regressions.
+  generalized_evidence: >-
+    Gains survived new entities, paraphrased requests, reordered pages,
+    numeric extraction, contradictory current-versus-retired records, and an
+    insufficient-evidence mutation. This is harness-capability evidence for
+    explicit local Wiki attachments, not MMLU or closed-book model capacity.
+  regressions: []
+  rollback: >-
+    If a later product regression is attributable to this mechanism, revert
+    product PR 214 through a protected PR. Preserve this manifest and immutable
+    artifacts as historical evidence; do not silently weaken its verdict.

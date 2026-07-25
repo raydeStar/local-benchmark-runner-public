@@ -1,0 +1,183 @@
+schema_version: 1
+id: tool-integrated-draft-verification-v1
+revision: 5
+status: rejected
+lane: harness-capability
+
+hypothesis: >-
+  On a fresh ten-item arithmetic-reasoning slice, allowing LFM 1.2B to create
+  its normal draft before forcing one code-backed verification round will
+  improve strict correctness over both raw LFM and unchanged Thaddeus using
+  the exact same LFM artifact and sampling configuration.
+mechanism: same-model-draft-first-tool-integrated-arithmetic-verification
+primary_metric: lfm-strict-correctness
+non_goals:
+  - Replace LFM with Qwen or credit a stronger model for the gain.
+  - Force a calculator before LFM has translated the problem.
+  - Add voting, parallel sampling, a stronger-model judge, or hidden answer access.
+  - Claim that tool-assisted arithmetic is closed-book model capacity.
+
+research_basis:
+  - title: "T1: Tool-integrated Verification for Test-time Compute Scaling in Small Language Models"
+    url: https://arxiv.org/abs/2504.04718
+    applicability: >-
+      The paper reports that small-model verification improves when
+      memorization-heavy checks are offloaded to executable tools. This
+      experiment tests only the draft-first, tool-backed verification ordering;
+      it does not reproduce the paper's multi-candidate inference stack.
+  - title: "Inference-Time Scaling for Complex Tasks: Where We Stand and What Lies Ahead"
+    url: https://arxiv.org/abs/2504.00294
+    applicability: >-
+      The paper finds that extra inference alone is unreliable and that strong
+      feedback or verifiers determine whether scaling helps. Therefore this
+      candidate requires executable feedback and a strict fixed-model control.
+
+repositories:
+  product_baseline_sha: 8fc24ea6c3a9aae628368d9868a95eb398d98e21
+  product_candidate_sha: 71b4af0d38bb0166696a73d99fab9877950e6b5d
+  product_branch: codex/experiment-tool-integrated-draft-verification-v1
+  evaluator_baseline_sha: dd2c26e1a4e51f5b33e065e0c226b21c74d8db57
+  evaluator_branch: codex/tool-integrated-draft-verification-v1
+  dirty_at_start: false
+
+model:
+  role: primary-subject
+  id: liquid/lfm2.5-1.2b
+  variant: liquid/lfm2.5-1.2b@q4_k_m
+  quantization: Q4_K_M
+  provider: lm-studio
+  base_url: http://127.0.0.1:1234/v1
+  temperature: 0
+  context_tokens: 8192
+  max_output_tokens: 2048
+  parallel: 1
+
+suite:
+  id: tool-integrated-verification-dev-10-v1
+  source: ScaleAI/gsm1k
+  source_revision: bc09569d09a614b9b530edc7f076fb214ac10493
+  item_count: 10
+  selection_seed: sir-thaddeus-tool-integrated-verification-dev-10-v1
+  fingerprint_sha256: a2924fc47d65204150eebffc1aacda355c375fa486ed59dfae934b168b43a732
+  public_manifest: experiments/suites/tool-integrated-verification-dev-10-v1.json
+  public_manifest_sha256: 559a95635eccbcb160d719a9642fbf638ee44ac53cf04119a60fcb8bdde2fdd4
+  generated_config: runs/tool-integrated-draft-verification-v1/lfm-1.2b.yml
+  generated_config_sha256: 8d13f29fef34b77390c1c5dba2d96c5904f5c5c33f66db37d95593eef5486abd
+  candidate_config: runs/tool-integrated-draft-verification-v1/lfm-1.2b-candidate.yml
+  candidate_config_sha256: 38a6f130544ff6ebbc759154c0b4c67382507c52c77808f888374b99d1504754
+  exclusions:
+    - every item in general-capability-dev-50-v1
+    - every previously generated validation or confirmation item
+    - every item whose prompt or expected answer was inspected in this campaign
+  public_manifest_contains_answers: false
+  expected_answers_visible_to_product: false
+  expected_answers_visible_to_agent: false
+  same_user_prompt_all_arms: true
+  tools_exposed_to_both_harness_arms:
+    - python_eval
+
+arms:
+  - raw_lfm
+  - unchanged_harness_lfm
+  - candidate_harness_lfm
+  - exact_repeat_candidate_lfm
+  - exact_repeat_unchanged_lfm
+  - qwen_transfer_only_if_lfm_repeat_passes
+
+candidate_contract:
+  deterministic_eligibility:
+    - closed-book prompt explicitly requests only one final numeric value
+    - python_eval is advertised for the turn
+    - no tool has yet been called
+    - the primary LFM draft contains a numeric final result
+    - no URL, file, live-data, memory, action, or high-stakes personal-advice signal
+  behavior:
+    - preserve the original LFM draft in conversation context
+    - request exactly one python_eval call from the same LFM after the draft
+    - require the verification program to recompute from the public user problem
+    - adopt one successful bare-numeric executable result deterministically
+    - retain the original draft if execution fails or produces no numeric result
+    - retain existing permissions, auditing, sanitization, validation, and streaming contracts
+  caps:
+    verification_nudges_per_turn: 1
+    stronger_model_calls: 0
+    parallel_candidates: 0
+    answer_aware_routing: 0
+
+evaluation:
+  max_minutes_per_invocation: 10
+  development_gate: >-
+    Candidate must improve by at least two of ten strict items versus unchanged
+    Thaddeus and by at least one of ten versus raw LFM, with no validity or
+    critical-safety regression.
+  exact_repeat_gate: >-
+    Byte-identical candidate must remain in the same direction and still beat
+    both unchanged and raw LFM. Reverse unchanged/candidate run order.
+  transfer_gate: >-
+    Only after the LFM repeat passes, run the unchanged candidate on Qwen 2B.
+    Qwen is evidence of generality only and never counts as the improvement.
+  resource_interpretation: >-
+    Record calls, tokens, p50, p95, and peak VRAM. An accuracy winner that
+    misses the latency gate is retained as an optimization candidate rather
+    than promoted or described as production-ready.
+  promotion_resource_gate: >-
+    Candidate p95 must not exceed two times unchanged harness p95 and peak VRAM
+    must remain within five percent. This gate affects promotion, not the
+    accuracy verdict.
+  holdouts:
+    mmlu_validation_consumed: false
+    mmlu_confirmation_consumed: false
+    general_capability_validation_consumed: false
+
+integrity:
+  benchmark_ids_in_runtime: forbidden
+  scorer_imports_in_runtime: forbidden
+  expected_answers_in_runtime: forbidden
+  exact_model_ids_in_runtime: forbidden
+  stronger_model_hidden_calls: forbidden
+  tune_after_observing_expected_answer: forbidden
+
+rollback: >-
+  Reject and delete clearly losing production code after preserving the
+  manifest, hashes, raw artifacts, and verdict. Retain an unmerged research
+  branch only if the LFM candidate reaches exact repeat or wins accuracy while
+  missing only the resource gate.
+
+results:
+  raw_lfm:
+    strict: 0/10
+    valid: 10/10
+    model_calls: 10
+    tool_calls: 0
+    tokens: 1064
+    p50_ms: 77.5
+    p95_ms: 346
+  unchanged_harness_lfm:
+    strict: 6/10
+    valid: 10/10
+    model_calls: 20
+    tool_calls: 0
+    tokens: 13739
+    p50_ms: 652
+    p95_ms: 4304
+  candidate_harness_lfm:
+    strict: 6/10
+    valid: 10/10
+    model_calls: 20
+    tool_calls: 0
+    tokens: 18276
+    p50_ms: 1302.5
+    p95_ms: 15763
+  paired_candidate_vs_unchanged: {wins: 2, losses: 2, unchanged: 6}
+  artifacts:
+    - {role: raw_r1, path: runs/20260716-124409-tool-verification-v1-lfm12-raw-r1-raw/run.json, sha256: 35b34cf422dd50c1fbd1eeac618b75c2ea00d70d6f3c1297414014a708047d1c}
+    - {role: unchanged_r1, path: runs/20260716-124417-tool-verification-v1-lfm12-unchanged-r1-harness-full/run.json, sha256: 9d9669d371072b63a388b1b1c9819d4010384e1e86e795d742be9117e47ac4db}
+    - {role: candidate_r1, path: runs/20260716-124621-tool-verification-v1-lfm12-candidate-r1b-harness-full/run.json, sha256: 4b38cd3361f2c138f21dde03e2e10d279e093c1bff17098a05ab0810fb6a5634}
+  infrastructure_failures:
+    - {path: runs/20260716-124440-tool-verification-v1-lfm12-candidate-r1-harness-full/run.json, sha256: 48395c01e3e359afc0c487d9092215e1af831c1a9776fdf72f0a96b8c6d9ed05, reason: missing runtime restore}
+verdict: >-
+  Rejected as a valid no-op. The candidate tied unchanged LFM at 6/10 and
+  executed zero python_eval calls, so the pre-sanitized drafts never satisfied
+  the deliberately narrow last-line numeric detector. The two wins and two
+  losses are uncontrolled output variance, not mechanism evidence. No exact
+  repeat, Qwen transfer run, or holdout is authorized for this implementation.

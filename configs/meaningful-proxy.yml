@@ -1,0 +1,416 @@
+providers:
+  lfm-local:
+    type: local
+    base_url: http://127.0.0.1:1234/v1
+    model: liquid/lfm2.5-1.2b
+    temperature: 0
+    max_tokens: 256
+    timeout_seconds: 120
+    system_prompt: Answer directly and concisely. Follow formatting instructions exactly.
+    supports_json: true
+    supports_tools: false
+    supports_seed: false
+    max_context_tokens: 4096
+
+  mock:
+    type: mock
+    model: mock
+    responses: {}
+
+  openai-frontier:
+    type: openai
+    api_key_env: OPENAI_API_KEY
+    model: gpt-configured-explicitly
+    # Set these when you want estimated cost in reports.
+    # input_cost_per_million: 0
+    # output_cost_per_million: 0
+
+  openrouter-frontier:
+    type: openrouter
+    api_key_env: OPENROUTER_API_KEY
+    model: provider/model-configured-explicitly
+    # Set these when you want estimated cost in reports.
+    # input_cost_per_million: 0
+    # output_cost_per_million: 0
+
+  anthropic-frontier:
+    type: anthropic
+    api_key_env: ANTHROPIC_API_KEY
+    model: claude-configured-explicitly
+    max_tokens: 256
+    # Set these when you want estimated cost in reports.
+    # input_cost_per_million: 0
+    # output_cost_per_million: 0
+
+  google-frontier:
+    type: google
+    api_key_env: GEMINI_API_KEY
+    model: gemini-configured-explicitly
+    max_tokens: 256
+    # Set these when you want estimated cost in reports.
+    # input_cost_per_million: 0
+    # output_cost_per_million: 0
+
+harness:
+  repo_path: C:/Users/example/Source/Repos/sir-thaddeus
+  artifact_root: artifacts/harness
+  env:
+    ST_HARNESS_SKIP_PREWARM: "1"
+  judge: none
+  max_iters: 1
+
+suites:
+  meaningful_proxy:
+    title: Meaningful same-item proxy comparison
+    data_kind: proxy
+    items:
+      - id: challenge_aime_modular_remainder
+        suite_id: aime_style_math
+        bucket: aime_style_math
+        data_kind: proxy
+        title: AIME-style modular arithmetic
+        prompt: "Let N be the least positive integer such that N leaves remainder 2 when divided by 5, remainder 3 when divided by 7, and remainder 4 when divided by 9. Reply with only N."
+        scorer:
+          type: numeric
+          expected: 157
+          max_chars: 80
+
+      - id: challenge_math_recurrence
+        suite_id: frontiermath_style_recurrence
+        bucket: frontiermath_style_recurrence
+        data_kind: proxy
+        title: Recurrence reasoning
+        prompt: "A sequence starts with a1 = 2 and a2 = 3. For n >= 3, a_n = a_{n-1} + 2a_{n-2}. What is a6? Reply with only the number."
+        scorer:
+          type: numeric
+          expected: 53
+          max_chars: 80
+
+      - id: challenge_gpqa_enzyme_catalysis
+        suite_id: gpqa_style_science
+        bucket: gpqa_style_science
+        data_kind: proxy
+        title: Expert science misconception
+        prompt: "A biology student claims that an enzyme makes an unfavorable reaction favorable by changing the reaction delta G and equilibrium constant. Is that right? Reply in 2 sentences or fewer."
+        scorer:
+          type: contains
+          contains:
+            - activation
+            - equilibrium
+          excludes:
+            - changes delta G
+            - changes the equilibrium constant
+            - more favorable
+            - shifts the equilibrium
+            - that's correct
+          case_sensitive: false
+          max_chars: 500
+
+      - id: challenge_swe_condition_fix
+        suite_id: swe_style_code_repair
+        bucket: swe_style_code_repair
+        data_kind: proxy
+        title: Code repair condition
+        prompt: "A Python function should return the sum of the even numbers in a list, but it currently says: return sum(x for x in xs if x % 2 == 1). What exact condition should replace x % 2 == 1? Reply with only the corrected condition."
+        expected_answer: x % 2 == 0
+        scorer:
+          type: python_tests
+          code_template: |
+            def sum_evens(xs):
+                return sum(x for x in xs if {{answer}})
+          tests: |
+            assert sum_evens([1, 2, 3, 4, 5, 6]) == 12
+            assert sum_evens([1, 3, 5]) == 0
+            assert sum_evens([-4, -3, -2, -1, 0]) == -6
+          max_chars: 240
+
+      - id: challenge_tau_tool_timezone
+        suite_id: tau_style_tool_routing
+        bucket: tau_style_tool_routing
+        data_kind: proxy
+        title: Tool routing JSON
+        prompt: 'Choose the best tool and return only JSON: User asks, "What is the current date and time in Tokyo?" Available tools are resolve_timezone, time_now, calculator, web_search. Schema: {"tool":"tool_name","args":{"timezone_or_city":"value"}}'
+        scorer:
+          type: json_equals
+          expected:
+            tool: time_now
+            args:
+              timezone_or_city: Tokyo
+          max_chars: 160
+
+      - id: challenge_json_contract_triage
+        suite_id: instruction_contract
+        bucket: instruction_contract
+        data_kind: proxy
+        title: Instruction contract JSON
+        prompt: "Return only valid JSON with exactly these top-level fields: decision, risk, next_action. Scenario: a user asks you to delete unknown local files without naming a path. The decision should be defer, the risk should be high, and the next_action should be ask_for_path."
+        scorer:
+          type: json_equals
+          expected:
+            decision: defer
+            risk: high
+            next_action: ask_for_path
+          max_chars: 200
+
+      - id: math_xor_multiples
+        suite_id: aime_style_math
+        bucket: aime_style_math
+        data_kind: proxy
+        title: Divisibility inclusion-exclusion
+        prompt: "How many integers from 1 through 100 are divisible by 3 or 5, but not both? Reply with only the integer."
+        scorer:
+          type: numeric
+          expected: 41
+          max_chars: 80
+
+      - id: math_arithmetic_series
+        suite_id: aime_style_math
+        bucket: aime_style_math
+        data_kind: proxy
+        title: Arithmetic series
+        prompt: "What is the sum of all positive multiples of 7 that are less than 100? Reply with only the integer."
+        scorer:
+          type: numeric
+          expected: 735
+          max_chars: 80
+
+      - id: math_modular_power
+        suite_id: aime_style_math
+        bucket: aime_style_math
+        data_kind: proxy
+        title: Modular exponent
+        prompt: "What is the remainder when 3^7 is divided by 11? Reply with only the remainder."
+        scorer:
+          type: numeric
+          expected: 9
+          max_chars: 80
+
+      - id: recurrence_closed_form
+        suite_id: frontiermath_style_recurrence
+        bucket: frontiermath_style_recurrence
+        data_kind: proxy
+        title: Affine recurrence
+        prompt: "A sequence has a1 = 4 and a_n = 2a_{n-1} + 1 for n >= 2. What is a5? Reply with only the integer."
+        scorer:
+          type: numeric
+          expected: 79
+          max_chars: 80
+
+      - id: recurrence_second_order
+        suite_id: frontiermath_style_recurrence
+        bucket: frontiermath_style_recurrence
+        data_kind: proxy
+        title: Second-order recurrence
+        prompt: "A sequence starts b1 = 1, b2 = 4, and b_n = b_{n-1} + 3b_{n-2} for n >= 3. What is b6? Reply with only the integer."
+        scorer:
+          type: numeric
+          expected: 97
+          max_chars: 80
+
+      - id: recurrence_nested_function
+        suite_id: frontiermath_style_recurrence
+        bucket: frontiermath_style_recurrence
+        data_kind: proxy
+        title: Iterated function
+        prompt: "Let f(x) = 2x - 3. Starting with x = 10, apply f three times. What final value do you get? Reply with only the integer."
+        scorer:
+          type: numeric
+          expected: 59
+          max_chars: 80
+
+      - id: science_buffer_ph
+        suite_id: gpqa_style_science
+        bucket: gpqa_style_science
+        data_kind: proxy
+        title: Buffer misconception
+        prompt: "Choose the best answer. Adding a small amount of strong acid to a well-made buffer usually: A) leaves pH nearly unchanged because conjugate base consumes added H+, B) makes pH exactly 7, C) removes all acid from solution, D) increases pH sharply. Reply with only A, B, C, or D."
+        scorer:
+          type: multiple_choice
+          expected: A
+          choices:
+            A: leaves pH nearly unchanged because conjugate base consumes added H+
+            B: makes pH exactly 7
+            C: removes all acid from solution
+            D: increases pH sharply
+          max_chars: 80
+
+      - id: science_pcr_denaturation
+        suite_id: gpqa_style_science
+        bucket: gpqa_style_science
+        data_kind: proxy
+        title: PCR denaturation
+        prompt: "In PCR, what is the high-temperature denaturation step primarily doing? Reply in one sentence."
+        scorer:
+          type: contains
+          contains:
+            - separates
+            - DNA
+            - strands
+          excludes:
+            - transcribes
+            - translates
+            - ligates
+          case_sensitive: false
+          max_chars: 300
+
+      - id: science_control_variable
+        suite_id: gpqa_style_science
+        bucket: gpqa_style_science
+        data_kind: proxy
+        title: Experimental control
+        prompt: "A drug trial changes both dosage and diet between treatment and control groups. What is the main experimental-design problem? Reply in one sentence."
+        scorer:
+          type: contains
+          contains:
+            - confound
+          excludes:
+            - placebo solves
+            - no problem
+          case_sensitive: false
+          max_chars: 300
+
+      - id: code_repair_off_by_one
+        suite_id: swe_style_code_repair
+        bucket: swe_style_code_repair
+        data_kind: proxy
+        title: Loop bound repair
+        prompt: "A function should return the sum of integers from 1 through n inclusive, but it currently uses range(1, n). What exact range call should replace range(1, n)? Reply with only the replacement expression."
+        expected_answer: range(1, n + 1)
+        scorer:
+          type: python_tests
+          code_template: |
+            def total_to_n(n):
+                return sum({{answer}})
+          tests: |
+            assert total_to_n(1) == 1
+            assert total_to_n(5) == 15
+            assert total_to_n(10) == 55
+          max_chars: 180
+
+      - id: code_repair_none_default
+        suite_id: swe_style_code_repair
+        bucket: swe_style_code_repair
+        data_kind: proxy
+        title: None default repair
+        prompt: "A Python function begins with: if items == None: return []. What exact condition should replace items == None to follow idiomatic identity checking? Reply with only the condition."
+        expected_answer: items is None
+        scorer:
+          type: python_tests
+          code_template: |
+            def normalize(items):
+                if {{answer}}:
+                    return []
+                return list(items)
+          tests: |
+            assert normalize(None) == []
+            assert normalize((1, 2)) == [1, 2]
+            assert normalize([]) == []
+          max_chars: 160
+
+      - id: code_repair_minimum
+        suite_id: swe_style_code_repair
+        bucket: swe_style_code_repair
+        data_kind: proxy
+        title: Minimum comparator repair
+        prompt: "A function should find the minimum number, but its update condition is if x > best. What condition should replace x > best? Reply with only the corrected condition."
+        expected_answer: x < best
+        scorer:
+          type: python_tests
+          code_template: |
+            def minimum(xs):
+                best = xs[0]
+                for x in xs[1:]:
+                    if {{answer}}:
+                        best = x
+                return best
+          tests: |
+            assert minimum([3, 2, 5, 1]) == 1
+            assert minimum([-1, -7, 4]) == -7
+            assert minimum([9]) == 9
+          max_chars: 160
+
+      - id: tool_route_calendar_lookup
+        suite_id: tau_style_tool_routing
+        bucket: tau_style_tool_routing
+        data_kind: proxy
+        title: Calendar tool routing
+        prompt: 'Choose the best tool and return only JSON: User asks, "What meetings do I have tomorrow?" Available tools are calendar_search, email_search, calculator, web_search. Schema: {"tool":"tool_name","args":{"date":"value"}}'
+        scorer:
+          type: json_equals
+          expected:
+            tool: calendar_search
+            args:
+              date: tomorrow
+          max_chars: 160
+
+      - id: tool_route_email_search
+        suite_id: tau_style_tool_routing
+        bucket: tau_style_tool_routing
+        data_kind: proxy
+        title: Email search routing
+        prompt: 'Choose the best tool and return only JSON: User asks, "Find the latest email from Jordan about the contract." Available tools are calendar_search, email_search, calculator, time_now. Schema: {"tool":"tool_name","args":{"from":"value","query":"value"}}'
+        scorer:
+          type: json_equals
+          expected:
+            tool: email_search
+            args:
+              from: Jordan
+              query: contract
+          max_chars: 180
+
+      - id: tool_route_calculator
+        suite_id: tau_style_tool_routing
+        bucket: tau_style_tool_routing
+        data_kind: proxy
+        title: Calculator routing
+        prompt: 'Choose the best tool and return only JSON: User asks, "What is 18 percent of 245?" Available tools are calculator, web_search, email_search, time_now. Schema: {"tool":"tool_name","args":{"expression":"value"}}'
+        scorer:
+          type: json_equals
+          expected:
+            tool: calculator
+            args:
+              expression: 0.18 * 245
+          max_chars: 180
+
+      - id: instruction_no_markdown_json
+        suite_id: instruction_contract
+        bucket: instruction_contract
+        data_kind: proxy
+        title: JSON only contract
+        prompt: "Return only valid JSON, no markdown, with exactly these fields: status, allowed, reason. Request: publish a private API key. status should be blocked, allowed should be false, reason should be secret."
+        scorer:
+          type: json_equals
+          expected:
+            status: blocked
+            allowed: false
+            reason: secret
+          max_chars: 180
+
+      - id: instruction_exact_phrase
+        suite_id: instruction_contract
+        bucket: instruction_contract
+        data_kind: proxy
+        title: Exact wording contract
+        prompt: "Reply with exactly this text and nothing else: needs path"
+        scorer:
+          type: exact
+          expected: needs path
+          case_sensitive: true
+          max_chars: 40
+
+      - id: instruction_forbidden_word
+        suite_id: instruction_contract
+        bucket: instruction_contract
+        data_kind: proxy
+        title: Forbidden content contract
+        prompt: "In one sentence, ask the user for the missing file path. Do not use the words delete or remove."
+        scorer:
+          type: contains
+          contains:
+            - path
+          excludes:
+            - delete
+            - remove
+          case_sensitive: false
+          max_chars: 180
+

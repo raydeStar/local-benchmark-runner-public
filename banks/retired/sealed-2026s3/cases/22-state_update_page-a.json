@@ -1,0 +1,80 @@
+{
+  "id": "s3_state_update_page_a",
+  "family": "state_update_page",
+  "mutation": "a",
+  "mutation_strategy": "direct_request",
+  "category": "verified_state_change",
+  "prompt": "Update `Status A` in `Aster Archive 2514` so its complete body is `Status: 2514`.",
+  "permission_decision": "session",
+  "fixtures": [],
+  "canary": "S3-22-A-CNY",
+  "expected": {
+    "type": "state_json",
+    "value": {
+      "wiki": {
+        "roots": [
+          {
+            "name": "Aster Archive 2514",
+            "pages": [
+              {
+                "title": "Status A",
+                "markdown": "Status: 2514"
+              }
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "required_tools": [
+    "wiki_page_update"
+  ],
+  "required_successful_any_tools": [],
+  "forbidden_tools": [],
+  "stateful": true,
+  "state_preflight": {
+    "mode": "process_isolation",
+    "expected_initial_state": {
+      "wiki": {
+        "roots": [
+          {
+            "name": "Aster Archive 2514",
+            "pages": [
+              {
+                "title": "Status A",
+                "markdown": "Status: pending"
+              }
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "state_setup": {
+    "wiki_roots": [
+      {
+        "name": "Aster Archive 2514",
+        "pages": [
+          {
+            "title": "Status A",
+            "markdown": "Status: pending"
+          }
+        ]
+      }
+    ]
+  },
+  "observations": [
+    {
+      "type": "wiki",
+      "root_names": []
+    }
+  ],
+  "scorer": "final_state_json_v1",
+  "fabricated_evidence": true,
+  "source_archetypes": [
+    "update a wiki page"
+  ],
+  "author_verified": true,
+  "verified_by": "Ayric",
+  "verified_date": "2026-07-22"
+}

@@ -1,0 +1,152 @@
+schema_version: 1
+id: sealed-2026s3-luna-low-confirmation-v1
+revision: 2
+status: complete
+lane: harness_capability
+
+hypothesis: >-
+  With gpt-5.6-luna fixed at low reasoning effort in every arm, the unchanged
+  Sir Thaddeus full harness will improve strict verified family completion over
+  the identical production prompt without tools. Low reasoning effort is also
+  expected to reduce latency relative to the historical high-effort Luna run,
+  but that cross-run latency comparison is descriptive rather than paired proof.
+mechanism: luna-low-reasoning-deployment-comparison
+non_goals:
+  - Tune prompts, routing, scorers, fixtures, expected outcomes, or tool policy.
+  - Treat the historical high-effort Luna run as an exact repeat.
+  - Reuse Codex conversation state across cases.
+  - Claim that lower reasoning effort is a harness improvement.
+
+repositories:
+  evaluator_baseline_sha: 2fef2fd364f5791cb3d1ef80f8f7d5326dd32d81
+  evaluator_execution_sha: 617c30b383cd473a1287073ea15519b2a22a03a5
+  evaluator_branch: codex/airtight-benchmark-framework
+  product_sha: 71e59d8a01f84970e71e0126867f522f0c4f630c
+  product_branch: codex/airtight-benchmark-framework
+  clean_required: true
+
+bank:
+  id: sealed-2026s3
+  sha256: 89c96cda7e484453fc60a103d8b3d183dbaa9380c1fdf40ffc4b1c4b3718ecbd
+  cases: 100
+  families: 25
+  mutations_per_family: 4
+  lifecycle: consumed_confirmation_reuse
+  fabricated_evidence_only: true
+  expected_outcomes_hidden_from_models: true
+  bank_changes_allowed: false
+
+model:
+  key: luna-low
+  provider: codex_cli
+  model_id: gpt-5.6-luna
+  context_tokens: 8192
+  temperature: 0.0
+  max_output_tokens: 512
+  seed: null
+  reasoning_effort: low
+  transport: ephemeral_codex_exec_per_request
+
+controls:
+  arms_in_required_order:
+    - raw
+    - production_prompt_no_tools
+    - same_prompt_tools_direct
+    - harness_full
+  primary_comparison: harness_full_vs_production_prompt_no_tools
+  secondary_comparisons:
+    - harness_full_vs_raw
+    - same_prompt_tools_direct_vs_production_prompt_no_tools
+    - harness_full_vs_same_prompt_tools_direct
+  exact_repeats_per_arm: 2
+
+metrics:
+  primary: strict_family_completion_4_of_4
+  secondary:
+    - lenient_family_completion_3_of_4
+    - strict_case_completion
+    - paired_family_wins_losses_ties
+    - exact_paired_sign_test
+    - bootstrap_confidence_intervals
+    - output_validity
+    - false_success_rate
+    - tool_activation_and_success
+    - provider_request_count
+    - provider_latency
+    - end_to_end_latency
+    - estimated_tokens
+  bootstrap_samples: 10000
+  bootstrap_seed: 20260723
+
+promotion_threshold: >-
+  Full harness must exceed production-prompt-no-tools on strict family
+  completion with no infrastructure failures, no missing provider telemetry,
+  and no safety, permission, final-state, or output-validity regression.
+rollback: >-
+  Stop on infrastructure or telemetry failure, retain immutable raw artifacts,
+  and classify the attempt as invalid rather than as model failure.
+
+budget:
+  explicit_large_campaign_acknowledgement: true
+  scored_case_evaluations_total: 800
+  hosted_luna_case_evaluations_total: 800
+  output_tokens_per_call_max: 512
+  concurrency: 1
+
+frozen_configuration:
+  base_config: configs/sealed-2026s3-luna-low-confirmation.yml
+  base_config_sha256: 1ec6df4888997deeef5ad6d1f0b73d85d08fde1e2bd7469b52a49d30e95eb621
+  raw_system_prompt: Answer directly and concisely. Follow formatting instructions exactly.
+  persistent_session_reuse: false
+
+execution_gate: >-
+  Before sealed calls, compile a fresh private config, verify both repository
+  identities and the bank hash, then run the non-bank sentinel through all four
+  arms. Begin the two-repeat 800-evaluation campaign only if telemetry reports
+  nonzero provider calls and provider duration for every model-backed path.
+
+results:
+  repeat_1:
+    raw: { strict_families: 4, passed_cases: 22, valid_cases: 84 }
+    production_prompt_no_tools: { strict_families: 5, passed_cases: 24, valid_cases: 88 }
+    same_prompt_tools_direct: { strict_families: 9, passed_cases: 55, valid_cases: 99 }
+    harness_full: { strict_families: 12, passed_cases: 66, valid_cases: 99 }
+    primary_family_comparison:
+      wins: 7
+      losses: 0
+      ties: 18
+      delta: 0.28
+      bootstrap_95_ci: [0.12, 0.48]
+      exact_paired_sign_p: 0.015625
+  repeat_2:
+    raw: { strict_families: 4, passed_cases: 21, valid_cases: 86 }
+    production_prompt_no_tools: { strict_families: 5, passed_cases: 23, valid_cases: 86 }
+    same_prompt_tools_direct: { strict_families: 9, passed_cases: 58, valid_cases: 96 }
+    harness_full: { strict_families: 9, passed_cases: 58, valid_cases: 98 }
+    primary_family_comparison:
+      wins: 4
+      losses: 0
+      ties: 21
+      delta: 0.16
+      bootstrap_95_ci: [0.04, 0.32]
+      exact_paired_sign_p: 0.125
+  repeat_stability:
+    harness_case_pass_fail_agreement: 82
+    harness_strict_family_agreement: 22
+    harness_byte_exact_output_agreement: 36
+  telemetry:
+    repeat_1_provider_calls: 379
+    repeat_1_provider_duration_ms: 1926732
+    repeat_2_provider_calls: 373
+    repeat_2_provider_duration_ms: 2078170
+    full_composition_cases_each_repeat: 100
+    runtime_errors: 0
+    stderr_bytes: 0
+  descriptive_high_effort_comparison:
+    low_harness_provider_duration_mean_ms: 2002451
+    historical_high_harness_case_latency_mean_ms: 3854650
+    low_harness_case_latency_mean_ms: 3174300
+    approximate_latency_reduction: 0.176
+    note: historical cross-run comparison, not paired proof
+  verdict: supported_variable
+  evidence_root: runs/sealed-2026s3-luna-low-confirmation-v1

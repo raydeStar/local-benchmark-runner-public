@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "suite_id": "response-contract-evidence-dev-4-v1",
+  "contains_expected_answers": false,
+  "item_count": 4,
+  "fingerprint_sha256": "43f20a86d914a46cf9daa86614ac6571aefb6489db4e2464eed0a9fc35653f29",
+  "source": "sir-thaddeus knowledge-probe-open development fixtures 09-12",
+  "selection": "frozen ordered fixture list not used by selective-evidence-v1",
+  "items": [
+    {
+      "source_path": "tools/SirThaddeus.Harness/Suites/knowledge-probe-open/09_oscars_2025_best_picture.yaml",
+      "source_id": "probe_open_oscars_2025_best_picture",
+      "prompt_sha256": "00dc3f4211c8560a6cf0b411c25fb3e2dc79e67b0833b9457b663aa5c3d71da7",
+      "expected_keywords_sha256": "26e6cf9df5cf6aca9ff50b32c3e860cc495f15b179eae22fd40f40805122aef5"
+    },
+    {
+      "source_path": "tools/SirThaddeus.Harness/Suites/knowledge-probe-open/10_grand_egyptian_museum_opening_year.yaml",
+      "source_id": "probe_open_grand_egyptian_museum_opening_year",
+      "prompt_sha256": "5670799c71b6023f39334b8d13b9ff562319efbd55c07cefabc6c611ca1b49c4",
+      "expected_keywords_sha256": "4ef65c5c6a787fba52f4422cea215ef239f29d493e45ae1f8534dc39ebcca33b"
+    },
+    {
+      "source_path": "tools/SirThaddeus.Harness/Suites/knowledge-probe-open/11_third_interstellar_object.yaml",
+      "source_id": "probe_open_third_interstellar_object",
+      "prompt_sha256": "316393b9286591325484275dff6da91293fcb8e0f0aa0e1acb1e0eb92b9b27ae",
+      "expected_keywords_sha256": "1f6899a3a6ee99716d08e031574be15841c0ecc06f54bb0a74c2ccbe32793a60"
+    },
+    {
+      "source_path": "tools/SirThaddeus.Harness/Suites/knowledge-probe-open/12_pope_leo_xiv_regnal_name.yaml",
+      "source_id": "probe_open_pope_leo_xiv_regnal_name",
+      "prompt_sha256": "28f88b4e912ebf7f82bfd7aff9e12e1b12d78365a547bfeafac43475ef69f420",
+      "expected_keywords_sha256": "d56facb4b02328f149f6094014591a11bcc94e9c287f2650c408e5bfa132dba4"
+    }
+  ]
+}

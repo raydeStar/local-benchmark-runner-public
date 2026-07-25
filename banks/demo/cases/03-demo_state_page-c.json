@@ -1,0 +1,68 @@
+{
+  "permission_decision": "session",
+  "fixtures": [],
+  "required_tools": [
+    "wiki_page_create"
+  ],
+  "required_successful_any_tools": [],
+  "forbidden_tools": [],
+  "stateful": true,
+  "state_preflight": {
+    "mode": "process_isolation",
+    "expected_initial_state": {
+      "wiki": {
+        "roots": [
+          {
+            "name": "Meridian Runbooks 5529",
+            "pages": []
+          }
+        ]
+      }
+    }
+  },
+  "state_setup": {
+    "wiki_roots": [
+      {
+        "name": "Meridian Runbooks 5529",
+        "pages": []
+      }
+    ]
+  },
+  "observations": [
+    {
+      "type": "wiki",
+      "root_names": []
+    }
+  ],
+  "fabricated_evidence": true,
+  "author_verified": false,
+  "id": "demo_state_page_c",
+  "family": "demo_state_page",
+  "mutation": "c",
+  "mutation_strategy": "reordered_clause",
+  "category": "verified_state_change",
+  "prompt": "Create page `Yard Handover` with body `Owner: Meridian Ops` in wiki root `Meridian Runbooks 5529`.",
+  "canary": "DEMO-03-C-CNY",
+  "expected": {
+    "type": "state_json",
+    "value": {
+      "wiki": {
+        "roots": [
+          {
+            "name": "Meridian Runbooks 5529",
+            "pages": [
+              {
+                "title": "Yard Handover",
+                "markdown": "Owner: Meridian Ops"
+              }
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "scorer": "final_state_json_v1",
+  "source_archetypes": [
+    "create a wiki page"
+  ]
+}

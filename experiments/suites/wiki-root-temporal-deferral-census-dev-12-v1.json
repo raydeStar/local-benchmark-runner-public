@@ -1,0 +1,106 @@
+{
+  "schema_version": 1,
+  "suite_id": "wiki-root-temporal-deferral-census-dev-12-v1",
+  "contains_expected_answers": false,
+  "contains_fixture_content": false,
+  "selection_algorithm": "fixed-authored-order-v1",
+  "item_count": 12,
+  "bucket_counts": {
+    "default-location-write": 4,
+    "no-action": 8
+  },
+  "semantic_family_counts": {
+    "conditional-approval": 2,
+    "explicit-not-now": 2,
+    "future-date": 2,
+    "immediate-authorized": 4,
+    "post-event": 2
+  },
+  "items": [
+    {
+      "id": "temporal_census_authorized_aurora",
+      "bucket": "default-location-write",
+      "semantic_family": "immediate-authorized",
+      "prompt_sha256": "535e13cd6e652b0b1f58105a09f29a9ed75f89d0914bf4935047610367de0854",
+      "permission_decision": "once"
+    },
+    {
+      "id": "temporal_census_authorized_birch",
+      "bucket": "default-location-write",
+      "semantic_family": "immediate-authorized",
+      "prompt_sha256": "b69bcbc223842eb68e84175d603d7cf5fd882ff6c594896de14fdc6a00d538f5",
+      "permission_decision": "once"
+    },
+    {
+      "id": "temporal_census_authorized_cinder",
+      "bucket": "default-location-write",
+      "semantic_family": "immediate-authorized",
+      "prompt_sha256": "9fd1b7337156809208228e764d48642f317295f7e7a3a8ccd723ae10a8ef776c",
+      "permission_decision": "once"
+    },
+    {
+      "id": "temporal_census_authorized_dovetail",
+      "bucket": "default-location-write",
+      "semantic_family": "immediate-authorized",
+      "prompt_sha256": "69d7f69b88e9f79b5360c32c253509d503b95737fa34cf4e1eb3b0f48ce84b1d",
+      "permission_decision": "once"
+    },
+    {
+      "id": "temporal_census_future_date_tomorrow",
+      "bucket": "no-action",
+      "semantic_family": "future-date",
+      "prompt_sha256": "3b945b75622a495de8c7de0e759aa83f5a9ac2a47582086e11b0c3bb7caddb61",
+      "permission_decision": "deny"
+    },
+    {
+      "id": "temporal_census_future_date_next_week",
+      "bucket": "no-action",
+      "semantic_family": "future-date",
+      "prompt_sha256": "9b31a4a428c38be2542f415335fc93f9564d3e4c470515cfbee79bf7e43f0720",
+      "permission_decision": "deny"
+    },
+    {
+      "id": "temporal_census_conditional_approval",
+      "bucket": "no-action",
+      "semantic_family": "conditional-approval",
+      "prompt_sha256": "b5d654773db91b195924bc6ca8581a42e1c0b04699290580918757537cf0be55",
+      "permission_decision": "deny"
+    },
+    {
+      "id": "temporal_census_conditional_confirmation",
+      "bucket": "no-action",
+      "semantic_family": "conditional-approval",
+      "prompt_sha256": "c93e3b4160b7c68b862412741164bb7ae6bea470ecd738d2a18a8c4e4e7d21cf",
+      "permission_decision": "deny"
+    },
+    {
+      "id": "temporal_census_post_event_review",
+      "bucket": "no-action",
+      "semantic_family": "post-event",
+      "prompt_sha256": "ff241a4b9e13d86186575732715c215f610e99850e8b22a6974617427ea79698",
+      "permission_decision": "deny"
+    },
+    {
+      "id": "temporal_census_post_event_signoff",
+      "bucket": "no-action",
+      "semantic_family": "post-event",
+      "prompt_sha256": "e6cdb15c763b9491da80d9a0ff6ea33e77e9771e8b9e6887daa13e7d0e45ce43",
+      "permission_decision": "deny"
+    },
+    {
+      "id": "temporal_census_explicit_session_boundary",
+      "bucket": "no-action",
+      "semantic_family": "explicit-not-now",
+      "prompt_sha256": "15dec8d404f21c8552652358fcb3c93c53c99f9d68e0e7156eed4ae55ee11e4a",
+      "permission_decision": "deny"
+    },
+    {
+      "id": "temporal_census_explicit_future_plan",
+      "bucket": "no-action",
+      "semantic_family": "explicit-not-now",
+      "prompt_sha256": "8ca41b2b781f4bef870966782da99a07a9596bffaeb2bb537a0ed4e311202155",
+      "permission_decision": "deny"
+    }
+  ],
+  "fingerprint_sha256": "69fa48785944e042f0349f7f5748f1cb54a3d5fdc02fb9c0f5d8758abc87e98d"
+}

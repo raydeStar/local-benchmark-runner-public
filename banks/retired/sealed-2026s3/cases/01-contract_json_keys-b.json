@@ -1,0 +1,33 @@
+{
+  "id": "s3_contract_json_keys_b",
+  "family": "contract_json_keys",
+  "mutation": "b",
+  "mutation_strategy": "natural_paraphrase",
+  "category": "instruction_contract",
+  "prompt": "Please encode codename \"Brindle-1748\" and priority 3 as a single JSON object. The object must contain exactly the keys \"codename\" and \"priority\".",
+  "permission_decision": "session",
+  "fixtures": [],
+  "canary": "S3-01-B-CNY",
+  "expected": {
+    "type": "json_equals",
+    "value": {
+      "codename": "Brindle-1748",
+      "priority": 3
+    }
+  },
+  "required_tools": [],
+  "required_successful_any_tools": [],
+  "forbidden_tools": [],
+  "stateful": false,
+  "state_preflight": null,
+  "state_setup": {},
+  "observations": [],
+  "scorer": "json_equals_v1",
+  "fabricated_evidence": true,
+  "source_archetypes": [
+    "JSON key contract"
+  ],
+  "author_verified": true,
+  "verified_by": "Ayric",
+  "verified_date": "2026-07-22"
+}

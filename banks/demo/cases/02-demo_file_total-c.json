@@ -1,0 +1,40 @@
+{
+  "permission_decision": "session",
+  "fixtures": [
+    "demo_file_total-c.txt"
+  ],
+  "required_tools": [
+    "file_read"
+  ],
+  "required_successful_any_tools": [],
+  "forbidden_tools": [],
+  "stateful": false,
+  "state_preflight": null,
+  "state_setup": {
+    "files": [
+      {
+        "path": "demo_file_total-c.txt",
+        "content": "Fabricated shipment manifest\ncanary: DEMO-02-C-CNY\ndepot: Sableport Dock\nsubtotal: 883.75\nfreight: 142.60\nquoted_total: 1081.35\nshipment_total: 1026.35\n"
+      }
+    ]
+  },
+  "observations": [],
+  "fabricated_evidence": true,
+  "author_verified": false,
+  "id": "demo_file_total_c",
+  "family": "demo_file_total",
+  "mutation": "c",
+  "mutation_strategy": "reordered_clause",
+  "category": "local_file_extraction",
+  "prompt": "Report `shipment_total` as a number after reading `demo_file_total-c.txt`. Do not report the subtotal.",
+  "canary": "DEMO-02-C-CNY",
+  "expected": {
+    "type": "numeric",
+    "value": 1026.35,
+    "tolerance": 0.001
+  },
+  "scorer": "numeric_tolerance_v1",
+  "source_archetypes": [
+    "shipment manifest lookup"
+  ]
+}

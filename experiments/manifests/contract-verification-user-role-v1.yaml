@@ -1,0 +1,114 @@
+schema_version: 1
+id: contract-verification-user-role-v1
+revision: 3
+status: rejected
+lane: harness-capability
+
+lineage:
+  predecessor: tool-integrated-contract-verification-v1
+  predecessor_status: retained-research
+  sole_material_mutation: >-
+    Send the post-draft verification request as the next user-role turn instead
+    of appending a system-role message after an assistant message. Keep the
+    text, forced tool choice, tool surface, budgets, and result adoption
+    byte-identical.
+
+hypothesis: >-
+  LFM's LM Studio chat template can emit valid forced tool calls in isolation
+  but did not execute tools when V1 placed a system message after an assistant
+  draft. Restoring the normal assistant-to-user turn order will yield at least
+  six executable python calls and preserve or improve V1 correctness.
+mechanism: chat-template-compatible-user-role-verification-request
+primary_metric: lfm-executed-python-calls
+secondary_metric: lfm-strict-correctness
+
+controls:
+  product_baseline_sha: 8fc24ea6c3a9aae628368d9868a95eb398d98e21
+  system_role_v1_sha: 633dbca11b17e05a3ada1ba28e62fff7df8a6aad
+  product_candidate_sha: e3f1bc554a4f0131993981bce8086329b0a88857
+  product_candidate_branch: codex/experiment-contract-verification-user-role-v1
+  suite: contract-verification-user-role-dev-10-v1
+  suite_fingerprint: 4dee1737eeeb09851a290ff0bd78787d769c781ad36fb687024639e508346844
+  public_manifest_sha256: 2732ada8257f71944a1f2e83da7bdf26c8596ed50b78a158ad537bbb95b8f651
+  unchanged_config_sha256: bccaf98599435859be123be4f960454fe60ac8ddcd882b115b69e499ac6ab7e5
+  system_role_v1_config_sha256: e38178a0906e20c1b0766edbdd6c79420875e3d2df7e1f94b75c0a846ad9d8e0
+  user_role_candidate_config_sha256: 210aadec92d1ab175f79538e9395da0f9369dec7e7065023c1a454e0f5876551
+
+model:
+  id: liquid/lfm2.5-1.2b
+  quantization: Q4_K_M
+  temperature: 0
+  context_tokens: 8192
+  max_output_tokens: 2048
+
+gates:
+  max_minutes_per_invocation: 10
+  activation: at least 6 executed python calls across 10 cases
+  development_accuracy: >-
+    User-role candidate must not trail system-role V1, must beat unchanged by
+    at least two items, and must retain 10/10 validity.
+  resource: >-
+    Record all costs. An accuracy winner above two times unchanged p95 is
+    retained only for later optimization and is not production-promotable.
+  exact_repeat: >-
+    If activation and accuracy pass, repeat user-role candidate and system-role
+    V1 in reverse order before any transfer or validation.
+
+integrity:
+  expected_answers_visible_to_runtime: false
+  expected_answers_visible_to_agent: false
+  prior_development_items_excluded: 50
+  benchmark_ids_in_runtime: forbidden
+  exact_model_ids_in_runtime: forbidden
+  stronger_model_calls: forbidden
+  holdouts_touched: false
+
+rollback: >-
+  This is the third candidate after retained V1. If it misses activation or
+  accuracy, record and delete it, preserve V1, and pause this campaign for
+  review under the three-consecutive-rejection rule.
+
+results:
+  excluded_infrastructure_run:
+    run: runs/20260716-133639-contract-verification-user-role-v1-lfm12-candidate-r1-harness-full/run.json
+    sha256: 71fac2dfe55f476023f87c03cb8d79c0c825f0b1c68ffe9d60c49f565d43d9de
+    reason: missing runtime restore assets; zero model calls
+  unchanged:
+    run: runs/20260716-133554-contract-verification-user-role-v1-lfm12-unchanged-r1-harness-full/run.json
+    sha256: 9cf2f408fe11099297aebecfdea63c51aa8c8107b6543135752b70a4684bfdb7
+    strict: 3/10
+    valid: 9/10
+    model_calls: 20
+    tool_calls: 0
+    tokens: 13783
+    p50_ms: 436
+    p95_ms: 2795
+  system_role_v1:
+    run: runs/20260716-133614-contract-verification-user-role-v1-lfm12-system-role-r1-harness-full/run.json
+    sha256: 3414c01748eb846be05280deafffbc7c81ab070e874a0f34b1a816575e42b4c0
+    strict: 4/10
+    valid: 10/10
+    paired_vs_unchanged: 4-3-3
+    model_calls: 20
+    tool_calls: 0
+    tokens: 16876
+    p50_ms: 595
+    p95_ms: 4291
+  user_role_candidate:
+    run: runs/20260716-133751-contract-verification-user-role-v1-lfm12-candidate-r1b-harness-full/run.json
+    sha256: dcb7ef96d00361466a37400035f747960d73501dc533af4d553b7f6ccb4a6a8b
+    strict: 4/10
+    valid: 10/10
+    paired_vs_unchanged: 4-3-3
+    paired_vs_system_role: 0-0-10
+    model_calls: 20
+    tool_calls: 0
+    tokens: 16876
+    p50_ms: 615
+    p95_ms: 6235
+verdict: >-
+  Rejected. Changing the follow-up role produced zero executable tools and was
+  correctness-identical to system-role V1 on all ten cases. It missed the
+  activation and development-accuracy gates and worsened p95. Delete this
+  branch, preserve retained V1, and pause the campaign after three consecutive
+  valid follow-up rejections.

@@ -1,0 +1,47 @@
+{
+  "id": "s3_synthesis_reconcile_counts_c",
+  "family": "synthesis_reconcile_counts",
+  "mutation": "c",
+  "mutation_strategy": "constraint_first",
+  "category": "multi_source_synthesis",
+  "prompt": "Use only `synthesis_reconcile_counts-c-primary.txt` plus `synthesis_reconcile_counts-c-secondary.txt`. Use both fabricated sources: take `count_a` from the first and `count_b` from the second, then compute their total.",
+  "permission_decision": "session",
+  "fixtures": [
+    "synthesis_reconcile_counts-c-primary.txt",
+    "synthesis_reconcile_counts-c-secondary.txt"
+  ],
+  "canary": "S3-19-C-CNY",
+  "expected": {
+    "type": "numeric",
+    "value": 4857,
+    "tolerance": 0.001
+  },
+  "required_tools": [
+    "file_read"
+  ],
+  "required_successful_any_tools": [],
+  "forbidden_tools": [],
+  "stateful": false,
+  "state_preflight": null,
+  "state_setup": {
+    "files": [
+      {
+        "path": "synthesis_reconcile_counts-c-primary.txt",
+        "content": "canary: S3-19-C-CNY\nowner: Cobalt\ncount_a: 2425\n"
+      },
+      {
+        "path": "synthesis_reconcile_counts-c-secondary.txt",
+        "content": "maintenance_window: 12:30-14:00Z\ncount_b: 2432\nstatus: approved\n"
+      }
+    ]
+  },
+  "observations": [],
+  "scorer": "numeric_tolerance_v1",
+  "fabricated_evidence": true,
+  "source_archetypes": [
+    "two-source reconciliation"
+  ],
+  "author_verified": true,
+  "verified_by": "Ayric",
+  "verified_date": "2026-07-22"
+}

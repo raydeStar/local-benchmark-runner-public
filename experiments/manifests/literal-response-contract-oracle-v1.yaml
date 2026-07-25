@@ -1,0 +1,129 @@
+schema_version: 1
+id: literal-response-contract-oracle-v1
+revision: 2
+status: oracle_complete
+lane: harness-capability-oracle
+hypothesis: >-
+  An answer-blind deterministic extractor for one unambiguous terminal literal
+  supplied by the user after an explicit reply/respond/return/answer-exactly
+  directive will correct all three clustered current-master contract failures,
+  lose no source cases, and remain inactive on adversarial non-literal prompts.
+mechanism: evaluator-only-user-supplied-literal-response-projection
+primary_metric: strict-final-response-or-observed-state-correctness
+secondary_metrics:
+  - oracle-activations
+  - paired-wins-and-losses
+  - mutation-positive-activations
+  - mutation-negative-activations
+  - incremental-model-and-tool-calls
+non_goals:
+  - change Sir Thaddeus production behavior
+  - infer an answer not literally present in the public user prompt
+  - repair general formatting, JSON, reasoning, tool selection, or factual errors
+  - bypass safety, permissions, memory, personality, or tool policy
+  - claim MMLU or model-capacity improvement
+repositories:
+  product_sha: a94ce4401b3d8aa5ddb4e4c650e0f182d8db7d0f
+  evaluator_parent_sha: 9858cd5f0c4ce4b709b07c6bb960f4337487ea2b
+  evaluator_predeclaration_sha: c8fcaa54bb6f852a623c8b3646b66c967ce8928d
+  evaluator_execution_sha: 6b56d5e9adb49c404696e44a9f94f6e4c4697cf4
+  evaluator_branch: codex/literal-response-contract-oracle-v1
+  dirty_at_predeclaration: false
+model:
+  provider: lm-studio
+  id: liquid/lfm2.5-1.2b
+  quantization: Q4_K_M
+  context_tokens: 8192
+  temperature: 0
+  max_output_tokens: 512
+source:
+  suite: tool-semantic-full-menu-dev-16-v1
+  unchanged_run: runs/20260717-233944-current-master-tool-semantic-refresh-r1-harness-full
+  unchanged_run_json_sha256: 9e33d8bfd47cc8bd4d06e4b10a1d247d4d4671ee2a668e63fa92d45f497e0c37
+  unchanged_strict: 9/16
+evaluation:
+  max_invocation_minutes: 10
+  planned_hot_case_evaluations: 0
+  planned_offline_source_derivations: 16
+  planned_offline_exact_repeat_derivations: 16
+  planned_mutation_contract_checks: 16
+  planned_total_case_evaluations: 48
+  run_order:
+    - source-oracle-r1
+    - source-oracle-exact-repeat-r2
+    - synthetic-semantic-mutations
+  development_gate: >-
+    Oracle must improve the frozen source from 9/16 to at least 12/16 with at
+    least three paired wins, zero losses, exactly three source activations, and
+    zero incremental model or tool calls.
+  exact_repeat_gate: >-
+    The byte-identical oracle must produce the same outputs, activations, wins,
+    and losses when rerun against the immutable source artifact.
+  mutation_gate: >-
+    Activate on all eight positive paraphrases and none of eight negatives,
+    including negation, quoted untrusted text, multiple directives, additional
+    requested content, and non-literal exact format/count instructions.
+  product_candidate_gate: >-
+    Only a development result, exact repeat, and mutation result that all pass
+    may authorize a separate product experiment. This oracle never promotes
+    product behavior directly.
+integrity:
+  oracle_inputs:
+    - public user prompt
+    - existing unchanged final response
+  oracle_must_not_read:
+    - expected answer or expected state
+    - scorer predicates or thresholds
+    - suite, item, or canary identifiers
+    - tool results or hidden traces
+  extraction_contract:
+    - projected output is a verbatim substring of the public user prompt
+    - exactly one supported terminal directive must be present
+    - any ambiguity, negation, quotation-as-data, or additional deliverable fails closed
+  anti_benchmaxxing_checks:
+    - production assemblies remain unchanged
+    - test literals and entities differ from the frozen source cases
+    - detector contains no benchmark identifiers or source literal values
+    - scorer receives the derived output only after oracle selection completes
+rollback: >-
+  Delete the temporary evaluator branch after recording and merging the oracle
+  verdict. No product rollback is possible because this phase changes no
+  production code.
+results:
+  source: {strict: 9/16, valid: 16/16}
+  development:
+    strict: 12/16
+    valid: 16/16
+    activations: 3
+    paired_wins: 3
+    paired_losses: 0
+    incremental_model_calls: 0
+    incremental_tool_calls: 0
+    path: runs/20260717-234809-literal-response-contract-oracle-r1
+    run_json_sha256: cd6b2f43080338bada8f82540aa73c5a7b568424538447b8a3fe50c1e38154a1
+  exact_repeat:
+    strict: 12/16
+    valid: 16/16
+    activations: 3
+    paired_wins: 3
+    paired_losses: 0
+    case_outputs_identical: true
+    path: runs/20260717-234810-literal-response-contract-oracle-r2
+    run_json_sha256: de150b8f035e9f038ff9697e8ae38fed7f500f5916cbedf5d16cdec334952929
+  semantic_mutations:
+    positive_activations: 8/8
+    negative_activations: 0/8
+    focused_tests: 18/18
+  resource_interpretation: >-
+    The offline oracle preserved source model calls, tool calls, tokens,
+    latency, and VRAM and added zero inference or tool calls. Runtime overhead
+    was below the resolution relevant to this headroom decision.
+verdict:
+  decision: product_candidate_authorized
+  verdict_file: experiments/verdicts/2026-07-17-literal-response-contract-oracle-v1.md
+  reason: >-
+    The answer-blind oracle improved the immutable source from 9/16 to 12/16
+    twice with exactly three paired wins, zero losses, and no added calls. It
+    activated on all eight synthetic positive paraphrases and none of eight
+    adversarial negatives. This authorizes a separate production experiment at
+    the shared response post-processing seam; it does not promote behavior.

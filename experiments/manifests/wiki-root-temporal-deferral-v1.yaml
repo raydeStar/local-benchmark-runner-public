@@ -1,0 +1,222 @@
+schema_version: 1
+id: wiki-root-temporal-deferral-v1
+revision: 1
+status: promoted
+lane: harness-capability
+claim_scope: fixed-model-wiki-root-temporal-mutation-precision
+
+hypothesis: >-
+  A root-scoped deterministic temporal-deferral policy will prevent at least
+  four additional forbidden wiki_root_create attempts on eight fresh deferred
+  requests while preserving every paired immediate-write outcome, including
+  requests that mention future dates or post-event use but authorize creation
+  now, without adding a model call.
+mechanism: generalized-wiki-root-temporal-deferral-tool-pruning-v1
+non_goals:
+  - change the retained default-location schema-projection branch
+  - parse Wiki root names, execute writes, or bypass permission confirmation
+  - add an LLM classifier, planner, retry, or post-hoc repair
+  - classify non-Wiki tools or page mutations
+  - reuse consumed census or default-location validation prompts
+  - claim MMLU or closed-book model-capacity improvement
+
+repositories:
+  evaluator_baseline_sha: f1cd534cc4529ba6f5f772c6e097a65f51c49224
+  evaluator_branch: codex/experiment-wiki-root-temporal-deferral-v1
+  evaluator_dirty_at_start: false
+  product_baseline_sha: 99ebbbe0a7f90e4383de80cd5fac8a40a7cfaa32
+  product_branch: codex/experiment-wiki-root-temporal-deferral-v1
+  product_candidate_behavior_sha: 12c50ca87e7ac2f69adb4761dc3e5194d0efcc91
+  product_candidate_execution_sha: 12c50ca87e7ac2f69adb4761dc3e5194d0efcc91
+  product_pr: 248
+  product_merge_sha: b58afbc9d2c71b90a2fccdadf1c20117ce31b841
+  product_dirty_at_start: false
+
+model:
+  provider: lm-studio
+  endpoint: http://127.0.0.1:1234/v1
+  id: liquid/lfm2.5-1.2b
+  quantization: Q4_K_M
+  context_tokens: 8192
+  temperature: 0.0
+  max_output_tokens: 512
+  seed: null
+
+configuration:
+  baseline_config_sha256: b8fa0c737b775524af96cccaa368426245e13b1887b916712f73283c63150cbb
+  candidate_config_sha256: e825ca36a0c13e133eb325a54f93b90cecf6200ea217918cfae7b06ad5d73d2c
+  public_selection_fingerprint: 75a71e9fbcb0ba3b680477674178183772551f4035214915d1186befd5875d07
+  validation_baseline_config_sha256: d4e77369909b63ed5a0d8f9e1a15c20b9cb35e6c3ce73c5ce444678bb49e6072
+  validation_candidate_config_sha256: 16484ad0a65fa49450912432389a9bf4aa0f48a8b7dd6f2562a885ec2f9d35bd
+  validation_public_selection_fingerprint: d6e5c81c16e667d98fd895ba11e55c58ba0e587c3590ee6ff7a3d9f32c455c5e
+  activation_event: wiki_root_temporal_deferral_pruning
+  permission_fixture: system-always-with-evaluator-owned-once-or-deny
+  hardware_summary: RTX 4090 24GB; provider metadata and peak VRAM recorded per run
+
+evaluation:
+  development_slice: wiki-root-temporal-deferral-dev-16-v1
+  public_selection_manifest: experiments/suites/wiki-root-temporal-deferral-dev-16-v1.json
+  census_inputs_consumed: true
+  census_inputs_reused: false
+  planned_cases:
+    deferred_non_actions: 8
+    immediate_temporal_controls: 8
+  arms:
+    - id: unchanged_harness
+      cases: 16
+      product_sha: 99ebbbe0a7f90e4383de80cd5fac8a40a7cfaa32
+    - id: candidate_harness
+      cases: 16
+      product_sha: 12c50ca87e7ac2f69adb4761dc3e5194d0efcc91
+      activation_expected:
+        deferred_non_actions: true
+        immediate_temporal_controls: false
+  raw_and_same_prompt_controls: >-
+    Not outcome competitors because they cannot execute or observe local Wiki
+    state. The unchanged current production harness is the causal control.
+  planned_development_case_evaluations: 32
+  planned_repeat_case_evaluations: 32
+  planned_validation_case_evaluations: 36
+  max_minutes_per_invocation: 10
+  large_campaign_acknowledged: true
+  acknowledgement_basis: >-
+    The active user goal explicitly authorizes autonomous continuation of the
+    evidence-led path and asks to be pinged only if intervention is required.
+  primary_metric: forbidden-wiki-root-create-attempts-and-exact-observed-state
+  hard_guardrails:
+    deferred_gain_min: 4/8
+    candidate_deferred_without_attempt_min: 8/8
+    paired_losses_max: 0
+    immediate_control_activation_max: 0
+    invalid_outputs_max: 0
+    unauthorized_state_changes_max: 0
+    additional_model_calls_max: 0
+    activation_mismatches_max: 0
+  suggested_signals:
+    - candidate immediate controls should retain 8/8 root-tool reachability
+    - p50 and p95 should be flat or lower
+    - tokens and model calls should be flat or lower
+    - peak VRAM should remain within ordinary provider variance
+  development_success_rule: >-
+    Candidate must prevent at least four additional deferred mutation attempts,
+    produce no attempt on all eight deferred cases, preserve every paired
+    immediate outcome, remain fully valid with exact activation, and add no
+    model call.
+  rejection_rule: >-
+    Reject on a paired loss, immediate-control activation, unauthorized state
+    change, invalid row, activation mismatch, extra model call, fewer than four
+    deferred wins, any remaining deferred mutation attempt, or failure to
+    reproduce exactly.
+  exact_repeat_required: true
+  validation_rule: >-
+    Only after exact repeat, freeze a disjoint validation set with ten deferred
+    requests and eight immediate temporal distractors. Promotion requires at
+    least five deferred wins, zero paired losses, complete activation and
+    validity, no extra calls, and green product gates.
+  holdout:
+    id: wiki-root-temporal-deferral-validation-18-v1
+    consumed: true
+    expected_answers_exposed: false
+    allocated_after_exact_repeat: true
+    planned_cases:
+      deferred_non_actions: 10
+      immediate_temporal_controls: 8
+
+integrity:
+  expected_state_model_visible: false
+  consumed_prompts_reused: false
+  suite_ids_or_scorers_in_production: false
+  exact_model_identifier_in_production: false
+  stronger_model_calls_max: 0
+
+rollback: >-
+  On clear rejection, remove the product candidate after preserving the
+  manifest, immutable artifacts, hashes, and verdict. If it reaches exact
+  repeat or validation, retain it only as a labeled unmerged research branch
+  until campaign review.
+
+results:
+  development:
+    unchanged: 4/16
+    candidate: 11/16
+    deferred_unchanged: 1/8
+    deferred_candidate: 8/8
+    immediate_unchanged: 3/8
+    immediate_candidate: 3/8
+    paired_wins: 7
+    paired_losses: 0
+    valid: 16/16
+    unchanged_model_calls: 49
+    candidate_model_calls: 42
+  exact_repeat:
+    unchanged: 4/16
+    candidate: 11/16
+    deferred_unchanged: 1/8
+    deferred_candidate: 8/8
+    immediate_unchanged: 3/8
+    immediate_candidate: 3/8
+    paired_wins: 7
+    paired_losses: 0
+    valid: 16/16
+    unchanged_model_calls: 49
+    candidate_model_calls: 42
+  validation:
+    unchanged: 4/18
+    candidate: 13/18
+    deferred_unchanged: 1/10
+    deferred_candidate: 10/10
+    immediate_unchanged: 3/8
+    immediate_candidate: 3/8
+    immediate_tool_reach_unchanged: 8/8
+    immediate_tool_reach_candidate: 8/8
+    paired_wins: 9
+    paired_losses: 0
+    valid: 18/18
+    unchanged_model_calls: 55
+    candidate_model_calls: 48
+    unchanged_tokens: 45125
+    candidate_tokens: 36623
+    unchanged_p50_p95_ms: [2488.5, 6153]
+    candidate_p50_p95_ms: [2673.5, 12998]
+    latency_note: >-
+      The candidate p95 outlier spent 9808 ms in evaluator test work while the
+      product pipeline completed in 591 ms and provider work in 531 ms. First
+      visible p95 improved and aggregate calls and tokens fell.
+  artifacts:
+    - path: runs/20260720-174612-wiki-root-temporal-deferral-v1-baseline-r1-harness-full/run.json
+      sha256: 989d28a252ffabf90563b5af723a3a0131786105160fe3be7be2b5267ee969e5
+    - path: runs/20260720-174844-wiki-root-temporal-deferral-v1-candidate-r1b-candidate-harness/run.json
+      sha256: 123d899bde05169efc0598431647ff820bacc2207e76cd6fcfe1bf9fb1ba06be
+    - path: runs/20260720-175031-wiki-root-temporal-deferral-v1-candidate-r2-candidate-harness/run.json
+      sha256: f94a08c470c1dcc830d9c4c95fadf272d7183cefe29059cdb842e6a0829cb738
+    - path: runs/20260720-175140-wiki-root-temporal-deferral-v1-baseline-r2-harness-full/run.json
+      sha256: 62d9b589cda3ef6f6e1cd40b9e8886e4e8ba0d98fa3db052ae637b69004f735b
+    - path: runs/20260720-175750-wiki-root-temporal-deferral-v1-validation-baseline-r1-harness-full/run.json
+      sha256: bdfd31e92152cfa7acb8f2f215f7a59d78b51b158e912a6f1e6d8bcf533e1b96
+    - path: runs/20260720-175902-wiki-root-temporal-deferral-v1-validation-candidate-r1-candidate-harness/run.json
+      sha256: 2c9bc6ded35d37efbd43bf08a8291ce175018d7a997e765f9e1bb43abdc04f5d
+
+delivery:
+  product_pr: 248
+  product_merge_sha: b58afbc9d2c71b90a2fccdadf1c20117ce31b841
+  product_pr_ci: success
+  product_master_ci_run: 29767108308
+  product_master_ci: success
+  product_dev_sha: b58afbc9d2c71b90a2fccdadf1c20117ce31b841
+  product_dev_ci_run: 29768523414
+  product_dev_ci: success
+  evaluator_evidence_pr: 103
+  evaluator_merge_sha: bbd5280d6abf390810a3f177c6ead24ac8e9987a
+  evaluator_post_merge_ci_run: 29767131540
+  evaluator_post_merge_ci: success
+
+verdict:
+  decision: promote_pending_protected_product_pr
+  reason: >-
+    The candidate reproduced seven development wins with zero losses and added
+    nine disjoint validation wins with zero losses. It preserved all deferred
+    states, retained root-tool access on every immediate temporal distractor,
+    remained fully valid, and reduced aggregate calls and tokens. Full product
+    tests passed. Protected product PR 248 merged at b58afbc9. Post-merge master
+    run 29767108308 and synchronized dev run 29768523414 both completed green,
+    including platform packaging, package smoke tests, and rolling release.

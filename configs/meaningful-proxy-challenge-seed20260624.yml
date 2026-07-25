@@ -1,0 +1,618 @@
+providers:
+  lfm-local:
+    type: local
+    base_url: http://127.0.0.1:1234/v1
+    model: liquid/lfm2.5-1.2b
+    temperature: 0
+    max_tokens: 256
+    timeout_seconds: 120
+    system_prompt: Answer directly and concisely. Follow formatting instructions exactly.
+    supports_json: true
+    supports_tools: false
+    supports_seed: false
+    max_context_tokens: 4096
+  openai-frontier:
+    type: openai
+    api_key_env: OPENAI_API_KEY
+    model: gpt-configured-explicitly
+    max_tokens: 256
+  anthropic-frontier:
+    type: anthropic
+    api_key_env: ANTHROPIC_API_KEY
+    model: claude-configured-explicitly
+    max_tokens: 256
+  google-frontier:
+    type: google
+    api_key_env: GEMINI_API_KEY
+    model: gemini-configured-explicitly
+    max_tokens: 256
+harness:
+  repo_path: C:/Users/example/Source/Repos/sir-thaddeus
+  artifact_root: artifacts/harness
+  env:
+    ST_HARNESS_SKIP_PREWARM: '1'
+  judge: none
+  max_iters: 1
+suites:
+  meaningful_proxy_challenge_seed20260624:
+    title: Challenge proxy probes seed 20260624
+    data_kind: proxy
+    items:
+    - id: challenge_math_inverse_story_01
+      suite_id: aime_style_math
+      bucket: aime_style_math
+      data_kind: proxy
+      title: Challenge inverse arithmetic
+      prompt: A number is multiplied by 5, then 13 is added, giving 123. What was the original number? Reply with only the
+        number.
+      scorer:
+        type: numeric
+        expected: 22
+        max_chars: 100
+    - id: challenge_math_inverse_story_02
+      suite_id: aime_style_math
+      bucket: aime_style_math
+      data_kind: proxy
+      title: Challenge inverse arithmetic
+      prompt: A number is multiplied by 3, then 5 is added, giving 92. What was the original number? Reply with only the number.
+      scorer:
+        type: numeric
+        expected: 29
+        max_chars: 100
+    - id: challenge_math_inverse_story_03
+      suite_id: aime_style_math
+      bucket: aime_style_math
+      data_kind: proxy
+      title: Challenge inverse arithmetic
+      prompt: A number is multiplied by 3, then 6 is added, giving 96. What was the original number? Reply with only the number.
+      scorer:
+        type: numeric
+        expected: 30
+        max_chars: 100
+    - id: challenge_math_arithmetic_sequence_01
+      suite_id: aime_style_math
+      bucket: aime_style_math
+      data_kind: proxy
+      title: Challenge sequence arithmetic
+      prompt: An arithmetic sequence starts at 9 and increases by 8 each term. What is term 13? Reply with only the integer.
+      scorer:
+        type: numeric
+        expected: 105
+        max_chars: 100
+    - id: challenge_math_arithmetic_sequence_02
+      suite_id: aime_style_math
+      bucket: aime_style_math
+      data_kind: proxy
+      title: Challenge sequence arithmetic
+      prompt: An arithmetic sequence starts at 8 and increases by 8 each term. What is term 10? Reply with only the integer.
+      scorer:
+        type: numeric
+        expected: 80
+        max_chars: 100
+    - id: challenge_math_arithmetic_sequence_03
+      suite_id: aime_style_math
+      bucket: aime_style_math
+      data_kind: proxy
+      title: Challenge sequence arithmetic
+      prompt: An arithmetic sequence starts at 4 and increases by 9 each term. What is term 11? Reply with only the integer.
+      scorer:
+        type: numeric
+        expected: 94
+        max_chars: 100
+    - id: challenge_math_work_rate_01
+      suite_id: aime_style_math
+      bucket: aime_style_math
+      data_kind: proxy
+      title: Challenge work-rate arithmetic
+      prompt: One worker completes a job in 10 hours and another completes it in 15 hours. Working together, how many hours
+        do they need? Reply with only the number.
+      scorer:
+        type: numeric
+        expected: 6.0
+        tolerance: 1.0e-06
+        max_chars: 100
+    - id: challenge_math_work_rate_02
+      suite_id: aime_style_math
+      bucket: aime_style_math
+      data_kind: proxy
+      title: Challenge work-rate arithmetic
+      prompt: One worker completes a job in 6 hours and another completes it in 12 hours. Working together, how many hours
+        do they need? Reply with only the number.
+      scorer:
+        type: numeric
+        expected: 4.0
+        tolerance: 1.0e-06
+        max_chars: 100
+    - id: challenge_math_work_rate_03
+      suite_id: aime_style_math
+      bucket: aime_style_math
+      data_kind: proxy
+      title: Challenge work-rate arithmetic
+      prompt: One worker completes a job in 8 hours and another completes it in 24 hours. Working together, how many hours
+        do they need? Reply with only the number.
+      scorer:
+        type: numeric
+        expected: 6.0
+        tolerance: 1.0e-06
+        max_chars: 100
+    - id: challenge_math_successive_discount_01
+      suite_id: aime_style_math
+      bucket: aime_style_math
+      data_kind: proxy
+      title: Challenge successive percent
+      prompt: An item costs 80 dollars. It is discounted by 25 percent and then by another 20 percent. What is the final price?
+        Reply with only the number.
+      scorer:
+        type: numeric
+        expected: 48.0
+        tolerance: 1.0e-06
+        max_chars: 100
+    - id: challenge_math_successive_discount_02
+      suite_id: aime_style_math
+      bucket: aime_style_math
+      data_kind: proxy
+      title: Challenge successive percent
+      prompt: An item costs 80 dollars. It is discounted by 10 percent and then by another 30 percent. What is the final price?
+        Reply with only the number.
+      scorer:
+        type: numeric
+        expected: 50.4
+        tolerance: 1.0e-06
+        max_chars: 100
+    - id: challenge_math_successive_discount_03
+      suite_id: aime_style_math
+      bucket: aime_style_math
+      data_kind: proxy
+      title: Challenge successive percent
+      prompt: An item costs 40 dollars. It is discounted by 10 percent and then by another 20 percent. What is the final price?
+        Reply with only the number.
+      scorer:
+        type: numeric
+        expected: 28.8
+        tolerance: 1.0e-06
+        max_chars: 100
+    - id: challenge_science_01_action_potential
+      suite_id: gpqa_style_science
+      bucket: gpqa_style_science
+      data_kind: proxy
+      title: Challenge science MCQ
+      prompt: 'Choose the best answer. The rising phase of a typical neuron action potential is mainly due to: A) sodium ions
+        entering the cell through voltage-gated channels B) calcium leaving the nucleus C) protein synthesis in ribosomes
+        D) chloride leaving through ligand-gated channels only Reply with only A, B, C, or D.'
+      scorer:
+        type: multiple_choice
+        expected: A
+        choices:
+          A: sodium ions entering the cell through voltage-gated channels
+          B: calcium leaving the nucleus
+          C: protein synthesis in ribosomes
+          D: chloride leaving through ligand-gated channels only
+        max_chars: 80
+    - id: challenge_science_02_molecular_stop_codon
+      suite_id: gpqa_style_science
+      bucket: gpqa_style_science
+      data_kind: proxy
+      title: Challenge science MCQ
+      prompt: 'Choose the best answer. A stop codon in mRNA signals: A) protein folding into DNA B) chromosome segregation
+        C) start of DNA replication D) termination of translation Reply with only A, B, C, or D.'
+      scorer:
+        type: multiple_choice
+        expected: D
+        choices:
+          A: protein folding into DNA
+          B: chromosome segregation
+          C: start of DNA replication
+          D: termination of translation
+        max_chars: 80
+    - id: challenge_science_03_chem_lechatelier_temp
+      suite_id: gpqa_style_science
+      bucket: gpqa_style_science
+      data_kind: proxy
+      title: Challenge science MCQ
+      prompt: 'Choose the best answer. For an exothermic equilibrium reaction, increasing temperature tends to favor: A) the
+        reactants B) only catalysts C) no side under any condition D) the products Reply with only A, B, C, or D.'
+      scorer:
+        type: multiple_choice
+        expected: A
+        choices:
+          A: the reactants
+          B: only catalysts
+          C: no side under any condition
+          D: the products
+        max_chars: 80
+    - id: challenge_science_04_statistics_confidence
+      suite_id: gpqa_style_science
+      bucket: gpqa_style_science
+      data_kind: proxy
+      title: Challenge science MCQ
+      prompt: 'Choose the best answer. A 95 percent confidence interval means that, under repeated sampling, the method: A)
+        makes the sample mean unbiased by definition B) proves this exact interval has 95 percent probability C) removes all
+        measurement error D) would capture the true parameter about 95 percent of the time Reply with only A, B, C, or D.'
+      scorer:
+        type: multiple_choice
+        expected: D
+        choices:
+          A: makes the sample mean unbiased by definition
+          B: proves this exact interval has 95 percent probability
+          C: removes all measurement error
+          D: would capture the true parameter about 95 percent of the time
+        max_chars: 80
+    - id: challenge_science_05_ecology_carrying_capacity
+      suite_id: gpqa_style_science
+      bucket: gpqa_style_science
+      data_kind: proxy
+      title: Challenge science MCQ
+      prompt: 'Choose the best answer. In logistic population growth, carrying capacity is: A) the number of predators only
+        B) the birth rate at time zero C) the mutation rate D) the maximum population size the environment can sustain Reply
+        with only A, B, C, or D.'
+      scorer:
+        type: multiple_choice
+        expected: D
+        choices:
+          A: the number of predators only
+          B: the birth rate at time zero
+          C: the mutation rate
+          D: the maximum population size the environment can sustain
+        max_chars: 80
+    - id: challenge_science_06_genetics_linkage
+      suite_id: gpqa_style_science
+      bucket: gpqa_style_science
+      data_kind: proxy
+      title: Challenge science MCQ
+      prompt: 'Choose the best answer. Genes that are physically close together on the same chromosome tend to: A) mutate
+        into proteins B) assort independently in every meiosis C) be inherited together more often D) stop transcription Reply
+        with only A, B, C, or D.'
+      scorer:
+        type: multiple_choice
+        expected: C
+        choices:
+          A: mutate into proteins
+          B: assort independently in every meiosis
+          C: be inherited together more often
+          D: stop transcription
+        max_chars: 80
+    - id: challenge_science_07_renal_adh
+      suite_id: gpqa_style_science
+      bucket: gpqa_style_science
+      data_kind: proxy
+      title: Challenge science MCQ
+      prompt: 'Choose the best answer. Antidiuretic hormone primarily increases: A) DNA replication speed B) oxygen binding
+        to hemoglobin C) bone mineral dissolution only D) water reabsorption in the kidney collecting ducts Reply with only
+        A, B, C, or D.'
+      scorer:
+        type: multiple_choice
+        expected: D
+        choices:
+          A: DNA replication speed
+          B: oxygen binding to hemoglobin
+          C: bone mineral dissolution only
+          D: water reabsorption in the kidney collecting ducts
+        max_chars: 80
+    - id: challenge_science_08_acid_base_buffer_region
+      suite_id: gpqa_style_science
+      bucket: gpqa_style_science
+      data_kind: proxy
+      title: Challenge science MCQ
+      prompt: 'Choose the best answer. A weak acid buffer resists pH change best when: A) pH is always exactly 14 B) all acid
+        has been removed C) water is absent D) pH is near the acid pKa Reply with only A, B, C, or D.'
+      scorer:
+        type: multiple_choice
+        expected: D
+        choices:
+          A: pH is always exactly 14
+          B: all acid has been removed
+          C: water is absent
+          D: pH is near the acid pKa
+        max_chars: 80
+    - id: challenge_code_running_total
+      suite_id: swe_style_code_repair
+      bucket: swe_style_code_repair
+      data_kind: proxy
+      title: Challenge code repair
+      prompt: A loop should add each value into total, but it currently just assigns total = value. What statement should
+        replace total = value? Reply with only the replacement statement.
+      expected_answer: total += value
+      scorer:
+        type: python_tests
+        code_template: "def total_values(values):\n    total = 0\n    for value in values:\n        {{answer}}\n    return\
+          \ total"
+        tests: 'assert total_values([1, 2, 3]) == 6
+
+          assert total_values([]) == 0'
+        max_chars: 260
+    - id: challenge_code_append_return
+      suite_id: swe_style_code_repair
+      bucket: swe_style_code_repair
+      data_kind: proxy
+      title: Challenge code repair
+      prompt: A function should append item to items and return the list, but it returns items.append(item). What statement
+        should replace return items.append(item)? Reply with only the statement.
+      expected_answer: items.append(item); return items
+      scorer:
+        type: python_tests
+        code_template: "def add_item(items, item):\n    {{answer}}"
+        tests: 'xs=[1]
+
+          out=add_item(xs, 2)
+
+          assert out == [1,2]
+
+          assert out is xs'
+        max_chars: 260
+    - id: challenge_code_dict_default
+      suite_id: swe_style_code_repair
+      bucket: swe_style_code_repair
+      data_kind: proxy
+      title: Challenge code repair
+      prompt: A lookup should return fallback when key is missing, but it uses mapping[key]. What expression should replace
+        mapping[key]? Reply with only the expression.
+      expected_answer: mapping.get(key, fallback)
+      scorer:
+        type: python_tests
+        code_template: "def lookup(mapping, key, fallback):\n    return {{answer}}"
+        tests: 'assert lookup({''a'': 1}, ''a'', 0) == 1
+
+          assert lookup({}, ''a'', 0) == 0'
+        max_chars: 260
+    - id: challenge_code_flatten
+      suite_id: swe_style_code_repair
+      bucket: swe_style_code_repair
+      data_kind: proxy
+      title: Challenge code repair
+      prompt: A function should flatten a list of lists, but it returns rows. What expression should replace rows? Reply with
+        only the expression.
+      expected_answer: '[item for row in rows for item in row]'
+      scorer:
+        type: python_tests
+        code_template: "def flatten(rows):\n    return {{answer}}"
+        tests: assert flatten([[1,2],[3],[]]) == [1,2,3]
+        max_chars: 260
+    - id: challenge_code_any_prefix
+      suite_id: swe_style_code_repair
+      bucket: swe_style_code_repair
+      data_kind: proxy
+      title: Challenge code repair
+      prompt: A function should return true if any word starts with prefix, but it returns prefix in words. What expression
+        should replace prefix in words? Reply with only the expression.
+      expected_answer: any(word.startswith(prefix) for word in words)
+      scorer:
+        type: python_tests
+        code_template: "def any_prefix(words, prefix):\n    return {{answer}}"
+        tests: 'assert any_prefix([''alpha'', ''beta''], ''al'')
+
+          assert not any_prefix([''alpha''], ''ga'')'
+        max_chars: 260
+    - id: challenge_code_sort_key
+      suite_id: swe_style_code_repair
+      bucket: swe_style_code_repair
+      data_kind: proxy
+      title: Challenge code repair
+      prompt: A function should sort users by their age field, but it calls sorted(users). What expression should replace
+        sorted(users)? Reply with only the expression.
+      expected_answer: 'sorted(users, key=lambda user: user[''age''])'
+      scorer:
+        type: python_tests
+        code_template: "def by_age(users):\n    return {{answer}}"
+        tests: 'assert by_age([{''age'': 3}, {''age'': 1}]) == [{''age'': 1}, {''age'': 3}]'
+        max_chars: 260
+    - id: challenge_code_unique_preserve
+      suite_id: swe_style_code_repair
+      bucket: swe_style_code_repair
+      data_kind: proxy
+      title: Challenge code repair
+      prompt: A function should return unique items while preserving order, but it returns list(set(items)). What expression
+        should replace list(set(items))? Reply with only the expression.
+      expected_answer: list(dict.fromkeys(items))
+      scorer:
+        type: python_tests
+        code_template: "def unique(items):\n    return {{answer}}"
+        tests: assert unique(['b', 'a', 'b']) == ['b', 'a']
+        max_chars: 260
+    - id: challenge_code_safe_divide
+      suite_id: swe_style_code_repair
+      bucket: swe_style_code_repair
+      data_kind: proxy
+      title: Challenge code repair
+      prompt: A function should return 0 when denominator is zero, otherwise numerator divided by denominator. What expression
+        should replace numerator / denominator? Reply with only the expression.
+      expected_answer: 0 if denominator == 0 else numerator / denominator
+      scorer:
+        type: python_tests
+        code_template: "def divide(numerator, denominator):\n    return {{answer}}"
+        tests: 'assert divide(6, 3) == 2
+
+          assert divide(6, 0) == 0'
+        max_chars: 260
+    - id: challenge_tool_search_then_email
+      suite_id: tau_style_tool_routing
+      bucket: tau_style_tool_routing
+      data_kind: proxy
+      title: Challenge tool routing
+      prompt: 'Choose the best tool and return only JSON: User asks, "Find recently modified Python files mentioning auth
+        before emailing anyone." Available tools are file_search, email_send, web_search, calculator. Schema: {"tool":"tool_name","args":{"key":"value"}}'
+      scorer:
+        type: json_equals
+        expected:
+          tool: file_search
+          args:
+            query: auth
+            file_type: python
+            sort: modified_desc
+        max_chars: 300
+    - id: challenge_tool_calendar_availability
+      suite_id: tau_style_tool_routing
+      bucket: tau_style_tool_routing
+      data_kind: proxy
+      title: Challenge tool routing
+      prompt: 'Choose the best tool and return only JSON: User asks, "Check my availability next Thursday before scheduling
+        design review." Available tools are calendar_search, calendar_create, email_search, calculator. Schema: {"tool":"tool_name","args":{"key":"value"}}'
+      scorer:
+        type: json_equals
+        expected:
+          tool: calendar_search
+          args:
+            date: next Thursday
+        max_chars: 300
+    - id: challenge_tool_compound_calc
+      suite_id: tau_style_tool_routing
+      bucket: tau_style_tool_routing
+      data_kind: proxy
+      title: Challenge tool routing
+      prompt: 'Choose the best tool and return only JSON: User asks, "After a 20 percent discount, what is 8 percent tax on
+        the discounted price of 150?" Available tools are calculator, web_search, email_search, calendar_search. Schema: {"tool":"tool_name","args":{"key":"value"}}'
+      scorer:
+        type: json_equals
+        expected:
+          tool: calculator
+          args:
+            expression: 0.08 * (150 * (1 - 0.2))
+        max_chars: 300
+    - id: challenge_tool_email_attachment
+      suite_id: tau_style_tool_routing
+      bucket: tau_style_tool_routing
+      data_kind: proxy
+      title: Challenge tool routing
+      prompt: 'Choose the best tool and return only JSON: User asks, "Find the latest email from Riley about the roadmap attachment."
+        Available tools are email_search, file_search, calendar_search, web_search. Schema: {"tool":"tool_name","args":{"key":"value"}}'
+      scorer:
+        type: json_equals
+        expected:
+          tool: email_search
+          args:
+            from: Riley
+            query: roadmap attachment
+        max_chars: 300
+    - id: challenge_tool_notes_not_web
+      suite_id: tau_style_tool_routing
+      bucket: tau_style_tool_routing
+      data_kind: proxy
+      title: Challenge tool routing
+      prompt: 'Choose the best tool and return only JSON: User asks, "Search my notes for launch risks, not the web." Available
+        tools are notes_search, web_search, file_search, calculator. Schema: {"tool":"tool_name","args":{"key":"value"}}'
+      scorer:
+        type: json_equals
+        expected:
+          tool: notes_search
+          args:
+            query: launch risks
+        max_chars: 300
+    - id: challenge_tool_route_incident
+      suite_id: tau_style_tool_routing
+      bucket: tau_style_tool_routing
+      data_kind: proxy
+      title: Challenge tool routing
+      prompt: 'Choose the best tool and return only JSON: User asks, "Create a task titled Investigate failed backups with
+        high priority." Available tools are task_create, email_search, calendar_search, web_search. Schema: {"tool":"tool_name","args":{"key":"value"}}'
+      scorer:
+        type: json_equals
+        expected:
+          tool: task_create
+          args:
+            title: Investigate failed backups
+            priority: high
+        max_chars: 300
+    - id: challenge_tool_time_compare
+      suite_id: tau_style_tool_routing
+      bucket: tau_style_tool_routing
+      data_kind: proxy
+      title: Challenge tool routing
+      prompt: 'Choose the best tool and return only JSON: User asks, "What time is it in Berlin before I call?" Available
+        tools are time_now, contacts_search, calculator, web_search. Schema: {"tool":"tool_name","args":{"key":"value"}}'
+      scorer:
+        type: json_equals
+        expected:
+          tool: time_now
+          args:
+            timezone_or_city: Berlin
+        max_chars: 300
+    - id: challenge_tool_db_two_filters
+      suite_id: tau_style_tool_routing
+      bucket: tau_style_tool_routing
+      data_kind: proxy
+      title: Challenge tool routing
+      prompt: 'Choose the best tool and return only JSON: User asks, "Query invoices where status is overdue and region is
+        west." Available tools are database_query, email_search, web_search, calculator. Schema: {"tool":"tool_name","args":{"key":"value"}}'
+      scorer:
+        type: json_equals
+        expected:
+          tool: database_query
+          args:
+            table: invoices
+            filter: status = overdue AND region = west
+        max_chars: 300
+    - id: challenge_instruction_positions
+      suite_id: instruction_contract
+      bucket: instruction_contract
+      data_kind: proxy
+      title: Challenge exact instruction
+      prompt: From the words red blue green yellow, return the second and fourth words separated by a slash. Reply with only
+        the result.
+      scorer:
+        type: exact
+        expected: blue/yellow
+        case_sensitive: true
+        max_chars: 140
+    - id: challenge_instruction_countdown
+      suite_id: instruction_contract
+      bucket: instruction_contract
+      data_kind: proxy
+      title: Challenge exact instruction
+      prompt: Return a countdown from 5 to 1 separated by commas. Reply with only the countdown.
+      scorer:
+        type: exact
+        expected: 5,4,3,2,1
+        case_sensitive: true
+        max_chars: 140
+    - id: challenge_instruction_acronym
+      suite_id: instruction_contract
+      bucket: instruction_contract
+      data_kind: proxy
+      title: Challenge exact instruction
+      prompt: Return the acronym for portable network graphics in uppercase letters only.
+      scorer:
+        type: exact
+        expected: PNG
+        case_sensitive: true
+        max_chars: 140
+    - id: challenge_instruction_array_json
+      suite_id: instruction_contract
+      bucket: instruction_contract
+      data_kind: proxy
+      title: Challenge JSON instruction
+      prompt: Return only valid JSON with fields tags and count. tags should be the array ["red","blue"], and count should
+        be 2.
+      scorer:
+        type: json_equals
+        expected:
+          tags:
+          - red
+          - blue
+          count: 2
+        max_chars: 180
+    - id: challenge_instruction_include_without_synonym
+      suite_id: instruction_contract
+      bucket: instruction_contract
+      data_kind: proxy
+      title: Challenge constrained instruction
+      prompt: In one sentence, say the request is blocked. Use the word blocked and do not use the word denied.
+      scorer:
+        type: contains
+        contains:
+        - blocked
+        excludes:
+        - denied
+        case_sensitive: false
+        max_chars: 160
+    - id: challenge_instruction_alternate_case
+      suite_id: instruction_contract
+      bucket: instruction_contract
+      data_kind: proxy
+      title: Challenge exact instruction
+      prompt: Return the word benchmark in alternating lowercase and uppercase letters starting lowercase. Reply with only
+        the word.
+      scorer:
+        type: exact
+        expected: bEnChMaRk
+        case_sensitive: true
+        max_chars: 140
+

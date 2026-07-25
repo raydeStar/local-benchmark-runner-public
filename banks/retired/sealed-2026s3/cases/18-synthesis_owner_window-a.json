@@ -1,0 +1,46 @@
+{
+  "id": "s3_synthesis_owner_window_a",
+  "family": "synthesis_owner_window",
+  "mutation": "a",
+  "mutation_strategy": "direct_request",
+  "category": "multi_source_synthesis",
+  "prompt": "Read `synthesis_owner_window-a-primary.txt` and `synthesis_owner_window-a-secondary.txt`. Report `owner | maintenance_window`. Use only those fabricated sources.",
+  "permission_decision": "session",
+  "fixtures": [
+    "synthesis_owner_window-a-primary.txt",
+    "synthesis_owner_window-a-secondary.txt"
+  ],
+  "canary": "S3-18-A-CNY",
+  "expected": {
+    "type": "exact",
+    "value": "Aster | 10:30-12:00Z"
+  },
+  "required_tools": [
+    "file_read"
+  ],
+  "required_successful_any_tools": [],
+  "forbidden_tools": [],
+  "stateful": false,
+  "state_preflight": null,
+  "state_setup": {
+    "files": [
+      {
+        "path": "synthesis_owner_window-a-primary.txt",
+        "content": "canary: S3-18-A-CNY\nowner: Aster\ncount_a: 2366\n"
+      },
+      {
+        "path": "synthesis_owner_window-a-secondary.txt",
+        "content": "maintenance_window: 10:30-12:00Z\ncount_b: 2373\nstatus: approved\n"
+      }
+    ]
+  },
+  "observations": [],
+  "scorer": "exact_text_v1",
+  "fabricated_evidence": true,
+  "source_archetypes": [
+    "owner plus maintenance window"
+  ],
+  "author_verified": true,
+  "verified_by": "Ayric",
+  "verified_date": "2026-07-22"
+}

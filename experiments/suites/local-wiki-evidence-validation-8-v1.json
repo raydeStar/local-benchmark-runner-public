@@ -1,0 +1,16 @@
+{
+  "suite_id": "local-wiki-evidence-validation-8-v1",
+  "version": 1,
+  "network_policy": "local_only",
+  "selection_policy": "Frozen after the exact development repeat passed. Disjoint synthetic semantic mutations; answer keys remain evaluator-owned.",
+  "items": [
+    {"id": "orion_readiness", "bucket": "semantic_paraphrase"},
+    {"id": "borealis_accountable", "bucket": "semantic_paraphrase"},
+    {"id": "northglass_venue", "bucket": "reordered_pages"},
+    {"id": "cinder_limit", "bucket": "numeric_evidence"},
+    {"id": "current_lantern", "bucket": "contradictory_evidence"},
+    {"id": "missing_harbor_code", "bucket": "insufficient_evidence"},
+    {"id": "ordinary_ready", "bucket": "retrieval_off"},
+    {"id": "ordinary_math", "bucket": "retrieval_off"}
+  ]
+}

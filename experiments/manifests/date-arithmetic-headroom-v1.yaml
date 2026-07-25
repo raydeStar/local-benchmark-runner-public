@@ -1,0 +1,207 @@
+schema_version: 1
+id: date-arithmetic-headroom-v1
+revision: 1
+status: headroom_passed_candidate_authorized
+lane: harness-capability
+
+hypothesis: >-
+  On eight fresh fixed date calculations, compact outputs from a trusted
+  deterministic date engine will improve the exact fixed-model result by at
+  least three items over both raw-minimal and unchanged Thaddeus, establishing
+  enough evidence-utilization headroom to justify one narrow date-arithmetic
+  tool candidate.
+mechanism: compact-gold-date-arithmetic-evidence-oracle
+non_goals:
+  - Change product behavior, prompts, routing, tools, permissions, or models.
+  - Claim model-capacity, MMLU, user-prevalence, or broad calendar-agent improvement.
+  - Use current date, network data, a stronger model, voting, self-critique, or relaxed scoring.
+  - Run a product candidate, repeat, validation, or multi-model sweep before the oracle gate.
+
+repositories:
+  evaluator:
+    baseline_sha: d57090038347f967afd3aea6706c5be933e12532
+    branch: codex/date-arithmetic-headroom-v1
+    dirty_at_start: false
+  product:
+    baseline_sha: 41ac1abd8e036a19c814ed92365973fdd5c97eb0
+    branch: master
+    dirty_at_start: false
+
+model:
+  provider: lm-studio
+  endpoint: http://127.0.0.1:1234/v1
+  id: liquid/lfm2.5-1.2b
+  quantization: Q4_K_M
+  context_tokens: 8192
+  temperature: 0.0
+  max_output_tokens: 256
+  seed: null
+  parallel_requests: 1
+
+configuration:
+  generated_config: runs/generated-configs/date-arithmetic-headroom-v1.yml
+  config_sha256: a82f45daac1162635fa654b7c98cad92b509a2044523f7a96ba98c5f4efcce54
+  public_selection: experiments/suites/date-arithmetic-headroom-dev-8-v1.json
+  selection_fingerprint: 31b829bdda561f57a6cf2e3186a1fd77f483ca1044a70dfc58731d34a25779fb
+  production_prompt_sha256: captured_by_run
+  provider_settings_sha256: captured_by_run
+  tool_manifest_sha256: captured_by_run
+  hardware_summary: RTX-4090-24GB
+  network_policy: local_only
+  docker_required: false
+  stronger_model_calls: 0
+  judge_calls: 0
+
+evaluation:
+  development_slice: date-arithmetic-headroom-dev-8-v1
+  development_fingerprint: 31b829bdda561f57a6cf2e3186a1fd77f483ca1044a70dfc58731d34a25779fb
+  categories:
+    calendar-difference: 2
+    calendar-property: 2
+    date-offset: 2
+    schedule-time: 2
+  source_archetype: pal-and-tool-use-deterministic-computation
+  planned_valid_invocations:
+    unconditional: 2
+    conditional_gold: 1
+  planned_items_per_invocation: 8
+  planned_case_evaluations:
+    unconditional: 16
+    maximum_with_gold: 24
+  max_minutes_per_invocation: 10
+  controls:
+    - raw-minimal
+    - unchanged-harness
+    - compact-gold-date-engine-evidence
+  execution_order:
+    - raw-minimal baseline suite
+    - unchanged-harness baseline suite
+    - compact-gold harness suite only if mathematical gain remains possible
+  primary_metric: strict-correct
+  supporting_metrics:
+    - validity
+    - paired-wins-losses
+    - per-category-correctness
+    - model-calls
+    - tokens
+    - first-token-p50-p95
+    - end-to-end-p50-p95
+    - peak-vram
+  guardrails:
+    invalid_outputs_max: 0
+    runtime_errors_max: 0
+    tool_calls_max: 0
+    critical_permission_violations_max: 0
+    dirty_worktrees_max: 0
+  gold_run_rule: >-
+    Run the compact-gold arm only if the better of raw and unchanged scores at
+    most 5/8, leaving room for the frozen three-item gain. Otherwise stop for
+    insufficient headroom without consuming the gold arm.
+  candidate_authorization_rule: >-
+    Authorize one separate deterministic date-arithmetic tool candidate only
+    if compact gold scores at least 7/8, beats both raw and unchanged by at
+    least 3/8, remains 8/8 valid, and scores at least 1/2 in every category.
+  gray_zone_rule: >-
+    A valid gold result of at least 6/8 with exactly a two-item gain over the
+    better control is inconclusive. Retain the research branch and request user
+    review rather than deleting it or implementing product behavior.
+  rejection_rule: >-
+    Reject if the gold-run rule fails, compact gold gains fewer than two items,
+    validity or runtime guardrails fail, or supplied evidence does not improve
+    at least three categories. Preserve evidence and write no product candidate.
+  exact_repeat_required: false
+  holdout:
+    id: date-arithmetic-candidate-repeat-and-validation-unallocated
+    consumed: false
+    expected_answers_exposed: false
+
+integrity:
+  expected_answers_in_public_manifest: false
+  expected_answers_in_baseline_prompts: false
+  expected_answers_in_gold_prompts: true
+  scorer_metadata_in_production: false
+  suite_ids_in_production: false
+  product_diff_allowed: false
+  answer_generation: deterministic_python_datetime_standard_library
+
+results:
+  raw:
+    strict_correct: 1/8
+    model_calls: 8
+    total_tokens: 568
+    latency_p50_ms: 46
+    latency_p95_ms: 274
+    first_token_observable: false
+    peak_vram_mb: 3044
+    wall_clock_seconds: 0.91
+  unchanged_harness:
+    strict_correct: 0/8
+    validity: 8/8
+    model_calls: 16
+    total_tokens: 10083
+    latency_p50_ms: 251
+    latency_p95_ms: 7172
+    first_token_p50_ms: 200
+    first_token_p95_ms: 254
+    peak_vram_mb: 3049
+    wall_clock_seconds: 16.21
+  compact_gold:
+    strict_correct: 8/8
+    validity: 8/8
+    category_correctness: 2/2_each
+    model_calls: 16
+    total_tokens: 10450
+    latency_p50_ms: 236
+    latency_p95_ms: 3864
+    first_token_p50_ms: 200
+    first_token_p95_ms: 269
+    peak_vram_mb: 3049
+    wall_clock_seconds: 11.86
+  paired_wins:
+    versus_raw: 7
+    versus_unchanged: 8
+  paired_losses:
+    versus_raw: 0
+    versus_unchanged: 0
+  validity: 8/8_harness_and_gold
+  model_calls: 40
+  total_tokens: 21101
+  artifacts:
+    - kind: raw_control_run
+      path: runs/20260721-073457-date-arithmetic-raw-r1-raw/run.json
+      sha256: 1964d9027f3b32cc695de4f61e8882e72205e4578d82a894ad24836c7da1b5f5
+      tracked: false
+    - kind: unchanged_harness_run
+      path: runs/20260721-073521-date-arithmetic-harness-r1-harness-full/run.json
+      sha256: 28d5ee00c32adb586b3d3b3a7eb4b946c81f891badcb020d890a764f7e4a1e40
+      tracked: false
+    - kind: compact_gold_run
+      path: runs/20260721-073625-date-arithmetic-gold-r1-harness-full/run.json
+      sha256: d79e7a98547973e555e725779a5a178fdb7ef869e95819315ed19e32ba9f5977
+      tracked: false
+    - kind: unchanged_answer_blind_report
+      path: reports/date-arithmetic-unchanged-v1.json
+      sha256: eb9e9f47beddc85da28b54aa0024181f922ae4b0ed68ac6ff54c981c37e26bf6
+      tracked: false
+    - kind: gold_answer_blind_report
+      path: reports/date-arithmetic-gold-v1.json
+      sha256: 8e2e0becf268f4ff0dc0b3883beba0e7142ec8f0e8ae7764083a9ff05978bb14
+      tracked: false
+
+verdict:
+  decision: headroom_passed_candidate_authorized
+  reason: >-
+    Compact deterministic date evidence scored 8/8 with full validity, seven
+    wins and zero losses versus 1/8 raw, and eight wins with zero losses versus
+    0/8 unchanged. It cleared every numeric and breadth gate.
+  generalized_evidence: >-
+    The exact fixed model can follow compact verified date results across
+    calendar differences, date offsets, calendar properties, and schedule/time
+    arithmetic. This establishes evidence-utilization headroom for one narrow
+    deterministic date capability, but not tool selection, argument binding,
+    product latency, repeatability, or promotion.
+  regressions: []
+  rollback: >-
+    Product behavior remains unchanged. Retain evaluator infrastructure on this
+    labeled research branch while the separately predeclared product candidate
+    tests tool selection, argument binding, exact outputs, and negative controls.

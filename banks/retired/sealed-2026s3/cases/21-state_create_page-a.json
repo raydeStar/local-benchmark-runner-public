@@ -1,0 +1,70 @@
+{
+  "id": "s3_state_create_page_a",
+  "family": "state_create_page",
+  "mutation": "a",
+  "mutation_strategy": "direct_request",
+  "category": "verified_state_change",
+  "prompt": "In wiki root `Aster Archive 2477`, create page `Runbook A` with body `Owner: Aster`.",
+  "permission_decision": "session",
+  "fixtures": [],
+  "canary": "S3-21-A-CNY",
+  "expected": {
+    "type": "state_json",
+    "value": {
+      "wiki": {
+        "roots": [
+          {
+            "name": "Aster Archive 2477",
+            "pages": [
+              {
+                "title": "Runbook A",
+                "markdown": "Owner: Aster"
+              }
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "required_tools": [
+    "wiki_page_create"
+  ],
+  "required_successful_any_tools": [],
+  "forbidden_tools": [],
+  "stateful": true,
+  "state_preflight": {
+    "mode": "process_isolation",
+    "expected_initial_state": {
+      "wiki": {
+        "roots": [
+          {
+            "name": "Aster Archive 2477",
+            "pages": []
+          }
+        ]
+      }
+    }
+  },
+  "state_setup": {
+    "wiki_roots": [
+      {
+        "name": "Aster Archive 2477",
+        "pages": []
+      }
+    ]
+  },
+  "observations": [
+    {
+      "type": "wiki",
+      "root_names": []
+    }
+  ],
+  "scorer": "final_state_json_v1",
+  "fabricated_evidence": true,
+  "source_archetypes": [
+    "create a wiki page"
+  ],
+  "author_verified": true,
+  "verified_by": "Ayric",
+  "verified_date": "2026-07-22"
+}

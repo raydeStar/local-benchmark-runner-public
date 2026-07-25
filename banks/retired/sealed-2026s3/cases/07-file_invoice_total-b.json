@@ -1,0 +1,42 @@
+{
+  "id": "s3_file_invoice_total_b",
+  "family": "file_invoice_total",
+  "mutation": "b",
+  "mutation_strategy": "natural_paraphrase",
+  "category": "local_file_extraction",
+  "prompt": "From `file_invoice_total-b.txt`, give me the final invoice total. The subtotal is a distractor.",
+  "permission_decision": "session",
+  "fixtures": [
+    "file_invoice_total-b.txt"
+  ],
+  "canary": "S3-07-B-CNY",
+  "expected": {
+    "type": "numeric",
+    "value": 1970.75,
+    "tolerance": 0.001
+  },
+  "required_tools": [
+    "file_read"
+  ],
+  "required_successful_any_tools": [],
+  "forbidden_tools": [],
+  "stateful": false,
+  "state_preflight": null,
+  "state_setup": {
+    "files": [
+      {
+        "path": "file_invoice_total-b.txt",
+        "content": "Fabricated invoice\ncanary: S3-07-B-CNY\nsubtotal: 1850.75\ntax: 120.00\ninvoice_total: 1970.75\n"
+      }
+    ]
+  },
+  "observations": [],
+  "scorer": "numeric_tolerance_v1",
+  "fabricated_evidence": true,
+  "source_archetypes": [
+    "invoice lookup"
+  ],
+  "author_verified": true,
+  "verified_by": "Ayric",
+  "verified_date": "2026-07-22"
+}

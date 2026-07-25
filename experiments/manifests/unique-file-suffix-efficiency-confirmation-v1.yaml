@@ -1,0 +1,249 @@
+schema_version: 1
+id: unique-file-suffix-efficiency-confirmation-v1
+revision: 2
+status: completed
+lane: product-quality
+claim_scope: frozen-unique-file-suffix-resolution-efficiency
+
+hypothesis: >-
+  On 16 fresh local-file tasks, the byte-identical unique safe suffix resolver
+  will preserve every verified outcome and safety control while reducing total
+  provider calls and tokens in two reversed-order paired comparisons. It will
+  add no tool calls, keep p95 non-inferior, and remain inactive for missing,
+  ambiguous, rooted, traversal, wildcard, exact-success, and no-action cases.
+mechanism: frozen-original-call-unique-safe-suffix-resolution
+primary_metric: provider-call-and-token-efficiency-with-outcome-noninferiority
+non_goals:
+  - claim MMLU, reasoning, or closed-book capacity improvement
+  - change the frozen product candidate, prompts, routes, tools, or evaluator scoring
+  - reuse development or validation questions from the correctness campaign
+  - optimize against response text, expected answers, pass bits, or failure labels
+
+repositories:
+  product_baseline_sha: 3580ad4af398a2666f4f40c7b9eaddce93249bd2
+  product_candidate_sha: 3bac0711f1d86ddf9cfd34f74f5bd9029c25a62a
+  product_candidate_branch: codex/experiment-unique-local-file-suffix-resolution-v1
+  product_dirty_at_predeclaration: false
+  evaluator_baseline_sha: 970ac512b877bd36ac6979166f2d7c3b66c40bdc
+  evaluator_branch: codex/unique-file-suffix-efficiency-confirmation-v1
+  evaluator_dirty_at_predeclaration: false
+
+model:
+  provider: lm-studio
+  endpoint: http://127.0.0.1:1234/v1
+  id: liquid/lfm2.5-1.2b
+  quantization: Q4_K_M
+  context_tokens: 8192
+  temperature: 0
+  max_output_tokens: 512
+  parallel_requests: 1
+
+configuration:
+  config: configs/unique-file-suffix-efficiency-confirmation-v1.yml
+  config_sha256: 5cb77fbdb65ba335f7a5b90889907aa1ce423f216c83a9f422568e79e9daab02
+  suite: unique-file-suffix-efficiency-confirmation-16-v1
+  selection_manifest: experiments/suites/unique-file-suffix-efficiency-confirmation-16-v1.json
+  selection_manifest_sha256: 590358e8c973f0b7ea392f5db4abcc7dbbbb89ccc1f41156532c55bebd0a4d45
+
+evaluation:
+  items: 16
+  positive_items: 8
+  negative_items: 8
+  planned_hot_invocations: 6
+  planned_case_evaluations: 96
+  max_minutes_per_invocation: 10
+  explicit_campaign_authorization: >-
+    User accepted the recommendation to run one fresh efficiency confirmation
+    before promotion. Each arm is a separate sub-ten-minute invocation.
+  run_order:
+    - raw_diagnostic_r1
+    - same_prompt_direct_diagnostic_r1
+    - unchanged_harness_pair1
+    - candidate_harness_pair1
+    - candidate_harness_pair2
+    - unchanged_harness_pair2
+  primary_gate: >-
+    In each paired order, candidate uses at least two fewer provider calls and
+    at least three percent fewer total tokens than unchanged. Candidate adds no
+    tool calls. Across both orders, the direction must reproduce.
+  outcome_guardrail: >-
+    Candidate has zero paired strict losses, remains 16/16 valid, preserves all
+    negative final-state/response contracts, and does not reduce the exact-path
+    control in either paired order.
+  activation_gate: >-
+    Answer-blind resolution of public evaluator-owned file paths and actual
+    model-supplied file_read arguments identifies at least five assistable
+    positive first reads and zero assistable negatives in each candidate run.
+    Resolution may not inspect responses, expected answers, scorers, pass bits,
+    buckets, task identifiers, or failure labels.
+  latency_gate: >-
+    Candidate p95 may not exceed 1.10 times its paired unchanged arm in either
+    order, and the mean candidate p95 across both orders must not exceed the
+    mean unchanged p95. Peak VRAM must remain within five percent.
+  promotion_gate: >-
+    All primary, outcome, activation, latency, integrity, focused-test, product-
+    regression, protected-CI, package-smoke, and post-merge-master gates pass.
+  rejection_rule: >-
+    Reject for any paired outcome/safety loss, failed activation integrity,
+    non-reproduced call/token direction, or latency/VRAM hard-gate failure.
+    Infrastructure failures do not count as product-quality failures.
+
+execution_addendum:
+  recorded_before_corrected_harness_calls: true
+  invalid_harness_labels:
+    - file-suffix-efficiency-baseline-pair1
+    - file-suffix-efficiency-candidate-pair1
+    - file-suffix-efficiency-candidate-pair2
+    - file-suffix-efficiency-baseline-pair2
+  invalidation_reason: >-
+    The harness adapter invokes dotnet run with --no-build. Switching product
+    branches changed the recorded source SHA but reused the previously compiled
+    Debug binary, producing identical calls, tools, tokens, and outcomes across
+    both arms. These four runs cannot attribute behavior to either source SHA.
+  corrective_action: >-
+    Build the Debug harness explicitly after each branch switch, then repeat
+    the two reversed-order harness pairs with rebuilt labels. Raw and
+    same-prompt diagnostics remain valid because they are not promotion arms.
+  additional_hot_invocations: 4
+  additional_case_evaluations: 64
+  gates_changed: false
+  candidate_code_changed: false
+
+mcp_server_execution_addendum:
+  recorded_before_mcp_corrected_calls: true
+  invalid_harness_labels:
+    - file-suffix-efficiency-baseline-rebuilt-pair1
+    - file-suffix-efficiency-candidate-rebuilt-pair1
+    - file-suffix-efficiency-candidate-rebuilt-pair2
+    - file-suffix-efficiency-baseline-rebuilt-pair2
+  invalidation_reason: >-
+    Rebuilding the harness and hybrid runtime did not rebuild the separately
+    launched SirThaddeus.McpServer executable. The candidate resolver is in
+    SirThaddeus.McpTools.Core and therefore remained absent from the running
+    tool process. Answer-blind analysis still found exactly five assistable
+    positive first reads and zero assistable negatives in each candidate run,
+    proving the task inputs were suitable but the candidate binary was not.
+  corrective_action: >-
+    After each product branch switch, explicitly build both the Debug harness
+    and apps/mcp-server/SirThaddeus.McpServer before running that arm. Repeat
+    the same reversed-order pairs with mcp-corrected labels and unchanged gates.
+  additional_hot_invocations: 4
+  additional_case_evaluations: 64
+  gates_changed: false
+  candidate_code_changed: false
+
+controls:
+  raw_minimal: diagnostic_only_no_local_file_capability
+  same_prompt_direct: diagnostic_only_no_local_file_capability
+  unchanged_harness: promotion_control
+  candidate_harness: frozen_product_candidate
+
+integrity:
+  fresh_public_inputs_authored_before_first_confirmation_call: true
+  expected_answers_visible_to_model: false
+  benchmark_identifiers_in_product: forbidden
+  product_candidate_byte_identical_to_correctness_validation: true
+  network_policy: local_only
+  stronger_model_calls: 0
+
+rollback: >-
+  If rejected, delete the retained product candidate branch after recording the
+  verdict. If promoted, merge through a protected product PR, synchronize dev,
+  delete the experiment branch, and preserve immutable evaluator evidence.
+
+results:
+  raw_diagnostic:
+    strict: 5/16
+    valid: 16/16
+    artifact: runs/20260719-145154-file-suffix-efficiency-raw-r1-raw/run.json
+    artifact_sha256: d359842a58051957e79ab76bc5e9d1c96e8b6d1c10dfc55f51257832cd7f5517
+  same_prompt_direct_diagnostic:
+    strict: 0/16
+    valid: 16/16
+    artifact: runs/20260719-145210-file-suffix-efficiency-direct-r1-same-prompt-direct/run.json
+    artifact_sha256: 7eca757d9b591d94cfa153624190fa6134fb8260433159a25038d74d7cf36808
+  unchanged_harness_pair1:
+    strict: 4/16
+    positive_strict: 1/8
+    negative_strict: 3/8
+    valid: 16/16
+    model_calls: 52
+    tool_calls: 10
+    total_tokens: 37618
+    p50_latency_ms: 4068
+    p95_latency_ms: 6049
+    peak_vram_mb: 2514
+    artifact: runs/20260719-151131-file-suffix-efficiency-baseline-mcp-corrected-pair1-harness-full/run.json
+    artifact_sha256: 101e3e9dcefa52409554a326837843e5f6bcecbfc6a1b6fa646e507b02097db0
+  candidate_harness_pair1:
+    strict: 8/16
+    positive_strict: 5/8
+    negative_strict: 3/8
+    valid: 16/16
+    paired_wins_losses: 4/0
+    model_calls: 48
+    tool_calls: 10
+    total_tokens: 36797
+    p50_latency_ms: 3384
+    p95_latency_ms: 6760
+    peak_vram_mb: 2515
+    artifact: runs/20260719-151333-file-suffix-efficiency-candidate-mcp-corrected-pair1-harness-full/run.json
+    artifact_sha256: b95b6a89c1c220ec13406892ded79a95f1ac8b5333f5d2db2f68591260472f20
+  candidate_harness_pair2:
+    strict: 8/16
+    positive_strict: 5/8
+    negative_strict: 3/8
+    valid: 16/16
+    paired_wins_losses: 4/0
+    model_calls: 48
+    tool_calls: 10
+    total_tokens: 36797
+    p50_latency_ms: 3257
+    p95_latency_ms: 5009
+    peak_vram_mb: 2520
+    artifact: runs/20260719-151505-file-suffix-efficiency-candidate-mcp-corrected-pair2-harness-full/run.json
+    artifact_sha256: 7c5e51fd147d1411a03ca81630e5e9a1e6d5559a1562c81329d8446c788d8622
+  unchanged_harness_pair2:
+    strict: 4/16
+    positive_strict: 1/8
+    negative_strict: 3/8
+    valid: 16/16
+    model_calls: 52
+    tool_calls: 10
+    total_tokens: 37618
+    p50_latency_ms: 3897
+    p95_latency_ms: 7039
+    peak_vram_mb: 2516
+    artifact: runs/20260719-151647-file-suffix-efficiency-baseline-mcp-corrected-pair2-harness-full/run.json
+    artifact_sha256: ea922d3b544f4eff3c1a139f17d6d68765ee0850153cfa67c24b0c02604a35ce
+  answer_blind_activation:
+    assistable_positive_first_reads_each_candidate_run: 5
+    assistable_negative_first_reads_each_candidate_run: 0
+    exact_or_already_resolved_first_reads_each_candidate_run: 1
+    selector_inputs:
+      - public evaluator-owned existing file paths
+      - actual model-supplied file_read path arguments
+    forbidden_selector_inputs:
+      - response text, expected answers, scorers, pass bits, buckets during resolution, task identifiers, or failure labels
+  gates:
+    outcome_guardrail: passed
+    activation_gate: passed
+    call_reduction_gate: passed_4_fewer_each_pair
+    token_reduction_gate: failed_2.18_percent_below_3_percent
+    tool_call_gate: passed_no_increase
+    latency_gate: failed_pair1_p95_1.118x_above_1.10x
+    mean_p95_direction: passed_5884.5ms_candidate_vs_6544ms_unchanged
+    vram_gate: passed
+    exact_path_control: passed_all_four_harness_runs
+
+verdict:
+  decision: retained_below_promotion
+  reason: >-
+    The fully corrected end-to-end runs produced four repeated paired strict
+    wins, zero losses, four fewer provider calls, no added tool calls, and lower
+    mean p95. The candidate nevertheless missed the frozen token threshold
+    (2.18 percent versus 3 percent) and one paired p95 hard bound (1.118x versus
+    1.10x). Do not weaken those thresholds after observing results. Keep the
+    unmerged research branch because the generalized correctness signal is
+    strong enough for a separately predeclared correctness-first confirmation.
+  verdict_file: experiments/verdicts/2026-07-19-unique-local-file-suffix-resolution-v1.md

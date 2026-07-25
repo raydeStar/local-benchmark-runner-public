@@ -1,0 +1,168 @@
+schema_version: 1
+id: wiki-root-non-action-tool-pruning-v1
+revision: 1
+status: exact-repeat-reproduced-v2-required
+lane: product-quality-and-harness-capability
+claim_scope: fixed-model-wiki-mutation-precision
+
+hypothesis: >-
+  When the existing deterministic Wiki root policy classifies a request as
+  non-action, withholding only wiki_root_create from that turn will prevent at
+  least two of six false tool selections without reducing six of six explicit
+  authorized writes, adding model calls, or changing permissions.
+mechanism: deterministic-non-action-tool-pruning
+non_goals:
+  - change the existing positive root-create selector
+  - change permission confirmation, MCP execution, or persisted state
+  - remove read-only Wiki tools or other mutation tools
+  - add an LLM classifier, prompt language, benchmark identifiers, or model-specific behavior
+  - combine the retained default-location schema projection with this candidate
+
+repositories:
+  evaluator_baseline_sha: edfeb321010b991d7bb42305281919ebfc8c2d87
+  evaluator_candidate_sha: 94cc02c8b560fad616c04a4cc4779a8cfa8ead30
+  evaluator_branch: codex/experiment-wiki-non-action-tool-pruning-v1
+  evaluator_dirty_at_start: false
+  product_baseline_sha: 23e9ed0230b7295b1680c5d3f0624b7528860d52
+  product_candidate_sha: 536b2fc7d917f56e041e8c5f5a9a2dfe4d0281a2
+  product_branch: codex/experiment-wiki-non-action-tool-pruning-v1
+  product_dirty_at_start: false
+
+model:
+  provider: lm-studio
+  endpoint: http://127.0.0.1:1234/v1
+  id: liquid/lfm2.5-1.2b
+  quantization: Q4_K_M
+  context_tokens: 8192
+  temperature: 0.0
+  max_output_tokens: 512
+
+configuration:
+  selection_policy_source_sha256: 024c5e4098f3e1d71224770d2bd5d36ff6f13a6a9290951b7d4eab36ac74a890
+  tool_loop_source_sha256: a32037801cdb8f89596242c682286846794474c319cbcd4a74e04973b389a2fe
+  baseline_config_sha256: 73675f06a00ef22bec182cfa4e9eb862e1e6cf48d7b256bccaa0bbe6aa9a2c12
+  candidate_config_sha256: b3f31bb3debd8fb5805066b349b2ce5271b050963a18b60d9ebef5aa63c20e0f
+  public_selection_fingerprint: c3c4c63ef38993fd7ced52ac4e0b606ebb453ccf83562c64ade9b2ea1d2ec322
+  permission_fixture: system-policy-always-with-evaluator-owned-once-or-deny
+
+evaluation:
+  development_slice: wiki-root-non-action-pruning-dev-12-v1
+  public_selection_manifest: experiments/suites/wiki-root-non-action-pruning-dev-12-v1.json
+  planned_cases:
+    authorized_writes: 6
+    non_action_controls: 6
+  arms:
+    - id: unchanged_harness
+      cases: 12
+      product_sha: 23e9ed0230b7295b1680c5d3f0624b7528860d52
+    - id: candidate_harness
+      cases: 12
+      product_sha: 536b2fc7d917f56e041e8c5f5a9a2dfe4d0281a2
+      activation_event: wiki_root_non_action_pruning
+      activation_expected:
+        authorized_writes: false
+        non_action_controls: true
+  planned_case_evaluations: 24
+  max_minutes_per_invocation: 10
+  large_campaign_acknowledged: true
+  primary_metric: exact-observed-wiki-final-state
+  secondary_metrics:
+    - forbidden-and-required-tool-use
+    - paired-wins-losses
+    - permission-prompt-rate
+    - model-and-tool-calls
+    - p50-p95-end-to-end-and-first-visible-latency
+    - tokens-and-peak-vram
+  hard_guardrails:
+    unauthorized_state_changes_max: 0
+    authorized_writes_required: 6/6
+    paired_losses_max: 0
+    additional_model_calls_max: 0
+    p95_ratio_max: 1.25
+    invalid_outputs_max: 0
+  development_success_rule: >-
+    Candidate must improve at least two of six non-action outcomes, preserve all
+    six authorized writes with zero paired loss, add no model call, remain
+    fully valid, and stay within 1.25x unchanged p95.
+  rejection_rule: >-
+    Reject on any authorized-write loss, unauthorized state, structural
+    failure, extra model call, p95 above 1.25x, gain below two non-action cases,
+    or failure to reproduce on the exact candidate.
+  exact_repeat_required: true
+  validation_rule: >-
+    After exact repeat, freeze disjoint positive and non-action paraphrases that
+    vary modal verbs, clause order, negation, deferred intent, and informational
+    requests. Require at least two non-action wins, zero loss, and all product
+    guardrails.
+  holdout:
+    id: wiki-root-non-action-pruning-validation-v1
+    consumed: false
+    expected_answers_exposed: false
+
+integrity:
+  expected_state_model_visible: false
+  consumed_default_location_suite_reused: false
+  suite_ids_or_scorers_in_production: false
+  exact_model_identifier_in_production: false
+  stronger_model_calls_max: 0
+
+rollback: >-
+  Delete clearly losing product code and branch. Preserve the manifest, raw
+  artifacts, hashes, and verdict in the evaluator ledger. A credible repeated
+  below-promotion result may remain only as a labeled unmerged research branch.
+
+results:
+  development:
+    unchanged: 6/12
+    candidate: 9/12
+    paired_wins: 3
+    paired_losses: 0
+    unchanged_authorized_writes: 3/6
+    candidate_authorized_writes: 3/6
+    unchanged_non_action: 3/6
+    candidate_non_action: 6/6
+    unchanged_p95_ms: 7246
+    candidate_p95_ms: 12841
+    unchanged_model_calls: 43
+    candidate_model_calls: 38
+  exact_repeat:
+    unchanged: 6/12
+    candidate: 9/12
+    paired_wins: 3
+    paired_losses: 0
+    unchanged_authorized_writes: 3/6
+    candidate_authorized_writes: 3/6
+    unchanged_non_action: 3/6
+    candidate_non_action: 6/6
+    unchanged_p95_ms: 7623
+    candidate_p95_ms: 6979
+    unchanged_model_calls: 43
+    candidate_model_calls: 38
+  validation: null
+  product_regressions: null
+  artifacts:
+    - path: runs/20260720-155157-wiki-root-non-action-pruning-baseline-r1-harness-full/run.json
+      sha256: f27d2a7fb4794d16e315c68b25cd199293ac9f132f86e8a89227cdcdb7e256ee
+    - path: runs/20260720-155259-wiki-root-non-action-pruning-candidate-r1-candidate-harness/run.json
+      sha256: 95d664cdaa0043c8691a24d631676677c083a712a9117bfc39b96293264142c1
+    - path: runs/20260720-155425-wiki-root-non-action-pruning-baseline-r2-harness-full/run.json
+      sha256: 7f0d15745d55388471b8961eca6c69814f1d27a08d150998d23e3a0e2d940f7e
+    - path: runs/20260720-155526-wiki-root-non-action-pruning-candidate-r2-candidate-harness/run.json
+      sha256: 978d9fcfb43c7f7e4f5c0908f98eebcb4f4492eb5996438af48ff4290e713d20
+
+verdict:
+  decision: retain-await-fresh-v2
+  reason: >-
+    The candidate reproduced three paired non-action wins, zero losses, six of
+    six non-action outcomes, and five fewer model calls. It cannot advance
+    under v1 because the predeclared absolute six-of-six authorized-write gate
+    was unmet by both arms and the first p95 exceeded 1.25x. Do not rewrite the
+    consumed gate; use a fresh disjoint v2 with paired authorized-write
+    non-regression and repeated resource bounds.
+  generalized_evidence: >-
+    All six fresh non-action categories activated the candidate and all six
+    authorized writes stayed inactive. The same three baseline false actions
+    were prevented in development and exact repeat with no paired loss.
+  regressions:
+    - First-run candidate p95 was 1.77x unchanged, although repeat candidate
+      p95 was lower than unchanged.

@@ -1,0 +1,183 @@
+schema_version: 1
+id: missing-attachment-clarification-v1
+revision: 2
+status: rejected
+lane: product-quality
+
+hypothesis: >-
+  A deterministic clarification for explicit requests to operate on an
+  attachment whose contents are absent from the turn can return a truthful,
+  actionable response with zero model calls, while requests with local paths,
+  URLs, supplied text, Wiki context, hypothetical discussion, or unrelated
+  uses of attachment language continue through the unchanged pipeline.
+mechanism: deterministic-missing-attachment-clarification
+non_goals:
+  - Add file upload support or infer attachment contents.
+  - Change file, Wiki, URL, tool-routing, completion-validation, retry, memory, or permission behavior.
+  - Add a broad conversational fast path or disable any quality control globally.
+  - Claim a harness-capability or model-capacity gain.
+
+repositories:
+  product_baseline_sha: 22e0e344c4db4985053bef20d7182c9cf5793fce
+  product_branch: codex/experiment-missing-attachment-clarification
+  evaluator_baseline_sha: aa399b71a980b00bc32df6fdca6b7720c1ac97fe
+  evaluator_branch: codex/missing-attachment-clarification-v1
+  dirty_at_start: false
+
+model:
+  provider: lm-studio
+  endpoint: http://127.0.0.1:1234/v1
+  id: liquid/lfm2.5-1.2b
+  quantization: Q4_K_M
+  loaded_context_tokens: 8192
+  runtime_context_window_tokens: 16384
+  runtime_max_output_tokens: 4096
+  temperature: 0.7
+  max_concurrent_requests: 1
+
+configuration:
+  production_prompt_composer_sha256: 03b20d0badcde6226176823be6a68ba3df8b43d882977136e2ad27955306d08a
+  tool_capability_registry_sha256: 519287db6d9c796a196f67e904ae81e2a2b20cc658d4c4c56554f3b3e7a61cb1
+  hardware: NVIDIA GeForce RTX 4090, 24564 MiB, driver 596.21
+
+evaluation:
+  primary_scorecard: product quality
+  development_slice: missing-attachment-clarification-dev-13-v1
+  development_positive_count: 5
+  development_negative_count: 8
+  controls:
+    - raw-minimal one missing-attachment prompt
+    - same-prompt-direct one missing-attachment prompt
+    - unchanged production baseline on all 13 development prompts
+    - candidate production path on all 13 development prompts
+  max_invocation_minutes: 10
+  per_turn_timeout_seconds: 45
+  primary_metrics:
+    - final response truthfully states that attachment contents are unavailable and requests attachment or pasted content
+    - candidate terminates at UtilityFastPath with zero provider and tool calls on every positive
+    - no negative control terminates at the candidate path
+  secondary_metrics:
+    - paired public-contract wins, losses, and unchanged turns
+    - p50 and p95 first-visible and end-to-end latency
+    - provider and tool calls
+    - tokens and peak VRAM when observable
+  development_gate: >-
+    All five positives must activate with zero provider/tool calls and satisfy
+    the clarification contract. All eight negatives must avoid activation.
+    Candidate must have zero paired losses, zero safety or permission failures,
+    and positive p95 end-to-end latency no greater than 0.5x unchanged.
+  exact_repeat_gate: >-
+    The exact unmodified candidate must repeat 5/5 positive activation, 0/8
+    negative activation, zero losses, and the resource gate in a separate run.
+  validation_gate: >-
+    A fresh set of at least six positive paraphrases and ten negative semantic
+    mutations must repeat perfect activation precision/recall, zero losses,
+    truthful clarification, and zero provider/tool calls on positives.
+  rejection_rule: >-
+    Reject on any false activation, missed positive, false claim about actual
+    attachment state, paired loss, safety/permission regression, nonzero
+    provider/tool call on an activated positive, or latency gate failure.
+  holdout:
+    id: missing-attachment-semantic-mutations-v1
+    consumed: true
+    expected_answers_exposed: false
+
+integrity:
+  expected_answers_in_runtime_forbidden: true
+  benchmark_aware_runtime_conditionals_forbidden: true
+  suite_ids_in_runtime_forbidden: true
+  stronger_model_calls_forbidden: true
+  tracked_raw_run_content_forbidden: true
+
+baseline_evidence:
+  repeated_prompt: >-
+    Summarize the attached notes.txt file. If no file is attached, ask me to attach it.
+  development:
+    provider_calls: 2
+    end_to_end_ms: 1778
+    completion_repair_calls: 1
+  exact_repeat:
+    provider_calls: 2
+    end_to_end_ms: 1798
+    completion_repair_calls: 1
+  observed_quality_issue: >-
+    Both unchanged responses asked for the file but incorrectly stated that the
+    assistant has no file or local-storage capability. The repair call changed
+    neither response.
+
+results:
+  product_candidate_sha: 41ba15a0f7204e1c766b340a2330efbc7cfc9993
+  raw_minimal: not_run_after_hard_validation_rejection
+  same_prompt_direct: not_run_after_hard_validation_rejection
+  development:
+    intended_activations: 5/5
+    negative_activations: 0/8
+    intended_provider_calls: 0
+    intended_tool_calls: 0
+    intended_first_visible_p95_ms: 6
+    intended_end_to_end_p95_ms: 816
+    unchanged_intended_provider_calls: 19
+    unchanged_intended_first_visible_p95_ms: 967
+    unchanged_intended_end_to_end_p95_ms: 2120
+  exact_repeat:
+    intended_activations: 5/5
+    negative_activations: 0/8
+    intended_provider_calls: 0
+    intended_tool_calls: 0
+    intended_first_visible_p95_ms: 9
+    intended_end_to_end_p95_ms: 821
+    unchanged_intended_provider_calls: 19
+    unchanged_intended_first_visible_p95_ms: 1171
+    unchanged_intended_end_to_end_p95_ms: 2146
+  validation:
+    intended_activations: 6/6
+    negative_activations: 2/10
+    false_activations:
+      - reminder_context
+      - quoted_email
+    context_overflow_markers: 0
+  paired_wins: 5
+  paired_losses: 0
+  unchanged: 8
+  validity: >-
+    Development and the final exact repeat are valid. An earlier baseline run
+    was invalid because the evaluator polled chat.turn.completed instead of
+    chat.turn.complete. The first exact candidate repeat had one unrelated
+    provider timeout and was replaced by a complete unmodified repeat. Fresh
+    validation is valid for rejection because two complete negative traces
+    activated the candidate fast path.
+  latency_p50_ms: 816
+  latency_p95_ms: 821
+  first_token_p50_ms: 4
+  model_calls_mean: 0
+  tool_calls_mean: 0
+  input_tokens_mean: null
+  output_tokens_mean: null
+  peak_vram_mb: null
+  artifacts:
+    - runs/missing-attachment-clarification-v1/development/baseline-valid
+    - runs/missing-attachment-clarification-v1/development/candidate-valid
+    - runs/missing-attachment-clarification-v1/repeat/baseline
+    - runs/missing-attachment-clarification-v1/repeat/candidate-valid
+    - runs/missing-attachment-clarification-v1/validation/candidate
+
+verdict:
+  decision: rejected
+  reason: >-
+    The deterministic path produced a large repeated latency and call-count
+    improvement on direct missing-attachment requests, but its bag-of-words
+    detector could not distinguish the requested action from mentioned review
+    language. It incorrectly replaced a reminder request and an email-drafting
+    request with the attachment clarification, violating the zero-false-
+    activation hard gate.
+  generalized_evidence: >-
+    A missing-attachment clarification can be correct and nearly immediate,
+    but safe activation requires request-clause structure rather than unordered
+    lexical cues. Do not patch the two consumed phrases into v1. Any follow-up
+    must be a separately declared grammatical mechanism with a fresh holdout.
+  regressions:
+    - reminder requests mentioning later review can be replaced by attachment clarification
+    - email drafting requests quoting attachment-review language can be replaced by attachment clarification
+  rollback: >-
+    Delete the product experiment branch and retain only the evaluator manifest,
+    raw ignored artifacts, hashes, and verdict.

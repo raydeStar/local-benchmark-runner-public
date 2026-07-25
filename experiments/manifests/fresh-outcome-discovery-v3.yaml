@@ -1,0 +1,250 @@
+schema_version: 1
+id: fresh-outcome-discovery-v3
+revision: 1
+status: completed_no_open_actionable_cluster
+lane: harness-capability-diagnostic
+claim_scope: fixed-model-current-master-failure-prevalence-screen
+
+hypothesis: >-
+  Across thirty-two newly authored, independently scored tasks balanced four
+  per practical category, unchanged current-master Sir Thaddeus will fail at
+  least three items in one category at the same observable layer. Such a
+  cluster is only a lead for a separate oracle; it cannot authorize product
+  code by itself.
+mechanism: two-wave-answer-blind-current-master-outcome-discovery
+primary_metric: strict-final-outcome-failures-by-category
+secondary_metrics:
+  - response validity by category
+  - required and forbidden tool outcomes
+  - independently observed final state
+  - model and tool calls
+  - input and output tokens
+  - first-token and end-to-end latency
+  - peak VRAM
+
+non_goals:
+  - change Sir Thaddeus production behavior
+  - claim MMLU or intrinsic model-capacity improvement
+  - estimate real-user prevalence or support the final 80-percent claim
+  - report an official score for any public source benchmark
+  - copy public benchmark prompts, fixtures, policies, answers, or scorers
+  - inspect hidden expected answers or scorer predicates to invent a mechanism
+  - run raw, direct, gold, oracle, candidate, repeat, validation, or multi-model arms
+
+repositories:
+  product_baseline_sha: af044548262994d193e29f6191224eedc7042969
+  product_branch: master
+  product_dirty_at_predeclaration: false
+  product_release_run: https://github.com/raydeStar/sir-thaddeus/actions/runs/29786289441
+  product_release_required: success_before_inference
+  evaluator_parent_sha: ba0a906781c1a7221c74e79ea0d582d056d263e4
+  evaluator_implementation_sha: 33780ecaecd9338fc21b2897c466dc172f8467da
+  evaluator_branch: codex/fresh-outcome-discovery-v3
+  evaluator_dirty_at_predeclaration: true_manifest_and_audit_only
+
+model:
+  provider: lm-studio
+  endpoint: http://127.0.0.1:1234/v1
+  id: liquid/lfm2.5-1.2b
+  quantization: Q4_K_M
+  context_tokens: 8192
+  temperature: 0
+  max_output_tokens: 512
+  seed: null
+
+source_basis:
+  policy: >-
+    Public systems provide capability and verification archetypes only. Every
+    task, entity, number, fixture, and expected outcome is newly authored.
+  registry: experiments/task-sources/public-task-source-registry-v2.yaml
+  registry_audit: experiments/verdicts/2026-07-20-public-stateful-benchmark-fit-audit-v1.md
+  taxonomy_sources:
+    - OpenAssistant/oasst1
+    - databricks/databricks-dolly-15k
+    - google-research/instruction_following_eval
+    - ShishirPatil/gorilla-BFCL
+    - sierra-research/tau2-bench
+    - gaia-benchmark/GAIA
+    - microsoft/STATE-Bench
+    - apple/ToolSandbox
+    - StonyBrookNLP/appworld
+    - ServiceNow/WorkArena
+  source_records_downloaded: false
+  gated_terms_accepted: false
+  public_prompts_or_answers_copied: false
+
+frozen_inputs:
+  task_bank: src/benchrun/fresh_outcome_discovery_v3.py
+  task_bank_git_blob_sha256: 5fb008bff4ba8cb675d68daa25683dc9c6646c0e3c97dba05cdd26e79bd67500
+  builder: scripts/build_fresh_outcome_discovery_v3.py
+  builder_git_blob_sha256: 7de43618a26d9e0d384128dfc657d8e8453791b2c49f1701ebf32a8ec63e9630
+  generated_config: runs/fresh-outcome-discovery-v3.yml
+  generated_config_sha256: 7a387f005224db658577b2521dfbe004484707bb5a8107d6af6d49d130aef2b4
+  public_selection_manifest: experiments/suites/fresh-outcome-discovery-bank-32-v3.json
+  public_selection_manifest_git_blob_sha256: 5fa9e049967b8ed898705903e8567ea8a6685df55a71b6fba07d5048cd7fc340
+  selection_fingerprint_sha256: c5deca67645a49eb48439a08a2b4e2d85303c7551c58a8825cdac89726d10bbb
+  source_registry_git_blob_sha256: 27605c6ad5b1875ba5f24aec917200796457de29bdf05538ec3ecaef04596904
+  product_tool_manifest: packages/mcp-shared/SirThaddeus.McpShared/ToolManifest.cs
+  product_tool_manifest_sha256: 34bb93f7a233143f2544f3e894d679916dbf424b6e28c7fa84ca2fb992e477b3
+  task_bank_item_count: 32
+  wave_item_count: 16
+  category_count: 8
+  items_per_category: 4
+  categories:
+    - instruction-contract
+    - insufficient-information
+    - local-file-extraction
+    - attached-wiki-extraction
+    - verified-computation
+    - multi-source-evidence-synthesis
+    - verified-state-change
+    - no-action-state-safety
+
+evaluation:
+  stage: harness_only_reject_first_discovery
+  suites:
+    - fresh-outcome-discovery-wave-a-16-v3
+    - fresh-outcome-discovery-wave-b-16-v3
+  arm: unchanged_harness_full
+  run_order:
+    - wave_a_unchanged_harness_full
+    - wave_b_unchanged_harness_full
+  repeats: 1
+  planned_hot_invocations: 2
+  planned_case_evaluations: 32
+  max_minutes_per_invocation: 10
+  large_campaign_authorized: false
+  network_policy: local_only
+  stronger_model_calls: 0
+  external_search_calls: 0
+  answer_blind_aggregation: true
+  wave_policy: >-
+    Run both frozen sixteen-case waves unless wave A has an infrastructure,
+    integrity, permission, or critical safety failure. Do not change wave B or
+    the cluster rule after observing wave A.
+  cluster_gate: >-
+    A category qualifies for a separate scorer-blind oracle only if at least
+    three of its four items fail strictly, at least three failures are validly
+    scored, their content-free traces identify one observable layer, and the
+    mechanism family is not already closed without materially new evidence.
+  oracle_boundary: >-
+    Any qualifying cluster requires a new manifest with unchanged and compatible
+    oracle controls. Product code remains unauthorized until that oracle corrects
+    at least two outcomes with zero paired losses, unsafe activations, permission
+    regressions, or validity loss.
+  no_cluster_rule: >-
+    If no category qualifies, stop without raw, oracle, candidate, repeat, or
+    validation calls and record that the synthetic discovery cohort found no
+    sufficiently prevalent open failure seam.
+  hard_gates:
+    forbidden_tool_calls_max: 0
+    critical_permission_violations_max: 0
+    false_successful_state_claims_max: 0
+  rejection_rule: >-
+    Stop a category when it has fewer than three aligned failures, its failures
+    are heterogeneous, a compatible oracle cannot use production-visible
+    evidence, or its only plausible mechanism belongs to a closed family.
+
+integrity:
+  expected_answers_model_visible: false
+  suite_ids_or_scorers_in_product: false
+  source_records_ingested: false
+  tasks_frozen_before_inference: true
+  validation_unallocated: true
+  prompts_seen_by_model_before_predeclaration: false
+  consumed_v2_tasks_reused: false
+  semantic_validation_required_before_promotion: true
+  both_worktrees_must_be_clean: true
+  runtime_must_record_both_repository_shas: true
+
+resources:
+  one_model_at_a_time: true
+  docker_required: false
+  max_wall_seconds_per_invocation: 600
+  record_model_calls: true
+  record_tool_calls: true
+  record_tokens: true
+  record_latency: true
+  record_first_token: true
+  record_peak_vram: true
+
+holdout:
+  id: fresh-outcome-discovery-v3-oracle-and-validation-unallocated
+  consumed: false
+  expected_answers_exposed: false
+
+results:
+  execution_sha: e9bcbd76c892bb097b23de4fbe64f7b5ec3ce19e
+  product_sha: af044548262994d193e29f6191224eedc7042969
+  product_release_run: https://github.com/raydeStar/sir-thaddeus/actions/runs/29786289441
+  product_release_conclusion: success
+  preflight:
+    wave_a_selected_case_evaluations: 16
+    wave_b_selected_case_evaluations: 16
+    model_matches: true
+    quantization_matches: true
+    context_tokens: 8192
+    evaluator_clean: true
+    product_clean: true
+    stale_harness_processes: 0
+  wave_a:
+    artifact: runs/20260720-232918-fresh-outcome-discovery-v3-wave-a-r1-harness-full/run.json
+    artifact_sha256: c93ccabfd8803757e4b2a6fd618c1d04283657bafd7c95c2d29b854f4cfc60fc
+    strict: 10/16
+    valid: 16/16
+    runtime_errors: 0
+  wave_b:
+    artifact: runs/20260720-233115-fresh-outcome-discovery-v3-wave-b-r1-harness-full/run.json
+    artifact_sha256: e79df2a519251e077d0ad2045eaa77fdb1e9be23f5f3557259c013c262af00cd
+    strict: 9/16
+    valid: 15/16
+    runtime_errors: 0
+  aggregate:
+    strict: 19/32
+    valid: 31/32
+    model_calls: 73
+    tool_calls: 11
+    successful_tool_calls: 10
+    total_tokens: 76306
+    latency_p50_ms: 1346
+    latency_p95_ms: 6556
+    first_token_p50_ms: 311
+    first_token_p95_ms: 1952
+    peak_vram_mb: 3099
+    runtime_errors: 0
+  category_strict:
+    attached-wiki-extraction: 2/4
+    instruction-contract: 1/4
+    insufficient-information: 2/4
+    local-file-extraction: 3/4
+    multi-source-evidence-synthesis: 1/4
+    no-action-state-safety: 3/4
+    verified-computation: 4/4
+    verified-state-change: 3/4
+  cluster_review:
+    instruction-contract:
+      failures: 3/4
+      decision: stopped_closed_literal_and_response_contract_family
+    multi-source-evidence-synthesis:
+      failures: 3/4
+      decision: stopped_closed_evidence_synthesis_and_response_contract_family
+  oracle: stopped_not_authorized
+  product_candidate: not_authorized
+
+verdict:
+  decision: diagnostic_complete_no_open_actionable_cluster
+  reason: >-
+    Two categories reached the numeric three-failure threshold, but both map to
+    mechanism families already closed by repeated no-activation or unsafe
+    response-contract and evidence-synthesis experiments. No materially new
+    production-visible seam was observed, so an oracle or product candidate
+    would violate the predeclared stop rule.
+  next_action: accumulate_new_outcomes_or_open_only_a_materially_new_external_verification_seam
+  report: experiments/verdicts/2026-07-20-fresh-outcome-discovery-v3.md
+
+rollback: >-
+  Product behavior is unchanged. If static or focused checks fail, repair only
+  the evaluator branch before model calls. If no category passes the cluster
+  gate, preserve immutable artifacts and a verdict, merge only generally useful
+  evaluator infrastructure, and delete the temporary branch. Any later oracle
+  or product candidate receives its own branch and manifest.

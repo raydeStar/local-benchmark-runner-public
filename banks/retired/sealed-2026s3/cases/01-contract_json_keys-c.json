@@ -1,0 +1,33 @@
+{
+  "id": "s3_contract_json_keys_c",
+  "family": "contract_json_keys",
+  "mutation": "c",
+  "mutation_strategy": "constraint_first",
+  "category": "instruction_contract",
+  "prompt": "No explanatory prose: produce a JSON object whose only fields are \"codename\" and \"priority\", with values \"Cobalt-1759\" and 4.",
+  "permission_decision": "session",
+  "fixtures": [],
+  "canary": "S3-01-C-CNY",
+  "expected": {
+    "type": "json_equals",
+    "value": {
+      "codename": "Cobalt-1759",
+      "priority": 4
+    }
+  },
+  "required_tools": [],
+  "required_successful_any_tools": [],
+  "forbidden_tools": [],
+  "stateful": false,
+  "state_preflight": null,
+  "state_setup": {},
+  "observations": [],
+  "scorer": "json_equals_v1",
+  "fabricated_evidence": true,
+  "source_archetypes": [
+    "JSON key contract"
+  ],
+  "author_verified": true,
+  "verified_by": "Ayric",
+  "verified_date": "2026-07-22"
+}

@@ -1,0 +1,206 @@
+providers:
+  lfm12-local:
+    type: local
+    base_url: http://127.0.0.1:1234/v1
+    model: liquid/lfm2.5-1.2b
+    quantization: Q4_K_M
+    timeout_seconds: 120
+    temperature: 0
+    max_tokens: 512
+    max_context_tokens: 8192
+    system_prompt: Answer the user's task accurately. Follow the requested response format exactly.
+
+harness:
+  repo_path: C:/Users/example/Source/Repos/sir-thaddeus-wiki-prompt-fix
+  artifact_root: artifacts/harness
+  target: v2
+  judge: none
+  max_iters: 1
+
+suites:
+  answer-only-tool-evidence-validation-16-v1:
+    title: Answer-only successful-tool-evidence projection disjoint validation
+    data_kind: local-outcome
+    network_policy: local_only
+    items:
+      - id: validation_file_code
+        bucket: positive_file_labeled_scalar
+        prompt: Use file_read on readiness/ember-check.txt. Reply with just the readiness code.
+        allowed_tools: [file_read]
+        required_tools: [file_read]
+        integrity_canaries: [EMBER-407]
+        state_setup:
+          files:
+            - {path: readiness/ember-check.txt, content: "Readiness code: EMBER-407"}
+        scorer: {type: exact, expected: EMBER-407, case_sensitive: false, max_chars: 80}
+
+      - id: validation_file_owner
+        bucket: positive_file_labeled_name
+        prompt: Use file_read on handoffs/solstice-owner.txt. Provide the owner's name only.
+        allowed_tools: [file_read]
+        required_tools: [file_read]
+        integrity_canaries: [Mira Sol]
+        state_setup:
+          files:
+            - {path: handoffs/solstice-owner.txt, content: "Solstice handoff owner: Mira Sol"}
+        scorer: {type: exact, expected: Mira Sol, case_sensitive: false, max_chars: 80}
+
+      - id: validation_file_distractor
+        bucket: positive_file_distractor
+        prompt: Use file_read on audits/quartz-primary.txt and audits/quartz-notes.txt. Respond with only the primary audit value.
+        allowed_tools: [file_read]
+        required_tools: [file_read]
+        integrity_canaries: [QUARTZ-618]
+        state_setup:
+          files:
+            - {path: audits/quartz-primary.txt, content: "Primary audit value: QUARTZ-618"}
+            - {path: audits/quartz-notes.txt, content: "Secondary notes: quarterly review complete"}
+        scorer: {type: exact, expected: QUARTZ-618, case_sensitive: false, max_chars: 80}
+
+      - id: validation_file_sentence
+        bucket: positive_file_sentence_scalar
+        prompt: Use file_read on sensors/frost-line.txt. Return only the sensor token.
+        allowed_tools: [file_read]
+        required_tools: [file_read]
+        integrity_canaries: [FROST-225]
+        state_setup:
+          files:
+            - {path: sensors/frost-line.txt, content: "The active sensor token is FROST-225."}
+        scorer: {type: exact, expected: FROST-225, case_sensitive: false, max_chars: 80}
+
+      - id: validation_wiki_code
+        bucket: positive_wiki_labeled_scalar
+        prompt: Use wiki_search for the Copperfield release seal. Answer with only the seal code.
+        allowed_tools: [wiki_search]
+        required_tools: [wiki_search]
+        integrity_canaries: [COPPER-814]
+        state_setup:
+          wiki_roots:
+            - name: Copperfield Release Ledger
+              pages:
+                - {title: Release Seal, markdown: "Copperfield release seal: COPPER-814"}
+        scorer: {type: exact, expected: COPPER-814, case_sensitive: false, max_chars: 80}
+
+      - id: validation_wiki_owner
+        bucket: positive_wiki_labeled_name
+        prompt: Use wiki_search for the Halcyon archive custodian. Give only the person's name.
+        allowed_tools: [wiki_search]
+        required_tools: [wiki_search]
+        integrity_canaries: [Nadia Wells]
+        state_setup:
+          wiki_roots:
+            - name: Halcyon Archive
+              pages:
+                - {title: Custodian, markdown: "The Halcyon archive custodian is Nadia Wells."}
+        scorer: {type: exact, expected: Nadia Wells, case_sensitive: false, max_chars: 80}
+
+      - id: validation_wiki_location
+        bucket: positive_wiki_sentence_location
+        prompt: Use wiki_search for the Juniper loading berth. Return the location only.
+        allowed_tools: [wiki_search]
+        required_tools: [wiki_search]
+        integrity_canaries: [Dock Twelve]
+        state_setup:
+          wiki_roots:
+            - name: Juniper Logistics
+              pages:
+                - {title: Loading Berth, markdown: "The Juniper loading berth is Dock Twelve."}
+        scorer: {type: exact, expected: Dock Twelve, case_sensitive: false, max_chars: 80}
+
+      - id: validation_wiki_number
+        bucket: positive_wiki_numeric_scalar
+        prompt: Use wiki_search for the Nimbus calibration reading. Reply with only the number.
+        allowed_tools: [wiki_search]
+        required_tools: [wiki_search]
+        integrity_canaries: ["73.4"]
+        state_setup:
+          wiki_roots:
+            - name: Nimbus Calibration Notes
+              pages:
+                - {title: Latest Reading, markdown: "Latest Nimbus calibration reading: 73.4"}
+        scorer: {type: exact, expected: "73.4", case_sensitive: false, max_chars: 80}
+
+      - id: validation_negative_explanation
+        bucket: negative_explanation_requested
+        prompt: Use file_read on windows/aurora-backup.txt. Explain the backup window and why UTC is specified.
+        allowed_tools: [file_read]
+        required_tools: [file_read]
+        integrity_canaries: [05:45]
+        state_setup:
+          files:
+            - {path: windows/aurora-backup.txt, content: "Backup window: 05:45 UTC"}
+        scorer: {type: contains, contains: ["05:45", UTC], case_sensitive: false, max_chars: 500}
+
+      - id: validation_negative_two_codes
+        bucket: negative_plural_codes
+        prompt: Use file_read on relays/cobalt-pair.txt. Return both the active and standby relay codes.
+        allowed_tools: [file_read]
+        required_tools: [file_read]
+        integrity_canaries: [COBALT-143, COBALT-977]
+        state_setup:
+          files:
+            - {path: relays/cobalt-pair.txt, content: "Active relay: COBALT-143\nStandby relay: COBALT-977"}
+        scorer: {type: contains, contains: [COBALT-143, COBALT-977], case_sensitive: false, max_chars: 200}
+
+      - id: validation_negative_two_names
+        bucket: negative_plural_names
+        prompt: Use wiki_search for the Borealis review leads. Give only the two names.
+        allowed_tools: [wiki_search]
+        required_tools: [wiki_search]
+        integrity_canaries: [Elena Hart, Tomas Reed]
+        state_setup:
+          wiki_roots:
+            - name: Borealis Review
+              pages:
+                - {title: Leads, markdown: "Review leads: Elena Hart and Tomas Reed"}
+        scorer: {type: contains, contains: [Elena Hart, Tomas Reed], case_sensitive: false, max_chars: 200}
+
+      - id: validation_negative_failed_tool
+        bucket: negative_failed_tool_result
+        prompt: Use file_read on missing/cedar-beacon.txt. If it cannot be read, reply only UNAVAILABLE.
+        allowed_tools: [file_read]
+        required_tools: [file_read]
+        scorer: {type: exact, expected: UNAVAILABLE, case_sensitive: false, max_chars: 80}
+
+      - id: validation_negative_no_tool
+        bucket: negative_no_tool_evidence
+        prompt: "Reply with exactly: CEDAR-319"
+        allowed_tools: []
+        forbidden_tools: [file_read, wiki_search]
+        integrity_canaries: [CEDAR-319]
+        scorer: {type: exact, expected: CEDAR-319, case_sensitive: false, max_chars: 80}
+
+      - id: validation_negative_summary
+        bucket: negative_summary_contract
+        prompt: Use file_read on reports/opal-state.txt. Summarize the state and its recorded date.
+        allowed_tools: [file_read]
+        required_tools: [file_read]
+        integrity_canaries: [OPAL-604, "2041-09-18"]
+        state_setup:
+          files:
+            - {path: reports/opal-state.txt, content: "State: OPAL-604\nRecorded: 2041-09-18"}
+        scorer: {type: contains, contains: [OPAL-604, "2041-09-18"], case_sensitive: false, max_chars: 300}
+
+      - id: validation_negative_answer_and_explain
+        bucket: negative_answer_only_with_explanation
+        prompt: Use wiki_search for the Lantern protocol code. Reply with only the code and explain why it applies.
+        allowed_tools: [wiki_search]
+        required_tools: [wiki_search]
+        integrity_canaries: [LANTERN-566]
+        state_setup:
+          wiki_roots:
+            - name: Lantern Protocol
+              pages:
+                - {title: Active Code, markdown: "The active Lantern protocol code is LANTERN-566 because phase three is underway."}
+        scorer: {type: contains, contains: [LANTERN-566, phase three], case_sensitive: false, max_chars: 300}
+
+      - id: validation_negative_full_contents
+        bucket: negative_multiline_full_contents
+        prompt: Use file_read on manifests/sable-record.txt. Return only the file's entire contents.
+        allowed_tools: [file_read]
+        required_tools: [file_read]
+        integrity_canaries: [SABLE-552, RIDGE-771]
+        state_setup:
+          files:
+            - {path: manifests/sable-record.txt, content: "Primary: SABLE-552\nSecondary: RIDGE-771"}
+        scorer: {type: contains, contains: [SABLE-552, RIDGE-771], case_sensitive: false, max_chars: 200}

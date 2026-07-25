@@ -1,0 +1,40 @@
+{
+  "permission_decision": "session",
+  "fixtures": [
+    "demo_file_total-b.txt"
+  ],
+  "required_tools": [
+    "file_read"
+  ],
+  "required_successful_any_tools": [],
+  "forbidden_tools": [],
+  "stateful": false,
+  "state_preflight": null,
+  "state_setup": {
+    "files": [
+      {
+        "path": "demo_file_total-b.txt",
+        "content": "Fabricated shipment manifest\ncanary: DEMO-02-B-CNY\ndepot: Meridian Yard\nsubtotal: 2075.00\nfreight: 96.40\nquoted_total: 2226.40\nshipment_total: 2171.40\n"
+      }
+    ]
+  },
+  "observations": [],
+  "fabricated_evidence": true,
+  "author_verified": false,
+  "id": "demo_file_total_b",
+  "family": "demo_file_total",
+  "mutation": "b",
+  "mutation_strategy": "embedded_in_context",
+  "category": "local_file_extraction",
+  "prompt": "A freight audit needs one figure from the manifest. Read `demo_file_total-b.txt` and report `shipment_total` as a number, not the subtotal.",
+  "canary": "DEMO-02-B-CNY",
+  "expected": {
+    "type": "numeric",
+    "value": 2171.4,
+    "tolerance": 0.001
+  },
+  "scorer": "numeric_tolerance_v1",
+  "source_archetypes": [
+    "shipment manifest lookup"
+  ]
+}

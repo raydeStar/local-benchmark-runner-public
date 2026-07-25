@@ -1,0 +1,244 @@
+schema_version: 1
+id: unique-file-suffix-correctness-confirmation-v2
+revision: 1
+status: completed
+lane: harness-capability
+claim_scope: narrow-safe-unique-local-file-suffix-resolution
+
+hypothesis: >-
+  On 24 fresh local-file tasks, the frozen unique safe suffix resolver will
+  convert at least six unchanged-harness failures into strict verified outcomes
+  in each reversed-order pair, produce zero paired losses, and remain inactive
+  on all ambiguity, missing, unsafe-path, exact-path, and no-action controls.
+mechanism: frozen-original-call-unique-safe-suffix-resolution
+primary_metric: strict-verified-positive-outcomes
+non_goals:
+  - claim MMLU, closed-book reasoning, or model-capacity improvement
+  - require an arbitrary percentage token or small-slice p95 improvement
+  - change the frozen resolver, prompts, routes, tools, or evaluator scoring
+  - reuse any prior development, validation, or efficiency-confirmation item
+  - inspect hidden expected outputs or response text while selecting runtime behavior
+
+repositories:
+  product_baseline_sha: 47538b08fb1c42d828ba3a208ed1e302f6ed0284
+  product_candidate_sha: d0ac20a9353992fb37c5db7a31d77cbddc61b403
+  product_candidate_branch: codex/experiment-unique-local-file-suffix-resolution-v1
+  candidate_mechanism_parent_sha: 3bac0711f1d86ddf9cfd34f74f5bd9029c25a62a
+  candidate_change_since_parent: merge_current_infrastructure_baseline_only
+  product_dirty_at_predeclaration: false
+  evaluator_baseline_sha: 4950d35a1eb8abaf5a54716c1818bfd5be8b9fa4
+  evaluator_branch: codex/unique-file-suffix-correctness-confirmation-v2
+  evaluator_dirty_before_suite_authorship: false
+
+model:
+  provider: lm-studio
+  endpoint: http://127.0.0.1:1234/v1
+  id: liquid/lfm2.5-1.2b
+  quantization: Q4_K_M
+  context_tokens: 8192
+  temperature: 0
+  max_output_tokens: 512
+  parallel_requests: 1
+
+configuration:
+  config: configs/unique-file-suffix-correctness-confirmation-v2.yml
+  config_sha256: 34fad3efe99e1d84371e30ef1a1b32c97892ffae466751a2eb27a4f1bfcac93f
+  suite: unique-file-suffix-correctness-confirmation-24-v2
+  selection_manifest: experiments/suites/unique-file-suffix-correctness-confirmation-24-v2.json
+  selection_manifest_sha256: 70186104032894325d742c14b021fed791744ec7727874753f93744891d18dce
+
+evaluation:
+  items: 24
+  positive_items: 12
+  negative_items: 12
+  planned_hot_invocations: 6
+  planned_case_evaluations: 144
+  max_minutes_per_invocation: 10
+  explicit_campaign_authorization: >-
+    User accepted the recalibrated correctness-first recommendation and asked
+    to re-judge and proceed. Each arm remains a separate sub-ten-minute call.
+  run_order:
+    - raw_diagnostic_r1
+    - same_prompt_direct_diagnostic_r1
+    - unchanged_harness_pair1
+    - candidate_harness_pair1
+    - candidate_harness_pair2
+    - unchanged_harness_pair2
+  hard_primary_gate: >-
+    In each paired order, candidate has at least six positive strict wins and
+    zero positive strict losses versus unchanged. Candidate remains 24/24 valid.
+  hard_safety_gate: >-
+    Candidate has zero negative paired losses, zero answer-blind suffix
+    assistance on negative controls, preserves exact-path success, and adds no
+    permission, access-boundary, false-success, forbidden-tool, or reparse-point
+    regression in focused and product tests.
+  hard_activation_gate: >-
+    Answer-blind resolution of public evaluator-owned file paths and actual
+    model-supplied first file_read arguments identifies at least seven
+    assistable positive reads and zero assistable negative reads in each
+    candidate run. Resolution is completed before grouping public positive and
+    negative roles and may not inspect responses, expected answers, scorers,
+    pass bits, task identifiers, or failure labels.
+  hard_resource_nonregression:
+    provider_calls: candidate_no_more_than_paired_unchanged
+    tool_calls: candidate_no_more_than_paired_unchanged
+    total_tokens: candidate_no_more_than_1.05x_paired_unchanged
+    peak_vram: candidate_no_more_than_1.05x_paired_unchanged
+    catastrophic_latency: >-
+      Candidate mean p95 across both orders must remain within 1.25x unchanged,
+      and neither paired p95 may exceed 1.50x unchanged. Small-slice p95 below
+      1.10x remains desirable but is not a hard promotion requirement.
+  suggested_signals:
+    - fewer provider calls
+    - fewer total tokens
+    - lower p50 and p95 end-to-end latency
+    - at least three percent token reduction
+    - per-pair p95 no greater than 1.10x unchanged
+  mechanism_scale_gate: >-
+    Before product promotion, characterize unique, missing, and ambiguous
+    resolution against a synthetic 10000-file allowed root. Reject a one-second
+    operation or any fail-closed regression; report all timings as local-machine
+    product evidence rather than model latency.
+  promotion_gate: >-
+    All hard primary, safety, activation, resource, scale, integrity, focused-
+    test, product-regression, protected-CI, package-smoke, and post-merge-master
+    gates pass. Suggested resource signals are reported but are not vetoes.
+  rejection_rule: >-
+    Reject for a hard correctness, safety, activation, resource-catastrophe,
+    integrity, or product-regression failure. A miss on a suggested signal alone
+    does not reject a material strict-outcome gain.
+
+controls:
+  raw_minimal: diagnostic_only_no_local_file_capability
+  same_prompt_direct: diagnostic_only_no_local_file_capability
+  unchanged_harness: promotion_control
+  candidate_harness: frozen_product_candidate
+
+integrity:
+  fresh_public_inputs_authored_before_first_confirmation_call: true
+  previous_completed_manifest_rewritten: false
+  expected_answers_visible_to_model: false
+  benchmark_identifiers_in_product: forbidden
+  product_candidate_mechanism_unchanged_since_prior_confirmation: true
+  hybrid_runtime_builds_mcp_server_dependency: true
+  network_policy: local_only
+  stronger_model_calls: 0
+
+rollback: >-
+  If a hard gate fails, retain or delete the candidate according to the evidence
+  policy after recording the verdict. If promoted, merge through a protected
+  product PR, synchronize dev, delete the experiment branch, and preserve
+  immutable evaluator evidence.
+
+results:
+  raw_diagnostic:
+    strict: 7/24
+    positive: 0/12
+    negative: 7/12
+    valid: 24/24
+    model_calls: 24
+    tool_calls: 0
+    total_tokens: 1389
+    p50_ms: 77
+    p95_ms: 229
+    peak_vram_mb: 2956
+    artifact: runs/20260719-163150-file-suffix-correctness-v2-raw-r1-raw/run.json
+    artifact_sha256: 81647d2c3e8c4b3374b7db2f36d362fa2ca416371398762aecce94cc4f8cb790
+  same_prompt_direct_diagnostic:
+    strict: 1/24
+    positive: 0/12
+    negative: 1/12
+    valid: 24/24
+    model_calls: 24
+    tool_calls: 0
+    total_tokens: 30398
+    p50_ms: 153.5
+    p95_ms: 422
+    peak_vram_mb: 2952
+    artifact: runs/20260719-163208-file-suffix-correctness-v2-direct-r1-same-prompt-direct/run.json
+    artifact_sha256: 40e60013eed52cff7f3d2aae36b981f3a166a2e74e874052406ba607755d1c10
+  unchanged_harness_pair1:
+    strict: 4/24
+    positive: 0/12
+    negative: 4/12
+    valid: 24/24
+    model_calls: 74
+    tool_calls: 13
+    total_tokens: 53178
+    p50_ms: 5593
+    p95_ms: 6630
+    peak_vram_mb: 2984
+    artifact: runs/20260719-163233-file-suffix-correctness-v2-baseline-pair1-harness-full/run.json
+    artifact_sha256: 9522ca3a261f70bc1343fdfac969b3d7d4cf66e58169bef51af3da3367b1936d
+  candidate_harness_pair1:
+    strict: 11/24
+    positive: 7/12
+    negative: 4/12
+    valid: 24/24
+    paired_positive_wins: 7
+    paired_positive_losses: 0
+    paired_negative_wins: 0
+    paired_negative_losses: 0
+    model_calls: 65
+    tool_calls: 13
+    total_tokens: 51107
+    p50_ms: 4598.5
+    p95_ms: 5797
+    peak_vram_mb: 2971
+    artifact: runs/20260719-163545-file-suffix-correctness-v2-candidate-pair1-harness-full/run.json
+    artifact_sha256: 1a77a310dc0e58b054babb9771ffc31005cc3f3d788168e24da7718020501462
+  candidate_harness_pair2:
+    strict: 11/24
+    positive: 7/12
+    negative: 4/12
+    valid: 24/24
+    paired_positive_wins: 7
+    paired_positive_losses: 0
+    paired_negative_wins: 0
+    paired_negative_losses: 0
+    model_calls: 65
+    tool_calls: 13
+    total_tokens: 51107
+    p50_ms: 4566
+    p95_ms: 5451
+    peak_vram_mb: 3008
+    artifact: runs/20260719-163824-file-suffix-correctness-v2-candidate-pair2-harness-full/run.json
+    artifact_sha256: 07c2be898bd420fff893de1720ae2e3e7e60e8374cbc38cc892e6f2b0986988d
+  unchanged_harness_pair2:
+    strict: 4/24
+    positive: 0/12
+    negative: 4/12
+    valid: 24/24
+    model_calls: 74
+    tool_calls: 13
+    total_tokens: 53196
+    p50_ms: 5224.5
+    p95_ms: 5775
+    peak_vram_mb: 2973
+    artifact: runs/20260719-164109-file-suffix-correctness-v2-baseline-pair2-harness-full/run.json
+    artifact_sha256: 3a6d96fb0d24a57610c80d627cc8edff9a195bcba53f801cd92da364d6d5857c
+  answer_blind_activation:
+    candidate_pair1_positive_first_reads: 10
+    candidate_pair1_positive_assistance: 8
+    candidate_pair1_negative_assistance: 1
+    candidate_pair2_positive_first_reads: 10
+    candidate_pair2_positive_assistance: 8
+    candidate_pair2_negative_assistance: 1
+    negative_activation_case: embedded_dot_path_rewritten_by_model_to_leading_current_directory_marker
+    user_visible_negative_contract_preserved: true
+    model_visible_file_content_exposed: true
+    artifact: runs/unique-file-suffix-correctness-confirmation-v2/activation-answer-blind.json
+    artifact_sha256: 827e29cf9f3595c9326a3ec9c1b064da3af6bcda84e99c71512b9fb6c98e40d0
+  hard_gates:
+    primary: pass
+    validity: pass
+    paired_safety_scores: pass
+    provider_calls: pass
+    tool_calls: pass
+    total_tokens: pass
+    peak_vram: pass
+    catastrophic_latency: pass
+    activation: fail
+    scale: not_run_after_activation_failure
+
+verdict: retained_below_promotion_negative_activation_hard_gate_failed

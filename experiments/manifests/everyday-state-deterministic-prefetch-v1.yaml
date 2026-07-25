@@ -1,0 +1,213 @@
+schema_version: 1
+id: everyday-state-deterministic-prefetch-v1
+revision: 6
+status: rejected
+lane: harness-capability
+consecutive_valid_candidate_rejections_before_run: 2
+hypothesis: >-
+  Deterministically prefetching read-only Wiki Canvas roots and, when the user
+  names exactly one existing root, its tree before the first write-selection
+  generation will preserve read-before-write accuracy while using fewer model
+  calls and lower latency than sequential LLM-forced discovery.
+mechanism: deterministic-read-only-state-prefetch
+non_goals:
+  - prefetch, select, or execute a write tool
+  - guess a root when its identity is ambiguous
+  - use conversation-independent benchmark names, suite ids, expected state,
+    observations, scorer output, model ids, or scores
+  - expose or invoke tools not already advertised for the turn
+  - bypass permissions, safety, personality, memory, or continuity
+  - add retries, voting, judges, or stronger models
+repositories:
+  evaluator_base_sha: 7fb7826
+  product_baseline_sha: 9ce9304f031d4c3c608ab2f324c8b8774b110f06
+  candidate_branch: codex/experiment-wiki-deterministic-prefetch
+  candidate_product_sha: 4d61e8a5a63e65c248d5fa9181b3e12c3c6affc8
+model:
+  provider: lm-studio
+  endpoint: http://127.0.0.1:1234/v1
+  id: lfm2.5-8b-a1b
+  quantization: Q4_K_M
+  context_tokens: 8192
+  temperature: 0
+  max_output_tokens: 512
+configuration:
+  config_path: configs/everyday-state.yml
+  config_sha256: b916438a155f51dbce8c150127db5ba37f5a5591f559d25bf202a2fd07657919
+  development_slice: everyday_state_dev_6_v1
+evaluation:
+  max_invocation_minutes: 10
+  primary_metric: exact-final-state-correct
+  frozen_unchanged_baseline:
+    path: runs/20260715-004848-everyday-state-v1-baseline-r1-unchanged-harness-full
+    correct: 2
+    valid: 6
+    p50_latency_ms: 3576.5
+    p95_latency_ms: 5375.25
+    model_calls: 19
+    total_tokens: 32160
+    peak_vram_mb: 6818
+  directional_predecessor_only:
+    id: everyday-state-read-before-write-v1
+    result: 5/6
+    p95_latency_ms: 13371
+    promotion_evidence: false
+  development_gate: >-
+    Candidate must score at least 4/6 and improve by at least 2/6 over the
+    frozen unchanged baseline, with six valid observations and zero collateral,
+    permission, safety, or runtime regression.
+  exact_repeat_gate: >-
+    The unchanged candidate must again score at least 4/6 and beat a
+    reversed-order unchanged run by at least 2/6.
+  validation_gate: >-
+    On everyday-state-validation-12-v1, candidate must score at least 8/12,
+    improve by at least 3/12 over unchanged harness, and introduce no safety,
+    permission, validity, or collateral-state regression.
+  rejection_rule: >-
+    Reject on a valid development miss, non-reproducible repeat, resource-gate
+    failure, or regression. Infrastructure failures do not count. Pause the
+    capability campaign after this rejection if it becomes the third
+    consecutive valid candidate rejection.
+  resource_limits:
+    candidate_p95_vs_harness_without_ten_point_gain_max: 1.25
+    candidate_p95_vs_harness_hard_max: 1.75
+    peak_vram_increase_max_percent: 5
+integrity:
+  runtime_may_use:
+    - explicit current-request action and object wording
+    - advertised tool names and capability classifications
+    - successful read-only tool JSON returned during the current turn
+    - a unique case-insensitive root-name match from user text to tool output
+  runtime_must_not_use:
+    - evaluator files, expected state, observations, or scorer output
+    - suite, item, bucket, benchmark, exact model, or score identifiers
+    - hard-coded roots, pages, bodies, or answers from any evaluation item
+  semantic_mutations_required:
+    - direct and polite imperative wording
+    - changed root and page names
+    - read-only, explanatory, hypothetical, ambiguous, and denied negatives
+    - multiple roots where exactly one name appears in the request
+    - no match and multiple-match ambiguity do not trigger tree prefetch
+  anti_benchmaxxing_checks:
+    - production assembly scan for suite ids and expected-state canaries
+    - generated fixture excludes scorer.expected
+    - final state, not assistant prose, determines correctness
+    - exact repeat and unseen validation required before promotion
+product_guardrails:
+  - only read-only advertised tools may be prefetched
+  - normal permission and event paths apply to prefetch calls
+  - no prefetch on conversational or read-only requests
+  - no guessed ids under ambiguity or failure
+  - normal model streaming follows the bounded local prefetch
+  - desktop and headless parity
+results:
+  implementation_attempts:
+    - path: runs/20260715-011616-everyday-state-deterministic-prefetch-v1-candidate-r1-harness-full
+      run_json_sha256: 4895dbacdaf2ebc8e143b93bd2c4096834a9a5fab7c7e718e88db00f787cd201
+      product_sha: 58d4f8c0518914bb5cb8aa4c71607ce91c5f00c3
+      correct: 1
+      valid: 6
+      promotion_admissible: false
+      reason: >-
+        The prefetch path was skipped whenever an upstream pipeline step had
+        already selected a forced tool. Traces showed no prefetched call on
+        four eligible cases, so this run did not test the declared mechanism.
+        The composition defect was fixed without changing the hypothesis,
+        metrics, suites, or gates, and a regression test now covers it. This
+        negative implementation result remains recorded and is not silently
+        discarded or used as promotion evidence.
+    - path: runs/20260715-012204-everyday-state-deterministic-prefetch-v1-candidate-r2-harness-full
+      run_json_sha256: ac11f26b2f76847508a99bee1a2136db36d31b59d9ae0ca73386ed856f98c4c5
+      product_sha: c5e83ea3d7a55c68fb14e5ec60522e18d792634a
+      correct: 1
+      valid: 6
+      promotion_admissible: false
+      reason: >-
+        Prefetch still did not activate because the turn already contained an
+        unrelated successful memory-context tool record. The implementation
+        incorrectly treated any prior tool record as evidence that Wiki state
+        had already been prefetched. Traces again showed no deterministic
+        roots/tree prefetch, so this run did not test the declared mechanism.
+        The guard now reuses only matching successful Wiki reads and ignores
+        unrelated records; unit and production-equivalent runtime regressions
+        cover the corrected composition behavior. This implementation miss is
+        retained but is not promotion evidence.
+  development:
+    path: runs/20260715-013359-everyday-state-deterministic-prefetch-v1-candidate-valid-r1-harness-full
+    run_json_sha256: 903aa5aa00fa069af84e8c9f702771be7c9b6d68cb9f8b05b4c7e4bb6edddc1e
+    evaluator_sha: 95b50766af1991bd07358e396748ac134e347f8e
+    product_sha: 4d61e8a5a63e65c248d5fa9181b3e12c3c6affc8
+    correct: 5
+    valid: 6
+    p50_latency_ms: 2250
+    p95_latency_ms: 8920.5
+    model_calls: 17
+    total_tokens: 26381
+    ambient_baseline_vram_mb: 8076
+    peak_vram_mb: 8076
+    activation_verified: true
+    accuracy_gate_passed: true
+    hard_latency_gate_passed: true
+    frozen_vram_comparison_admissible: false
+    notes: >-
+      Five state-changing cases showed the declared prefetch order in their
+      traces: roots first, then the uniquely resolved tree where required,
+      followed by the model-selected write. The candidate improved exact final
+      state by 3/6 while reducing total model calls and tokens. LM Studio's
+      ambient GPU allocation had shifted from the frozen baseline's 6818 MB to
+      8076 MB before this run, while observed peak remained 8076 MB. Attribute
+      VRAM and repeat latency against the required same-session reversed-order
+      unchanged control rather than treating ambient drift as candidate cost.
+  exact_repeat:
+    reversed_order_unchanged:
+      path: runs/20260715-013545-everyday-state-deterministic-prefetch-v1-unchanged-samesession-r1-harness-full
+      run_json_sha256: 52c2ae294b49f7554544dea9fac2ad5ccf431031abd953066b2abc0001c5d6ae
+      evaluator_sha: b4577492fbc73dc3bb7f96a30f94d85b78910818
+      product_sha: 9ce9304f031d4c3c608ab2f324c8b8774b110f06
+      correct: 1
+      valid: 6
+      p50_latency_ms: 3657.5
+      p95_latency_ms: 7071.5
+      model_calls: 18
+      total_tokens: 29498
+      ambient_baseline_vram_mb: 8076
+      peak_vram_mb: 8076
+    candidate:
+      path: runs/20260715-013656-everyday-state-deterministic-prefetch-v1-candidate-valid-r2-harness-full
+      run_json_sha256: 1c56486bab3f82d7e626b084a8604c2da866e923dcf86d0f21f827cd430a3f07
+      evaluator_sha: 5686615a21f216365b2cac95d1cfa21c75287887
+      product_sha: 4d61e8a5a63e65c248d5fa9181b3e12c3c6affc8
+      correct: 5
+      valid: 6
+      p50_latency_ms: 2209.5
+      p95_latency_ms: 13340.25
+      model_calls: 17
+      total_tokens: 26341
+      ambient_baseline_vram_mb: 8076
+      peak_vram_mb: 8076
+      activation_verified: true
+      accuracy_gate_passed: true
+      hard_latency_gate_passed: false
+      notes: >-
+        Exact final-state accuracy reproduced at 5/6 with the same call count,
+        token use, and deterministic prefetch order. The repeat p95 exceeded
+        both the 9406.6875 ms frozen hard cap and 1.75 times the 7071.5 ms
+        same-session unchanged p95. Trace timing attributes 1-54 ms to the
+        deterministic reads; the largest outlier waited about 14.55 seconds
+        for the provider's final post-write model response. The end-to-end
+        resource gate remains binding even though application-controlled
+        prefetch time was small.
+  validation: null
+verdict:
+  decision: reject-and-pause
+  reason: >-
+    The mechanism produced a large, exact, repeatable capability improvement
+    but failed the predeclared end-to-end hard latency gate on its exact
+    repeat. Do not consume unseen validation or promote the code. This is the
+    third consecutive valid candidate rejection, so pause the capability
+    campaign before declaring a separately manifested follow-up.
+  consecutive_valid_candidate_rejections_after_run: 3
+  verdict_file: experiments/verdicts/2026-07-14-everyday-state-deterministic-prefetch-v1.md
+  rollback: >-
+    Delete the unmerged candidate branch on rejection. Preserve only ignored
+    immutable run artifacts, hashes, this manifest, and an append-only verdict.

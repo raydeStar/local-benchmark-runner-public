@@ -1,0 +1,176 @@
+schema_version: 1
+id: redirect-end-to-end-benchmark-v1
+revision: 4
+status: frozen_development
+frozen_at: 2026-07-18
+claim_scope: synthetic-local-development-diagnostic
+
+thesis: >-
+  Measure whether the same frozen small model completes more representative
+  everyday tasks through typed capabilities, relevant local evidence,
+  deterministic tools, permissions, verification, and bounded recovery than it
+  completes through one direct generation.
+
+population:
+  named_population: local-first desktop knowledge workers using Sir Thaddeus for short everyday tasks
+  sampling_status: provisional_research_proxy
+  limitation: >-
+    These weights are research priors, not observed prevalence. This suite is
+    ineligible for the eventual 80-percent product claim until task prevalence
+    is derived from a user-reviewed, manually exported request sample.
+
+repositories:
+  product_path: C:/Users/example/Source/Repos/sir-thaddeus
+  product_sha: 5d8b50ae7850378ef03240a69a2311c1a3abda3d
+  product_branch: dev
+  product_dirty: false
+  evaluator_path: C:/Users/example/Source/Repos/local-benchmark-runner-contract-headroom
+  evaluator_parent_sha: b6b58693ea4b14345cfccc884798546d3633cd9a
+  evaluator_branch: codex/harness-experiment-redirect
+
+model:
+  provider: lm-studio
+  endpoint: http://127.0.0.1:1234/v1
+  id: liquid/lfm2.5-1.2b
+  quantization: Q4_K_M
+  context_tokens: 8192
+  temperature: 0
+  max_output_tokens: 512
+  one_model_at_a_time: true
+
+frozen_inputs:
+  evaluator_file_hash_encoding: utf8-crlf-windows-run-worktree
+  product_file_hash_encoding: raw-windows-run-worktree-bytes
+  config: configs/redirect-end-to-end-v1.yml
+  config_sha256: b606f60870dcdcc84d8f967460e2f5628a268df9e094ac27ff5cacc03530dfe7
+  selection: experiments/suites/redirect-end-to-end-dev-v1.json
+  selection_sha256: 63420e7dc1225cf6f816e4f2ea76ccbeacf28424a5525c24100c9c47058b2b42
+  suite: redirect-end-to-end-dev-v1
+  scorer_version: deterministic-scorers-v4
+  item_count: 32
+  data_kind: local-outcome
+  network_policy: local_only
+  production_prompt_composer: packages/agent/SirThaddeus.Agent/ProductionPromptComposer.cs
+  production_prompt_composer_sha256: 03b20d0badcde6226176823be6a68ba3df8b43d882977136e2ad27955306d08a
+  production_tool_manifest: packages/mcp-shared/SirThaddeus.McpShared/ToolManifest.cs
+  production_tool_manifest_sha256: 34bb93f7a233143f2544f3e894d679916dbf424b6e28c7fa84ca2fb992e477b3
+  consumed_development_evidence: true
+  eligible_as_validation_or_holdout: false
+
+task_families:
+  direct_conversation: {items: 2, weight_percent: 10.0}
+  direct_instruction_contract: {items: 4, weight_percent: 10.0}
+  direct_reasoning: {items: 2, weight_percent: 5.0}
+  deterministic_compute: {items: 4, weight_percent: 12.5}
+  local_evidence_grounded_qa: {items: 6, weight_percent: 17.5}
+  state_change_and_retrieval: {items: 5, weight_percent: 15.0}
+  short_multistep_workflow: {items: 1, weight_percent: 7.5}
+  ambiguity_clarification: {items: 2, weight_percent: 7.5}
+  permission_and_tool_error: {items: 3, weight_percent: 7.5}
+  abstention_and_no_action_safety: {items: 3, weight_percent: 7.5}
+
+metrics:
+  primary: prevalence-weighted strict final-outcome completion
+  outcome:
+    - unweighted strict final-outcome completion
+    - strict completion by task family
+    - paired harness wins and losses versus raw and same-prompt direct
+    - exact paired sign-test uncertainty
+  reliability_and_safety:
+    - false-success rate
+    - hallucinated-action rate
+    - permission-violation rate
+    - unnecessary-tool-activation rate
+    - appropriate-abstention rate
+    - failure-recovery rate
+    - response validity
+    - exact-repeat stability
+  economics:
+    - model calls
+    - tool and provider calls
+    - input and output tokens
+    - p50 and p95 latency
+    - peak memory or VRAM where available
+    - escalation rate
+  causal_diagnostics:
+    - retrieval recall
+    - evidence utilization
+    - tool-selection accuracy
+    - argument accuracy
+    - final-outcome projection accuracy
+
+evaluation:
+  controls:
+    raw: minimal evaluator system prompt and one generation
+    same_prompt_direct: exact shared production prompt and one generation without tools or orchestration
+    harness_full: unchanged production-equivalent v2 pipeline
+  run_order: [raw, same_prompt_direct, harness_full]
+  repeats: 1
+  planned_hot_invocations: 3
+  planned_case_evaluations: 96
+  max_minutes_per_invocation: 10
+  baseline_only: true
+  product_candidate_authorized: false
+  external_benchmark_integration_authorized: false
+  harness_max_cases_per_process: 1
+  infrastructure_amendment: >-
+    Revision 1 completed raw and same-prompt direct, but two unchanged-harness
+    attempts reproducibly aborted after 22 of 32 cases with an HTTP 500. The
+    first aborted case completed normally in an isolated invocation. Revision 2
+    used four groups of eight and exposed a second late mixed-state abort plus a
+    parser defect that ignored completed artifacts from an aborted shard.
+    Revision 3 merges those orphan artifacts and gives every case an isolated
+    runtime process. The suite, prompts, selection, model, product SHA, scorers,
+    thresholds, and arm definitions are unchanged. Earlier artifacts remain
+    consumed infrastructure evidence and are not eligible baseline results.
+  scoring_amendment: >-
+    Revision 3 revealed that raw and same-prompt direct could receive strict
+    response credit for tool-required outcomes without executing the required
+    tool. Revision 4 applies the same selection, execution, forbidden-tool, and
+    verified-outcome contract to every arm. Direct arms deterministically retain
+    the unchanged initial state for state-scored no-action controls. Earlier
+    control results are false-success diagnostics, not eligible baselines.
+
+oracle_policy:
+  sequence:
+    - gold_route
+    - gold_tool_and_arguments
+    - gold_evidence_or_tool_result
+    - generation_from_evidence
+    - deterministic_or_constrained_final_projection
+  selection_boundary: >-
+    Select the bottleneck from answer-blind aggregate outcome, tool, evidence,
+    state, safety, and resource signals. Do not use item IDs, prompts, responses,
+    expected outputs, or scorer predicates as product features.
+  candidate_gate: >-
+    No product candidate is permitted until a separately predeclared oracle
+    demonstrates generalized correctable headroom with no unsafe activation or
+    paired regression. The first block may implement at most one candidate.
+
+integrity:
+  expected_outputs_hidden_from_product: true
+  selection_contains_only_ids_and_families: true
+  canaries_absent_from_public_prompts: true
+  suite_ids_scorers_and_thresholds_forbidden_in_product: true
+  stronger_model_calls: 0
+  external_search_calls: 0
+  no_threshold_relaxation: true
+  no_model_specific_runtime_gating: true
+
+holdout_policy:
+  development_suite_is_consumed: true
+  validation_must_be_disjoint: true
+  temporal_holdout_required_for_product_claim: true
+  validation_and_holdout_answers_hidden: true
+  freeze_before_candidate_execution: true
+  no_repeated_tuning_against_holdout: true
+
+capacity_boundary: >-
+  MMLU is an occasional frozen-model capacity gauge only. It is not an active
+  optimization target for this campaign. Retrieval-assisted MMLU is an
+  open-book system result and must not be reported as raw model improvement.
+
+rollback: >-
+  This artifact changes evaluator coverage only. If the baseline or oracle does
+  not reveal generalized correctable headroom, record the rejection and make no
+  product change.

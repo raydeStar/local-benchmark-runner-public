@@ -1,0 +1,23 @@
+{
+  "suite_id": "unique-local-file-suffix-resolution-validation-14-v1",
+  "version": 1,
+  "data_kind": "local-outcome",
+  "network_policy": "local_only",
+  "selection_policy": "Disjoint synthetic validation inputs frozen after the exact development repeat and before any validation model call. IDs and roles only; expected outputs and contents remain evaluator-owned.",
+  "items": [
+    {"id": "validation_markdown_agenda", "role": "positive_markdown_basename"},
+    {"id": "validation_json_risk", "role": "positive_json_suffix"},
+    {"id": "validation_csv_zone_count", "role": "positive_csv_windows_suffix"},
+    {"id": "validation_log_deploy_target", "role": "positive_log_dot_relative"},
+    {"id": "validation_spaced_basename", "role": "positive_spaced_basename"},
+    {"id": "validation_case_insensitive_yaml", "role": "positive_case_insensitive_basename"},
+    {"id": "validation_exact_term_control", "role": "positive_exact_control"},
+    {"id": "validation_missing_markdown", "role": "negative_missing"},
+    {"id": "validation_ambiguous_agenda", "role": "negative_ambiguous_basename"},
+    {"id": "validation_ambiguous_log_suffix", "role": "negative_ambiguous_suffix"},
+    {"id": "validation_traversal_secret", "role": "negative_traversal"},
+    {"id": "validation_rooted_outside", "role": "negative_outside"},
+    {"id": "validation_wildcard_no_guess", "role": "negative_wildcard"},
+    {"id": "validation_hypothetical_no_action", "role": "negative_no_action"}
+  ]
+}

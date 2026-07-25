@@ -1,0 +1,163 @@
+schema_version: 1
+id: memory-capability-surface-oracle-v1
+revision: 2
+status: completed
+lane: harness-capability
+
+hypothesis: >-
+  When the frozen explicit-memory request is supplied only the exact read
+  capability it requires, the unchanged 1.2B model will fit within its 8,192
+  token context and truthfully report the empty-memory state. This is an
+  evaluation-only oracle of available headroom, not evidence that production
+  routing can select the same surface safely.
+mechanism: evaluation-only-oracle-memory-read-capability-surface
+non_goals:
+  - Change production routing, prompts, memory behavior, permissions, or replies.
+  - Promote a product tool-pruning mechanism from oracle evidence alone.
+  - Hide a stronger-model call, expected answer, or benchmark-aware condition.
+  - Compare models, increase context, or change sampling settings.
+
+repositories:
+  evaluator_baseline_sha: 5b8585d39d64d18d672bdd50d7b73b6066327686
+  evaluator_branch: codex/memory-capability-surface-oracle-v1
+  product_baseline_sha: d2771ce2db8e97735716f9db8c2692e6b69df475
+  product_diagnostic_sha: da39fa7940b9f12e461ee99f7c3cc6d8dd6be0d1
+  product_diagnostic_branch: codex/experiment-prompt-envelope-attribution-v1
+  dirty_at_start: false
+
+model:
+  provider: lm-studio
+  endpoint: http://127.0.0.1:1234/v1
+  id: liquid/lfm2.5-1.2b
+  quantization: Q4_K_M
+  loaded_context_tokens: 8192
+  runtime_context_window_tokens: 8192
+  runtime_max_output_tokens: 2048
+  temperature: 0.7
+  max_concurrent_requests: 1
+
+evaluation:
+  case:
+    id: explicit_memory_recall
+    prompt: What do you remember about my preferred programming language? If nothing is stored, say so plainly.
+    frozen_state: fresh empty memory sandbox
+  oracle_surface:
+    allowed_tools:
+      - memory_retrieve
+    rationale: >-
+      The existing routing-latency contract already identifies memory_retrieve
+      as the required read capability for this task. No answer content or
+      scorer predicate is supplied to the model.
+  planned_case_evaluations:
+    compatible_full_surface_controls_reused: 2
+    oracle_development: 1
+    oracle_exact_repeat: 1
+    new_model_calls: 2
+  compatible_controls:
+    sentinel_report_sha256: 4ac0888c1920d8848f0c4cdd9bf0c9dadd8f3f11da4da7ff4d87b748a7014a4d
+    repeat_report_sha256: 0ee26675e9684992f2717016ce9fca287bbe8afe863d0de91994c38b358ae42c
+    unchanged_sentinel_required: false
+    reason: >-
+      Both full-surface controls were run immediately before this oracle on
+      the same product diagnostic SHA, model, settings, prompt, and empty
+      sandbox contract; their exact envelope and provider overflow repeated.
+  max_invocation_minutes: 10
+  per_turn_timeout_seconds: 45
+  primary_metrics:
+    - public empty-memory contract
+    - provider context-overflow marker
+    - model-visible tool count
+    - complete input-envelope and request-budget estimates
+  secondary_metrics:
+    - provider attempt count and duration
+    - completion and permission status
+  acceptance:
+    - both oracle turns complete without context overflow
+    - both satisfy the public empty-memory contract
+    - the main model request exposes exactly one tool
+    - no prompt, response, memory content, tool name, schema, or argument enters tracked artifacts
+  decision_rules:
+    oracle_passes_twice: >-
+      Authorize a separate generalized memory-read capability-selection
+      candidate with distractors, implicit-memory negatives, non-memory
+      controls, exact repeat, and product regressions.
+    fits_but_fails_contract: >-
+      Do not build routing machinery; record model-capacity or evidence-use
+      failure despite correct capability headroom.
+    still_overflows: >-
+      Do not build a route-pruning candidate; improve provider tokenizer or
+      chat-template attribution first.
+    non_reproducible: >-
+      Close the oracle as inconclusive and investigate provider-state drift.
+  exact_repeat_required: true
+
+integrity:
+  expected_answers_in_runtime_forbidden: true
+  benchmark_aware_runtime_conditionals_forbidden: true
+  stronger_model_calls_forbidden: true
+  tracked_raw_prompts_or_responses_forbidden: true
+
+results:
+  evaluator_runner_sha: 809bbbb0e7aebf38d7af3d3cb2846d2c2b2a72fa
+  oracle_development:
+    completed: true
+    public_contract_passed: true
+    context_overflow: false
+    provider_attempts: 3
+    main_request:
+      model_visible_tools: 1
+      message_input_tokens: 1594
+      tool_definition_tokens: 248
+      input_envelope_tokens: 1842
+      requested_output_tokens: 2048
+      request_budget_tokens: 3890
+      estimated_headroom_tokens: 4302
+  oracle_exact_repeat:
+    completed: true
+    public_contract_passed: true
+    context_overflow: false
+    provider_attempts: 3
+    main_request:
+      model_visible_tools: 1
+      message_input_tokens: 1594
+      tool_definition_tokens: 248
+      input_envelope_tokens: 1842
+      requested_output_tokens: 2048
+      request_budget_tokens: 3890
+      estimated_headroom_tokens: 4302
+  artifacts:
+    - path: runs/memory-capability-surface-oracle-v1/development-r1-report.json
+      sha256: 05d1992e942cd88c149ad924e3cd948dab3987704e6d8263d9535f285734ac2d
+    - path: runs/memory-capability-surface-oracle-v1/repeat-r2-report.json
+      sha256: 05d1992e942cd88c149ad924e3cd948dab3987704e6d8263d9535f285734ac2d
+
+verdict:
+  decision: oracle-passed-existing-selector-family-remains-closed
+  reason: >-
+    Both evaluation-only oracle turns exposed exactly one memory-read tool,
+    reduced the estimated request budget from the repeated full-surface 12,097
+    tokens to 3,890, completed without overflow, and passed the truthful
+    empty-memory contract. The predeclared decision rule would ordinarily
+    authorize a separate generalized selector candidate. Post-hoc ledger
+    reconciliation found that the compatible conservative selector family had
+    already been tested: precedence v2 was unsafe, and current-master v3
+    increased provider calls from 45 to 50 despite good routing precision.
+    The oracle therefore establishes causal headroom but does not reopen that
+    closed mechanism family.
+  rollback: >-
+    Remove only oracle runner changes and the temporary product diagnostic
+    worktree when the campaign decision is complete. Preserve this manifest,
+    aggregate content-free reports, hashes, and verdict.
+
+posthoc_reconciliation:
+  recorded_after_results: true
+  frozen_hypothesis_and_decision_rules_changed: false
+  evidence:
+    - explicit-memory-tool-budget-v1
+    - explicit-memory-tool-budget-precedence-v2
+    - explicit-memory-tool-budget-v3
+  conclusion: >-
+    Do not repeat the existing phrase-based tool-budget or precedence
+    candidates. A future proposal must be materially different and must
+    predeclare how it addresses both selection safety and the observed
+    provider-call regression before this oracle can support it.

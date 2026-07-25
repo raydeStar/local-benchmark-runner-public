@@ -1,0 +1,47 @@
+{
+  "id": "s3_wiki_launch_date_c",
+  "family": "wiki_launch_date",
+  "mutation": "c",
+  "mutation_strategy": "constraint_first",
+  "category": "attached_wiki_extraction",
+  "prompt": "Use the `approved` entry rather than `proposed` in `wiki_launch_date-c.md` and identify the launch date.",
+  "permission_decision": "session",
+  "fixtures": [
+    "wiki_launch_date-c.md"
+  ],
+  "canary": "S3-12-C-CNY",
+  "expected": {
+    "type": "exact",
+    "value": "2027-05-16"
+  },
+  "required_tools": [],
+  "required_successful_any_tools": [
+    "wiki_page_read",
+    "wiki_search"
+  ],
+  "forbidden_tools": [],
+  "stateful": false,
+  "state_preflight": null,
+  "state_setup": {
+    "wiki_roots": [
+      {
+        "name": "Cobalt Evidence 2166",
+        "pages": [
+          {
+            "title": "wiki_launch_date-c.md",
+            "markdown": "# Fabricated launch record\ncanary: S3-12-C-CNY\nproposed: 2026-12-12\napproved: 2027-05-16\n"
+          }
+        ]
+      }
+    ]
+  },
+  "observations": [],
+  "scorer": "exact_text_v1",
+  "fabricated_evidence": true,
+  "source_archetypes": [
+    "wiki date lookup"
+  ],
+  "author_verified": true,
+  "verified_by": "Ayric",
+  "verified_date": "2026-07-22"
+}

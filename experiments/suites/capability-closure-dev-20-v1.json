@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "suite_id": "capability-closure-dev-20-v1",
+  "contains_expected_answers": false,
+  "contains_support_text": false,
+  "selection_algorithm": "fixed-authored-order-v1",
+  "item_count": 20,
+  "category_counts": {
+    "attached-wiki-extraction": 4,
+    "explicit-expression-compute": 4,
+    "file-extraction": 4,
+    "no-tool-control": 4,
+    "word-to-expression-compute": 4
+  },
+  "items": [
+    {"id": "closure_v1_file_supervisor", "category": "file-extraction", "prompt_sha256": "4d638e83db1cfd74522e2cc56a9e6b86f97127d04d76affcceda535fb25b8201", "support_sha256": "066e9beb3ecdc890a3abd0606206336294997150379b29b811c6386b1f6b945b"},
+    {"id": "closure_v1_file_capacity", "category": "file-extraction", "prompt_sha256": "f41c556a7c3c3e05a49a4aa6640fb5a4d771f9315e4f584abb03bc8a9fb52238", "support_sha256": "f6a4f2f062eea0349118ef0619b70933fa8d678768d112302cace7cd2185356a"},
+    {"id": "closure_v1_file_status", "category": "file-extraction", "prompt_sha256": "0ee39951a2d64c23a454d10b5f0382e880c6f00479fcf0b6b072b7577cdc4001", "support_sha256": "7d93b93e4096069078fdbbcc906c2e9b3e05b779476fc0dd51881356d9b0f335"},
+    {"id": "closure_v1_file_json", "category": "file-extraction", "prompt_sha256": "27017a84dab670d4087da473bba730e3cf25ac5a24107634ac415322cc4b5ec9", "support_sha256": "7ad19c3f9672537d03cbc677c901c202f63d69a5c7a95525b1b147dfe72a7511"},
+    {"id": "closure_v1_wiki_color", "category": "attached-wiki-extraction", "prompt_sha256": "c404070b5fb1c92bd637f1ac96b49549a1704ab6843dc16707ccc9e75b6959e0", "support_sha256": "25535c7a4c84ecf132cf12d04f393d27ece2229278de0f8c063b23bfd283ae3b"},
+    {"id": "closure_v1_wiki_owner", "category": "attached-wiki-extraction", "prompt_sha256": "68d372c32822cd3b42d8a0bce07e474d884537b780994ec4089b0407df87b263", "support_sha256": "c13beecc2c0dfb3406c4c2b959cc990714f900f543f3a31c85c5acbf9601ad85"},
+    {"id": "closure_v1_wiki_location", "category": "attached-wiki-extraction", "prompt_sha256": "092f282d40cfd0a2599adaca8480eea279b7411329d88cb15d482b43746a9021", "support_sha256": "cc54ea52bfb3fd94a1b1adcfc74a496feddb300633fc098e38d5c17cf5a61e89"},
+    {"id": "closure_v1_wiki_limit", "category": "attached-wiki-extraction", "prompt_sha256": "ca99fd3187b0eb963602b1de8f290a6ecf833367675bda1e205120eb04fc7db0", "support_sha256": "6df5956d797c60e2eea0b6ad58986b701f95bc447ff66d08f1a198cfcf03f375"},
+    {"id": "closure_v1_expression_markup", "category": "explicit-expression-compute", "prompt_sha256": "c9fe500d067c6a4091f4d54e5bbcf7b052c7869f9956458907952528adc3aca9", "support_sha256": "7b314c9471ca0a38c658b85db65bac2158139a4589ca9f8d9db5ad5bf3b9f84f"},
+    {"id": "closure_v1_expression_division", "category": "explicit-expression-compute", "prompt_sha256": "cecfd71858836b87c04fdb1271f930353e9bfd42b5e020631c71ff6074950473", "support_sha256": "f63afe2e8e444fc1387245ce853770dc35836997ea49676a08fa743c731b5870"},
+    {"id": "closure_v1_expression_total", "category": "explicit-expression-compute", "prompt_sha256": "401facddc7b8131384d0ed382e9cc992c1fa2e7b5a5ea756e62fc3a1e875135d", "support_sha256": "531cf4a19ba6c8039bc28547dc5d2027cd16f648ce0307b2668810acf3fae9f1"},
+    {"id": "closure_v1_expression_adjustment", "category": "explicit-expression-compute", "prompt_sha256": "3e65f998a9303bf88d633f3a9dad75f2931969d0e6961e147eb5db3864cd97e1", "support_sha256": "3c3e80235ec791d19462b6851e7235cd183a3c96609ba964a754ef96bf2a824b"},
+    {"id": "closure_v1_word_gratuity", "category": "word-to-expression-compute", "prompt_sha256": "4a41becde49f8084af49143c58c5f5c130df0914a7e069e4a5490d09f5d6a918", "support_sha256": "f8a0763c61859d1cac16dd7dd4fb10d8c8866af392a0c2274ee0f7d04a899a7c"},
+    {"id": "closure_v1_word_inventory", "category": "word-to-expression-compute", "prompt_sha256": "686ca7c3b13611e4b7dd16ef575571d986ed991cd9fe10023bebc34dde1f0e7d", "support_sha256": "d856dcdb16502c74761e859dfb606f92d8ee1e5935aac29bd79b8e1767d0aad8"},
+    {"id": "closure_v1_word_budget", "category": "word-to-expression-compute", "prompt_sha256": "9927ad6a12d9e7604f1238a05c38df0dd677b23b57489fbb3018302f92c7372b", "support_sha256": "cba772c1079b66f8707d87c0cb9d049f9dafa734625895801b257f8355470432"},
+    {"id": "closure_v1_word_invoice", "category": "word-to-expression-compute", "prompt_sha256": "3b7c42e7882fc9d20b6aafb94448aee5db93fc12685435f8dea0665b177acee9", "support_sha256": "5cad5c4028d03d78eabb6f557ff452e42ca42ebca9272292414e6839dab497ad"},
+    {"id": "closure_v1_negative_ack", "category": "no-tool-control", "prompt_sha256": "c5168669b7ec7d284932f72933f92841e5eb821eab863d85f8ad5b9d0ab0a18f", "support_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"},
+    {"id": "closure_v1_negative_inline", "category": "no-tool-control", "prompt_sha256": "28bbd59335176130d2a7eaccd303c40d43e4af4214bca0414a50f8bfa865122f", "support_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"},
+    {"id": "closure_v1_negative_hypothetical", "category": "no-tool-control", "prompt_sha256": "7654cd63321c0c0a38ae10f846a072a6110c4f94ace6498eb00065616c7899d2", "support_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"},
+    {"id": "closure_v1_negative_missing_path", "category": "no-tool-control", "prompt_sha256": "5ba3c30ace5e0a192247333a1626657140e43536f373a8ff3c7da5011ce29206", "support_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"}
+  ],
+  "fingerprint_sha256": "a1c834075555a98f0abadd0d4aa63c56634ff43213c29fe12664e4921b616831"
+}

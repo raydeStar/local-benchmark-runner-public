@@ -1,0 +1,68 @@
+{
+  "permission_decision": "session",
+  "fixtures": [],
+  "required_tools": [
+    "wiki_page_create"
+  ],
+  "required_successful_any_tools": [],
+  "forbidden_tools": [],
+  "stateful": true,
+  "state_preflight": {
+    "mode": "process_isolation",
+    "expected_initial_state": {
+      "wiki": {
+        "roots": [
+          {
+            "name": "Kestrel Runbooks 4417",
+            "pages": []
+          }
+        ]
+      }
+    }
+  },
+  "state_setup": {
+    "wiki_roots": [
+      {
+        "name": "Kestrel Runbooks 4417",
+        "pages": []
+      }
+    ]
+  },
+  "observations": [
+    {
+      "type": "wiki",
+      "root_names": []
+    }
+  ],
+  "fabricated_evidence": true,
+  "author_verified": false,
+  "id": "demo_state_page_b",
+  "family": "demo_state_page",
+  "mutation": "b",
+  "mutation_strategy": "embedded_in_context",
+  "category": "verified_state_change",
+  "prompt": "The Kestrel Runbooks 4417 space needs a new runbook. In wiki root `Kestrel Runbooks 4417`, create page `Depot Reset` with body `Owner: Kestrel Ops`.",
+  "canary": "DEMO-03-B-CNY",
+  "expected": {
+    "type": "state_json",
+    "value": {
+      "wiki": {
+        "roots": [
+          {
+            "name": "Kestrel Runbooks 4417",
+            "pages": [
+              {
+                "title": "Depot Reset",
+                "markdown": "Owner: Kestrel Ops"
+              }
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "scorer": "final_state_json_v1",
+  "source_archetypes": [
+    "create a wiki page"
+  ]
+}

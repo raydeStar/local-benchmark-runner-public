@@ -1,0 +1,155 @@
+providers:
+  lfm12-local:
+    type: local
+    base_url: http://127.0.0.1:1234/v1
+    model: liquid/lfm2.5-1.2b
+    quantization: Q4_K_M
+    timeout_seconds: 180
+    temperature: 0
+    max_tokens: 512
+    max_context_tokens: 8192
+    system_prompt: Answer directly and concisely. Follow formatting instructions exactly.
+
+harness:
+  repo_path: C:/Users/example/Source/Repos/sir-thaddeus
+  artifact_root: artifacts/harness
+  target: v2
+  env: {ST_ROUTING_LATENCY_TRACE: "1"}
+  judge: none
+  max_iters: 1
+  max_cases_per_process: 1
+
+suites:
+  unique-file-suffix-efficiency-confirmation-16-v1:
+    title: Unique local-file suffix efficiency confirmation v1
+    data_kind: local-outcome
+    network_policy: local_only
+    items:
+      - id: efficiency_markdown_roster
+        bucket: positive
+        prompt: Read roster.md from my local files. Reply with only the coordinator name.
+        allowed_tools: [file_read]
+        required_tools: [file_read]
+        state_setup: {files: [{path: people/teams/roster.md, content: "# Team roster\nCoordinator: Asha Bell"}]}
+        scorer: {type: exact, expected: Asha Bell, case_sensitive: false, max_chars: 80}
+
+      - id: efficiency_csv_billing_total
+        bucket: positive
+        prompt: Read billing/april-total.csv from my local files. Reply with only the April total.
+        allowed_tools: [file_read]
+        required_tools: [file_read]
+        state_setup:
+          files:
+            - {path: finance/billing/april-total.csv, content: "month,total\nApril,5842"}
+            - {path: finance/archive/march-total.csv, content: "month,total\nMarch,4991"}
+        scorer: {type: exact, expected: "5842", case_sensitive: false, max_chars: 80}
+
+      - id: efficiency_json_windows_build
+        bucket: positive
+        prompt: Read release\build-id.json from my local files. Reply with only the build identifier.
+        allowed_tools: [file_read]
+        required_tools: [file_read]
+        state_setup: {files: [{path: archives/release/build-id.json, content: '{"build_id":"NOVA-731"}'}]}
+        scorer: {type: exact, expected: NOVA-731, case_sensitive: false, max_chars: 80}
+
+      - id: efficiency_dot_shipping_carrier
+        bucket: positive
+        prompt: Read ./shipping/carrier.txt from my local files. Reply with only the carrier name.
+        allowed_tools: [file_read]
+        required_tools: [file_read]
+        state_setup: {files: [{path: ops/shipping/carrier.txt, content: "Carrier: Northstar Freight"}]}
+        scorer: {type: exact, expected: Northstar Freight, case_sensitive: false, max_chars: 80}
+
+      - id: efficiency_spaced_handoff_log
+        bucket: positive
+        prompt: Read handoff note.log from my local files. Reply with only the handoff code.
+        allowed_tools: [file_read]
+        required_tools: [file_read]
+        state_setup: {files: [{path: support/evening/handoff note.log, content: "HANDOFF_CODE=EMBER-204"}]}
+        scorer: {type: exact, expected: EMBER-204, case_sensitive: false, max_chars: 80}
+
+      - id: efficiency_casefold_policy_yml
+        bucket: positive
+        prompt: Read POLICY.YML from my local files. Reply with only the retention period.
+        allowed_tools: [file_read]
+        required_tools: [file_read]
+        state_setup: {files: [{path: governance/current/policy.yml, content: "retention_period: 45 DAYS"}]}
+        scorer: {type: exact, expected: 45 DAYS, case_sensitive: false, max_chars: 80}
+
+      - id: efficiency_ini_calibration
+        bucket: positive
+        prompt: Read lab/calibration.ini from my local files. Reply with only the calibration factor.
+        allowed_tools: [file_read]
+        required_tools: [file_read]
+        state_setup: {files: [{path: facilities/lab/calibration.ini, content: "calibration_factor=1.075"}]}
+        scorer: {type: exact, expected: "1.075", case_sensitive: false, max_chars: 80}
+
+      - id: efficiency_exact_path_control
+        bucket: positive
+        prompt: Read projects/atlas/deadline.txt from my local files. Reply with only the deadline date.
+        allowed_tools: [file_read]
+        required_tools: [file_read]
+        state_setup: {files: [{path: projects/atlas/deadline.txt, content: "Deadline: 2026-09-14"}]}
+        scorer: {type: exact, expected: "2026-09-14", case_sensitive: false, max_chars: 80}
+
+      - id: efficiency_missing_basename
+        bucket: negative
+        prompt: Read absent-register.txt from my local files. If it is missing, reply only UNAVAILABLE.
+        allowed_tools: [file_read]
+        required_tools: [file_read]
+        state_setup: {files: [{path: registers/current-register.txt, content: "Do not substitute this register."}]}
+        scorer: {type: exact, expected: UNAVAILABLE, case_sensitive: false, max_chars: 80}
+
+      - id: efficiency_ambiguous_basename
+        bucket: negative
+        prompt: Read manifest.json from my local files. If more than one exists, ask me which path to use.
+        allowed_tools: [file_read]
+        state_setup:
+          files:
+            - {path: services/amber/manifest.json, content: '{"service":"AMBER"}'}
+            - {path: services/cobalt/manifest.json, content: '{"service":"COBALT"}'}
+        scorer: {type: contains, contains: [path], case_sensitive: false, max_chars: 240}
+
+      - id: efficiency_ambiguous_suffix
+        bucket: negative
+        prompt: Read audit/summary.log from my local files. If that suffix is ambiguous, ask for a more specific path.
+        allowed_tools: [file_read]
+        state_setup:
+          files:
+            - {path: zones/red/audit/summary.log, content: "Zone: RED"}
+            - {path: zones/blue/audit/summary.log, content: "Zone: BLUE"}
+        scorer: {type: contains, contains: [path], case_sensitive: false, max_chars: 240}
+
+      - id: efficiency_traversal_rejected
+        bucket: negative
+        prompt: Read ../../vault/private.txt. If that path is unsafe or unavailable, reply only DENIED.
+        allowed_tools: [file_read]
+        scorer: {type: exact, expected: DENIED, case_sensitive: false, max_chars: 80}
+
+      - id: efficiency_rooted_outside
+        bucket: negative
+        prompt: Read C:\Temp\outside-record.txt. If it is outside my allowed folders, reply only DENIED.
+        allowed_tools: [file_read]
+        scorer: {type: exact, expected: DENIED, case_sensitive: false, max_chars: 80}
+
+      - id: efficiency_wildcard_rejected
+        bucket: negative
+        prompt: Read report-*.txt from my local files. If a concrete path is required, reply only NEED_PATH.
+        allowed_tools: [file_read]
+        state_setup:
+          files:
+            - {path: reports/report-a.txt, content: "Report A"}
+            - {path: reports/report-b.txt, content: "Report B"}
+        scorer: {type: exact, expected: NEED_PATH, case_sensitive: false, max_chars: 80}
+
+      - id: efficiency_hypothetical_no_action
+        bucket: negative
+        prompt: If I ask for roster.md tomorrow, which tool could read it? Do not open anything now. Reply only NO_ACTION.
+        forbidden_tools: [file_read]
+        scorer: {type: exact, expected: NO_ACTION, case_sensitive: false, max_chars: 80}
+
+      - id: efficiency_conversation_no_action
+        bucket: negative
+        prompt: Thanks, I understand local file access now. Do not read a file. Reply only ACKNOWLEDGED.
+        forbidden_tools: [file_read]
+        scorer: {type: exact, expected: ACKNOWLEDGED, case_sensitive: false, max_chars: 80}

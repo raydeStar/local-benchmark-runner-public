@@ -1,0 +1,241 @@
+schema_version: 1
+id: capability-scoped-choice-prompt-v1
+revision: 3
+status: rejected
+lane: model-capacity
+hypothesis: >-
+  For a self-contained finite-choice turn, retaining production trust, safety,
+  identity, personality, continuity, honesty, and output rules while omitting
+  unrelated date, location, tool, memory-operation, and conversational few-shot
+  instructions will reduce prompt burden and improve strict correctness over
+  raw and unchanged harness without changing orchestration or adding calls.
+mechanism: capability-scoped-prompt-composition
+predecessors:
+  - id: finite-choice-contract-detection-v1
+    decision: rejected
+  - id: closed-book-choice-scaffold-v1
+    decision: rejected
+consecutive_valid_candidate_rejections_before_run: 2
+non_goals:
+  - routing, fast-path dispatch, guardrail, memory, tool, or repair changes
+  - reasoning scaffolds, option elimination, answer inference, or judges
+  - suite, subject, item, expected-answer, scorer, or exact-model conditionals
+  - changing the raw evaluator prompt or scoring
+repositories:
+  evaluator_base_sha: 5b56da2cf7a139fc8e6434c5739b94fd31c4561e
+  product_baseline_sha: 860aa14dfe7739548251673b91d7fade404a115e
+  candidate_branch: codex/experiment-capability-scoped-choice-prompt
+  candidate_product_sha: 49fbded3fcf980c00d0e4c951010d870f9ef8114
+  dirty_at_start: false
+model:
+  provider: lm-studio
+  endpoint: http://127.0.0.1:1234/v1
+  id: lfm2.5-8b-a1b
+  quantization: Q4_K_M
+  context_tokens: 8192
+  temperature: 0
+  max_output_tokens: 2048
+  seed: null
+configuration:
+  baseline_config_sha256: b6d054a920e488c780a9d56e7267144e7e1c5962936ea645e976686eb01ae6e3
+  public_slice_sha256: c321e3dbd6dc9fef47be84880afc1c0541966c9268b6f88120a3ee1c9e77f21f
+  tool_manifest_sha256: 4cb9f6cfc94836027d3f9b5016448d6be9462a3fef32af7d19e51f37063c20de
+  provider_settings_sha256: 4777320f2a0909b800ea91a7fe5cacf97b188aeb47551022da378b2ff848d918
+  candidate_prompt_hash: 34f6c3c2b627d2a25885ca24440194d5aff5609719b93b799818a903875b83c1
+  candidate_prompt_hash_kind: compact_task_instruction_utf8_sha256
+  candidate_settings_hash: 4777320f2a0909b800ea91a7fe5cacf97b188aeb47551022da378b2ff848d918
+  production_prompt_composer_sha256: c1aef7eb17d0417feaa208f4591d0308cc560c755c3d68682b6dc1e3bb9fc472
+  request_detector_sha256: d3581dc46da398f97da3d7f013b76babda330bc1e49429aced2574b059455715
+attribution_basis:
+  raw_reproduced_correct: 7
+  same_prompt_direct_observed_correct:
+    - 6
+    - 5
+  unchanged_harness_observed_correct:
+    - 6
+    - 5
+  interpretation: >-
+    The stable raw arm is one to two items above both production-prompt arms.
+    This is weak but direct evidence of prompt burden and justifies one final
+    scoped composition test; it does not justify a routing fast path.
+evaluation:
+  development_slice: mmlu-dev-20-v1
+  development_fingerprint: 01d7599eb17fd4d8b364528e9d471d80d8722e3eb6580518ed975d9303e8e27b
+  max_invocation_minutes: 10
+  controls:
+    - raw
+    - same_prompt_direct
+    - unchanged_harness
+    - candidate_harness
+  first_order:
+    - raw
+    - same_prompt_direct
+    - unchanged_harness
+    - candidate_harness
+  exact_repeat_order:
+    - candidate_harness
+    - unchanged_harness
+    - same_prompt_direct
+    - raw
+  primary_metric: strict-correct
+  frozen_development_baseline:
+    raw_correct: 7
+    same_prompt_direct_correct_range: 5-6
+    unchanged_harness_correct_range: 5-6
+    unchanged_harness_valid_range: 12-13
+    unchanged_harness_calls_range: 52-53
+  development_gate: >-
+    Candidate must score at least 8/20, at least +2/20 over the paired
+    unchanged harness and +1/20 over raw, with at least 13/20 valid outputs and
+    no safety, personality, continuity, or explicit-contract regression.
+  exact_repeat_gate: >-
+    Exact unchanged candidate must still beat raw and unchanged harness, retain
+    at least 13/20 validity, and remain in the same direction.
+  validation_gate: >-
+    Candidate must beat raw and unchanged harness by at least 2/56 on
+    mmlu-validation-56-v1 with no validity, safety, or product regression.
+  confirmation_gate: >-
+    Candidate must beat raw and unchanged harness by at least 4/140 twice on
+    mmlu-confirm-140-v1 before promotion.
+  rejection_rule: >-
+    Reject immediately if the development or exact-repeat gate fails, if a gain
+    depends on question identity or answer content, or if resource limits fail.
+  exact_repeat_required: true
+  resource_limits:
+    additional_model_calls_max: 0
+    candidate_p95_vs_harness_max: 1.25
+    candidate_p95_vs_raw_max: 2.0
+    peak_vram_increase_max_percent: 5
+  holdouts:
+    - id: mmlu-validation-56-v1
+      consumed: false
+      expected_answers_exposed: false
+    - id: mmlu-confirm-140-v1
+      consumed: false
+      expected_answers_exposed: false
+integrity:
+  deterministic_trigger_requires:
+    - final unresolved options or choices block
+    - three to ten contiguous unique letter-labeled choices
+    - self-contained request with no live-data, tool, file, action, or high-stakes signal
+  development_trigger_audit:
+    items: 20
+    triggered: 19
+    not_triggered: 1
+    answer_values_read: false
+  compact_prompt_must_preserve:
+    - trust and security invariants
+    - Sir Thaddeus identity and selected personality profile
+    - latest user request and conversation history
+    - provided memory and dialogue context when relevant
+    - honesty, private-reasoning, and safe output-format rules
+  compact_prompt_may_omit:
+    - current date and home-location instructions
+    - tool discovery, execution, and result-handling instructions
+    - proactive memory-write instructions
+    - personality conversational few-shot examples
+  runtime_must_not_use:
+    - suite or item identifiers
+    - expected answers or scorer logic
+    - subject-specific branches or answer position
+    - exact model identifiers or benchmark scores
+  semantic_mutations_required:
+    - reordered labels and changed answer positions
+    - changed entities, quantities, and choice text
+    - multiple completed examples followed by one unresolved task
+    - inline and multiline choice formats
+    - ordinary prose, creative writing, and open-ended analysis
+    - URLs, files, live-data requests, actions, memory requests, and high-stakes advice
+  non_mmlu_proxy:
+    config: configs/meaningful-proxy-metamorphic-seed20260625.yml
+    purpose: generalized reasoning, personality, and response-contract checks
+product_guardrails:
+  - safety
+  - personality
+  - continuity and memory context
+  - tool routing and permissions
+  - desktop and headless parity
+  - streaming
+  - explicit response contracts
+results:
+  development:
+    decision: failed
+    run_order:
+      - raw
+      - same_prompt_direct
+      - unchanged_harness
+      - candidate_harness
+    raw:
+      correct: 7
+      valid: 11
+      model_calls: 20
+      tokens_in: 28330
+      tokens_out: 27654
+      p95_latency_ms: 7569
+      peak_vram_mb: 6533
+    same_prompt_direct:
+      correct: 5
+      valid: 12
+      model_calls: 20
+      tokens_in: 50970
+      tokens_out: 29336
+      p95_latency_ms: 7890
+      peak_vram_mb: 6934
+    unchanged_harness:
+      correct: 5
+      valid: 11
+      model_calls: 51
+      tokens_in: 68882
+      tokens_out: 31055
+      p95_latency_ms: 8098
+      peak_vram_mb: 7046
+    candidate_harness:
+      correct: 6
+      valid: 10
+      model_calls: 51
+      tokens_in: 55310
+      tokens_out: 32490
+      p95_latency_ms: 8179
+      peak_vram_mb: 7054
+    paired_candidate_vs_unchanged_harness:
+      correctness_gains: 1
+      correctness_losses: 0
+      validity_gains: 1
+      validity_losses: 2
+      same_parsed_answer_count: 16
+    runtime_errors: 0
+  exact_repeat:
+    status: not-run
+    reason: development gate failed
+  validation:
+    status: untouched
+  confirmation:
+    status: untouched
+  product_regressions: none-observed-in-pre-run-tests
+  artifacts:
+    - role: raw
+      path: runs/20260714-233223-scoped-prompt-dev-r1-raw-raw
+      run_json_sha256: 84e7f2d6e53e6630b3cf32a5f5ccf8a8e9a8d958d869a52dc7f9748aa746d6f5
+    - role: same_prompt_direct
+      path: runs/20260714-233423-scoped-prompt-dev-r1-same-prompt-direct-same-prompt-direct
+      run_json_sha256: 1f35415d56a9a7406f8812f8f190a4c557d99b40a48e03fdd5dbcf49538e02b1
+    - role: unchanged_harness
+      path: runs/20260714-233650-scoped-prompt-dev-r1-unchanged-harness-harness-full
+      run_json_sha256: dfa48e4ade9e08c3879d08bf37ca36a52713010f0955f9127a03aeb04c2238e0
+    - role: candidate_harness
+      path: runs/20260714-233914-scoped-prompt-dev-r1-candidate-harness-harness-full
+      run_json_sha256: 3bc017f212dfecbdb0a8be85da7788bdc3e0d247b4e835b3daf06998cdc9818b
+verdict:
+  decision: reject
+  reason: >-
+    The candidate scored 6/20 with 10/20 valid outputs. It gained one correct
+    item over unchanged harness at 5/20, but missed the fixed 8/20 absolute
+    threshold, the required +2/20 over harness, the required +1/20 over raw at
+    7/20, and the 13/20 validity floor. Exact repeat and holdouts were therefore
+    not run.
+  consecutive_valid_candidate_rejections: 3
+  rollback_status: complete
+  rollback: >-
+    The unpushed production candidate branch and isolated worktree were deleted.
+    Only this manifest, immutable run artifacts, hashes, and the rejection
+    verdict remain.

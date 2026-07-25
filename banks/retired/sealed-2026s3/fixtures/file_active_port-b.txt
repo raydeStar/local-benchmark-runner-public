@@ -1,0 +1,5 @@
+canary=S3-08-B-CNY
+[active]
+port=7237
+[archive]
+port=8237

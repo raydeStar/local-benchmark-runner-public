@@ -1,0 +1,72 @@
+{
+  "schema_version": 1,
+  "suite_id": "arithmetic-plan-solve-dev-10-v1",
+  "disposition": "consumed-development",
+  "disposition_reason": "Used for the one-pass scaffold development comparison; exclude from future tuning and validation.",
+  "contains_expected_answers": false,
+  "selection_algorithm": "sha256-rank-excluding-consumed-v1",
+  "selection_seed": "sir-thaddeus-arithmetic-plan-solve-dev-10-v1",
+  "item_count": 10,
+  "category_counts": {
+    "gsm1k": 10
+  },
+  "fingerprint_sha256": "cd1b8e71de9c12fa09219180d7a681189cef4f403746f75048952491d0ca69bc",
+  "source": {
+    "path": "ScaleAI/gsm1k",
+    "revision": "bc09569d09a614b9b530edc7f076fb214ac10493",
+    "split": "test",
+    "dataset_fingerprint": "fe7903f0beaa51e1"
+  },
+  "items": [
+    {
+      "id": "gsm1k_0499d59d15d3642b",
+      "category": "gsm1k",
+      "prompt_sha256": "0499d59d15d3642bd804dc422f3beb723c4b361a72cea8dd5067dab3ab617e6d"
+    },
+    {
+      "id": "gsm1k_04c303a460d70efb",
+      "category": "gsm1k",
+      "prompt_sha256": "04c303a460d70efb80414e4674083e55220ac21b20aa41eabffffd6b139d74b0"
+    },
+    {
+      "id": "gsm1k_157bb3d8efae98e4",
+      "category": "gsm1k",
+      "prompt_sha256": "157bb3d8efae98e47beff354de6e963d2560b3bad88a20f5d2b1956632f7f3c8"
+    },
+    {
+      "id": "gsm1k_6555648f93750f73",
+      "category": "gsm1k",
+      "prompt_sha256": "6555648f93750f73f62c35c897f242af928ff959161ef0178eb7105fe6df7927"
+    },
+    {
+      "id": "gsm1k_7f6954e376c48332",
+      "category": "gsm1k",
+      "prompt_sha256": "7f6954e376c4833262a4db811c73ae3bc9c1c0f922b764557c86ee69496003cf"
+    },
+    {
+      "id": "gsm1k_91a684ef3fd7eb2f",
+      "category": "gsm1k",
+      "prompt_sha256": "91a684ef3fd7eb2fd607887a396bb70bbf84d6c3d77d71275b48375b01fd426a"
+    },
+    {
+      "id": "gsm1k_b4a837f2f4faf2c3",
+      "category": "gsm1k",
+      "prompt_sha256": "b4a837f2f4faf2c3854e0de4e8b62836960e3dce6431bce3aec7273c4f16e9fa"
+    },
+    {
+      "id": "gsm1k_b62aa09bbb4e72a6",
+      "category": "gsm1k",
+      "prompt_sha256": "b62aa09bbb4e72a6508d75590ea6de8ff466a305e3868c6cb0871eb00bd0edd4"
+    },
+    {
+      "id": "gsm1k_dee7480d76f6c175",
+      "category": "gsm1k",
+      "prompt_sha256": "dee7480d76f6c1758d84d3996f5564d84c8ade7380991be9c2ad0657d7b7463d"
+    },
+    {
+      "id": "gsm1k_ecb8e57c92200b37",
+      "category": "gsm1k",
+      "prompt_sha256": "ecb8e57c92200b37b07d87322386e5a622401fd557edd192fbad183a512d790f"
+    }
+  ]
+}

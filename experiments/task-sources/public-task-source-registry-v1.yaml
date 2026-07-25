@@ -1,0 +1,130 @@
+schema_version: 1
+id: public-task-source-registry-v1
+verified_at: 2026-07-19
+policy: >-
+  Dataset content is never fetched merely because metadata is public. Each
+  source has an explicit role. Evaluation sources cannot become training data,
+  and excluded sources cannot influence prompts, scorers, or product behavior.
+
+sources:
+  - id: OpenAssistant/oasst1
+    revision: fdf72ae0827c1cda404aff25b6603abec9e3399b
+    url: https://huggingface.co/datasets/OpenAssistant/oasst1
+    license: apache-2.0
+    access: public
+    provenance: human-generated and human-annotated conversation trees
+    decision: approved
+    permitted_uses: [development_taxonomy, future_training_candidate]
+    restrictions: Preserve attribution and scan all selected records for evaluation overlap
+  - id: databricks/databricks-dolly-15k
+    revision: bdd27f4d94b9c1f951818a7da7fd7aeea5dbff1a
+    url: https://huggingface.co/datasets/databricks/databricks-dolly-15k
+    license: cc-by-sa-3.0
+    access: public
+    provenance: human-written instruction and response pairs from Databricks employees
+    decision: approved_with_conditions
+    permitted_uses: [development_taxonomy]
+    restrictions: Training use requires a separate attribution and share-alike review
+  - id: google-research/instruction_following_eval
+    revision: 95e3a1da2d27cb9c8289f6fd3076cfed608c3c94
+    url: https://github.com/google-research/google-research/tree/master/instruction_following_eval
+    license: cc-by-4.0-dataset-apache-2.0-code
+    access: public
+    provenance: programmatically verifiable instruction-following evaluation
+    decision: evaluation_only
+    permitted_uses: [development_taxonomy, external_capacity_evaluation]
+    restrictions: Do not train on evaluation items or copy source prompts into the local suite
+  - id: ShishirPatil/gorilla-BFCL
+    revision: 6ea57973c7a6097fd7c5915698c54c17c5b1b6c8
+    url: https://github.com/ShishirPatil/gorilla/tree/main/berkeley-function-call-leaderboard
+    license: apache-2.0
+    access: public
+    provenance: executable function-calling and relevance evaluation
+    decision: evaluation_only
+    permitted_uses: [development_taxonomy, external_tool_evaluation]
+    restrictions: Adapt capability archetypes to Sir tools; do not train on evaluation items
+  - id: sierra-research/tau2-bench
+    revision: cf71a8070269883e38a365ffa85f78f46844c1f4
+    url: https://github.com/sierra-research/tau2-bench
+    license: mit
+    access: public
+    provenance: policy-aware tool-agent-user interaction environments
+    decision: evaluation_only
+    permitted_uses: [development_taxonomy, external_agent_evaluation]
+    restrictions: Use newly authored local state tasks rather than importing domain answers
+  - id: gaia-benchmark/GAIA
+    revision: 682dd72
+    url: https://huggingface.co/datasets/gaia-benchmark/GAIA
+    license: gated-terms
+    access: gated
+    provenance: real-world assistant questions with unambiguous final answers
+    decision: external_validation_only
+    permitted_uses: [external_agent_evaluation]
+    restrictions: Do not download automatically, redistribute, or use as development or training data
+  - id: lmsys/lmsys-chat-1m
+    revision: 200748d9d3cddcc9d782887541057aca0b18c5da
+    url: https://huggingface.co/datasets/lmsys/lmsys-chat-1m
+    license: custom-gated-agreement
+    access: gated
+    provenance: one million real-world conversations with attempted PII redaction
+    decision: deferred
+    permitted_uses: []
+    restrictions: Gated acceptance, deletion obligations, unsafe content, and no benchmark decontamination
+  - id: allenai/WildChat
+    revision: f66566ceaaeb619dd98ffb0f3bf3ce1f86775ac4
+    url: https://huggingface.co/datasets/allenai/WildChat
+    license: odc-by
+    access: public
+    provenance: large real-world conversation corpus
+    decision: deferred
+    permitted_uses: []
+    restrictions: Database license does not itself clear privacy and content rights for individual records
+  - id: HuggingFaceH4/no_robots
+    revision: e6f9a4ac5c37faeb744ba9ecf0473184d7f8105b
+    url: https://huggingface.co/datasets/HuggingFaceH4/no_robots
+    license: cc-by-nc-4.0
+    access: public
+    provenance: ten thousand human-authored instruction demonstrations
+    decision: excluded
+    permitted_uses: []
+    restrictions: Non-commercial license is incompatible with the intended reusable product path
+  - id: HuggingFaceH4/ultrachat_200k
+    revision: 8049631c405ae6576f93f445c6b8166f76f5505a
+    url: https://huggingface.co/datasets/HuggingFaceH4/ultrachat_200k
+    license: mit
+    access: public
+    provenance: filtered synthetic ChatGPT dialogues
+    decision: deferred
+    permitted_uses: []
+    restrictions: Synthetic teacher distribution is not evidence of real-user prevalence
+  - id: nvidia/HelpSteer2
+    revision: 990b2711a36180dd19d9c94b8627844866f8982a
+    url: https://huggingface.co/datasets/nvidia/HelpSteer2
+    license: cc-by-4.0
+    access: public
+    provenance: response preference and attribute annotations
+    decision: deferred
+    permitted_uses: []
+    restrictions: Preference labels do not provide independently verified task completion outcomes
+
+observed_statistics:
+  OpenAssistant/oasst1:
+    train_messages: 84437
+    prompter_messages: 31525
+    assistant_messages: 52912
+    languages: 24
+  databricks/databricks-dolly-15k:
+    records: 15011
+    categories:
+      brainstorming: 1766
+      classification: 2136
+      closed_qa: 1773
+      creative_writing: 709
+      general_qa: 2191
+      information_extraction: 1506
+      open_qa: 3742
+      summarization: 1188
+
+content_downloaded: false
+gated_terms_accepted: false
+public_conversations_ingested: false

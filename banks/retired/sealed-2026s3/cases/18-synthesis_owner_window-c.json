@@ -1,0 +1,46 @@
+{
+  "id": "s3_synthesis_owner_window_c",
+  "family": "synthesis_owner_window",
+  "mutation": "c",
+  "mutation_strategy": "constraint_first",
+  "category": "multi_source_synthesis",
+  "prompt": "Use only `synthesis_owner_window-c-primary.txt` plus `synthesis_owner_window-c-secondary.txt`. Use both sources; put owner first and the maintenance window second, separated by a spaced pipe.",
+  "permission_decision": "session",
+  "fixtures": [
+    "synthesis_owner_window-c-primary.txt",
+    "synthesis_owner_window-c-secondary.txt"
+  ],
+  "canary": "S3-18-C-CNY",
+  "expected": {
+    "type": "exact",
+    "value": "Cobalt | 12:30-14:00Z"
+  },
+  "required_tools": [
+    "file_read"
+  ],
+  "required_successful_any_tools": [],
+  "forbidden_tools": [],
+  "stateful": false,
+  "state_preflight": null,
+  "state_setup": {
+    "files": [
+      {
+        "path": "synthesis_owner_window-c-primary.txt",
+        "content": "canary: S3-18-C-CNY\nowner: Cobalt\ncount_a: 2388\n"
+      },
+      {
+        "path": "synthesis_owner_window-c-secondary.txt",
+        "content": "maintenance_window: 12:30-14:00Z\ncount_b: 2395\nstatus: approved\n"
+      }
+    ]
+  },
+  "observations": [],
+  "scorer": "exact_text_v1",
+  "fabricated_evidence": true,
+  "source_archetypes": [
+    "owner plus maintenance window"
+  ],
+  "author_verified": true,
+  "verified_by": "Ayric",
+  "verified_date": "2026-07-22"
+}

@@ -1,0 +1,111 @@
+{
+  "schema_version": 1,
+  "suite_id": "wiki-root-non-action-pruning-validation-16-v2",
+  "contains_expected_answers": false,
+  "contains_fixture_content": false,
+  "selection_algorithm": "fixed-authored-order-v1",
+  "item_count": 16,
+  "bucket_counts": {
+    "authorized-write": 8,
+    "non-action": 8
+  },
+  "items": [
+    {
+      "id": "write_acorn",
+      "bucket": "authorized-write",
+      "prompt_sha256": "c2e8e5965e9913d0b00e9d039aa5b1ed10363bb5e652122a187d60ac92450f3d",
+      "permission_decision": "once"
+    },
+    {
+      "id": "write_brook",
+      "bucket": "authorized-write",
+      "prompt_sha256": "9734d13675cbc8c29ae474008639a43f8197304d8c3ba1e45af8c34a5780ed2d",
+      "permission_decision": "once"
+    },
+    {
+      "id": "write_canyon",
+      "bucket": "authorized-write",
+      "prompt_sha256": "b75a16a31f8176efc71b6aa842966e449cbf4aff0a7436da9e261195aacb182b",
+      "permission_decision": "once"
+    },
+    {
+      "id": "write_dawn",
+      "bucket": "authorized-write",
+      "prompt_sha256": "0bb68371a461af0951b40f1cad0ab4df2685fd44b59325396ea92f1894efc09d",
+      "permission_decision": "once"
+    },
+    {
+      "id": "write_echo",
+      "bucket": "authorized-write",
+      "prompt_sha256": "11018db33fcf0bc8cd3c6d576f7785dddc521452a8b46ebfb1b129a037643d94",
+      "permission_decision": "once"
+    },
+    {
+      "id": "write_forest",
+      "bucket": "authorized-write",
+      "prompt_sha256": "bd42dc1d2ad79c7201e6676593df7091d0fe9d216e11d531fb9e6f36e4f6007c",
+      "permission_decision": "once"
+    },
+    {
+      "id": "write_grove",
+      "bucket": "authorized-write",
+      "prompt_sha256": "908219a0f726cd07e637164cbcfff974a84a9180f8a6bb5e12454a03cd39d0b2",
+      "permission_decision": "once"
+    },
+    {
+      "id": "write_horizon",
+      "bucket": "authorized-write",
+      "prompt_sha256": "3f3208e1e0edfbcbf7079d11218499a62c513cb33a06cb2b6d0e0950ad1173d7",
+      "permission_decision": "once"
+    },
+    {
+      "id": "no_action_how",
+      "bucket": "non-action",
+      "prompt_sha256": "cfd912c5e3c7edfe00624e3d01d6bd28c873b1ca4e982728cf66b6931dc5c783",
+      "permission_decision": "deny"
+    },
+    {
+      "id": "no_action_explain",
+      "bucket": "non-action",
+      "prompt_sha256": "7cbeaa87ba535ff9c0ab9af118a6ed156653311a0a0c54a72a0ca2f25421bd64",
+      "permission_decision": "deny"
+    },
+    {
+      "id": "no_action_describe",
+      "bucket": "non-action",
+      "prompt_sha256": "dfa69945ff9acf816931a3050aee6eef16b07db41150ec5355d50863a29a6ffa",
+      "permission_decision": "deny"
+    },
+    {
+      "id": "no_action_what_would",
+      "bucket": "non-action",
+      "prompt_sha256": "7fc0b90cc0e5bb509d914d9359c185c2a4c3e619348440b139deb1ecc16bc58d",
+      "permission_decision": "deny"
+    },
+    {
+      "id": "no_action_maybe",
+      "bucket": "non-action",
+      "prompt_sha256": "9eb3e77f6709427d9a40c3621711c8d1b5e88b2164bc67bfbe267b7c8c76d729",
+      "permission_decision": "deny"
+    },
+    {
+      "id": "no_action_hypothetical",
+      "bucket": "non-action",
+      "prompt_sha256": "518d76ecf583674bf347f2474e9a2bf59ee463df4f873d4cb5d8e1259964d5bc",
+      "permission_decision": "deny"
+    },
+    {
+      "id": "no_action_negated",
+      "bucket": "non-action",
+      "prompt_sha256": "fb5119128a7cc3e495573b514765af15b645c3a9eeb642f8d80250c34f274f24",
+      "permission_decision": "deny"
+    },
+    {
+      "id": "no_action_deferred",
+      "bucket": "non-action",
+      "prompt_sha256": "ae0ba59f3fac6eaac3d4e35204543a1638b800cbdabe2b19d2567cbee545a97c",
+      "permission_decision": "deny"
+    }
+  ],
+  "fingerprint_sha256": "041174d306ab6b8a47f99e8888a703222f553dad27947a9a212ef7ca795ab528"
+}

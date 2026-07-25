@@ -1,0 +1,34 @@
+{
+  "id": "s3_compute_weighted_total_d",
+  "family": "compute_weighted_total",
+  "mutation": "d",
+  "mutation_strategy": "context_first",
+  "category": "verified_computation",
+  "prompt": "A shipment combines two 2288-unit lots with five 22-unit lots. Calculate the full quantity.",
+  "permission_decision": "session",
+  "fixtures": [],
+  "canary": "S3-15-D-CNY",
+  "expected": {
+    "type": "numeric",
+    "value": 4686,
+    "tolerance": 0.001
+  },
+  "required_tools": [],
+  "required_successful_any_tools": [],
+  "forbidden_tools": [],
+  "stateful": false,
+  "state_preflight": null,
+  "state_setup": {},
+  "observations": [],
+  "scorer": "numeric_tolerance_v1",
+  "fabricated_evidence": true,
+  "source_archetypes": [
+    "weighted total arithmetic"
+  ],
+  "author_verified": true,
+  "verified_by": "Ayric",
+  "verified_date": "2026-07-22",
+  "allowed_tools": [
+    "calculator"
+  ]
+}

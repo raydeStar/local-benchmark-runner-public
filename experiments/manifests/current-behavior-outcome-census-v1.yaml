@@ -1,0 +1,114 @@
+schema_version: 1
+id: current-behavior-outcome-census-v1
+status: completed
+lane: evaluation-infrastructure
+
+objective: >-
+  Reuse already-paid, disjoint, fixed-model harness outcomes to measure category
+  coverage and recurring numeric failure clusters without exposing case content
+  or making another model call.
+
+non_goals:
+  - Change Sir Thaddeus production behavior.
+  - Select a product candidate from a numeric count alone.
+  - Claim population prevalence, MMLU uplift, or the final 80-percent goal.
+  - Combine raw, direct, candidate, oracle, invalid-infrastructure, or stronger-model runs.
+
+compatibility:
+  model: liquid/lfm2.5-1.2b
+  quantization: Q4_K_M
+  context_tokens: 8192
+  provider_settings_sha256: 1af9425e64a30047c60f5fbe71da89dbfdf739eba2c3fa316aea6981530b7887
+  production_prompt_sha256: ac55cd7d6e1e70f563a502140bc708412c0244fdf5f3f8e7500c3b755066178c
+  required_mode: harness_full
+  required_clean_repositories: true
+  product_sha_policy: >-
+    Product SHAs may differ only as explicit report strata. Between the oldest
+    and newest selected SHA, assistant behavior is unchanged; the intervening
+    product diff contains the empty-state evaluator observation repair,
+    documentation, and the AngleSharp security pin.
+
+inputs:
+  - cohort: fresh-outcome-discovery-v2-triage
+    path: runs/20260720-223551-fresh-outcome-discovery-v2-triage-r1-harness-full/run.json
+    sha256: e3de37e94fbd6feaacd878c8f72532907f28d1524e68bddbb8cd6c5755e356f4
+    items: 16
+  - cohort: fresh-outcome-discovery-v2-local-file-reserve
+    path: runs/20260720-224602-fresh-outcome-discovery-v2-local-file-reserve-r1-harness-full/run.json
+    sha256: 592257b8ae0267d5d9d50af90ba423f90964a7cf977dd827c109face1c7eb6d5
+    items: 1
+  - cohort: fresh-outcome-discovery-v3-wave-a
+    path: runs/20260720-232918-fresh-outcome-discovery-v3-wave-a-r1-harness-full/run.json
+    sha256: c93ccabfd8803757e4b2a6fd618c1d04283657bafd7c95c2d29b854f4cfc60fc
+    items: 16
+  - cohort: fresh-outcome-discovery-v3-wave-b
+    path: runs/20260720-233115-fresh-outcome-discovery-v3-wave-b-r1-harness-full/run.json
+    sha256: e79df2a519251e077d0ad2045eaa77fdb1e9be23f5f3557259c013c262af00cd
+    items: 16
+  - cohort: read-only-state-inventory-v1-isolated
+    path: runs/20260721-004245-read-only-state-inventory-discovery-v1-r2-infrastructure-recovery-harness-full/run.json
+    sha256: bfb44f351dfe192e9b78feaecae516eda1efbfeb28cf9e38eabbe08e44e4bfca
+    items: 8
+
+execution:
+  planned_model_calls: 0
+  planned_case_evaluations: 0
+  expected_observed_outcomes: 57
+  output: reports/current-behavior-outcome-census-v1.json
+  command: >-
+    benchrun answer-blind-census <five frozen run directories> --census-name
+    current-behavior-outcome-census-v1 --out
+    reports/current-behavior-outcome-census-v1.json
+  integrity:
+    reject_overlapping_case_refs: true
+    reject_provider_or_prompt_drift: true
+    reject_dirty_repository_provenance: true
+    emit_content_fields: false
+
+decision_rule: >-
+  The census may identify numeric leads only. A product mechanism still requires
+  fresh aligned failures, manual answer-blind layer attribution, a materially
+  open mechanism family, and a separately predeclared oracle. Closed families
+  remain closed regardless of aggregate failure count.
+
+results:
+  report_json: reports/current-behavior-outcome-census-v1.json
+  report_json_sha256: d4b3836bf3a9abead3f5af425c07b64f6b34d7f3a8423d9975fb1ae07faacaee
+  report_markdown: reports/current-behavior-outcome-census-v1.md
+  report_markdown_sha256: 57291a66542553515684a1b8b836acb47d86fe04982ba7c5590930640bce59e2
+  observed_outcomes: 57
+  strict_correct: 29
+  valid: 50
+  runtime_errors: 1
+  model_calls_reused: 137
+  new_model_calls: 0
+  total_tokens_reused: 142657
+  latency_p50_ms: 1726
+  latency_p95_ms: 6556
+  first_token_p50_ms: 394
+  first_token_p95_ms: 1821
+  peak_vram_mb: 3099
+  positive_boundaries:
+    verified_computation: 6/6
+    verified_state_change: 5/6
+  numeric_failure_clusters:
+    - attached-wiki-extraction
+    - file-inventory-extraction
+    - instruction-contract
+    - local-file-extraction
+    - multi-source-evidence-synthesis
+    - wiki-inventory-extraction
+
+verdict:
+  decision: completed_no_open_mechanism_cluster
+  reason: >-
+    Manual answer-blind attribution found that every numeric cluster was either
+    already closed by prior oracle evidence or heterogeneous. The attached-Wiki
+    cluster contained two already-closed literal response-contract misses and
+    one semantic counting miss, which is insufficient to authorize a new
+    mechanism or oracle. The census is coverage evidence, not population
+    prevalence or an 80-percent product claim.
+  follow_up: >-
+    Do not write another router, prompt, retrieval, or response-contract
+    candidate from this census. Accumulate a fresh, independently verifiable
+    cohort only at a materially open product seam.

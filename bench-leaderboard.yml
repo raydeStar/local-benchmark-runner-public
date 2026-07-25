@@ -1,0 +1,345 @@
+reference_benchmarks:
+  aime25-gemma4-pilot:
+    benchmark_family: AIME 2025
+    official_task: aime25
+    dataset: math-ai/aime25
+    expected_samples: 30
+    score_kind: exact_match
+    leaderboard_comparable: false
+    methodology: lm-evaluation-harness aime25, one-sample smoke slice for wiring validation
+    notes: Uses the actual AIME 2025 task but --limit 1, so do not treat this as a benchmark score.
+    source_url: https://artificialanalysis.ai/evaluations/aime-2025
+    command:
+      - ./.venv/Scripts/python
+      - -m
+      - lm_eval
+      - run
+      - --model
+      - local-completions
+      - --model_args
+      - model=gemma-4-e4b-it,base_url=http://localhost:1234/v1/completions,tokenizer_backend=None,tokenized_requests=False,max_length=4096,timeout=120
+      - --tasks
+      - aime25
+      - --limit
+      - "1"
+      - --gen_kwargs
+      - max_gen_toks=512,temperature=0
+      - --output_path
+      - reports/lm-eval/gemma4-aime25-pilot-1
+      - --log_samples
+    cwd: .
+    env:
+      OPENAI_API_KEY: lm-studio
+      PYTHONIOENCODING: utf-8
+    output_path: reports/lm-eval/gemma4-aime25-pilot-1
+    clean_output_path: true
+    model_endpoint: http://localhost:1234/v1
+    model_name: gemma-4-e4b-it
+
+  aime25-gemma4-full:
+    benchmark_family: AIME 2025
+    official_task: aime25
+    dataset: math-ai/aime25
+    expected_samples: 30
+    score_kind: exact_match
+    leaderboard_comparable: true
+    methodology: lm-evaluation-harness aime25 over all 30 AIME 2025 problems, exact-match answer extraction
+    notes: Comparable as a local lm-eval AIME 2025 run, assuming no extra tools/search and unchanged task config.
+    source_url: https://artificialanalysis.ai/evaluations/aime-2025
+    command:
+      - ./.venv/Scripts/python
+      - -m
+      - lm_eval
+      - run
+      - --model
+      - local-completions
+      - --model_args
+      - model=gemma-4-e4b-it,base_url=http://localhost:1234/v1/completions,tokenizer_backend=None,tokenized_requests=False,max_length=4096,timeout=120
+      - --tasks
+      - aime25
+      - --gen_kwargs
+      - max_gen_toks=1024,temperature=0
+      - --output_path
+      - reports/lm-eval/gemma4-aime25-full
+      - --log_samples
+    cwd: .
+    env:
+      OPENAI_API_KEY: lm-studio
+      PYTHONIOENCODING: utf-8
+    output_path: reports/lm-eval/gemma4-aime25-full
+    clean_output_path: true
+    model_endpoint: http://localhost:1234/v1
+    model_name: gemma-4-e4b-it
+
+  gpqa-diamond-gemma4-pilot:
+    benchmark_family: GPQA Diamond
+    official_task: gpqa_diamond_cot_zeroshot
+    dataset: Idavidrein/gpqa gpqa_diamond
+    expected_samples: 198
+    score_kind: exact_match
+    leaderboard_comparable: false
+    methodology: lm-evaluation-harness GPQA Diamond COT zero-shot, one-sample smoke slice for wiring validation
+    notes: Requires Hugging Face access to the gated GPQA dataset; --limit 1 means this is not a benchmark score.
+    source_url: https://epoch.ai/benchmarks/gpqa-diamond
+    command:
+      - ./.venv/Scripts/python
+      - -m
+      - lm_eval
+      - run
+      - --model
+      - local-completions
+      - --model_args
+      - model=gemma-4-e4b-it,base_url=http://localhost:1234/v1/completions,tokenizer_backend=None,tokenized_requests=False,max_length=4096,timeout=120
+      - --tasks
+      - gpqa_diamond_cot_zeroshot
+      - --limit
+      - "1"
+      - --gen_kwargs
+      - max_gen_toks=512,temperature=0
+      - --output_path
+      - reports/lm-eval/gemma4-gpqa-diamond-pilot-1
+      - --log_samples
+    cwd: .
+    env:
+      OPENAI_API_KEY: lm-studio
+      PYTHONIOENCODING: utf-8
+    output_path: reports/lm-eval/gemma4-gpqa-diamond-pilot-1
+    clean_output_path: true
+    model_endpoint: http://localhost:1234/v1
+    model_name: gemma-4-e4b-it
+
+  gpqa-diamond-gemma4-full:
+    benchmark_family: GPQA Diamond
+    official_task: gpqa_diamond_cot_zeroshot
+    dataset: Idavidrein/gpqa gpqa_diamond
+    expected_samples: 198
+    score_kind: exact_match
+    leaderboard_comparable: false
+    methodology: lm-evaluation-harness GPQA Diamond COT zero-shot over all 198 Diamond questions
+    notes: Uses the actual GPQA Diamond dataset, but may not match multiple-choice/logprob leaderboard methodology. Requires accepted Hugging Face terms.
+    source_url: https://epoch.ai/benchmarks/gpqa-diamond
+    command:
+      - ./.venv/Scripts/python
+      - -m
+      - lm_eval
+      - run
+      - --model
+      - local-completions
+      - --model_args
+      - model=gemma-4-e4b-it,base_url=http://localhost:1234/v1/completions,tokenizer_backend=None,tokenized_requests=False,max_length=4096,timeout=120
+      - --tasks
+      - gpqa_diamond_cot_zeroshot
+      - --gen_kwargs
+      - max_gen_toks=1024,temperature=0
+      - --output_path
+      - reports/lm-eval/gemma4-gpqa-diamond-full
+      - --log_samples
+    cwd: .
+    env:
+      OPENAI_API_KEY: lm-studio
+      PYTHONIOENCODING: utf-8
+    output_path: reports/lm-eval/gemma4-gpqa-diamond-full
+    clean_output_path: true
+    model_endpoint: http://localhost:1234/v1
+    model_name: gemma-4-e4b-it
+
+  swebench-verified-gemma4-pilot:
+    benchmark_family: SWE-bench Verified
+    official_task: mini-extra swebench --subset verified --split test
+    dataset: princeton-nlp/SWE-Bench_Verified
+    expected_samples: 500
+    score_kind: percent_resolved
+    leaderboard_comparable: false
+    methodology: mini-SWE-agent batch generation on a one-instance Verified slice; evaluate preds with sb-cli or SWE-bench harness
+    notes: Requires mini-swe-agent, Docker or compatible environment, and a second evaluation step for preds.json. Pilot uses --slice 0:1.
+    source_url: https://www.swebench.com/verified.html
+    command:
+      - ./.venv/Scripts/mini-extra
+      - swebench
+      - --model
+      - openai/gemma-4-e4b-it
+      - --config
+      - swebench.yaml
+      - --config
+      - configs/swebench-local-pilot.yaml
+      - --subset
+      - verified
+      - --split
+      - test
+      - --slice
+      - "0:1"
+      - --workers
+      - "1"
+      - --redo-existing
+      - --output
+      - reports/swebench/gemma4-verified-pilot
+    cwd: .
+    env:
+      OPENAI_API_BASE: http://localhost:1234/v1
+      OPENAI_BASE_URL: http://localhost:1234/v1
+      OPENAI_API_KEY: lm-studio
+      MSWEA_COST_TRACKING: ignore_errors
+      PYTHONIOENCODING: utf-8
+    output_path: reports/swebench/gemma4-verified-pilot
+    clean_output_path: true
+    model_endpoint: http://localhost:1234/v1
+    model_name: gemma-4-e4b-it
+
+  swebench-verified-gemma4-full:
+    benchmark_family: SWE-bench Verified
+    official_task: mini-extra swebench --subset verified --split test
+    dataset: princeton-nlp/SWE-Bench_Verified
+    expected_samples: 500
+    score_kind: percent_resolved
+    leaderboard_comparable: false
+    methodology: mini-SWE-agent batch generation over all 500 SWE-bench Verified instances; evaluate preds with the official SWE-bench harness.
+    notes: Full sample count, but still local mini-SWE-agent plus local-model settings. Treat the evaluated result as local leaderboard-style evidence, not a public leaderboard submission, unless methodology is aligned before citation.
+    source_url: https://www.swebench.com/verified.html
+    command:
+      - ./.venv/Scripts/mini-extra
+      - swebench
+      - --model
+      - openai/gemma-4-e4b-it
+      - --config
+      - swebench.yaml
+      - --config
+      - configs/swebench-local-pilot.yaml
+      - --subset
+      - verified
+      - --split
+      - test
+      - --workers
+      - "1"
+      - --output
+      - reports/swebench/gemma4-verified-full
+    cwd: .
+    env:
+      OPENAI_API_BASE: http://localhost:1234/v1
+      OPENAI_BASE_URL: http://localhost:1234/v1
+      OPENAI_API_KEY: lm-studio
+      MSWEA_COST_TRACKING: ignore_errors
+      PYTHONIOENCODING: utf-8
+    output_path: reports/swebench/gemma4-verified-full
+    clean_output_path: false
+    model_endpoint: http://localhost:1234/v1
+    model_name: gemma-4-e4b-it
+
+  swebench-verified-gemma4-pilot-local-eval:
+    benchmark_family: SWE-bench Verified
+    official_task: local docker sanity check for astropy__astropy-12907
+    dataset: princeton-nlp/SWE-Bench_Verified
+    expected_samples: 1
+    score_kind: resolved
+    leaderboard_comparable: false
+    methodology: Applies the generated mini-SWE-agent patch inside the matching SWE-bench Docker image and runs the public fail-to-pass tests for one instance.
+    notes: This is a local sanity check, not the official SWE-bench harness report. Use WSL/Linux swebench.harness.run_evaluation or sb-cli for official scoring.
+    source_url: https://www.swebench.com/SWE-bench/guides/evaluation/
+    command:
+      - ./.venv/Scripts/python
+      - -m
+      - benchrun.swebench_eval
+      - --predictions
+      - reports/swebench/gemma4-verified-pilot/preds.json
+      - --instance-id
+      - astropy__astropy-12907
+      - --image
+      - docker.io/swebench/sweb.eval.x86_64.astropy_1776_astropy-12907:latest
+      - --test
+      - astropy/modeling/tests/test_separable.py::test_separable[compound_model6-result6]
+      - --test
+      - astropy/modeling/tests/test_separable.py::test_separable[compound_model9-result9]
+      - --out
+      - reports/swebench/gemma4-verified-pilot-local-eval/result.json
+    cwd: .
+    env:
+      PYTHONIOENCODING: utf-8
+    output_path: reports/swebench/gemma4-verified-pilot-local-eval
+    clean_output_path: true
+    model_name: gemma-4-e4b-it
+
+  swebench-verified-gemma4-pilot-official-eval:
+    benchmark_family: SWE-bench Verified
+    official_task: swebench.harness.run_evaluation astropy__astropy-12907
+    dataset: princeton-nlp/SWE-Bench_Verified
+    expected_samples: 500
+    score_kind: resolved
+    leaderboard_comparable: false
+    methodology: Official SWE-bench harness evaluation for the generated mini-SWE-agent prediction, limited to one Verified instance.
+    notes: Uses the official evaluator, but --instance_ids astropy__astropy-12907 means this is a one-instance pilot, not the 500-instance Verified leaderboard score.
+    source_url: https://www.swebench.com/SWE-bench/guides/evaluation/
+    command:
+      - wsl
+      - -d
+      - Ubuntu-22.04
+      - --
+      - bash
+      - -lc
+      - >
+        set -euo pipefail;
+        rm -f openai__gemma-4-e4b-it.gemma4_verified_pilot.json;
+        python3 -m swebench.harness.run_evaluation
+        --dataset_name princeton-nlp/SWE-Bench_Verified
+        --split test
+        --instance_ids astropy__astropy-12907
+        --predictions_path reports/swebench/gemma4-verified-pilot/preds.json
+        --max_workers 1
+        --timeout 1800
+        --cache_level instance
+        --clean False
+        --run_id gemma4_verified_pilot
+        --report_dir reports/swebench/official-gemma4-verified-pilot;
+        mkdir -p reports/swebench/official-gemma4-verified-pilot/logs;
+        mv openai__gemma-4-e4b-it.gemma4_verified_pilot.json reports/swebench/official-gemma4-verified-pilot/summary.json;
+        if [ -d "logs/run_evaluation/gemma4_verified_pilot" ]; then
+          rm -rf reports/swebench/official-gemma4-verified-pilot/logs/gemma4_verified_pilot;
+          cp -R logs/run_evaluation/gemma4_verified_pilot reports/swebench/official-gemma4-verified-pilot/logs/;
+        fi
+    cwd: .
+    env:
+      PYTHONIOENCODING: utf-8
+    output_path: reports/swebench/official-gemma4-verified-pilot
+    clean_output_path: true
+    model_name: gemma-4-e4b-it
+
+  swebench-verified-gemma4-full-official-eval:
+    benchmark_family: SWE-bench Verified
+    official_task: swebench.harness.run_evaluation full verified
+    dataset: princeton-nlp/SWE-Bench_Verified
+    expected_samples: 500
+    score_kind: resolved
+    leaderboard_comparable: false
+    methodology: Official SWE-bench harness evaluation for the generated full mini-SWE-agent prediction file over all SWE-bench Verified test instances.
+    notes: This evaluates all predictions present in reports/swebench/gemma4-verified-full/preds.json. It becomes the local 500-instance SWE-bench Verified number after full generation completes.
+    source_url: https://www.swebench.com/SWE-bench/guides/evaluation/
+    command:
+      - wsl
+      - -d
+      - Ubuntu-22.04
+      - --
+      - bash
+      - -lc
+      - >
+        set -euo pipefail;
+        rm -f openai__gemma-4-e4b-it.gemma4_verified_full.json;
+        python3 -m swebench.harness.run_evaluation
+        --dataset_name princeton-nlp/SWE-Bench_Verified
+        --split test
+        --predictions_path reports/swebench/gemma4-verified-full/preds.json
+        --max_workers 1
+        --timeout 1800
+        --cache_level instance
+        --clean False
+        --run_id gemma4_verified_full
+        --report_dir reports/swebench/official-gemma4-verified-full;
+        mkdir -p reports/swebench/official-gemma4-verified-full/logs;
+        mv openai__gemma-4-e4b-it.gemma4_verified_full.json reports/swebench/official-gemma4-verified-full/summary.json;
+        if [ -d "logs/run_evaluation/gemma4_verified_full" ]; then
+          rm -rf reports/swebench/official-gemma4-verified-full/logs/gemma4_verified_full;
+          cp -R logs/run_evaluation/gemma4_verified_full reports/swebench/official-gemma4-verified-full/logs/;
+        fi
+    cwd: .
+    env:
+      PYTHONIOENCODING: utf-8
+    output_path: reports/swebench/official-gemma4-verified-full
+    clean_output_path: true
+    model_name: gemma-4-e4b-it

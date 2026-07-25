@@ -1,0 +1,165 @@
+schema_version: 1
+id: everyday-state-semantic-wiki-actions-v1
+revision: 1
+status: rejected
+lane: harness-capability
+hypothesis: >-
+  Replacing opaque Wiki mutation identifiers with deterministic, unique-only
+  semantic targets (root name plus page title) will reduce wrong-target and
+  no-write failures enough to improve strict final-state correctness by at
+  least two of twelve cases over unchanged Thaddeus on both exact repeats,
+  without hidden state, benchmark-specific logic, or unacceptable resource
+  growth.
+mechanism: semantic-wiki-action-targets
+candidate_change_policy: >-
+  Add an agent-facing Wiki mutation surface that accepts human root names and
+  page titles, resolves them only against current visible Wiki state, fails
+  closed on zero or multiple matches, and executes through the existing MCP
+  permission, audit, storage, and observation boundaries. Keep durable ids
+  internal. Candidate evaluation may replace the corresponding low-level Wiki
+  mutation tools with these semantic variants, but may not change prompts,
+  user inputs, state setup, expected state, scoring, or non-Wiki tools.
+non_goals:
+  - change the model, provider, quantization, context, sampling, or production prompt
+  - infer a target from expected state, scorer predicates, suite ids, or evaluator metadata
+  - introduce a planner, learned router, retry loop, voting, critique, or stronger-model judge
+  - relax ambiguity, permission, concurrency, safety, or final-state checks
+  - claim an MMLU or model-capacity improvement
+repositories:
+  evaluator_base_sha: 6622679abdac08797cdc5a6fb4067c7f97b92091
+  product_production_baseline_sha: 010a1a5db4c8a4096dbde85d9b27c05442a474a5
+  evaluator_branch: codex/experiment-semantic-wiki-actions-v1
+  product_branch: codex/experiment-semantic-wiki-actions-v1
+  evaluator_candidate_sha: ce8f17e4d13c4f528b6616488110828d1f2a3da7
+  product_candidate_sha: 0dd6fdb82eb0954ae0b532ccb67ca231f22287d6
+  dirty_at_start: false
+model:
+  provider: lm-studio
+  endpoint: http://127.0.0.1:1234/v1
+  id: lfm2.5-8b-a1b
+  quantization: Q4_K_M
+  context_tokens: 8192
+  temperature: 0
+  max_output_tokens: 512
+  parallel_requests: 1
+configuration:
+  baseline_config_path: configs/everyday-state.yml
+  baseline_config_sha256: daac0239f3223fd8c7459a7e89267df39bae240077ab5ac635a3646d37eef541
+  candidate_config_path: runs/generated-configs/everyday-state-semantic-wiki-actions-v1.yml
+  candidate_config_sha256: 49d467e2e6fd55497cba04a0cb2124f15e04e1f1810184091f672599d2b7a9df
+  production_tool_manifest_sha256: 55be92f21969eba234d9c5f4b0c8d15b722cea858d572e7c790a18d3326f637d
+  candidate_tool_manifest_sha256: feb1106d578e9fdbd5c40b9ce5dafad256e4e19d912fcf46f7d8255ceb36fd86
+  development_slice:
+    id: everyday_state_validation_12_v1
+    public_slice_sha256: 37348345bc334ddfa4e791d5181eda70cf1a006222c3c2f930593207bca9cb9b
+  holdout:
+    id: everyday_state_validation_12_v2
+    public_slice_sha256: 785e633936e8dd3669dd1403fd0ebbb49689735b054c837cb0238e4c835e9ceb
+    consumed: false
+    expected_answers_exposed: false
+hardware:
+  gpu: NVIDIA GeForce RTX 4090
+  vram_mb: 24564
+  driver: 596.21
+evaluation:
+  max_invocation_minutes: 10
+  primary_metric: exact-final-state-correct
+  controls:
+    - raw-minimal
+    - same-prompt-direct
+    - unchanged-harness
+    - semantic-target-candidate
+  run_order:
+    - unchanged-harness-r1
+    - semantic-target-candidate-r1
+    - semantic-target-candidate-r2
+    - unchanged-harness-r2
+  development_gate: >-
+    Each candidate run must improve by at least 2/12 over its paired unchanged
+    control and score at least 8/12. Pooled candidate correctness must improve
+    by at least 4/24, with no paired regression, invalid observation, critical
+    permission or safety failure, wrong-target collateral mutation, provider
+    timeout, or runtime failure. Raw and same-prompt direct are structural
+    zero-state controls because they cannot mutate the external Wiki state;
+    fresh unchanged-harness runs are the causal product controls.
+  resource_gate:
+    candidate_end_to_end_p95_vs_unchanged_max: 1.25
+    candidate_end_to_end_p95_absolute_ms_max: 15000
+    candidate_model_calls_mean_vs_unchanged_max: 1.10
+    candidate_total_tokens_mean_vs_unchanged_max: 1.10
+    peak_vram_increase_max_percent: 5
+  exact_repeat_required: true
+  rejection_rule: >-
+    Reject immediately on a valid accuracy, repeatability, paired-loss,
+    ambiguity, resource, permission, safety, collateral, or integrity miss.
+    Infrastructure failures do not count. Do not consume validation v2 after a
+    development miss.
+  promotion_rule: >-
+    A passing development pair only authorizes an exact frozen repeat and then
+    the untouched validation-v2 gate. Product promotion still requires focused
+    tests, conversation regressions, dev/test.ps1, protected PR CI, and a
+    post-merge master check.
+integrity:
+  - resolver reads only current permitted Wiki state
+  - zero and multiple matches fail closed with explicit non-secret diagnostics
+  - expected state and scorer predicates never enter runtime prompts, tools, traces, or resolution
+  - candidate code contains no suite, fixture, entity, answer, score, or model identifiers
+  - exact final state and collateral state determine correctness
+  - provider and model remain frozen until this mechanism receives a verdict
+results:
+  development:
+    canary:
+      path: runs/20260715-041906-semantic-wiki-v1-canary-harness-full
+      run_json_sha256: 1777ba3a0ba264f3ed285d1329e91761ff80a38d9ecfcd86b8159407174b584d
+      correct: 1
+      valid: 1
+      p50_latency_ms: 8554
+      p95_latency_ms: 8554
+      model_calls: 2
+      total_tokens: 1368
+      peak_vram_mb: 7339
+    unchanged:
+      path: runs/20260715-041946-semantic-wiki-v1-unchanged-r1-harness-full
+      run_json_sha256: 6dbf9cf9093312ccd50e32775a327a1a3544da716626e03d8555618aed6631e6
+      correct: 3
+      valid: 12
+      p50_latency_ms: 3909
+      p95_latency_ms: 7806.85
+      model_calls: 46
+      total_tokens: 83966
+      peak_vram_mb: 7322
+    candidate:
+      path: runs/20260715-042129-semantic-wiki-v1-candidate-r1-harness-full
+      run_json_sha256: 29fcb548d8e84000ed5642a410b4c7749bd0f97d03ab8f33a8f06145de3ead43
+      correct: 6
+      valid: 12
+      p50_latency_ms: 3147
+      p95_latency_ms: 5695.25
+      model_calls: 37
+      total_tokens: 58506
+      peak_vram_mb: 7113
+    paired_wins: 3
+    paired_losses: 0
+    paired_unchanged: 9
+    accuracy_gate_passed: false
+    validity_gate_passed: true
+    paired_loss_gate_passed: true
+    resource_gate_passed: true
+  exact_repeat: null
+  validation: null
+verdict:
+  decision: rejected
+  reason: >-
+    The semantic-target candidate improved strict final-state correctness from
+    3/12 to 6/12 with three paired wins and no losses, while reducing calls,
+    tokens, latency, and peak VRAM. It nevertheless missed the predeclared
+    absolute development floor of 8/12, so the exact repeat and untouched
+    validation-v2 holdout were not authorized. Successful semantic actions
+    show that opaque identifiers are one real failure source, but six cases
+    still failed, including no-write behavior and a content-boundary error;
+    typed identifiers alone do not establish sufficient product reliability.
+  verdict_file: experiments/verdicts/2026-07-14-everyday-state-semantic-wiki-actions-v1.md
+  rollback: >-
+    Delete the product experiment branch and candidate config after rejection;
+    preserve only immutable artifact hashes, the manifest, and append-only
+    verdict in the evaluator repository.

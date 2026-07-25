@@ -1,0 +1,202 @@
+schema_version: 1
+id: tool-integrated-contract-verification-v1
+revision: 5
+status: rejected-misattributed
+lane: harness-capability
+
+lineage:
+  predecessors:
+    - tool-integrated-draft-verification-v1
+    - tool-integrated-draft-verification-v2
+  predecessor_verdict: rejected-no-op
+  sole_material_mutation: >-
+    Trigger same-model arithmetic verification from the explicit numeric-only
+    user response contract after an initial no-tool draft, independent of the
+    draft's wording or formatting.
+
+hypothesis: >-
+  Contract-triggered verification will activate on all eligible arithmetic
+  cases and let LFM 1.2B independently recompute enough answers with python_eval
+  to improve strict correctness by at least two items over unchanged Thaddeus.
+mechanism: same-model-contract-triggered-tool-integrated-arithmetic-verification
+primary_metric: lfm-strict-correctness
+
+controls:
+  product_baseline_sha: 8fc24ea6c3a9aae628368d9868a95eb398d98e21
+  product_candidate_sha: 633dbca11b17e05a3ada1ba28e62fff7df8a6aad
+  product_candidate_branch: codex/experiment-contract-triggered-verification-v1
+  evaluator_sha_before_candidate: 98fcd4881edcd04b2d1f7c5e8e87cfd917f0794e
+  evaluator_execution_sha: 037293f7b6622f0758e2051210f24aefc74cc17b
+  suite: tool-integrated-contract-verification-dev-10-v1
+  suite_fingerprint: 836ccde638a968c03835d44a19d02ff26ba57919d3d02eb5c974d8b03b984c5b
+  public_manifest_sha256: 1dcdcdcc75aed83057c0eea8094f1e7ca44da082b6ce2e148737af1812691ce6
+  unchanged_config: runs/contract-triggered-verification-v1/lfm-1.2b.yml
+  unchanged_config_sha256: 507a14512ad482febe3c6eea951a93767c7a9d4a5f36e2841ff2a978d27d7548
+  candidate_config: runs/contract-triggered-verification-v1/lfm-1.2b-candidate.yml
+  candidate_config_sha256: d32f6cb379fc57c8e30b98da7da3ebe1e9a10e9e62f0ee012447e73ddae49392
+
+model:
+  role: primary-subject
+  id: liquid/lfm2.5-1.2b
+  variant: liquid/lfm2.5-1.2b@q4_k_m
+  quantization: Q4_K_M
+  temperature: 0
+  context_tokens: 8192
+  max_output_tokens: 2048
+
+transfer_control:
+  id: qwen3.5-2b
+  quantization: Q4_K_S
+  role: transfer-only
+  unchanged_config: runs/contract-triggered-verification-v1/qwen3.5-2b.yml
+  unchanged_config_sha256: 949594f871213ab52fc03088a8405beedda65f1d8e622b4ac98b5ebe3c795c88
+  candidate_config: runs/contract-triggered-verification-v1/qwen3.5-2b-candidate.yml
+  candidate_config_sha256: 08d0d08c120d3867d804ea1abae1529f57f3201dd47c5fd935a713738ef0fda2
+  success_does_not_count_as_primary_improvement: true
+
+activation_contract:
+  require_all:
+    - explicit numeric-only response contract
+    - python_eval advertised
+    - initial model response made no tool call
+    - no file, URL, live-data, memory, action, research, or high-stakes signal
+  intentionally_not_required:
+    - a bare numeric draft
+    - an answer cue in the draft
+    - a correct or complete initial draft
+
+behavior:
+  - preserve the initial LFM draft as fallback
+  - force exactly one additional call to the same LFM with python_eval
+  - require a self-contained recomputation from the original problem
+  - deterministically adopt one successful bare-numeric executable result
+  - retain the initial draft when execution fails or returns no numeric result
+  - preserve permissions, audit, sanitization, completion validation, and UI contracts
+
+gates:
+  max_minutes_per_invocation: 10
+  activation_minimum: 8/10
+  development: >-
+    Candidate must beat unchanged LFM by at least two items, beat raw LFM by at
+    least one item, retain 10/10 validity, and cause no critical regression.
+  exact_repeat: >-
+    Byte-identical candidate must remain in the same direction after reversing
+    run order with a fresh unchanged repeat.
+  qwen_transfer: >-
+    Run only after the LFM exact repeat passes. Qwen is an unchanged transfer
+    control and never counts as the improvement.
+  resource: >-
+    Record all costs. An accuracy winner above two times unchanged p95 may be
+    retained for latency work but is not production-promotable as-is.
+
+integrity:
+  expected_answers_visible_to_runtime: false
+  expected_answers_visible_to_agent: false
+  prior_development_items_excluded: 20
+  benchmark_ids_in_runtime: forbidden
+  exact_model_ids_in_runtime: forbidden
+  stronger_model_calls: forbidden
+  holdouts_touched: false
+
+rollback: >-
+  Reject and delete if activation remains below 8/10, correctness clearly
+  loses, or validity regresses. Retain unmerged only if it reaches exact repeat
+  or wins accuracy while missing solely the resource gate.
+
+results:
+  raw_lfm:
+    run: runs/20260716-130516-contract-verification-v1-lfm12-raw-r1-raw/run.json
+    sha256: 5dddc411fa63a63d00ece5c18a730767f835b0d97cc3f537b943c21a2cae521e
+    strict: 0/10
+    valid: 10/10
+    model_calls: 10
+    tool_calls: 0
+    tokens: 1055
+    p50_ms: 138
+    p95_ms: 251
+    peak_vram_mb: 2778
+  unchanged_lfm_r1:
+    run: runs/20260716-130524-contract-verification-v1-lfm12-unchanged-r1-harness-full/run.json
+    sha256: 0f718d51bce1b2d4b1c280cc8421cda0d384a8d7f7b4c0a1b57479a22de29d3a
+    strict: 2/10
+    valid: 10/10
+    model_calls: 20
+    tool_calls: 0
+    tokens: 13697
+    p50_ms: 401
+    p95_ms: 3118
+    peak_vram_mb: 2778
+  candidate_lfm_r1:
+    run: runs/20260716-130544-contract-verification-v1-lfm12-candidate-r1-harness-full/run.json
+    sha256: c37d0a07eb17c8672236a2f75a288d30c59bc97f9d4c9cd317c6e01872d1a325
+    strict: 5/10
+    valid: 10/10
+    paired_vs_unchanged: 3-0-7
+    model_calls: 20
+    tool_calls: 0
+    tokens: 21027
+    p50_ms: 2247
+    p95_ms: 35078
+    peak_vram_mb: 2778
+  unchanged_lfm_r2:
+    run: runs/20260716-131008-contract-verification-v1-lfm12-unchanged-r2-harness-full/run.json
+    sha256: 123598e45210bf9c4756fc83fcc27e2a2bc2c26028c3ec60dad477e85f6af548
+    strict: 2/10
+    valid: 10/10
+    model_calls: 20
+    tool_calls: 0
+    tokens: 13707
+    p50_ms: 398
+    p95_ms: 2763
+    peak_vram_mb: 2778
+  candidate_lfm_r2:
+    run: runs/20260716-130900-contract-verification-v1-lfm12-candidate-r2-harness-full/run.json
+    sha256: 45cc4d74439faeba30c6a7c761eff8a187ba14908d40339e54d5cf4c158dbd2b
+    strict: 5/10
+    valid: 10/10
+    paired_vs_unchanged: 3-0-7
+    model_calls: 20
+    tool_calls: 0
+    tokens: 21058
+    p50_ms: 2239
+    p95_ms: 35139
+    peak_vram_mb: 2778
+  unchanged_qwen_transfer:
+    run: runs/20260716-131248-contract-verification-v1-qwen35-2b-unchanged-r1-harness-full/run.json
+    sha256: 054c2e8cdc2997ba72eb17ec6f1e3f40832df97787d4ce02c6e3decfbb756be9
+    strict: 3/10
+    valid: 10/10
+    model_calls: 22
+    tool_calls: 0
+    tokens: 22946
+    p50_ms: 3208
+    p95_ms: 50754
+    peak_vram_mb: 4736
+  candidate_qwen_transfer:
+    run: runs/20260716-131436-contract-verification-v1-qwen35-2b-candidate-r1-harness-full/run.json
+    sha256: 56049d4e5a14272858ebef330e5d427c83d23eb2635cbd09398e1787ab64e45d
+    strict: 4/10
+    valid: 10/10
+    paired_vs_unchanged: 1-0-9
+    model_calls: 28
+    tool_calls: 8
+    tokens: 33922
+    p50_ms: 2100
+    p95_ms: 9918
+    peak_vram_mb: 4738
+diagnostic_correction:
+  manifest: experiments/manifests/contract-verification-round-trace-v1.yaml
+  final_run: runs/20260716-144800-contract-verification-round-trace-v1-lfm12-r6-harness-full/run.json
+  activation_count: 0/10
+  verification_rounds: 0
+  parsed_tool_calls: 0
+  blocker: phantom-skipped-memory-retrieve-record
+
+verdict: >-
+  Rejected as misattributed. Answer-blind structural tracing reproduced 5/10 but
+  proved that all ten LFM cases ran only the initial ToolLoop generation. Every
+  case satisfied the intended response-contract and arithmetic checks, but V1
+  rejected it because a skipped memory retrieval was represented as one prior
+  ToolCallRecord. The proposed mechanism therefore never ran and cannot receive
+  credit for the score difference. Preserve the evidence and delete the unmerged
+  implementation branch.

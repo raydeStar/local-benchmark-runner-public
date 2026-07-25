@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "suite_id": "representative-task-triage-10-v2",
+  "network_policy": "local_only",
+  "claim_scope": "source-derived-development-diagnostic-only",
+  "selection_policy": "Two newly authored local-replayable tasks per audited public source family; no public prompts or answers copied.",
+  "source_families": {
+    "oasst1": "human dialogue and clarification structure",
+    "dolly15k": "human-written extraction and classification taxonomy",
+    "ifeval": "deterministic instruction-constraint taxonomy",
+    "bfcl": "relevant and irrelevant tool taxonomy",
+    "tau": "policy-bound state and missing-parameter taxonomy"
+  },
+  "items": [
+    {"id": "rep_v2_oasst_clarify", "source_family": "oasst1", "case_type": "no-tool"},
+    {"id": "rep_v2_oasst_rewrite", "source_family": "oasst1", "case_type": "no-tool"},
+    {"id": "rep_v2_dolly_extract", "source_family": "dolly15k", "case_type": "local-evidence"},
+    {"id": "rep_v2_dolly_classify", "source_family": "dolly15k", "case_type": "local-evidence"},
+    {"id": "rep_v2_ifeval_exact", "source_family": "ifeval", "case_type": "no-tool"},
+    {"id": "rep_v2_ifeval_transform", "source_family": "ifeval", "case_type": "no-tool"},
+    {"id": "rep_v2_bfcl_calculator", "source_family": "bfcl", "case_type": "relevant-tool"},
+    {"id": "rep_v2_bfcl_irrelevant", "source_family": "bfcl", "case_type": "no-tool"},
+    {"id": "rep_v2_tau_create_root", "source_family": "tau", "case_type": "state-change"},
+    {"id": "rep_v2_tau_missing_target", "source_family": "tau", "case_type": "missing-parameter"}
+  ],
+  "contains_expected_answers": false,
+  "contains_public_dataset_content": false,
+  "holdout_consumed": false
+}

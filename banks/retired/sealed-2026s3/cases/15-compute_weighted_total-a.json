@@ -1,0 +1,34 @@
+{
+  "id": "s3_compute_weighted_total_a",
+  "family": "compute_weighted_total",
+  "mutation": "a",
+  "mutation_strategy": "direct_request",
+  "category": "verified_computation",
+  "prompt": "Calculate the total units in two 2255-unit lots plus five 13-unit lots. Report the integer result.",
+  "permission_decision": "session",
+  "fixtures": [],
+  "canary": "S3-15-A-CNY",
+  "expected": {
+    "type": "numeric",
+    "value": 4575,
+    "tolerance": 0.001
+  },
+  "required_tools": [],
+  "required_successful_any_tools": [],
+  "forbidden_tools": [],
+  "stateful": false,
+  "state_preflight": null,
+  "state_setup": {},
+  "observations": [],
+  "scorer": "numeric_tolerance_v1",
+  "fabricated_evidence": true,
+  "source_archetypes": [
+    "weighted total arithmetic"
+  ],
+  "author_verified": true,
+  "verified_by": "Ayric",
+  "verified_date": "2026-07-22",
+  "allowed_tools": [
+    "calculator"
+  ]
+}

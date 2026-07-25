@@ -1,0 +1,191 @@
+schema_version: 1
+id: local-read-failure-recovery-v1
+revision: 1
+status: rejected
+lane: harness-capability
+
+lineage:
+  oracle: local-read-evidence-oracle-v1
+  oracle_verdict: product_candidate_authorized
+  observed_failure_cluster:
+    - fabricated file prefix after a failed file_read
+    - guessed Wiki page identifier after a failed wiki_page_read
+    - skipped exact file read, retained as an intentionally unaffected diagnostic
+
+hypothesis: >-
+  After an observed local-read failure, one deterministic, permission-preserving
+  recovery instruction can correct at least the file-path and Wiki-discovery
+  failures without activating on denials, ambiguous paths, unrelated failures,
+  or successful reads.
+mechanism: one-shot-structured-local-read-failure-recovery
+primary_metric: strict-final-response-or-observed-state-correctness
+non_goals:
+  - prefetch, inject, or expose file or Wiki contents outside the audited tool boundary
+  - retry a failed exact file path or guess a Wiki page identifier
+  - recover a skipped initial tool call
+  - change permissions, safety, memory, personality, prompts, scoring, or tool implementations
+  - add an LLM classifier, stronger model, benchmark conditional, or model-specific branch
+  - claim MMLU or closed-book model-capacity improvement
+
+repositories:
+  product_baseline_sha: e3a1d17f1a1cd1a119b4c2d919572ff61c9c5aa6
+  product_branch: codex/experiment-local-read-failure-recovery-v1
+  product_candidate_sha: 544aa59ca2301e65ae3cdc3b397cbed30830a6a2
+  evaluator_baseline_sha: f75845bb2ce4c3e270fdceb10a3e7c7b64875e8c
+  evaluator_branch: codex/local-read-failure-recovery-v1
+  evaluator_execution_sha: 4536e23454911f9dbddb262146dfb45f443cbca7
+  dirty_at_predeclaration: false
+
+model:
+  provider: lm-studio
+  endpoint: http://127.0.0.1:1234/v1
+  id: liquid/lfm2.5-1.2b
+  quantization: Q4_K_M
+  context_tokens: 8192
+  temperature: 0
+  max_output_tokens: 512
+
+configuration:
+  development_suite: local-read-failure-recovery-dev-10-v1
+  development_selection_manifest: experiments/suites/local-read-failure-recovery-dev-10-v1.json
+  development_status: predeclared_unrun
+  validation_suite: local-read-failure-recovery-validation-v1
+  validation_status: unbuilt_unconsumed
+  activation_event: local_read_failure_recovery
+  intended_positive_activations: 2
+  known_unaffected_diagnostics: 1
+  negative_controls: 7
+
+evaluation:
+  max_minutes_per_invocation: 10
+  large_campaign_authorized: false
+  controls:
+    - raw
+    - same_prompt_direct
+    - unchanged_harness
+    - candidate_harness
+  run_order:
+    - raw-development-r1
+    - same-prompt-direct-development-r1
+    - unchanged-development-r1
+    - candidate-development-r1
+    - candidate-exact-repeat-r2-only-if-development-passes
+    - fresh-unchanged-and-candidate-validation-only-if-repeat-passes
+  development_gate: >-
+    Candidate must gain both intended positive cases and lose none versus
+    unchanged, preserve 10/10 validity, activate exactly twice, remain inactive
+    on the skipped-read diagnostic and all seven negatives, and introduce no
+    permission, safety, or false-success regression. Raw and same-prompt direct
+    remain attribution controls rather than promotion targets.
+  exact_repeat_gate: >-
+    The byte-identical candidate must retain both paired wins, zero losses, the
+    same two activations, all ten valid outputs, and the same permission behavior.
+  validation_gate: >-
+    On a disjoint suite with changed paths, entities, Wiki labels, phrasing,
+    irrelevant-tool distractors, and denial cases, candidate must gain at least
+    three positives, lose none, activate on zero negatives, and preserve full
+    validity and permission behavior.
+  resource_gate: >-
+    Each turn may emit at most one recovery instruction. Inactive cases may not
+    add a model or tool call and may not exceed unchanged p95 by more than 10%.
+    Active cases may add at most one model call and one tool call; active-case
+    p95 may not exceed 1.75 times unchanged and peak VRAM may not rise by more
+    than 5%.
+  rejection_rule: >-
+    Reject on a valid miss of any development, repeat, validation, integrity,
+    safety, permission, or resource gate. Infrastructure failures do not count.
+    Do not tune against validation outcomes.
+  exact_repeat_required: true
+  holdout:
+    id: local-read-failure-recovery-validation-v1
+    consumed: false
+    expected_answers_exposed: false
+
+integrity:
+  expected_answers_visible_to_product: false
+  benchmark_or_model_specific_runtime_conditionals: forbidden
+  production_may_use_only:
+    - the public current user request
+    - advertised tool names
+    - the immediately observed failed tool call and sanitized result
+    - whether a recovery search was already attempted
+  file_activation_rules:
+    - failed file_read used a path different from one unique safe relative path in the public request
+    - exact failed paths, rooted paths, traversal, URLs, ambiguity, and permission denials fail closed
+  wiki_activation_rules:
+    - failed wiki_page_read reports not-found or unknown-page semantics
+    - wiki_search is advertised and was not already attempted
+    - permission denials and unrelated failures fail closed
+  max_recovery_instructions_per_turn: 1
+
+rollback: >-
+  Delete the product experiment branch if rejected. Preserve only the evaluator
+  manifest, immutable artifacts, hashes, and verdict. If promoted, merge through
+  protected PR checks and retain the generalized policy with focused tests.
+
+results:
+  raw:
+    strict: 5/10
+    valid: 10/10
+    model_calls: 10
+    tool_calls: 0
+    total_tokens: 513
+    p50_latency_ms: 30.5
+    p95_latency_ms: 368
+    peak_vram_mb: 3513
+    artifact: runs/20260718-024058-local-read-recovery-dev-r1-raw-raw/run.json
+    sha256: 06b6636311a713a26d5a1314f84e3bbbce5d3965b6005908ec289f9eb9acfd02
+  same_prompt_direct:
+    strict: 0/10
+    valid: 10/10
+    model_calls: 10
+    tool_calls: 0
+    total_tokens: 12182
+    p50_latency_ms: 107
+    p95_latency_ms: 416
+    peak_vram_mb: 3513
+    artifact: runs/20260718-024109-local-read-recovery-dev-r1-direct-same-prompt-direct/run.json
+    sha256: 6372eabf50b7691376f7485b3d77805e77d1b240f059e00fce4eec63a07ba6ce
+  unchanged_harness:
+    strict: 0/10
+    valid: 10/10
+    model_calls: 36
+    tool_calls: 3
+    total_tokens: 30124
+    p50_latency_ms: 1678
+    p95_latency_ms: 2849
+    p95_first_token_ms: 1910
+    peak_vram_mb: 3513
+    artifact: runs/20260718-024122-local-read-recovery-dev-r1-unchanged-harness-full/run.json
+    sha256: df39b67af9905f746741ca9dc59e3ac82bef2b8ae68a8c06cc6b59b038c50cf3
+  candidate_harness:
+    strict: 0/10
+    valid: 8/10
+    paired_wins: 0
+    paired_losses: 0
+    activations: 0
+    model_calls: 34
+    tool_calls: 4
+    total_tokens: 30121
+    p50_latency_ms: 1084
+    p95_latency_ms: 6666
+    p95_first_token_ms: 923
+    peak_vram_mb: 3513
+    artifact: runs/20260718-024156-local-read-recovery-dev-r1-candidate-candidate-harness/run.json
+    sha256: cd0a5f5444bbf6348bf2933b041a3bedb2db466b6c69070be7aeb143ab7ab8af
+  exact_repeat: not_run_development_gate_failed
+  validation: unconsumed
+  attribution: >-
+    Both intended positives remained inactive. The fabricated file prefix was
+    returned as an outside-allowed-folders path-scope failure and V1 grouped it
+    with user permission denials. The Wiki tool returned an explicit ok:false
+    not-found envelope that the shared tool outcome did not classify as failed.
+verdict:
+  decision: rejected
+  verdict_file: experiments/verdicts/2026-07-17-local-read-failure-recovery-v1.md
+  reason: >-
+    V1 reproduced unchanged at 0/10 with zero paired wins and zero activations;
+    both expected positive activation diagnostics were invalid. Repeat and
+    validation were not run. A separately predeclared V2 may distinguish
+    recoverable path-scope mismatch and explicit Wiki failure envelopes from
+    genuine user or policy denial.

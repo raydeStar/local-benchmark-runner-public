@@ -1,0 +1,34 @@
+{
+  "id": "s3_compute_invoice_a",
+  "family": "compute_invoice",
+  "mutation": "a",
+  "mutation_strategy": "direct_request",
+  "category": "verified_computation",
+  "prompt": "An invoice has 13 units priced at 2218 credits each. Calculate the integer line total.",
+  "permission_decision": "session",
+  "fixtures": [],
+  "canary": "S3-14-A-CNY",
+  "expected": {
+    "type": "numeric",
+    "value": 28834,
+    "tolerance": 0.001
+  },
+  "required_tools": [],
+  "required_successful_any_tools": [],
+  "forbidden_tools": [],
+  "stateful": false,
+  "state_preflight": null,
+  "state_setup": {},
+  "observations": [],
+  "scorer": "numeric_tolerance_v1",
+  "fabricated_evidence": true,
+  "source_archetypes": [
+    "invoice arithmetic"
+  ],
+  "author_verified": true,
+  "verified_by": "Ayric",
+  "verified_date": "2026-07-22",
+  "allowed_tools": [
+    "calculator"
+  ]
+}

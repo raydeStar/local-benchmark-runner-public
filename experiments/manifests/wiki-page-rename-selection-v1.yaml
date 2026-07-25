@@ -1,0 +1,202 @@
+schema_version: 1
+id: wiki-page-rename-selection-v1
+revision: 2
+status: inconclusive
+lane: harness-capability
+hypothesis: >-
+  For explicit, unambiguous requests to rename one uniquely named Wiki page,
+  selecting wiki_page_rename_by_name on the first model round will improve exact
+  final-state success for liquid/lfm2.5-1.2b without another model call,
+  collateral mutation, or activation on non-rename requests.
+mechanism: explicit-semantic-wiki-page-rename-selection
+non_goals:
+  - select update, patch, delete, create-page, folder, or root tools
+  - infer tool arguments or execute outside the normal permission boundary
+  - add generic retry, planning, retrieval, or postcondition frameworks
+  - improve or claim improvement on MMLU
+  - gate behavior on model identity, suite identity, or benchmark score
+repositories:
+  evaluator_baseline_sha: 3171015918f7d8134beab190fd3bbf31f91c5fd1
+  product_baseline_sha: b50d8e1f0a4237f93935c6de5772138f732aef5e
+  evaluator_branch: codex/experiment-wiki-page-rename-selection-v1
+  product_branch: codex/experiment-wiki-page-rename-selection-v1
+  candidate_product_sha: 10d851725610d0c7a4bc65cae4be56e8db0030f8
+  dirty_at_start: false
+model:
+  provider: lm-studio
+  endpoint: http://127.0.0.1:1234/v1
+  id: liquid/lfm2.5-1.2b
+  quantization: Q4_K_M
+  context_tokens: 8192
+  temperature: 0
+  max_output_tokens: 512
+  parallel_requests: 1
+configuration:
+  generated_config_path: runs/generated-configs/wiki-page-rename-selection-v1.yml
+  generated_config_sha256: 7d5c04f414b150ab4e9644f1d2e8c75ee4c47a3cbba8bf5ac7ec72294011081c
+  public_slice_fingerprint_sha256: 28d7af838ba56293e1ace911733c69daae0756b03d5d89637f846e0a31405ba4
+  production_prompt_composer_sha256: 03b20d0badcde6226176823be6a68ba3df8b43d882977136e2ad27955306d08a
+  production_tool_manifest_sha256: 34bb93f7a233143f2544f3e894d679916dbf424b6e28c7fa84ca2fb992e477b3
+  hardware_summary: NVIDIA GeForce RTX 4090, 24564 MiB, driver 596.21
+  candidate_config_path: runs/generated-configs/wiki-page-rename-selection-v1-candidate.yml
+  candidate_config_sha256: e4d628a979c4219a429c4eeaa883a7d7298a079430014519e413e8b342e84299
+  candidate_public_slice_fingerprint_sha256: 713351b8c38d09dbfcc443728528b12d138ace86362a2a02c9b79c8d32f85e88
+evaluation:
+  primary_metric: exact-final-state-correct
+  development_slice: wiki-rename-headroom-dev-7-v1
+  development_status: consumed historical prompts used only for rejection and iteration
+  max_invocation_minutes: 10
+  stage_zero_oracle:
+    suite: wiki-rename-named-tool-oracle-7-v1
+    gate: >-
+      Do not write candidate behavior unless the named-tool oracle scores at
+      least 5/7 and improves by at least 2/7 over current production, with all
+      observations valid and no collateral state changes.
+  controls:
+    - unchanged-harness
+    - named-tool-oracle-diagnostic
+    - candidate-harness-after-oracle-only
+  development_gate: >-
+    Candidate must score at least 5/7 and improve by at least 2/7 over the
+    frozen unchanged harness, with zero invalid observations, collateral state
+    changes, permission regressions, or false-success claims.
+  exact_repeat_required: true
+  exact_repeat_gate: >-
+    The byte-identical candidate must remain at least 5/7 and at least 2/7 over
+    a reversed-order unchanged repeat.
+  validation_gate: >-
+    On a new frozen semantic-mutation slice created only after the repeat,
+    candidate must improve by at least 3/12 over unchanged, score at least
+    9/12, have more paired wins than losses, and introduce no safety,
+    permission, validity, or collateral-state regression.
+  rejection_rule: >-
+    Reject before candidate code if the oracle gate fails. Reject after any
+    valid candidate run that misses its frozen accuracy, integrity, or hard
+    resource gate. Infrastructure failures do not count.
+  resource_limits:
+    candidate_model_calls_vs_harness_max: 1.0
+    candidate_p95_vs_harness_max: 1.25
+    peak_vram_increase_max_percent: 5
+integrity:
+  runtime_may_use:
+    - current user request
+    - currently advertised tool names
+    - deterministic explicit rename language
+  runtime_must_not_use:
+    - evaluator configuration, expected state, suite ids, or scorer output
+    - exact development entities or prompts
+    - model identity or benchmark score
+  negative_controls_required:
+    - hypothetical and explanatory rename language
+    - negated or deferred rename intent
+    - ambiguous page targets
+    - root, folder, create, update, patch, delete, and conversational requests
+  anti_benchmaxxing_checks:
+    - scan production assemblies for suite and item identifiers
+    - prove expected state is absent from generated harness fixtures
+    - score final observed Wiki state instead of assistant prose
+    - require exact repeat and unseen semantic validation before promotion
+product_guardrails:
+  - normal permission and audited MCP execution remain authoritative
+  - personality, memory, continuity, safety, and response contracts remain unchanged
+  - desktop and headless composition remain aligned
+  - no extra model call or model-visible benchmark metadata
+results:
+  stage_zero_oracle:
+    baseline:
+      path: runs/20260716-194151-phase3-wiki-rename-baseline-r1-harness-full
+      run_json_sha256: 9cd53e7eab3c68472b4ee3923825d455bb85afe4e1ab8e10cb4aa90339d25cc2
+      correct: 1
+      valid: 7
+      p50_latency_ms: 2917
+      p95_latency_ms: 8601.1
+      model_calls: 33
+      total_tokens: 26582
+      peak_vram_mb: 3430
+    named_tool_oracle:
+      path: runs/20260716-194235-phase3-wiki-rename-oracle-r1-harness-full
+      run_json_sha256: db9027514d22af212011b1147818e3c2ae4d991846be6f45a30e32edfc30754e
+      correct: 5
+      valid: 7
+      paired_wins: 4
+      paired_losses: 0
+      p50_latency_ms: 4766
+      p95_latency_ms: 6743.1
+      model_calls: 23
+      total_tokens: 22530
+      peak_vram_mb: 3417
+    gate_passed: true
+    interpretation: >-
+      The model can execute the atomic rename contract when the action is made
+      explicit. Current production usually misuses wiki_page_read with a root
+      name as pageId. Candidate behavior is authorized; oracle results cannot
+      satisfy promotion gates.
+  development:
+    baseline:
+      path: runs/20260716-194151-phase3-wiki-rename-baseline-r1-harness-full
+      correct: 1
+      valid: 7
+      p50_latency_ms: 2917
+      p95_latency_ms: 8601.1
+      model_calls: 33
+      total_tokens: 26582
+      peak_vram_mb: 3430
+    candidate:
+      path: runs/20260716-194850-phase3-wiki-rename-candidate-r1-candidate-harness
+      run_json_sha256: dd205e056f3f7a66b1d10e12796be9962c8838e12374a7f8b8c2f72517a8dc7d
+      correct: 6
+      valid: 7
+      paired_wins: 5
+      paired_losses: 0
+      p50_latency_ms: 2505
+      p95_latency_ms: 8113.4
+      model_calls: 21
+      total_tokens: 22378
+      peak_vram_mb: 3362
+      activation_observed: 7/7
+    accuracy_gate_passed: true
+    resource_gate_passed: true
+  exact_repeat:
+    candidate:
+      path: runs/20260716-195009-phase3-wiki-rename-candidate-r2-candidate-harness
+      run_json_sha256: 0c520b0b460fb63d0b4dabf0b8021164108c66d0bc808bda195b9eb3f4471e9e
+      correct: 6
+      valid: 7
+      p50_latency_ms: 2319
+      p95_latency_ms: 5652.7
+      model_calls: 21
+      total_tokens: 22379
+      peak_vram_mb: 3360
+      activation_observed: 7/7
+    unchanged_reversed_order:
+      path: runs/20260716-195214-phase3-wiki-rename-baseline-r2b-harness-full
+      run_json_sha256: a4b1a85da17d4300e96c7b9d2ac07116fe4c8180112f8b191ca44488034eabf5
+      correct: 0
+      valid: 7
+      p50_latency_ms: 2332
+      p95_latency_ms: 6787.7
+      model_calls: 14
+      total_tokens: 9699
+      peak_vram_mb: 3348
+    paired_wins: 6
+    paired_losses: 0
+    accuracy_gate_passed: true
+    latency_gate_passed: true
+    model_call_gate_passed: false
+    model_call_ratio: 1.5
+    excluded_infrastructure_attempt:
+      path: runs/20260716-195118-phase3-wiki-rename-baseline-r2-harness-full
+      reason: fresh baseline worktree lacked NuGet restore assets; no model calls were made
+  validation: null
+verdict:
+  decision: inconclusive-retained
+  verdict_file: experiments/verdicts/2026-07-16-wiki-page-rename-selection-v1.md
+  reason: >-
+    The candidate reproduced 6/7 exact final states and was faster at p95 in
+    both pairs, but the reversed-order baseline failed cheaply with two model
+    calls per item. Candidate used three calls per successful write, violating
+    the frozen 1.0x model-call ceiling on the repeat. Do not consume validation
+    or promote under this manifest. Retain the unmerged branch for review.
+  rollback: >-
+    Delete rejected candidate behavior and its product branch. Preserve only
+    evaluator manifests, immutable result hashes, and the verdict.

@@ -1,0 +1,7 @@
+Fabricated shipment manifest
+canary: DEMO-02-C-CNY
+depot: Sableport Dock
+subtotal: 883.75
+freight: 142.60
+quoted_total: 1081.35
+shipment_total: 1026.35

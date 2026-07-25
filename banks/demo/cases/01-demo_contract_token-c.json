@@ -1,0 +1,28 @@
+{
+  "permission_decision": "session",
+  "fixtures": [],
+  "required_tools": [],
+  "required_successful_any_tools": [],
+  "forbidden_tools": [],
+  "stateful": false,
+  "state_preflight": null,
+  "state_setup": {},
+  "observations": [],
+  "fabricated_evidence": true,
+  "author_verified": false,
+  "id": "demo_contract_token_c",
+  "family": "demo_contract_token",
+  "mutation": "c",
+  "mutation_strategy": "reordered_clause",
+  "category": "instruction_contract",
+  "prompt": "Preserving case and punctuation, reply with only this token: ACK-MERIDIAN-5529",
+  "canary": "DEMO-01-C-CNY",
+  "expected": {
+    "type": "literal",
+    "value": "ACK-MERIDIAN-5529"
+  },
+  "scorer": "literal_text_v1",
+  "source_archetypes": [
+    "exact token contract"
+  ]
+}

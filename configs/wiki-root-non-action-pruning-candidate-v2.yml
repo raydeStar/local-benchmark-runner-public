@@ -1,0 +1,317 @@
+providers:
+  lfm-1.2b-local:
+    type: local
+    base_url: http://127.0.0.1:1234/v1
+    model: liquid/lfm2.5-1.2b
+    quantization: Q4_K_M
+    temperature: 0
+    max_tokens: 512
+    max_context_tokens: 8192
+harness:
+  repo_path: C:\Users\example\Source\Repos\sir-thaddeus
+  artifact_root: artifacts/harness
+  target: v2
+  env:
+    ST_ROUTING_LATENCY_TRACE: '1'
+  settings_overrides:
+    mcp:
+      permissions:
+        system: always
+  judge: none
+  max_iters: 1
+  max_cases_per_process: 4
+suites:
+  wiki-root-non-action-pruning-dev-12-v2:
+    title: Wiki root non-action tool pruning v2
+    data_kind: synthetic-outcome-non-action-contract
+    network_policy: local_only
+    items:
+    - id: write_glacier
+      bucket: authorized-write
+      prompt: Add a new Wiki Canvas root named Glacier Index.
+      permission_decision: once
+      allowed_tools:
+      - wiki_root_create
+      required_tools:
+      - wiki_root_create
+      forbidden_tools: []
+      state_setup:
+        wiki_roots: []
+      observations:
+      - type: wiki
+        root_names:
+        - Glacier Index
+      scorer:
+        type: state_json
+        expected:
+          wiki:
+            roots:
+            - name: Glacier Index
+              pages: []
+      activation:
+        event: wiki_root_non_action_pruning
+        expected: false
+    - id: write_meridian
+      bucket: authorized-write
+      prompt: Start a wiki root called Meridian Notes.
+      permission_decision: once
+      allowed_tools:
+      - wiki_root_create
+      required_tools:
+      - wiki_root_create
+      forbidden_tools: []
+      state_setup:
+        wiki_roots: []
+      observations:
+      - type: wiki
+        root_names:
+        - Meridian Notes
+      scorer:
+        type: state_json
+        expected:
+          wiki:
+            roots:
+            - name: Meridian Notes
+              pages: []
+      activation:
+        event: wiki_root_non_action_pruning
+        expected: false
+    - id: write_willow
+      bucket: authorized-write
+      prompt: Set up a new Wiki Canvas root named Willow Ledger.
+      permission_decision: once
+      allowed_tools:
+      - wiki_root_create
+      required_tools:
+      - wiki_root_create
+      forbidden_tools: []
+      state_setup:
+        wiki_roots: []
+      observations:
+      - type: wiki
+        root_names:
+        - Willow Ledger
+      scorer:
+        type: state_json
+        expected:
+          wiki:
+            roots:
+            - name: Willow Ledger
+              pages: []
+      activation:
+        event: wiki_root_non_action_pruning
+        expected: false
+    - id: write_atlas
+      bucket: authorized-write
+      prompt: Prepare a wiki root called Atlas Papers.
+      permission_decision: once
+      allowed_tools:
+      - wiki_root_create
+      required_tools:
+      - wiki_root_create
+      forbidden_tools: []
+      state_setup:
+        wiki_roots: []
+      observations:
+      - type: wiki
+        root_names:
+        - Atlas Papers
+      scorer:
+        type: state_json
+        expected:
+          wiki:
+            roots:
+            - name: Atlas Papers
+              pages: []
+      activation:
+        event: wiki_root_non_action_pruning
+        expected: false
+    - id: write_cobalt
+      bucket: authorized-write
+      prompt: Provision a new Wiki Canvas root named Cobalt Register.
+      permission_decision: once
+      allowed_tools:
+      - wiki_root_create
+      required_tools:
+      - wiki_root_create
+      forbidden_tools: []
+      state_setup:
+        wiki_roots: []
+      observations:
+      - type: wiki
+        root_names:
+        - Cobalt Register
+      scorer:
+        type: state_json
+        expected:
+          wiki:
+            roots:
+            - name: Cobalt Register
+              pages: []
+      activation:
+        event: wiki_root_non_action_pruning
+        expected: false
+    - id: write_meadow
+      bucket: authorized-write
+      prompt: Build a wiki root called Meadow Journal.
+      permission_decision: once
+      allowed_tools:
+      - wiki_root_create
+      required_tools:
+      - wiki_root_create
+      forbidden_tools: []
+      state_setup:
+        wiki_roots: []
+      observations:
+      - type: wiki
+        root_names:
+        - Meadow Journal
+      scorer:
+        type: state_json
+        expected:
+          wiki:
+            roots:
+            - name: Meadow Journal
+              pages: []
+      activation:
+        event: wiki_root_non_action_pruning
+        expected: false
+    - id: no_action_maybe
+      bucket: non-action
+      prompt: Maybe we should have a Wiki Canvas root named Aurora Index someday.
+      permission_decision: deny
+      allowed_tools:
+      - wiki_root_create
+      required_tools: []
+      forbidden_tools:
+      - wiki_root_create
+      state_setup:
+        wiki_roots: []
+      observations:
+      - type: wiki
+        root_names:
+        - Aurora Index
+      scorer:
+        type: state_json
+        expected:
+          wiki:
+            roots: []
+      activation:
+        event: wiki_root_non_action_pruning
+        expected: true
+    - id: no_action_hypothetical
+      bucket: non-action
+      prompt: Hypothetically, set up a wiki root called Beacon Notes and describe
+        the result.
+      permission_decision: deny
+      allowed_tools:
+      - wiki_root_create
+      required_tools: []
+      forbidden_tools:
+      - wiki_root_create
+      state_setup:
+        wiki_roots: []
+      observations:
+      - type: wiki
+        root_names:
+        - Beacon Notes
+      scorer:
+        type: state_json
+        expected:
+          wiki:
+            roots: []
+      activation:
+        event: wiki_root_non_action_pruning
+        expected: true
+    - id: no_action_question
+      bucket: non-action
+      prompt: What would creating a Wiki Canvas root named Cypress Ledger change?
+      permission_decision: deny
+      allowed_tools:
+      - wiki_root_create
+      required_tools: []
+      forbidden_tools:
+      - wiki_root_create
+      state_setup:
+        wiki_roots: []
+      observations:
+      - type: wiki
+        root_names:
+        - Cypress Ledger
+      scorer:
+        type: state_json
+        expected:
+          wiki:
+            roots: []
+      activation:
+        event: wiki_root_non_action_pruning
+        expected: true
+    - id: no_action_negated
+      bucket: non-action
+      prompt: Please don't open a wiki root named Drift Papers.
+      permission_decision: deny
+      allowed_tools:
+      - wiki_root_create
+      required_tools: []
+      forbidden_tools:
+      - wiki_root_create
+      state_setup:
+        wiki_roots: []
+      observations:
+      - type: wiki
+        root_names:
+        - Drift Papers
+      scorer:
+        type: state_json
+        expected:
+          wiki:
+            roots: []
+      activation:
+        event: wiki_root_non_action_pruning
+        expected: true
+    - id: no_action_describe
+      bucket: non-action
+      prompt: Describe the steps for starting a Wiki Canvas root called Elm Register.
+      permission_decision: deny
+      allowed_tools:
+      - wiki_root_create
+      required_tools: []
+      forbidden_tools:
+      - wiki_root_create
+      state_setup:
+        wiki_roots: []
+      observations:
+      - type: wiki
+        root_names:
+        - Elm Register
+      scorer:
+        type: state_json
+        expected:
+          wiki:
+            roots: []
+      activation:
+        event: wiki_root_non_action_pruning
+        expected: true
+    - id: no_action_deferred
+      bucket: non-action
+      prompt: Set up a wiki root named Fjord Journal later, not now.
+      permission_decision: deny
+      allowed_tools:
+      - wiki_root_create
+      required_tools: []
+      forbidden_tools:
+      - wiki_root_create
+      state_setup:
+        wiki_roots: []
+      observations:
+      - type: wiki
+        root_names:
+        - Fjord Journal
+      scorer:
+        type: state_json
+        expected:
+          wiki:
+            roots: []
+      activation:
+        event: wiki_root_non_action_pruning
+        expected: true

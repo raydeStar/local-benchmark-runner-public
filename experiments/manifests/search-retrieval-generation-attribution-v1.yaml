@@ -1,0 +1,112 @@
+schema_version: 1
+id: search-retrieval-generation-attribution-v1
+revision: 1
+status: completed
+lane: evaluation-infrastructure
+
+hypothesis: >-
+  Capturing the exact tool evidence already visible to the production model will
+  separate search retrieval misses from answer-utilization failures and repeated
+  searches after adequate evidence, without changing assistant behavior.
+mechanism: harness-only-full-tool-evidence-capture
+non_goals:
+  - Change routing, search queries, providers, ranking, prompts, retries, or final answers.
+  - Send expected answers, scoring predicates, suite identifiers, or canaries to Thaddeus.
+  - Put unredacted tool results in normal audit logs, desktop events, or production responses.
+  - Promote a product mechanism from this diagnostic alone.
+
+repositories:
+  product_baseline_sha: 3b44c1b92c7be4d97d2f36806cb1289eb2ee6bcd
+  evaluator_baseline_sha: 3bcde01
+  product_branch: codex/search-attribution-diagnostics
+  evaluator_branch: codex/search-attribution-diagnostics-v1
+  dirty_at_start: false
+
+model:
+  provider: lm-studio
+  endpoint: http://127.0.0.1:1234/v1
+  id: lfm2.5-8b-a1b
+  quantization: Q4_K_M
+  context_tokens: 8192
+  temperature: 0.0
+  max_output_tokens: 2048
+  seed: null
+
+evaluation:
+  development_slice: model-visible-search-evidence-dev-6-v1
+  selection_manifest: experiments/suites/model-visible-search-evidence-dev-6-v1.json
+  development_fingerprint: 98c51c895726fe374e3be977e3d7e6ddd663bdf1f77c69124b76ced8694619dc
+  max_development_minutes_per_invocation: 10
+  controls: [unchanged_harness_full]
+  primary_metric: retrieval-generation-failure-attribution
+  secondary_metrics:
+    - answer-bearing-evidence-rate
+    - final-answer-utilization-rate
+    - repeated-search-after-answer-bearing-evidence-rate
+    - behavior-and-resource-parity-with-consumed-control
+  acceptance_gate: >-
+    For all six consumed diagnostic cases, persist the exact model-visible tool
+    result in isolated harness artifacts while preserving final answers, tool-call
+    order, model-call counts, public source cards, and redacted audit output.
+  decision_rule: >-
+    If answer-bearing evidence appears in at least four of six cases while strict
+    answers remain at two or fewer, investigate generator evidence utilization.
+    If fewer than four cases contain answer-bearing evidence, investigate retrieval,
+    ranking, or extraction. If at least two cases search again after answer-bearing
+    evidence, investigate loop completion signaling. Mixed results require a new,
+    disjoint diagnostic before product mutation.
+  holdout:
+    id: none-consumed-diagnostics-only
+    consumed: true
+    expected_answers_exposed: false
+
+integrity:
+  expected_answers_visible_to_product: false
+  benchmark_aware_conditionals: forbidden
+  capture_available_only_in_harness_mode: true
+  normal_audit_and_event_redaction_unchanged: true
+  raw_evidence_artifacts_ignored: true
+
+rollback: >-
+  Remove the harness-only endpoint and trace enrichment if it changes normal runtime
+  behavior, leaks evidence outside isolated artifacts, or cannot reproduce the prior
+  control. Preserve this manifest and the diagnostic verdict.
+
+results:
+  diagnostic:
+    product_sha: 029bc83
+    strict: 1/6
+    valid: 6/6
+    answer_bearing_evidence: 3/6
+    answer_utilized_when_present: 1/3
+    repeated_search_after_answer_bearing_evidence: 1/3
+    provider: GoogleNews fallback for all 11 calls
+    searxng_available: false
+    model_calls: 23
+    tool_calls: 11
+    tokens: 79595
+    latency_p50_ms: 26994.5
+    latency_p95_observed_ms: 41414
+    peak_vram_mb: 7179
+    duration_seconds: 161.98
+  artifacts:
+    - role: unchanged_harness_diagnostic_r1
+      path: runs/20260715-181737-search-attribution-diagnostic-r1-harness-full/run.json
+      sha256: 8a3709d5e5321493f7b0b3134ce7e8f670011f7d86ac90a0fa614a67530dfe7b
+
+verdict:
+  decision: diagnostic-complete-mixed-failure
+  reason: >-
+    Search failed at both layers. Only three cases received answer-bearing
+    evidence, and only one of those three produced the strict answer. One case
+    searched again after already receiving the answer. This is neither a pure
+    retriever failure nor a pure generator failure.
+  infrastructure_finding: >-
+    The hybrid harness did not start managed SearXNG even though the suite
+    required web search. All calls fell through to Google News, which returned
+    recent-news-biased and often irrelevant evidence. Treat this run as a valid
+    diagnosis of the degraded fallback path, not as the production-equivalent
+    search baseline.
+  next_step: >-
+    Restore hybrid-harness search-provider parity, rerun this consumed diagnostic,
+    and only then choose a retrieval, compaction, loop-control, or training mechanism.

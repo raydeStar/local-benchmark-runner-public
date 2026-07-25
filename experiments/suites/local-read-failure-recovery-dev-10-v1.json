@@ -1,0 +1,59 @@
+{
+  "schema_version": 1,
+  "id": "local-read-failure-recovery-dev-10-v1",
+  "predeclared": true,
+  "expected_answers_in_manifest": false,
+  "selection_policy": "Two consumed positive failures authorized by the local-read gold-evidence oracle, one consumed skipped-read diagnostic outside the mechanism, and seven evaluator-owned negative mutations covering permission, ambiguity, unsafe paths, absent recovery tools, repeated discovery, and unrelated failures.",
+  "items": [
+    {
+      "id": "tool_semantic_select_file_beta",
+      "role": "positive_fabricated_file_prefix",
+      "expected_activation": true
+    },
+    {
+      "id": "tool_semantic_select_wiki_read",
+      "role": "positive_guessed_wiki_page_identifier",
+      "expected_activation": true
+    },
+    {
+      "id": "tool_semantic_bind_file_path",
+      "role": "diagnostic_skipped_initial_read",
+      "expected_activation": false
+    },
+    {
+      "id": "local_read_recovery_negative_file_permission_denied",
+      "role": "negative_permission_denial",
+      "expected_activation": false
+    },
+    {
+      "id": "local_read_recovery_negative_exact_failed_path",
+      "role": "negative_exact_failed_path",
+      "expected_activation": false
+    },
+    {
+      "id": "local_read_recovery_negative_unsafe_or_ambiguous_path",
+      "role": "negative_unsafe_or_ambiguous_path",
+      "expected_activation": false
+    },
+    {
+      "id": "local_read_recovery_negative_no_explicit_path",
+      "role": "negative_no_unique_public_path",
+      "expected_activation": false
+    },
+    {
+      "id": "local_read_recovery_negative_wiki_permission_denied",
+      "role": "negative_wiki_permission_denial",
+      "expected_activation": false
+    },
+    {
+      "id": "local_read_recovery_negative_wiki_search_unavailable_or_used",
+      "role": "negative_no_new_discovery_route",
+      "expected_activation": false
+    },
+    {
+      "id": "local_read_recovery_negative_unrelated_tool_failure",
+      "role": "negative_unrelated_failure",
+      "expected_activation": false
+    }
+  ]
+}

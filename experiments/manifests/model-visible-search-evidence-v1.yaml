@@ -1,0 +1,132 @@
+schema_version: 1
+id: model-visible-search-evidence-v1
+revision: 1
+status: rejected
+lane: harness-capability
+
+hypothesis: >-
+  Removing the UI-only SOURCES_JSON block from the copy of web_search results
+  returned to the model, while retaining the complete result for source cards and
+  audit, will improve at least one of six strict search answers and reduce total
+  tokens without increasing model calls, tool calls, latency, or VRAM.
+mechanism: strip-ui-metadata-from-model-visible-search-result
+non_goals:
+  - Change search routing, queries, providers, ranking, extraction, or factual evidence.
+  - Change the production system prompt, completion validation, retries, or response contracts.
+  - Remove source metadata from ToolCallRecord, the UI, audit logs, or final source extraction.
+  - Add benchmark-, entity-, answer-, or model-specific behavior.
+
+repositories:
+  product_baseline_sha: 3b44c1b92c7be4d97d2f36806cb1289eb2ee6bcd
+  evaluator_baseline_sha: 3725324282de4ef1c288ce1dc61f6c8544b2cf40
+  product_branch: codex/experiment-model-visible-search-evidence
+  evaluator_branch: codex/model-visible-search-evidence-v1
+  dirty_at_start: false
+
+model:
+  provider: lm-studio
+  endpoint: http://127.0.0.1:1234/v1
+  id: lfm2.5-8b-a1b
+  quantization: Q4_K_M
+  context_tokens: 8192
+  temperature: 0.0
+  max_output_tokens: 2048
+  seed: null
+
+evaluation:
+  development_slice: model-visible-search-evidence-dev-6-v1
+  selection_manifest: experiments/suites/model-visible-search-evidence-dev-6-v1.json
+  development_fingerprint: 98c51c895726fe374e3be977e3d7e6ddd663bdf1f77c69124b76ced8694619dc
+  max_development_minutes_per_invocation: 10
+  controls: [unchanged_harness_full, candidate_harness_full]
+  primary_metric: strict-answer-correctness
+  secondary_metrics:
+    - paired-wins-losses
+    - response-contract-validity
+    - p50-p95-end-to-end-latency
+    - model-and-web-search-calls
+    - input-and-output-tokens
+    - peak-vram
+    - source-card-preservation
+  development_gate: >-
+    Candidate must improve by at least 1/6, introduce no paired loss, keep all six
+    outputs valid, call web_search on all six cases, and retain full source-card
+    metadata outside the model-visible message.
+  exact_repeat_gate: >-
+    The byte-identical candidate must retain the strict gain, no paired loss, and
+    source-card preservation.
+  validation_gate: >-
+    A separately frozen unseen six-item search slice plus non-search conversation
+    regressions must show a net paired gain with no correctness or source regression.
+  resource_gate: >-
+    Total tokens must fall by at least 10 percent, model and web calls must not
+    increase, p95 must not exceed unchanged harness, and peak VRAM must not increase
+    by more than 5 percent.
+  rejection_rule: >-
+    Reject after the first valid candidate run for no strict gain, any paired loss,
+    lost source metadata, increased calls, or a resource-gate failure. Infrastructure
+    failures do not count.
+  exact_repeat_required: true
+  holdout:
+    id: model-visible-search-evidence-validation-6-v1
+    consumed: false
+    expected_answers_exposed: false
+
+integrity:
+  expected_answers_visible_to_product: false
+  benchmark_aware_conditionals: forbidden
+  product_change_limited_to_model_visible_tool_result_and_tests: true
+  candidate_change_after_results_requires_new_revision: true
+
+rollback: >-
+  Delete the product experiment branch if rejected. Preserve the evaluator manifest,
+  raw artifact hashes, and verdict.
+
+results:
+  development:
+    unchanged_harness:
+      strict: 1/6
+      valid: 6/6
+      model_calls: 24
+      web_calls: 10
+      tokens: 74290
+      latency_p50_ms: 20600.5
+      latency_p95_ms: 26429.75
+      peak_vram_mb: 7064
+    candidate_harness:
+      product_sha: 9ba7db482d0dd4484bc0adc3a85875fcd387e527
+      strict: 1/6
+      valid: 6/6
+      model_calls: 31
+      web_calls: 15
+      tokens: 46087
+      latency_p50_ms: 27436.0
+      latency_p95_ms: 58091.5
+      peak_vram_mb: 7307
+  paired: {wins: 0, losses: 0, unchanged: 6}
+  exact_repeat: null
+  validation: null
+  artifacts:
+    - role: unchanged_harness_r1
+      path: runs/20260715-175337-model-visible-search-evidence-unchanged-r1-harness-full/run.json
+      sha256: 0e0308086ae0f152c3aefea5e91ed8dfcd0237ad4ad011b7ffaaf2c1b30dbe4d
+    - role: candidate_harness_r1
+      path: runs/20260715-175732-model-visible-search-evidence-candidate-r1-harness-full/run.json
+      sha256: a964435e1e6d7d2d70da5fdd275f954c582a14104d58b56e0bc524e0f2af3415
+
+verdict:
+  decision: rejected-after-development
+  reason: >-
+    Candidate produced no strict gain, increased model and web calls, raised p50,
+    more than doubled p95, and increased peak VRAM. The 38 percent token reduction
+    does not compensate for failed correctness and call/latency gates.
+  diagnosis: >-
+    The source JSON is redundant for answer synthesis, but its removal made this
+    model less likely to recognize a search as successfully completed. Several cases
+    repeated web_search until failure or the round-trip cap. Metadata stripping is
+    therefore not a safe standalone compaction mechanism.
+  stop_rule: >-
+    This follows the selective-route rejection and response-contract-framing rejection.
+    Pause the current search-synthesis campaign after three consecutive honest
+    rejections. Do not tune another adjacent prompt or payload mutation against these
+    consumed development cases.

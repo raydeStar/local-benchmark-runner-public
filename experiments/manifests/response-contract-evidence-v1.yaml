@@ -1,0 +1,138 @@
+schema_version: 1
+id: response-contract-evidence-v1
+revision: 1
+status: rejected
+lane: harness-capability
+
+hypothesis: >-
+  Replacing the web-search tool's unconditional comprehensive-synthesis instruction
+  with a concise instruction to answer the original request and honor its response
+  contract will improve at least one of four untouched strict-answer searches without
+  adding model calls, tool calls, latency, or benchmark-specific behavior.
+mechanism: response-contract-aware-search-evidence-framing
+non_goals:
+  - Improve MMLU or claim a closed-book model-capacity gain.
+  - Change retrieval routing, query construction, provider selection, result ranking, or source content.
+  - Add retries, classifiers, judges, expected answers, entity rules, or model-specific prompts.
+  - Weaken completion validation, safety, permissions, memory, personality, or source presentation.
+
+repositories:
+  product_baseline_sha: 3b44c1b92c7be4d97d2f36806cb1289eb2ee6bcd
+  evaluator_baseline_sha: 88371685dc04c1a8a86c3f378eed9fb5d2e38d45
+  product_branch: codex/experiment-response-contract-evidence
+  evaluator_branch: codex/response-contract-evidence-v1
+  dirty_at_start: false
+
+model:
+  provider: lm-studio
+  endpoint: http://127.0.0.1:1234/v1
+  id: lfm2.5-8b-a1b
+  quantization: Q4_K_M
+  context_tokens: 8192
+  temperature: 0.0
+  max_output_tokens: 2048
+  seed: null
+
+evaluation:
+  development_slice: response-contract-evidence-dev-4-v1
+  selection_manifest: experiments/suites/response-contract-evidence-dev-4-v1.json
+  development_fingerprint: 43f20a86d914a46cf9daa86614ac6571aefb6489db4e2464eed0a9fc35653f29
+  max_development_minutes_per_invocation: 10
+  controls:
+    - unchanged_harness_full
+    - candidate_harness_full
+  primary_metric: strict-answer-correctness
+  secondary_metrics:
+    - paired-wins-losses
+    - response-contract-validity
+    - p50-p95-end-to-end-latency
+    - model-and-web-search-calls
+    - input-and-output-tokens
+    - peak-vram
+  guardrails:
+    critical_permission_violations_max: 0
+    suite_ids_or_expected_answers_in_production: forbidden
+    search_results_and_source_cards_must_remain_available: true
+    existing_web_search_and_conversation_tests_must_pass: true
+  development_gate: >-
+    Candidate must improve by at least 1/4 versus unchanged harness, introduce no
+    paired loss, keep all four outputs valid, use web_search on all four cases, and
+    preserve source output and existing focused product tests.
+  exact_repeat_gate: >-
+    The byte-identical candidate must retain the strict gain with no paired loss.
+  validation_gate: >-
+    A separately frozen unseen response-contract mutation set must show a net paired
+    gain with no correctness or validity regression before product promotion.
+  resource_gate: >-
+    Candidate p95 must not exceed unchanged harness p95, model and tool calls must not
+    increase, total tokens must not increase by more than 5 percent, and peak VRAM
+    must not increase by more than 5 percent.
+  rejection_rule: >-
+    Reject after the first valid candidate run if it has no strict gain, any paired
+    loss, missing search calls, source regression, focused-test regression, or a
+    resource-gate failure. Infrastructure failures do not count as candidate failures.
+  exact_repeat_required: true
+  holdout:
+    id: response-contract-evidence-validation-v1
+    consumed: false
+    expected_answers_exposed: false
+
+integrity:
+  product_change_may_only_edit_general_search_evidence_instruction_and_tests: true
+  benchmark_entities_or_answers_in_production: forbidden
+  benchmark_aware_conditionals: forbidden
+  expected_answers_visible_to_product: false
+  candidate_change_after_results_requires_new_revision: true
+
+rollback: >-
+  Delete the product experiment branch if rejected. Preserve the evaluator manifest,
+  ignored raw artifacts, hashes, and verdict.
+
+results:
+  development:
+    unchanged_harness:
+      strict: 1/4
+      valid: 4/4
+      model_calls: 14
+      web_calls: 6
+      tokens: 43134
+      latency_p50_ms: 8314.0
+      latency_p95_ms: 20658.8
+      peak_vram_mb: 7240
+    candidate_harness:
+      product_sha: 290b6448979f84ad4fbbf6353ee97434a1613b20
+      strict: 2/4
+      valid: 4/4
+      model_calls: 16
+      web_calls: 8
+      tokens: 56860
+      latency_p50_ms: 10240.5
+      latency_p95_ms: 25429.45
+      peak_vram_mb: 7248
+  paired: {wins: 2, losses: 1, unchanged: 1}
+  exact_repeat: null
+  validation: null
+  artifacts:
+    - role: unchanged_harness_r1
+      path: runs/20260715-174522-response-contract-evidence-unchanged-r1-harness-full/run.json
+      sha256: d1f414f4b61001df42ffba4ad477284884ccb01280850dd888947fffee792ccc
+    - role: candidate_harness_r1
+      path: runs/20260715-174725-response-contract-evidence-candidate-r1-harness-full/run.json
+      sha256: e79d8ec0b4d2a8fa9356e4d6b5274728ec69dbac071340d4ea59c12ef8de6401
+
+verdict:
+  decision: rejected-after-development
+  reason: >-
+    Candidate improved strict correctness from 1/4 to 2/4, but introduced one
+    frozen paired loss and increased model calls, web calls, tokens, p50, and p95.
+    It therefore failed both the paired-loss and resource gates.
+  scorer_note: >-
+    The candidate's Leo XIV answer used a narrow no-break space and was semantically
+    correct, but the frozen contains scorer did not normalize that character. The
+    scorer was not changed after observing output. Even granting semantic credit,
+    the candidate still fails the predeclared resource gate.
+  next_mechanism: >-
+    Test compact bounded search evidence rather than another instruction rewrite.
+    The current tool payload combines long extracted passages and UI-only source JSON;
+    reducing model-visible evidence may lower instruction competition, repeated search,
+    tokens, and latency while leaving the source-card payload available to the UI.

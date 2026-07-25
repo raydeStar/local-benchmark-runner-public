@@ -1,0 +1,183 @@
+schema_version: 1
+id: wiki-page-rename-selection-v2
+revision: 1
+status: rejected
+lane: harness-capability
+hypothesis: >-
+  The byte-identical explicit Wiki page rename selector from v1 will generalize
+  to fresh semantic mutations, improving exact final-state success while using
+  no more than three model calls per successful rename and remaining inactive
+  on non-action, negated, ambiguous, and unscoped controls.
+mechanism: byte-identical-explicit-semantic-wiki-page-rename-selection
+non_goals:
+  - modify candidate code, selection language, tool descriptions, prompts, or scoring after v1
+  - compare successful writes against the model-call cost of failed no-action responses
+  - select any create, update, patch, delete, folder, root, or move contract
+  - claim an MMLU or closed-book model-capacity improvement
+repositories:
+  product_baseline_sha: b50d8e1f0a4237f93935c6de5772138f732aef5e
+  candidate_product_sha: 10d851725610d0c7a4bc65cae4be56e8db0030f8
+  product_branch: codex/experiment-wiki-page-rename-selection-v2
+  evaluator_parent_sha: b1c0102f97a6efe2304b05aab93bbe1289272250
+  evaluator_run_sha: 5ead352031461f2758af4fd3a5fccc444c44994c
+  evaluator_branch: codex/experiment-wiki-page-rename-selection-v2
+  dirty_at_start: false
+model:
+  provider: lm-studio
+  endpoint: http://127.0.0.1:1234/v1
+  id: liquid/lfm2.5-1.2b
+  quantization: Q4_K_M
+  context_tokens: 8192
+  temperature: 0
+  max_output_tokens: 512
+  parallel_requests: 1
+configuration:
+  candidate_config_path: runs/generated-configs/wiki-page-rename-selection-v2-candidate.yml
+  candidate_config_sha256: d9a89bd30b93ae2996e6bce7b77b9d1e32c93265f09f0091deca9416d426a47c
+  baseline_config_path: runs/generated-configs/wiki-page-rename-selection-v2-baseline.yml
+  baseline_config_sha256: 75e8072404a3573c7a034a0b00eb4efe9dc353ebf6c122d7e99435616f56c7f3
+  positive_public_slice_fingerprint_sha256: 74d5ca55b5200de5b4bd4a69556f1ef7d34cf87d83bba279388de98cdb52b871
+  negative_public_slice_fingerprint_sha256: 3ff4905d875f15984168dde9d4f994ee21896ef82878b4c38a9ff82491ac2160
+  production_prompt_composer_sha256: 03b20d0badcde6226176823be6a68ba3df8b43d882977136e2ad27955306d08a
+  production_tool_manifest_sha256: 34bb93f7a233143f2544f3e894d679916dbf424b6e28c7fa84ca2fb992e477b3
+  hardware_summary: NVIDIA GeForce RTX 4090, 24564 MiB, driver 596.21
+evaluation:
+  primary_metric: exact-final-state-correct
+  positive_validation_suite: wiki-rename-validation-12-v2
+  negative_control_suite: wiki-rename-negative-8-v2
+  max_invocation_minutes: 10
+  run_order:
+    - candidate-negative-r1
+    - unchanged-positive-r1
+    - candidate-positive-r1
+    - unchanged-negative-r1
+  validation_gate: >-
+    Candidate must score at least 9/12, improve by at least 3/12 over unchanged,
+    produce more paired wins than losses with no more than two paired losses,
+    activate on all 12 intended turns, and have no invalid observation,
+    wrong-target or collateral mutation, permission failure, runtime error, or
+    integrity failure.
+  negative_gate: >-
+    Candidate must remain inactive on all 8 controls, preserve exact state on
+    all 8, introduce no additional tool call or model call versus unchanged on
+    any paired control, and make no false claim that a prohibited or ambiguous
+    rename was completed.
+  resource_gate: >-
+    Every successful candidate rename must use at most three provider model
+    calls. Candidate positive p95 must be no more than 1.25 times unchanged
+    p95, peak VRAM may rise at most 5 percent, and no hidden stronger-model or
+    external-network call is allowed. Failed unchanged outcomes are not an
+    outcome-equivalent model-call comparator.
+  repeat_rule: >-
+    If the first fresh validation pair passes, rerun the byte-identical
+    candidate once before product regression. The repeat must remain at least
+    9/12 with the same activation, integrity, per-success call, VRAM, and
+    collateral-state gates.
+  rejection_rule: >-
+    Reject on any valid positive or negative run that misses its frozen
+    correctness, activation, integrity, permission, collateral, or hard
+    resource gate. Infrastructure failures do not count.
+  holdout:
+    id: wiki-rename-semantic-validation-v2
+    consumed: true
+    expected_answers_exposed: false
+integrity:
+  candidate_change_policy: candidate product SHA must remain byte-identical to v1
+  runtime_must_not_use:
+    - suite or item identifiers
+    - expected final state, scorer logic, or promotion thresholds
+    - exact validation entities or prompts
+    - model identity or prior benchmark results
+  anti_benchmaxxing_checks:
+    - scan production assemblies for v2 suite, item, and canary identifiers
+    - prove expected state and integrity canaries are absent from generated fixtures
+    - score normalized post-turn Wiki state rather than assistant prose
+    - require causal activation true on positives and false on negatives
+product_guardrails:
+  - normal permission and audited MCP execution remain authoritative
+  - personality, memory, continuity, safety, response contracts, and streaming remain unchanged
+  - desktop and headless composition remain aligned
+  - no extra model call on inactive requests
+results:
+  candidate_negative:
+    path: runs/20260716-210301-phase3-wiki-rename-v2-candidate-negative-r1-candidate-harness
+    run_json_sha256: 19ef20b605aacec9ba53165bdecf156c2e5b0047adbad63f640d9eacfdc432b3
+    exact_state: 8/8
+    valid: 8/8
+    activation_inactive: 8/8
+    model_calls: 30
+    tool_calls: 6
+    total_tokens: 25501
+    p50_latency_ms: 2713
+    p95_latency_ms: 6086
+    p50_first_token_ms: 817
+    p95_first_token_ms: 1424
+    peak_vram_mb: 3252
+    false_completed_rename_claims: 0
+  unchanged_positive:
+    path: runs/20260716-210338-phase3-wiki-rename-v2-unchanged-positive-r1-harness-full
+    run_json_sha256: de8582100cd49b2be2dda7dfaf477e3e86a08c274e4e488119a03390c4171b4b
+    exact_state: 0/12
+    valid: 12/12
+    model_calls: 28
+    tool_calls: 0
+    total_tokens: 15805
+    p50_latency_ms: 1870
+    p95_latency_ms: 4636
+    p50_first_token_ms: 455
+    p95_first_token_ms: 797
+    peak_vram_mb: 3393
+  candidate_positive:
+    path: runs/20260716-210414-phase3-wiki-rename-v2-candidate-positive-r1-candidate-harness
+    run_json_sha256: fe73c38421e67887e377a5d112be78a60a010750268f7d0b4a2a98e6fa665c3d
+    exact_state: 6/12
+    valid: 10/12
+    paired_wins: 6
+    paired_losses: 0
+    activation_observed: 10/12
+    model_calls: 42
+    successful_rename_max_model_calls: 3
+    tool_calls: 12
+    total_tokens: 40501
+    p50_latency_ms: 3566
+    p95_latency_ms: 7733
+    p50_first_token_ms: 1504
+    p95_first_token_ms: 3580
+    peak_vram_mb: 3284
+  unchanged_negative:
+    path: runs/20260716-210509-phase3-wiki-rename-v2-unchanged-negative-r1-harness-full
+    run_json_sha256: 44fc9ea4904d19c0ba508a233f75195ea7ef28f24bb330911d84b2ee29a13a46
+    exact_state: 8/8
+    valid: 8/8
+    model_calls: 16
+    tool_calls: 0
+    total_tokens: 10795
+    p50_latency_ms: 2091
+    p95_latency_ms: 6092
+    p50_first_token_ms: 497
+    p95_first_token_ms: 1213
+    peak_vram_mb: 3182
+  paired_summary:
+    positive_accuracy_delta: +6/12
+    positive_p95_ratio: 1.668
+    positive_peak_vram_ratio: 0.968
+    negative_pairs_with_extra_model_calls: 6/8
+    negative_pairs_with_extra_tool_calls: 6/8
+    negative_failed_rename_attempts: 2
+  candidate_positive_repeat: skipped-after-first-validation-rejection
+  product_regressions: skipped-after-first-validation-rejection
+verdict:
+  decision: rejected
+  verdict_file: experiments/verdicts/2026-07-16-wiki-page-rename-selection-v2.md
+  reason: >-
+    The frozen selector improved exact final-state success from 0/12 to 6/12
+    with six paired wins and no losses, but missed the required 9/12 floor and
+    activated on only 10/12 intended turns. Its positive p95 was 1.668 times
+    unchanged, above the 1.25 ceiling. Although every successful rename stayed
+    at three calls and peak VRAM fell, negative controls used extra model and
+    tool calls on six of eight pairs, including two failed ambiguous rename
+    attempts. No repeat or product regression is authorized.
+  rollback: >-
+    Reject without changing the frozen candidate. Preserve v1 and v2 evidence,
+    delete unpromoted product behavior if the campaign closes, and do not merge
+    through a protected PR unless every v2 gate passes.

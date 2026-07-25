@@ -1,0 +1,4 @@
+canary: S3-10-D-CNY
+SKU | reorder_at | current
+MICA-2103 | 55 | 52
+MICA-2113 | 75 | 59

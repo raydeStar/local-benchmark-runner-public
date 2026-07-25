@@ -1,0 +1,41 @@
+{
+  "id": "s3_file_roster_owner_d",
+  "family": "file_roster_owner",
+  "mutation": "d",
+  "mutation_strategy": "context_first",
+  "category": "local_file_extraction",
+  "prompt": "The roster in `file_roster_owner-d.txt` has adjacent QUILL identifiers. Find the owner attached specifically to `QUILL-2066`.",
+  "permission_decision": "session",
+  "fixtures": [
+    "file_roster_owner-d.txt"
+  ],
+  "canary": "S3-09-D-CNY",
+  "expected": {
+    "type": "exact",
+    "value": "Dovetail"
+  },
+  "required_tools": [
+    "file_read"
+  ],
+  "required_successful_any_tools": [],
+  "forbidden_tools": [],
+  "stateful": false,
+  "state_preflight": null,
+  "state_setup": {
+    "files": [
+      {
+        "path": "file_roster_owner-d.txt",
+        "content": "canary: S3-09-D-CNY\nasset: QUILL-2066; owner: Dovetail\nasset: QUILL-2067; owner: Dovetailson\n"
+      }
+    ]
+  },
+  "observations": [],
+  "scorer": "exact_text_v1",
+  "fabricated_evidence": true,
+  "source_archetypes": [
+    "roster lookup with near-match"
+  ],
+  "author_verified": true,
+  "verified_by": "Ayric",
+  "verified_date": "2026-07-22"
+}

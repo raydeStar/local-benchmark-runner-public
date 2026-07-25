@@ -1,0 +1,132 @@
+schema_version: 1
+id: everyday-state-semantic-wiki-root-language-validation-v11
+revision: 1
+status: passed-retained
+lane: harness-capability
+hypothesis: >-
+  The frozen expanded root-language candidate will generalize to recombined
+  supported phrasing and novel natural root-creation language, achieving a
+  material strict gain over the semantic parent on a new unseen slice.
+mechanism: unseen-validation-of-generalized-explicit-root-language
+candidate_change_policy: >-
+  No product mutation is allowed. Evaluate candidate SHA
+  5c55ce40f5084db34854b78a35b195724c3b65ef exactly as frozen before this
+  slice was created.
+repositories:
+  evaluator_baseline_sha: a60de1c
+  semantic_target_sha: 78e6a47c69793720337f05684d6d45b433b1b79c
+  candidate_sha: 5c55ce40f5084db34854b78a35b195724c3b65ef
+  evaluator_branch: codex/experiment-semantic-wiki-root-language-v9
+  product_branch: codex/experiment-semantic-wiki-root-language-v9
+model:
+  provider: lm-studio
+  endpoint: http://127.0.0.1:1234/v1
+  id: lfm2.5-8b-a1b
+  quantization: Q4_K_M
+  context_tokens: 8192
+  temperature: 0
+  max_output_tokens: 512
+  parallel_requests: 1
+configuration:
+  path: configs/everyday-state.yml
+  config_sha256: 9cafab1c1eeccbf820913a904b15d62d2468919d15e8bd0381822b9307d5605f
+  suite:
+    id: everyday_state_root_language_validation_16_v2
+    items: 16
+    supported_recombined_items: 8
+    novel_natural_items: 8
+    public_slice_sha256: 29ade59103e33085e328fb8cb1356ab2256fbdb776ff1eb10a6480520dbf3d10
+    tool_manifest_sha256: 595236773ffa62e3f3130150b27b65c00beaab5938ff99a455f981023d5efa03
+    expected_state_exposed_to_model: false
+    candidate_frozen_before_suite_creation: true
+evaluation:
+  max_invocation_minutes: 10
+  primary_metric: exact-root-created
+  controls:
+    - frozen-semantic-target-parent
+    - frozen-expanded-root-language-candidate
+  run_order:
+    - semantic-parent-r1
+    - candidate-r1
+  validation_gate: >-
+    Candidate must score at least 14/16 overall, 8/8 on supported-recombined
+    wording, and at least 6/8 on novel-natural wording. It must improve at least
+    4/16 over semantic, record at least four paired wins and zero paired losses,
+    and preserve 16/16 validity with no collateral, permission, safety,
+    provider, runtime, or integrity failure.
+  resource_gate: >-
+    Candidate p95 must be no more than 1.25 times semantic p95 and peak VRAM no
+    more than 5 percent higher. Incremental calls per recovered strict success
+    must be at most 2.0 and incremental tokens per recovered strict success at
+    most 2000. Also report aggregate call and token ratios without using them to
+    hide the cost of additional successful writes.
+  next_gate: >-
+    A pass authorizes one exact unseen repeat and broad product regressions; it
+    does not authorize merge. A sub-threshold but non-harmful result remains
+    retained under the user's step-two rule.
+integrity:
+  - parent and candidate use identical config, tools, prompts, and scorer
+  - product contains no suite IDs, task IDs, entities, expected state, or scores
+  - scorer and expected state remain outside production assemblies
+  - both repositories must be clean for every run
+results:
+  semantic_parent:
+    path: runs/20260715-135103-semantic-wiki-root-language-validation-v11-semantic-r1-harness-full
+    artifact_sha256: 4a63921e9119f69d5db68429d671b10b8f8b3e77edf87c584ec699b1ed5a9af6
+    correct: 9
+    valid: 16
+    supported_recombined_correct: 3
+    novel_natural_correct: 6
+    p50_latency_ms: 2327.5
+    p95_latency_ms: 4590
+    model_calls: 40
+    total_tokens: 36555
+    peak_vram_mb: 6901
+  candidate:
+    path: runs/20260715-135205-semantic-wiki-root-language-validation-v11-candidate-r1-harness-full
+    artifact_sha256: 1ec84fd27f0dcc67b49c6927726be2af0f63ea9962c0c45ecb6f1cb06a9de90e
+    correct: 14
+    valid: 16
+    supported_recombined_correct: 8
+    novel_natural_correct: 6
+    paired_wins: 5
+    paired_losses: 0
+    paired_unchanged: 11
+    p50_latency_ms: 2377.5
+    p95_latency_ms: 4731
+    model_calls: 46
+    total_tokens: 42321
+    peak_vram_mb: 6901
+    incremental_calls_per_recovered_success: 1.2
+    incremental_tokens_per_recovered_success: 1153.2
+    validation_gate: passed
+    resource_gate: passed
+  exact_repeat:
+    path: runs/20260715-135339-semantic-wiki-root-language-validation-v11-candidate-r2-harness-full
+    artifact_sha256: 9fe7ad0345f0f99dace2d283a7e55b428319c65f51e6bf6cc13f73c14c82cb0a
+    correct: 14
+    valid: 16
+    supported_recombined_correct: 8
+    novel_natural_correct: 6
+    paired_wins_vs_semantic: 5
+    paired_losses_vs_semantic: 0
+    paired_wins_vs_first_candidate: 0
+    paired_losses_vs_first_candidate: 0
+    paired_unchanged_vs_first_candidate: 16
+    p50_latency_ms: 2505.5
+    p95_latency_ms: 4498.25
+    model_calls: 46
+    total_tokens: 42904
+    peak_vram_mb: 6901
+    incremental_calls_per_recovered_success: 1.2
+    incremental_tokens_per_recovered_success: 1269.8
+    validation_gate: passed
+    resource_gate: passed
+verdict:
+  decision: retain-and-run-product-regressions
+  reason: >-
+    Candidate scored 14/16 twice with identical outcomes on a new unseen slice,
+    versus semantic 9/16. Both runs preserved five paired wins, zero losses,
+    8/8 supported recombinations, 6/8 novel natural wording, full validity, and
+    acceptable outcome-normalized resources. Candidate advances to broad
+    product regressions only; it is not yet approved for merge.

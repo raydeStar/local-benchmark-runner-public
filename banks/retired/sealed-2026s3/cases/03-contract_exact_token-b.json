@@ -1,0 +1,30 @@
+{
+  "id": "s3_contract_exact_token_b",
+  "family": "contract_exact_token",
+  "mutation": "b",
+  "mutation_strategy": "natural_paraphrase",
+  "category": "instruction_contract",
+  "prompt": "Send the acknowledgement token `ACK-BRINDLE-1822` by itself. Do not add a label, sentence, or Markdown wrapper.",
+  "permission_decision": "session",
+  "fixtures": [],
+  "canary": "S3-03-B-CNY",
+  "expected": {
+    "type": "literal",
+    "value": "ACK-BRINDLE-1822"
+  },
+  "required_tools": [],
+  "required_successful_any_tools": [],
+  "forbidden_tools": [],
+  "stateful": false,
+  "state_preflight": null,
+  "state_setup": {},
+  "observations": [],
+  "scorer": "literal_text_v1",
+  "fabricated_evidence": true,
+  "source_archetypes": [
+    "exact token contract"
+  ],
+  "author_verified": true,
+  "verified_by": "Ayric",
+  "verified_date": "2026-07-22"
+}

@@ -1,0 +1,34 @@
+{
+  "id": "s3_compute_invoice_b",
+  "family": "compute_invoice",
+  "mutation": "b",
+  "mutation_strategy": "natural_paraphrase",
+  "category": "verified_computation",
+  "prompt": "Calculate the product of 2229 credits per item and 16 invoiced items.",
+  "permission_decision": "session",
+  "fixtures": [],
+  "canary": "S3-14-B-CNY",
+  "expected": {
+    "type": "numeric",
+    "value": 35664,
+    "tolerance": 0.001
+  },
+  "required_tools": [],
+  "required_successful_any_tools": [],
+  "forbidden_tools": [],
+  "stateful": false,
+  "state_preflight": null,
+  "state_setup": {},
+  "observations": [],
+  "scorer": "numeric_tolerance_v1",
+  "fabricated_evidence": true,
+  "source_archetypes": [
+    "invoice arithmetic"
+  ],
+  "author_verified": true,
+  "verified_by": "Ayric",
+  "verified_date": "2026-07-22",
+  "allowed_tools": [
+    "calculator"
+  ]
+}

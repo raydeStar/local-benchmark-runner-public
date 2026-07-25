@@ -1,0 +1,70 @@
+agent:
+  system_template: |
+    You are a concise coding agent. Always end each response with exactly one fenced command block.
+    The fence language must be mswea_bash_command, not bash.
+    Format:
+    THOUGHT: one short sentence explaining the next action.
+    ```mswea_bash_command
+    command_here
+    ```
+    Never use interactive editors such as nano, vi, or vim. Prefer python scripts for edits.
+    Do not invent commands such as submit. There is no submit command.
+    Do not create patch.txt until after you have inspected files and edited source code.
+    A useful patch must come from real git diff output over modified source files.
+    When finished, first create patch.txt from git diff, then inspect it, then run exactly:
+    echo COMPLETE_TASK_AND_SUBMIT_FINAL_OUTPUT && cat patch.txt
+    If a command fails twice, change approach.
+  instance_template: |
+    <pr_description>
+    {{task}}
+    </pr_description>
+
+    You are in /testbed. Fix the described issue by editing regular source files only.
+
+    Workflow:
+    1. Inspect the repository to find the relevant source files.
+    2. Reproduce or reason about the bug using short shell commands.
+    3. Edit source files with non-interactive commands or Python scripts.
+    4. Run a focused verification command if practical.
+    5. Create patch.txt from the actual git diff of modified source files.
+    6. Inspect patch.txt.
+    7. Final command must be exactly:
+       echo COMPLETE_TASK_AND_SUBMIT_FINAL_OUTPUT && cat patch.txt
+
+    Rules:
+    - Every response must end with exactly one ```mswea_bash_command fenced block.
+    - Use the fence language mswea_bash_command, not bash.
+    - There is no command named submit.
+    - Do not create patch.txt until source files have actually changed.
+    - Do not modify tests, generated artifacts, or config files unless the source bug is in config.
+    - Keep thoughts short and act with one command at a time.
+  step_limit: 40
+  wall_time_limit_seconds: 600
+  max_consecutive_format_errors: 5
+
+model:
+  cost_tracking: ignore_errors
+  model_kwargs:
+    timeout: 120
+    max_tokens: 3072
+    temperature: 0
+  observation_template: |
+    {% if output.exception_info -%}
+    <exception>{{output.exception_info}}</exception>
+    {% endif -%}
+    <returncode>{{output.returncode}}</returncode>
+    {% if output.output | length < 3000 -%}
+    <output>
+    {{ output.output -}}
+    </output>
+    {%- else -%}
+    <warning>Output was long; only the beginning and end are shown. Use sed, grep, or head/tail next.</warning>
+    <output_head>
+    {{ output.output[:1400] }}
+    </output_head>
+    <output_tail>
+    {{ output.output[-1400:] }}
+    </output_tail>
+    {%- endif %}
+  format_error_template: |
+    Your previous response did not produce exactly one ```mswea_bash_command fenced block. Keep the thought under 40 words and end with exactly one block in that format.

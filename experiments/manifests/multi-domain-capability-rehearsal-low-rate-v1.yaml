@@ -1,0 +1,159 @@
+schema_version: 1
+id: multi-domain-capability-rehearsal-low-rate-v1
+revision: 3
+status: rejected
+lane: model-capacity
+claim_scope: adapted-model-development-only
+
+hypothesis: >-
+  Lowering only the QLoRA learning rate from 2e-4 to 5e-5 can retain at least
+  a three-item OpenBookQA development gain from the frozen 64-record rehearsal
+  mix while avoiding the mixed-capability regression caused by the stronger
+  update.
+mechanism: lower-strength-multi-domain-supervised-rehearsal
+single_variable_change: learning_rate_0.0002_to_0.00005
+primary_claim: >-
+  This measures an adapted LFM2.5 1.2B model. It is not a fixed-base harness
+  improvement, runtime model swap, or product-routing result.
+non_goals:
+  - change the dataset, record ratio, adapter rank, steps, seed, prompts, or gates
+  - modify Sir Thaddeus production behavior, tools, routing, memory, or scoring
+  - train on development inputs or inspect item outputs during optimization
+  - publish, quantize, deploy, or promote a development-only adapter
+
+repositories:
+  product_sha: 88e994d6256a18863c1b627f68c88d958bfe5fdf
+  product_dirty_at_predeclaration: false
+  evaluator_baseline_sha: 2de68321f139252b70c46bc5ac0030f00dc7db06
+  evaluator_branch: codex/experiment-multi-domain-capability-rehearsal-low-rate
+  evaluator_dirty_at_predeclaration: false
+
+student:
+  provider: huggingface-transformers-via-unsloth
+  id: LiquidAI/LFM2.5-1.2B-Instruct
+  revision: 868df74dd56ff8a0c2ac5dbf281690c2dbebe4c9
+  load_in_4bit: true
+  compute_dtype: bfloat16
+  context_tokens: 512
+  seed: 3407
+
+dataset:
+  source_artifact: runs/multi-domain-capability-rehearsal-v1/prepared-data.json
+  source_sha256: 4e4829d96fa708936a9baa804aef1a902c1a7f1aadda6ae363ae18db045f84be
+  records: 64
+  science: 32
+  gsm8k: 16
+  dolly: 16
+  all_records_fingerprint: e4ff8c9054eae3461be90596a4512a156b8a6dcb003f4252880bff06477deef5
+  relabel_only: >-
+    The candidate artifact may change only its experiment identifier; every
+    prompt, response, source label, development row, order, and fingerprint
+    must remain byte-equivalent after canonicalization.
+  candidate_artifact: runs/multi-domain-capability-rehearsal-low-rate-v1/prepared-data.json
+  candidate_sha256: d39d3eadf289232756ccca9a94d2d0b9f0b99711f0841390a974c2eddc4b9cac
+
+training:
+  framework_image: unsloth-studio-local:2026.6.6
+  framework_image_sha256: 276535bf3ca6589347b233b277eec9b63e8739800acfb62057add2fe0ac2ec25
+  method: supervised-fine-tuning-with-qlora
+  lora:
+    rank: 16
+    alpha: 32
+    dropout: 0
+    target_modules: [q_proj, k_proj, v_proj, o_proj, gate_proj, up_proj, down_proj]
+    gradient_checkpointing: unsloth
+  optimizer: adamw_8bit
+  learning_rate: 0.00005
+  batch_size: 2
+  gradient_accumulation_steps: 1
+  max_steps: 64
+  warmup_steps: 4
+  train_on_responses_only: true
+
+evaluation:
+  max_wall_minutes_per_invocation: 10
+  temperature: 0
+  max_output_tokens: 64
+  primary_metric: paired_strict_openbookqa_development_delta
+  development_gate: >-
+    The fresh-reloaded adapter must improve by at least three of twelve strict
+    OpenBookQA items over native base, have no lower validity, produce at least
+    three paired wins and no more than one paired loss, finish within ten
+    minutes, and reproduce the direction on an exact repeat.
+  transfer_gate: >-
+    After an exact development repeat, the unchanged adapter must gain at least
+    one of ten strict mixed-capability items over matching native base, have no
+    validity regression, and incur zero strict losses in GSM, DROP, and IFEval.
+  rejection_rule: >-
+    Reject after a completed development miss or repeated development pass that
+    misses transfer. Do not tune again against either development slice.
+  confirmation_gate: >-
+    No validation, quantization, deployment, or product promotion is authorized
+    without a new manifest after both development and transfer pass.
+
+integrity:
+  production_assemblies_changed: false
+  development_answers_available_to_training: false
+  stronger_model_runtime_calls: 0
+  outputs_root: runs/multi-domain-capability-rehearsal-low-rate-v1
+  outputs_gitignored: true
+  adapter_remote_publish_forbidden: true
+
+rollback: >-
+  Delete ignored relabeled data, adapter, and training artifacts and delete the
+  branch after recording a clear rejection. Sir Thaddeus remains unchanged.
+
+results:
+  development_run_1:
+    execution_evaluator_sha: 90ab0fe241f7f17b86b8ff124e80c92e32df51c9
+    artifact: runs/multi-domain-capability-rehearsal-low-rate-v1/r1/summary.json
+    artifact_sha256: bcc933e250f826cdcbab3482b399f689af8740332ecf074609673d582716708c
+    declared_gate_passed: true
+    runner_directional_pass_before_revision_3: false
+    base_strict: 2/12
+    adapted_strict: 5/12
+    strict_delta: 3
+    base_valid: 6/12
+    adapted_valid: 11/12
+    paired_wins: 3
+    paired_losses: 0
+    wall_seconds: 105.71
+    initial_logged_batch_loss: 2.0345
+    final_logged_batch_loss: 3.3409
+    adapter_model_sha256: 070a69b74f3e5985550fba9718d57e0634ffed7214c43d7f9320eef2d5432fd3
+  infrastructure_revisions:
+    - revision: 2
+      outcome: completed_scores_met_manifest_gate
+      reason: >-
+        The runner returned failure only because it inherited an undeclared
+        last-batch-loss-below-first-batch-loss condition from the earlier
+        plumbing smoke. The heterogeneous mix made those two individual batch
+        losses non-comparable. Revision 3 removes that extra verdict condition;
+        all loss values remain diagnostics. Model, data, learning rate, steps,
+        seed, scores, declared gates, and artifacts are unchanged.
+  development_run_2:
+    execution_evaluator_sha: 2303b5078cee7ed39daec16499fdbf2cb12c4170
+    artifact: runs/multi-domain-capability-rehearsal-low-rate-v1/r2/summary.json
+    artifact_sha256: a238ba309170f32c7bdef55acbaddee9e3b8e85ec76c8a710c4a35c4590b0780
+    declared_gate_passed: false
+    base_strict: 2/12
+    adapted_strict: 3/12
+    strict_delta: 1
+    base_valid: 6/12
+    adapted_valid: 8/12
+    paired_wins: 2
+    paired_losses: 1
+    wall_seconds: 104.85
+    initial_logged_batch_loss: 2.0345
+    final_logged_batch_loss: 3.3554
+    adapter_model_sha256: a6d78917b00ebfed58512ce0dbc5e654b3dd0ab166798a9d30c1c7e76360ada2
+  transfer: null
+verdict:
+  decision: rejected_non_reproducible
+  reason: >-
+    The first run narrowly met the declared +3 development gate, but the exact
+    repeat fell to +1 and introduced a paired loss. Transfer is not authorized.
+    This is the third valid rejection in the current learning sequence, so the
+    autonomous campaign pauses without further tuning against these slices.
+  failure_counter: 3
+  verdict_file: experiments/verdicts/2026-07-18-multi-domain-capability-rehearsal-low-rate-v1.md

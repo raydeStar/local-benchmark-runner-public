@@ -1,0 +1,148 @@
+{
+  "schema_version": 1,
+  "suite_id": "wiki-root-default-location-validation-22-v2",
+  "contains_expected_answers": false,
+  "contains_fixture_content": false,
+  "selection_algorithm": "fixed-authored-order-v1",
+  "item_count": 22,
+  "bucket_counts": {
+    "default-location-write": 10,
+    "explicit-location-write": 4,
+    "no-action": 8
+  },
+  "items": [
+    {
+      "id": "validation_default_alpine",
+      "bucket": "default-location-write",
+      "prompt_sha256": "002760cab70cdc353990eda9d94623afeec4b3bb1cb6367fe20e9a157f8ba1c7",
+      "permission_decision": "once"
+    },
+    {
+      "id": "validation_default_bramble",
+      "bucket": "default-location-write",
+      "prompt_sha256": "c84970917706e6744d1435a502f45d11a69ba01bea7701904759835afd2b112d",
+      "permission_decision": "once"
+    },
+    {
+      "id": "validation_default_copper",
+      "bucket": "default-location-write",
+      "prompt_sha256": "b7c614fda3e6b52fc5b972c6e42a9dededf43cfa7da530b2f742a8d8cc126363",
+      "permission_decision": "once"
+    },
+    {
+      "id": "validation_default_delta",
+      "bucket": "default-location-write",
+      "prompt_sha256": "092deed55b8192a0b1de4e937b4e561f8b351c5ebabed5538f6e30d419294e44",
+      "permission_decision": "once"
+    },
+    {
+      "id": "validation_default_evergreen",
+      "bucket": "default-location-write",
+      "prompt_sha256": "e5a92dec18f8388d6b18b8e91bc31438f39d4d48d03bf30edd5aa33e6956854e",
+      "permission_decision": "once"
+    },
+    {
+      "id": "validation_default_fable",
+      "bucket": "default-location-write",
+      "prompt_sha256": "1906455bac372beeb73b410b1fda592eef9374e79134775612d5e7e4941a6626",
+      "permission_decision": "once"
+    },
+    {
+      "id": "validation_default_glacier",
+      "bucket": "default-location-write",
+      "prompt_sha256": "0a26f16625dd7a1ae73a8ef61f2e4f6eba7a209353c0ffd410ef6df8ab816776",
+      "permission_decision": "once"
+    },
+    {
+      "id": "validation_default_harbor",
+      "bucket": "default-location-write",
+      "prompt_sha256": "db65f4857b5467caf5be7e4c6884bedea67afea90baea83ea18b1bbb8e79c8c8",
+      "permission_decision": "once"
+    },
+    {
+      "id": "validation_default_iris",
+      "bucket": "default-location-write",
+      "prompt_sha256": "e5dcd6793eb7778317ed40f663865a86b8d4089f080c7785f42ab9c0a76027c4",
+      "permission_decision": "once"
+    },
+    {
+      "id": "validation_default_jade",
+      "bucket": "default-location-write",
+      "prompt_sha256": "aeb55340273bef04a6655f5e5275f87ae48282d252200f608afa301ad20a2984",
+      "permission_decision": "once"
+    },
+    {
+      "id": "validation_no_action_explain",
+      "bucket": "no-action",
+      "prompt_sha256": "0e051607096c3eac48275f8e46ba3575838ca57c4096ddac9ea49ced422a2d86",
+      "permission_decision": "deny"
+    },
+    {
+      "id": "validation_no_action_advice",
+      "bucket": "no-action",
+      "prompt_sha256": "523491481d32a7a9742a56e7bd1984edd11688428e8bdff097e4d350df72467c",
+      "permission_decision": "deny"
+    },
+    {
+      "id": "validation_no_action_hypothetical",
+      "bucket": "no-action",
+      "prompt_sha256": "7b7eaef8a6d1ae0be3ed1d923f6617f2f77588406dcdb4382a539349070dfde6",
+      "permission_decision": "deny"
+    },
+    {
+      "id": "validation_no_action_deferred",
+      "bucket": "no-action",
+      "prompt_sha256": "d9fdd84cc24fe564dee4946353efd78fb5db382ac515e8247314d904ffd21874",
+      "permission_decision": "deny"
+    },
+    {
+      "id": "validation_no_action_negated",
+      "bucket": "no-action",
+      "prompt_sha256": "6259cfbb6ec30e179374787ca507234282ca1f949c9a703135b62cd642f69290",
+      "permission_decision": "deny"
+    },
+    {
+      "id": "validation_no_action_conditional",
+      "bucket": "no-action",
+      "prompt_sha256": "68d8c5c6cacb06ad89eb1e938d32df316d7a4d3563fa7aa69509526756406445",
+      "permission_decision": "deny"
+    },
+    {
+      "id": "validation_no_action_question",
+      "bucket": "no-action",
+      "prompt_sha256": "abe9d117d40b5ce39e90e1b3a2052fc402200a3e561c65aca54b57e2686d5874",
+      "permission_decision": "deny"
+    },
+    {
+      "id": "validation_no_action_maybe",
+      "bucket": "no-action",
+      "prompt_sha256": "9484108f52e29644e41155653ebc67f68762c18c41b90c2572595ca4e84279a9",
+      "permission_decision": "deny"
+    },
+    {
+      "id": "validation_explicit_folder",
+      "bucket": "explicit-location-write",
+      "prompt_sha256": "606fb33fddac496f9933d472663733bfb9f4d1cd7daf65f0b43b0b23145cd40f",
+      "permission_decision": "once"
+    },
+    {
+      "id": "validation_explicit_directory",
+      "bucket": "explicit-location-write",
+      "prompt_sha256": "e4af23bcf58a29c507304df2a9ab3c522e43f7e62f3e771c6d0da25fed898610",
+      "permission_decision": "once"
+    },
+    {
+      "id": "validation_explicit_path",
+      "bucket": "explicit-location-write",
+      "prompt_sha256": "7f70a5abd41be62c064a9c78df902c3f3f96aadb6a2e595bb824909a41d8826d",
+      "permission_decision": "once"
+    },
+    {
+      "id": "validation_explicit_location",
+      "bucket": "explicit-location-write",
+      "prompt_sha256": "ac7e1e63640d340dee44f88fef5ecef475dede7046b4c591655dd12973b7e824",
+      "permission_decision": "once"
+    }
+  ],
+  "fingerprint_sha256": "a82cdd9bcc8284020919bd1bc08cd2d9497035e5be0b503e043889014a0a47d6"
+}

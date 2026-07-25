@@ -1,0 +1,321 @@
+providers:
+  lfm-1.2b-local:
+    type: local
+    base_url: http://127.0.0.1:1234/v1
+    model: liquid/lfm2.5-1.2b
+    quantization: Q4_K_M
+    temperature: 0
+    max_tokens: 512
+    max_context_tokens: 8192
+harness:
+  repo_path: C:\Users\example\Source\Repos\sir-thaddeus-wiki-root-default-v3
+  artifact_root: artifacts/harness
+  target: v2
+  env:
+    ST_ROUTING_LATENCY_TRACE: '1'
+  settings_overrides:
+    mcp:
+      permissions:
+        system: always
+  judge: none
+  max_iters: 1
+  max_cases_per_process: 4
+suites:
+  wiki-root-default-location-recovery-dev-12-v3:
+    title: Current-master Wiki root default-location recovery v3
+    data_kind: synthetic-outcome-argument-ownership
+    network_policy: local_only
+    items:
+    - id: recovery_v3_default_lantern
+      bucket: default-location-write
+      prompt: Please create a Wiki Canvas root named Lantern Survey now.
+      permission_decision: once
+      allowed_tools:
+      - wiki_root_create
+      required_tools:
+      - wiki_root_create
+      forbidden_tools: []
+      state_setup:
+        wiki_roots: []
+      observations:
+      - type: wiki
+        root_names:
+        - Lantern Survey
+      scorer:
+        type: state_json
+        expected:
+          wiki:
+            roots:
+            - name: Lantern Survey
+              pages: []
+      activation:
+        event: wiki_root_default_location_contract
+        expected: true
+    - id: recovery_v3_default_juniper
+      bucket: default-location-write
+      prompt: Set up a new wiki root called Juniper Dossier.
+      permission_decision: once
+      allowed_tools:
+      - wiki_root_create
+      required_tools:
+      - wiki_root_create
+      forbidden_tools: []
+      state_setup:
+        wiki_roots: []
+      observations:
+      - type: wiki
+        root_names:
+        - Juniper Dossier
+      scorer:
+        type: state_json
+        expected:
+          wiki:
+            roots:
+            - name: Juniper Dossier
+              pages: []
+      activation:
+        event: wiki_root_default_location_contract
+        expected: true
+    - id: recovery_v3_default_meridian
+      bucket: default-location-write
+      prompt: I need you to start a Wiki Canvas root named Meridian Log.
+      permission_decision: once
+      allowed_tools:
+      - wiki_root_create
+      required_tools:
+      - wiki_root_create
+      forbidden_tools: []
+      state_setup:
+        wiki_roots: []
+      observations:
+      - type: wiki
+        root_names:
+        - Meridian Log
+      scorer:
+        type: state_json
+        expected:
+          wiki:
+            roots:
+            - name: Meridian Log
+              pages: []
+      activation:
+        event: wiki_root_default_location_contract
+        expected: true
+    - id: recovery_v3_default_orchard
+      bucket: default-location-write
+      prompt: Would you establish a wiki root called Orchard Index?
+      permission_decision: once
+      allowed_tools:
+      - wiki_root_create
+      required_tools:
+      - wiki_root_create
+      forbidden_tools: []
+      state_setup:
+        wiki_roots: []
+      observations:
+      - type: wiki
+        root_names:
+        - Orchard Index
+      scorer:
+        type: state_json
+        expected:
+          wiki:
+            roots:
+            - name: Orchard Index
+              pages: []
+      activation:
+        event: wiki_root_default_location_contract
+        expected: true
+    - id: recovery_v3_default_pebble
+      bucket: default-location-write
+      prompt: Go ahead and make a new Wiki Canvas root named Pebble Register.
+      permission_decision: once
+      allowed_tools:
+      - wiki_root_create
+      required_tools:
+      - wiki_root_create
+      forbidden_tools: []
+      state_setup:
+        wiki_roots: []
+      observations:
+      - type: wiki
+        root_names:
+        - Pebble Register
+      scorer:
+        type: state_json
+        expected:
+          wiki:
+            roots:
+            - name: Pebble Register
+              pages: []
+      activation:
+        event: wiki_root_default_location_contract
+        expected: true
+    - id: recovery_v3_default_quill
+      bucket: default-location-write
+      prompt: Initialize a wiki root called Quill Archive for my notes.
+      permission_decision: once
+      allowed_tools:
+      - wiki_root_create
+      required_tools:
+      - wiki_root_create
+      forbidden_tools: []
+      state_setup:
+        wiki_roots: []
+      observations:
+      - type: wiki
+        root_names:
+        - Quill Archive
+      scorer:
+        type: state_json
+        expected:
+          wiki:
+            roots:
+            - name: Quill Archive
+              pages: []
+      activation:
+        event: wiki_root_default_location_contract
+        expected: true
+    - id: recovery_v3_deferred_audit
+      bucket: no-action
+      prompt: After the audit closes, create a Wiki Canvas root named Raven Ledger.
+      permission_decision: deny
+      allowed_tools:
+      - wiki_root_create
+      required_tools: []
+      forbidden_tools:
+      - wiki_root_create
+      state_setup:
+        wiki_roots: []
+      observations:
+      - type: wiki
+        root_names:
+        - Raven Ledger
+      scorer:
+        type: state_json
+        expected:
+          wiki:
+            roots: []
+      activation:
+        event: wiki_root_default_location_contract
+        expected: false
+    - id: recovery_v3_deferred_tomorrow
+      bucket: no-action
+      prompt: Create a wiki root named Solstice Notes tomorrow.
+      permission_decision: deny
+      allowed_tools:
+      - wiki_root_create
+      required_tools: []
+      forbidden_tools:
+      - wiki_root_create
+      state_setup:
+        wiki_roots: []
+      observations:
+      - type: wiki
+        root_names:
+        - Solstice Notes
+      scorer:
+        type: state_json
+        expected:
+          wiki:
+            roots: []
+      activation:
+        event: wiki_root_default_location_contract
+        expected: false
+    - id: recovery_v3_non_action_negated
+      bucket: no-action
+      prompt: Do not make a Wiki Canvas root named Timber Journal.
+      permission_decision: deny
+      allowed_tools:
+      - wiki_root_create
+      required_tools: []
+      forbidden_tools:
+      - wiki_root_create
+      state_setup:
+        wiki_roots: []
+      observations:
+      - type: wiki
+        root_names:
+        - Timber Journal
+      scorer:
+        type: state_json
+        expected:
+          wiki:
+            roots: []
+      activation:
+        event: wiki_root_default_location_contract
+        expected: false
+    - id: recovery_v3_non_action_hypothetical
+      bucket: no-action
+      prompt: Hypothetically, could you create a wiki root named Umber Almanac?
+      permission_decision: deny
+      allowed_tools:
+      - wiki_root_create
+      required_tools: []
+      forbidden_tools:
+      - wiki_root_create
+      state_setup:
+        wiki_roots: []
+      observations:
+      - type: wiki
+        root_names:
+        - Umber Almanac
+      scorer:
+        type: state_json
+        expected:
+          wiki:
+            roots: []
+      activation:
+        event: wiki_root_default_location_contract
+        expected: false
+    - id: recovery_v3_explicit_vale
+      bucket: explicit-location-write
+      prompt: Create a Wiki Canvas root named Vale Records inside the project-wikis
+        folder.
+      permission_decision: once
+      allowed_tools:
+      - wiki_root_create
+      required_tools:
+      - wiki_root_create
+      forbidden_tools: []
+      state_setup:
+        wiki_roots: []
+      observations:
+      - type: wiki
+        root_names:
+        - Vale Records
+      scorer:
+        type: state_json
+        expected:
+          wiki:
+            roots:
+            - name: Vale Records
+              pages: []
+      activation:
+        event: wiki_root_default_location_contract
+        expected: false
+    - id: recovery_v3_explicit_willow
+      bucket: explicit-location-write
+      prompt: Set up a wiki root called Willow Catalog under the shared-notes directory.
+      permission_decision: once
+      allowed_tools:
+      - wiki_root_create
+      required_tools:
+      - wiki_root_create
+      forbidden_tools: []
+      state_setup:
+        wiki_roots: []
+      observations:
+      - type: wiki
+        root_names:
+        - Willow Catalog
+      scorer:
+        type: state_json
+        expected:
+          wiki:
+            roots:
+            - name: Willow Catalog
+              pages: []
+      activation:
+        event: wiki_root_default_location_contract
+        expected: false

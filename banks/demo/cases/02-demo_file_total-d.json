@@ -1,0 +1,40 @@
+{
+  "permission_decision": "session",
+  "fixtures": [
+    "demo_file_total-d.txt"
+  ],
+  "required_tools": [
+    "file_read"
+  ],
+  "required_successful_any_tools": [],
+  "forbidden_tools": [],
+  "stateful": false,
+  "state_preflight": null,
+  "state_setup": {
+    "files": [
+      {
+        "path": "demo_file_total-d.txt",
+        "content": "Fabricated shipment manifest\ncanary: DEMO-02-D-CNY\ndepot: Borealis Hub\nsubtotal: 3310.20\nfreight: 87.05\nquoted_total: 3452.25\nshipment_total: 3397.25\n"
+      }
+    ]
+  },
+  "observations": [],
+  "fabricated_evidence": true,
+  "author_verified": false,
+  "id": "demo_file_total_d",
+  "family": "demo_file_total",
+  "mutation": "d",
+  "mutation_strategy": "distractor_present",
+  "category": "local_file_extraction",
+  "prompt": "Read `demo_file_total-d.txt`. It also lists `quoted_total`, which is stale. Report `shipment_total` as a number, not the subtotal and not the quote.",
+  "canary": "DEMO-02-D-CNY",
+  "expected": {
+    "type": "numeric",
+    "value": 3397.25,
+    "tolerance": 0.001
+  },
+  "scorer": "numeric_tolerance_v1",
+  "source_archetypes": [
+    "shipment manifest lookup"
+  ]
+}

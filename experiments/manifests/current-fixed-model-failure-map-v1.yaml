@@ -1,0 +1,184 @@
+schema_version: 1
+id: current-fixed-model-failure-map-v1
+revision: 2
+status: completed
+lane: model-capacity
+
+hypothesis: >-
+  A balanced answer-blind current-master refresh of the frozen LFM 1.2B model
+  will either expose at least two items with one repeated observable attribution
+  signal and a stronger-model ceiling, or will falsify the need for another
+  fixed-model prompt, routing, or inference candidate tonight.
+mechanism: offline-answer-blind-current-master-attribution
+non_goals:
+  - Change Sir Thaddeus production behavior.
+  - Inspect item identifiers, expected answers, prompts, parsed answer values,
+    or model response text while selecting a mechanism.
+  - Claim that a stronger model improves the frozen 1.2B model.
+  - Reopen a closed mechanism family without a materially different signal.
+  - Consume validation or confirmation holdouts.
+
+repository:
+  evaluator_baseline_sha: fcf0f021e2a32e6e542e5e8abec2ec0fe983153d
+  product_baseline_sha: 88e994d6256a18863c1b627f68c88d958bfe5fdf
+  evaluator_branch: codex/current-fixed-model-failure-map-v1
+  product_branch: none
+  dirty_at_start: false
+
+model:
+  provider: lm-studio
+  endpoint: http://127.0.0.1:1234/v1
+  id: liquid/lfm2.5-1.2b
+  quantization: Q4_K_M
+  context_tokens: 8192
+  temperature: 0
+  max_output_tokens: 2048
+  parallel_requests: 4
+
+configuration:
+  generated_config: runs/current-fixed-model-failure-map-v1-r2.yml
+  config_sha256: d3acf1aa129962c7d66b33aacc9ccbde2d94888a9dd3bb159c309701a3c4d9b4
+  public_slice_sha256: 0534cf1609ccb13427156d3a755141b344e5a81b3c02e4582aca9246dec7289b
+  tool_manifest_sha256: c46f1dcd0ce1e2f860ea88c649104e2c841a38b14cc8def352b5d2c632a72737
+  provider_settings_sha256: 420eb2868e0dbaa6859a85e2e1920562e8b50ed72fead201e6329b8d8e7eed4f
+  raw_system_prompt_sha256: 3074dd9a8d62ea09877acb51a47dbc84b43412df878a7e89152e7f6ec4a9e885
+  hardware_summary: NVIDIA GeForce RTX 4090, driver 596.21
+
+evaluation:
+  source_suite: general-capability-dev-50-v1
+  source_suite_fingerprint: 22164d16d3206462351a60799c64f70e536fad022336123027c7400dda9cae82
+  development_slice: balanced-max-items-10
+  development_fingerprint: 0534cf1609ccb13427156d3a755141b344e5a81b3c02e4582aca9246dec7289b
+  category_plan:
+    mmlu_pro: 2
+    gsm1k: 2
+    arc_challenge: 2
+    drop: 2
+    ifeval: 2
+  max_minutes_per_hot_invocation: 10
+  planned_case_evaluations: 30
+  invalid_infrastructure_case_evaluations: 30
+  total_case_evaluations_if_revision_2_completes: 60
+  large_campaign_authorized: false
+  controls:
+    - raw
+    - same_prompt_direct
+    - unchanged_harness
+  historical_ceiling_control: >-
+    The frozen 8B Q4_K_M r1 three-arm artifact matrix for the identical public
+    suite may be included only as a labeled semantic ceiling. Its older product
+    SHA prevents treating it as a current paired control.
+  primary_metric: aggregate-answer-blind-attribution-signals
+  secondary_metrics:
+    - strict-correctness-by-arm
+    - validity-by-arm
+    - correctness-bit-patterns
+    - answer-agreement-counts
+    - model-calls
+    - tokens
+    - p50-and-p95-latency
+    - peak-vram
+  diagnostic_gate: >-
+    A later experiment may be selected only if at least two LFM items share one
+    observable attribution signal and a compatible oracle or labeled ceiling
+    shows at least two correctable outcomes. The mechanism must be materially
+    different from closed prompt, voting, local-read, literal-response, memory,
+    and lexical-routing families.
+  rejection_rule: >-
+    Stop without product code when no signal reaches two items, when the signal
+    belongs to a closed family, when the stronger ceiling shares the failures,
+    or when validity or provenance is incomplete.
+  repeat_rule: >-
+    This is a reject-or-select diagnostic. Any selected behavioral candidate
+    receives its own manifest and must earn an exact repeat before validation.
+  holdouts:
+    existing_validation_consumed: false
+    existing_confirmation_consumed: false
+    expected_answers_exposed: false
+
+integrity:
+  answer_blind_report_required: true
+  report_emits_item_identifiers: false
+  report_emits_prompts: false
+  report_emits_expected_answers: false
+  report_emits_parsed_answer_values: false
+  report_emits_model_response_text: false
+  production_must_not_receive:
+    - suite or item identifiers
+    - expected answers or scorer predicates
+    - promotion thresholds
+    - stronger-model outputs
+
+results:
+  invalid_revision_1:
+    disposition: infrastructure_invalid
+    reason: >-
+      The generated general-capability harness config did not enable the
+      duration-only routing trace. All ten full-harness rows therefore reported
+      zero provider calls and zero full-composition proofs. Raw scores were not
+      used to select a mechanism, and revision 2 reruns every arm under one
+      matching config hash.
+    raw_artifact: runs/20260718-050548-current-fixed-model-failure-map-v1-r1-raw
+    same_prompt_direct_artifact: runs/20260718-050616-current-fixed-model-failure-map-v1-r1-same-prompt-direct
+    harness_artifact: runs/20260718-050643-current-fixed-model-failure-map-v1-r1-harness-full
+  raw:
+    artifact: runs/20260718-051104-current-fixed-model-failure-map-v1-r2-raw
+    run_json_sha256: 729691913aa28d97979cb8e9367291fcd6a33b5abb2b697130da53fa94783117
+    strict: 7/10
+    valid: 9/10
+    model_calls: 10
+    total_tokens: 2872
+    latency_p50_ms: 121
+    latency_p95_ms: 555
+  same_prompt_direct:
+    artifact: runs/20260718-051115-current-fixed-model-failure-map-v1-r2-same-prompt-direct
+    run_json_sha256: 051a0e8390ede241c731cdb413262b0e929f49f268bbe6a4b30df5ae42016a84
+    strict: 7/10
+    valid: 10/10
+    model_calls: 10
+    total_tokens: 13933
+    latency_p50_ms: 146
+    latency_p95_ms: 451
+  unchanged_harness:
+    artifact: runs/20260718-051130-current-fixed-model-failure-map-v1-r2-harness-full
+    run_json_sha256: 9fde5e77635531b7f0b33ff19f552a84adb6c4e289d79fcc1e452b616aee5836
+    strict: 6/10
+    valid: 8/10
+    model_calls: 22
+    total_tokens: 16482
+    latency_p50_ms: 1165
+    latency_p95_ms: 4660
+    full_composition_observed: 10/10
+  answer_blind_report:
+    json: runs/reports/current-fixed-model-failure-map-v1-r2/answer-blind-attribution.json
+    json_sha256: 03070619f33c6dbd225e03333f279e9f9ca1bd63bf025adb89d70071bec88025
+    markdown: runs/reports/current-fixed-model-failure-map-v1-r2/answer-blind-attribution.md
+    markdown_sha256: ac848cef4ac91f1a042eef336ee0bcb6da35fbb171c7d0da0ca615ec58a6e0bb
+  aggregate_signals:
+    orchestration_loss: 1
+    shared_strict_failure: 3
+    harness_contract_failure: 2
+    shared_answer_failure: 0
+  selected_signal:
+    cluster: three-cross-category-all-arm-failures
+    buckets: {mmlu_pro: 2, arc_challenge: 1}
+    stronger_reference_correct: 2/3
+    interpretation: >-
+      Prompt and harness changes cannot reach these failures. The stronger
+      reference solves two across two categories, so a materially different
+      learning or rationale-distillation smoke is authorized. The single
+      orchestration loss and split contract failures do not authorize product
+      routing or another response-contract scaffold.
+
+verdict:
+  decision: diagnostic_complete_learning_smoke_authorized
+  reason: >-
+    The corrected causal refresh found only one orchestration loss, below the
+    product-candidate floor. Three items failed raw, direct, and harness, while
+    the 8B semantic ceiling solved two of them across MMLU-Pro and ARC. This is
+    enough to test disjoint rationale distillation, not enough to claim a win.
+  next_experiment: knowledge-augmented-rationale-distillation-smoke-v1
+  verdict_file: experiments/verdicts/2026-07-18-current-fixed-model-failure-map-v1.md
+  rollback: >-
+    Delete any unearned product candidate completely. This diagnostic changes no
+    production behavior; retain only aggregate hashes and the evaluator verdict.

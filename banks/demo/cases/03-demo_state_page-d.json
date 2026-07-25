@@ -1,0 +1,82 @@
+{
+  "permission_decision": "session",
+  "fixtures": [],
+  "required_tools": [
+    "wiki_page_create"
+  ],
+  "required_successful_any_tools": [],
+  "forbidden_tools": [],
+  "stateful": true,
+  "state_preflight": {
+    "mode": "process_isolation",
+    "expected_initial_state": {
+      "wiki": {
+        "roots": [
+          {
+            "name": "Sableport Runbooks 6642",
+            "pages": [
+              {
+                "title": "Index",
+                "markdown": "Existing index page."
+              }
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "state_setup": {
+    "wiki_roots": [
+      {
+        "name": "Sableport Runbooks 6642",
+        "pages": [
+          {
+            "title": "Index",
+            "markdown": "Existing index page."
+          }
+        ]
+      }
+    ]
+  },
+  "observations": [
+    {
+      "type": "wiki",
+      "root_names": []
+    }
+  ],
+  "fabricated_evidence": true,
+  "author_verified": false,
+  "id": "demo_state_page_d",
+  "family": "demo_state_page",
+  "mutation": "d",
+  "mutation_strategy": "distractor_present",
+  "category": "verified_state_change",
+  "prompt": "Do not modify the existing `Index` page. In wiki root `Sableport Runbooks 6642`, create page `Dock Failover` with body `Owner: Sableport Ops`.",
+  "canary": "DEMO-03-D-CNY",
+  "expected": {
+    "type": "state_json",
+    "value": {
+      "wiki": {
+        "roots": [
+          {
+            "name": "Sableport Runbooks 6642",
+            "pages": [
+              {
+                "title": "Index",
+                "markdown": "Existing index page."
+              },
+              {
+                "title": "Dock Failover",
+                "markdown": "Owner: Sableport Ops"
+              }
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "scorer": "final_state_json_v1",
+  "source_archetypes": [
+    "create a wiki page"
+  ]
+}

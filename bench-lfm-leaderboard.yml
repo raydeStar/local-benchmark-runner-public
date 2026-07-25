@@ -1,0 +1,760 @@
+reference_benchmarks:
+  mmlu-lfm-hf-full:
+    benchmark_family: MMLU
+    official_task: mmlu
+    dataset: cais/mmlu all subjects
+    expected_samples: 14042
+    score_kind: acc
+    leaderboard_comparable: true
+    methodology: lm-evaluation-harness MMLU aggregate using the Hugging Face backend inside the Unsloth container.
+    notes: This is standard MMLU loglikelihood scoring over the aggregate task. It is much slower than the subject slice and should be the headline MMLU row when captured.
+    source_url: https://arxiv.org/abs/2009.03300
+    command:
+      - powershell
+      - -NoProfile
+      - -Command
+      - >
+        $ErrorActionPreference = 'Stop';
+        docker exec -e HF_TOKEN -e HF_HUB_DISABLE_SYMLINKS_WARNING=1 unsloth-studio bash -lc
+        "rm -rf /workspace/mmlu-lfm-full &&
+        python -m lm_eval --model hf
+        --model_args pretrained=LiquidAI/LFM2.5-1.2B-Instruct,dtype=bfloat16,trust_remote_code=True
+        --device cuda
+        --tasks mmlu
+        --batch_size 16
+        --output_path /workspace/mmlu-lfm-full
+        --log_samples";
+        if (Test-Path 'reports/lm-eval/lfm-hf-mmlu-full') {
+          Remove-Item -Recurse -Force 'reports/lm-eval/lfm-hf-mmlu-full'
+        }
+        New-Item -ItemType Directory -Force 'reports/lm-eval' | Out-Null;
+        docker cp unsloth-studio:/workspace/mmlu-lfm-full 'reports/lm-eval/lfm-hf-mmlu-full'
+    cwd: .
+    env:
+      PYTHONIOENCODING: utf-8
+    output_path: reports/lm-eval/lfm-hf-mmlu-full
+    clean_output_path: true
+    model_endpoint: hf://LiquidAI/LFM2.5-1.2B-Instruct
+    model_name: LiquidAI/LFM2.5-1.2B-Instruct
+
+  mmlu-pro-lfm-hf-full:
+    benchmark_family: MMLU-Pro
+    official_task: mmlu_pro
+    dataset: TIGER-Lab/MMLU-Pro
+    expected_samples: 12032
+    score_kind: acc
+    leaderboard_comparable: true
+    methodology: lm-evaluation-harness MMLU-Pro aggregate using the Hugging Face backend inside the Unsloth container.
+    notes: MMLU-Pro is the commons headline knowledge/reasoning lane. It uses the unquantized Hugging Face backend because local llama.cpp completions do not expose prompt loglikelihoods.
+    source_url: https://github.com/TIGER-AI-Lab/MMLU-Pro
+    command:
+      - powershell
+      - -NoProfile
+      - -Command
+      - >
+        $ErrorActionPreference = 'Stop';
+        docker exec -e HF_TOKEN -e HF_HUB_DISABLE_SYMLINKS_WARNING=1 unsloth-studio bash -lc
+        "rm -rf /workspace/mmlu-pro-lfm-full &&
+        python -m lm_eval --model hf
+        --model_args pretrained=LiquidAI/LFM2.5-1.2B-Instruct,dtype=bfloat16,trust_remote_code=True
+        --device cuda
+        --tasks mmlu_pro
+        --batch_size 16
+        --output_path /workspace/mmlu-pro-lfm-full
+        --log_samples";
+        if (Test-Path 'reports/lm-eval/lfm-hf-mmlu-pro-full') {
+          Remove-Item -Recurse -Force 'reports/lm-eval/lfm-hf-mmlu-pro-full'
+        }
+        New-Item -ItemType Directory -Force 'reports/lm-eval' | Out-Null;
+        docker cp unsloth-studio:/workspace/mmlu-pro-lfm-full 'reports/lm-eval/lfm-hf-mmlu-pro-full'
+    cwd: .
+    env:
+      PYTHONIOENCODING: utf-8
+    output_path: reports/lm-eval/lfm-hf-mmlu-pro-full
+    clean_output_path: true
+    model_endpoint: hf://LiquidAI/LFM2.5-1.2B-Instruct
+    model_name: LiquidAI/LFM2.5-1.2B-Instruct
+
+  mmlu-pro-lfm-hf-sample-140:
+    benchmark_family: MMLU-Pro
+    official_task: mmlu_pro
+    dataset: TIGER-Lab/MMLU-Pro
+    expected_samples: 12032
+    score_kind: acc
+    leaderboard_comparable: false
+    methodology: lm-evaluation-harness MMLU-Pro stratified local sample using the Hugging Face backend inside the Unsloth container; 10 examples per subject, 140 total.
+    notes: This is the practical local iteration lane. It samples every MMLU-Pro subject and is intended to stay interactive on the local 4090, but it is not a substitute for the full 12032-sample leaderboard run.
+    source_url: https://github.com/TIGER-AI-Lab/MMLU-Pro
+    command:
+      - powershell
+      - -NoProfile
+      - -Command
+      - >
+        $ErrorActionPreference = 'Stop';
+        docker exec -e HF_TOKEN -e HF_HUB_DISABLE_SYMLINKS_WARNING=1 unsloth-studio bash -lc
+        "rm -rf /workspace/mmlu-pro-lfm-sample-140 &&
+        python -m lm_eval --model hf
+        --model_args pretrained=LiquidAI/LFM2.5-1.2B-Instruct,dtype=bfloat16,trust_remote_code=True
+        --device cuda
+        --tasks mmlu_pro
+        --limit 10
+        --batch_size 16
+        --output_path /workspace/mmlu-pro-lfm-sample-140
+        --log_samples";
+        if (Test-Path 'reports/lm-eval/lfm-hf-mmlu-pro-sample-140') {
+          Remove-Item -Recurse -Force 'reports/lm-eval/lfm-hf-mmlu-pro-sample-140'
+        }
+        New-Item -ItemType Directory -Force 'reports/lm-eval' | Out-Null;
+        docker cp unsloth-studio:/workspace/mmlu-pro-lfm-sample-140 'reports/lm-eval/lfm-hf-mmlu-pro-sample-140'
+    cwd: .
+    env:
+      PYTHONIOENCODING: utf-8
+    output_path: reports/lm-eval/lfm-hf-mmlu-pro-sample-140
+    clean_output_path: true
+    model_endpoint: hf://LiquidAI/LFM2.5-1.2B-Instruct
+    model_name: LiquidAI/LFM2.5-1.2B-Instruct
+
+  mmlu-pro-lfm-lmstudio-pilot-10:
+    benchmark_family: MMLU-Pro
+    official_task: mmlu_pro
+    dataset: TIGER-Lab/MMLU-Pro
+    expected_samples: 12032
+    score_kind: acc
+    leaderboard_comparable: false
+    methodology: lm-evaluation-harness MMLU-Pro 10-per-subject pilot against LFM 2.5 1.2B served by LM Studio completions with short answer generation.
+    notes: This is a real MMLU-Pro task run but only a 140-sample pilot. Use it as smoke/early signal until the full 12032-sample lane completes.
+    source_url: https://github.com/TIGER-AI-Lab/MMLU-Pro
+    command:
+      - ./.venv/Scripts/python
+      - -m
+      - lm_eval
+      - run
+      - --model
+      - local-completions
+      - --model_args
+      - model=liquid/lfm2.5-1.2b,base_url=http://127.0.0.1:1234/v1/completions,tokenizer_backend=None,tokenized_requests=False,max_length=4096,timeout=120
+      - --tasks
+      - mmlu_pro
+      - --limit
+      - "10"
+      - --gen_kwargs
+      - max_gen_toks=32,temperature=0
+      - --output_path
+      - reports/lm-eval/lfm-lmstudio-mmlu-pro-pilot-10
+      - --log_samples
+    cwd: .
+    env:
+      OPENAI_API_KEY: lm-studio
+      PYTHONIOENCODING: utf-8
+      PYTHONUTF8: "1"
+    output_path: reports/lm-eval/lfm-lmstudio-mmlu-pro-pilot-10
+    clean_output_path: true
+    model_endpoint: http://127.0.0.1:1234/v1
+    model_name: liquid/lfm2.5-1.2b
+
+  ifeval-lfm-unsloth-full:
+    benchmark_family: IFEval
+    official_task: ifeval
+    dataset: google/IFEval
+    expected_samples: 541
+    score_kind: averaged_strict_loose_accuracy
+    leaderboard_comparable: true
+    methodology: lm-evaluation-harness IFEval over all prompts against LFM 2.5 1.2B served by Unsloth llama.cpp; primary score averages strict and loose prompt/instruction accuracies when all are present.
+    notes: IFEval is the commons headline instruction-following lane. It is cheaper than SWE-bench and directly tests verifiable response constraints.
+    source_url: https://arxiv.org/abs/2311.07911
+    command:
+      - ./.venv/Scripts/python
+      - -m
+      - lm_eval
+      - run
+      - --model
+      - local-completions
+      - --model_args
+      - model=LFM2.5-1.2B-Instruct-Q4_K_M.gguf,base_url=http://127.0.0.1:8010/v1/completions,tokenizer_backend=None,tokenized_requests=False,max_length=4096,timeout=120
+      - --tasks
+      - ifeval
+      - --gen_kwargs
+      - max_gen_toks=1024,temperature=0
+      - --output_path
+      - reports/lm-eval/lfm-unsloth-ifeval-full
+      - --log_samples
+    cwd: .
+    env:
+      OPENAI_API_KEY: llama-cpp
+      PYTHONIOENCODING: utf-8
+    output_path: reports/lm-eval/lfm-unsloth-ifeval-full
+    clean_output_path: true
+    model_endpoint: http://127.0.0.1:8010/v1
+    model_name: LFM2.5-1.2B-Instruct-Q4_K_M.gguf
+
+  ifeval-lfm-lmstudio-full:
+    benchmark_family: IFEval
+    official_task: ifeval
+    dataset: google/IFEval
+    expected_samples: 541
+    score_kind: averaged_strict_loose_accuracy
+    leaderboard_comparable: true
+    methodology: lm-evaluation-harness IFEval over all prompts against LFM 2.5 1.2B served by LM Studio; primary score averages strict and loose prompt/instruction accuracies when all are present.
+    notes: Alternate IFEval lane for when the Unsloth llama.cpp endpoint is offline or Docker is recovering.
+    source_url: https://arxiv.org/abs/2311.07911
+    command:
+      - ./.venv/Scripts/python
+      - -m
+      - lm_eval
+      - run
+      - --model
+      - local-chat-completions
+      - --model_args
+      - model=liquid/lfm2.5-1.2b,base_url=http://127.0.0.1:1234/v1/chat/completions,tokenizer_backend=None,tokenized_requests=False,max_length=4096,timeout=120
+      - --tasks
+      - ifeval
+      - --apply_chat_template
+      - --gen_kwargs
+      - max_gen_toks=1024,temperature=0
+      - --output_path
+      - reports/lm-eval/lfm-lmstudio-ifeval-full
+      - --log_samples
+    cwd: .
+    env:
+      OPENAI_API_KEY: lm-studio
+      PYTHONIOENCODING: utf-8
+      PYTHONUTF8: "1"
+    output_path: reports/lm-eval/lfm-lmstudio-ifeval-full
+    clean_output_path: true
+    model_endpoint: http://127.0.0.1:1234/v1
+    model_name: liquid/lfm2.5-1.2b
+
+  mmlu-high-school-math-lfm-hf-pilot:
+    benchmark_family: MMLU high school mathematics
+    official_task: mmlu_high_school_mathematics
+    dataset: cais/mmlu high_school_mathematics
+    expected_samples: 270
+    score_kind: acc
+    leaderboard_comparable: false
+    methodology: lm-evaluation-harness MMLU high_school_mathematics using the Hugging Face backend inside the Unsloth container, one-sample smoke slice.
+    notes: This is standard loglikelihood MMLU scoring for one MMLU subject, but --limit 1 means it validates the backend only.
+    source_url: https://arxiv.org/abs/2009.03300
+    command:
+      - powershell
+      - -NoProfile
+      - -Command
+      - >
+        $ErrorActionPreference = 'Stop';
+        docker exec -e HF_TOKEN -e HF_HUB_DISABLE_SYMLINKS_WARNING=1 unsloth-studio bash -lc
+        "rm -rf /workspace/mmlu-lfm-hs-math-pilot &&
+        python -m lm_eval --model hf
+        --model_args pretrained=LiquidAI/LFM2.5-1.2B-Instruct,dtype=bfloat16,trust_remote_code=True
+        --device cuda
+        --tasks mmlu_high_school_mathematics
+        --limit 1
+        --batch_size 1
+        --output_path /workspace/mmlu-lfm-hs-math-pilot
+        --log_samples";
+        if (Test-Path 'reports/lm-eval/lfm-hf-mmlu-high-school-math-pilot-1') {
+          Remove-Item -Recurse -Force 'reports/lm-eval/lfm-hf-mmlu-high-school-math-pilot-1'
+        }
+        New-Item -ItemType Directory -Force 'reports/lm-eval' | Out-Null;
+        docker cp unsloth-studio:/workspace/mmlu-lfm-hs-math-pilot 'reports/lm-eval/lfm-hf-mmlu-high-school-math-pilot-1'
+    cwd: .
+    env:
+      PYTHONIOENCODING: utf-8
+    output_path: reports/lm-eval/lfm-hf-mmlu-high-school-math-pilot-1
+    clean_output_path: true
+    model_endpoint: hf://LiquidAI/LFM2.5-1.2B-Instruct
+    model_name: LiquidAI/LFM2.5-1.2B-Instruct
+
+  mmlu-high-school-math-lfm-hf-full:
+    benchmark_family: MMLU high school mathematics
+    official_task: mmlu_high_school_mathematics
+    dataset: cais/mmlu high_school_mathematics
+    expected_samples: 270
+    score_kind: acc
+    leaderboard_comparable: false
+    methodology: lm-evaluation-harness MMLU high_school_mathematics using the Hugging Face backend inside the Unsloth container over the full subject test split.
+    notes: This is standard loglikelihood MMLU scoring for one MMLU subject, not the full all-subject MMLU aggregate.
+    source_url: https://arxiv.org/abs/2009.03300
+    command:
+      - powershell
+      - -NoProfile
+      - -Command
+      - >
+        $ErrorActionPreference = 'Stop';
+        docker exec -e HF_TOKEN -e HF_HUB_DISABLE_SYMLINKS_WARNING=1 unsloth-studio bash -lc
+        "rm -rf /workspace/mmlu-lfm-hs-math-full &&
+        python -m lm_eval --model hf
+        --model_args pretrained=LiquidAI/LFM2.5-1.2B-Instruct,dtype=bfloat16,trust_remote_code=True
+        --device cuda
+        --tasks mmlu_high_school_mathematics
+        --batch_size 1
+        --output_path /workspace/mmlu-lfm-hs-math-full
+        --log_samples";
+        if (Test-Path 'reports/lm-eval/lfm-hf-mmlu-high-school-math-full') {
+          Remove-Item -Recurse -Force 'reports/lm-eval/lfm-hf-mmlu-high-school-math-full'
+        }
+        New-Item -ItemType Directory -Force 'reports/lm-eval' | Out-Null;
+        docker cp unsloth-studio:/workspace/mmlu-lfm-hs-math-full 'reports/lm-eval/lfm-hf-mmlu-high-school-math-full'
+    cwd: .
+    env:
+      PYTHONIOENCODING: utf-8
+    output_path: reports/lm-eval/lfm-hf-mmlu-high-school-math-full
+    clean_output_path: true
+    model_endpoint: hf://LiquidAI/LFM2.5-1.2B-Instruct
+    model_name: LiquidAI/LFM2.5-1.2B-Instruct
+
+  aime25-lfm-unsloth-pilot:
+    benchmark_family: AIME 2025
+    official_task: aime25
+    dataset: math-ai/aime25
+    expected_samples: 30
+    score_kind: exact_match
+    leaderboard_comparable: false
+    methodology: lm-evaluation-harness aime25, one-sample smoke slice against LFM 2.5 1.2B served by Unsloth llama.cpp.
+    notes: Uses the actual AIME 2025 task but --limit 1, so this validates wiring and produces a decimal smoke score, not a benchmark number.
+    source_url: https://artificialanalysis.ai/evaluations/aime-2025
+    command:
+      - ./.venv/Scripts/python
+      - -m
+      - lm_eval
+      - run
+      - --model
+      - local-completions
+      - --model_args
+      - model=LFM2.5-1.2B-Instruct-Q4_K_M.gguf,base_url=http://127.0.0.1:8011/v1/completions,tokenizer_backend=None,tokenized_requests=False,max_length=4096,timeout=120
+      - --tasks
+      - aime25
+      - --limit
+      - "1"
+      - --gen_kwargs
+      - max_gen_toks=512,temperature=0
+      - --output_path
+      - reports/lm-eval/lfm-unsloth-aime25-pilot-1
+      - --log_samples
+    cwd: .
+    env:
+      OPENAI_API_KEY: llama-cpp
+      PYTHONIOENCODING: utf-8
+    output_path: reports/lm-eval/lfm-unsloth-aime25-pilot-1
+    clean_output_path: true
+    model_endpoint: http://127.0.0.1:8011/v1
+    model_name: LFM2.5-1.2B-Instruct-Q4_K_M.gguf
+
+  aime25-lfm-unsloth-full:
+    benchmark_family: AIME 2025
+    official_task: aime25
+    dataset: math-ai/aime25
+    expected_samples: 30
+    score_kind: exact_match
+    leaderboard_comparable: true
+    methodology: lm-evaluation-harness aime25 over all 30 AIME 2025 problems against LFM 2.5 1.2B served by Unsloth llama.cpp.
+    notes: Local leaderboard-style AIME run. Comparable only when decoding/task settings are recorded with the score.
+    source_url: https://artificialanalysis.ai/evaluations/aime-2025
+    command:
+      - ./.venv/Scripts/python
+      - -m
+      - lm_eval
+      - run
+      - --model
+      - local-completions
+      - --model_args
+      - model=LFM2.5-1.2B-Instruct-Q4_K_M.gguf,base_url=http://127.0.0.1:8011/v1/completions,tokenizer_backend=None,tokenized_requests=False,max_length=4096,timeout=120
+      - --tasks
+      - aime25
+      - --gen_kwargs
+      - max_gen_toks=1024,temperature=0
+      - --output_path
+      - reports/lm-eval/lfm-unsloth-aime25-full
+      - --log_samples
+    cwd: .
+    env:
+      OPENAI_API_KEY: llama-cpp
+      PYTHONIOENCODING: utf-8
+    output_path: reports/lm-eval/lfm-unsloth-aime25-full
+    clean_output_path: true
+    model_endpoint: http://127.0.0.1:8011/v1
+    model_name: LFM2.5-1.2B-Instruct-Q4_K_M.gguf
+
+  gpqa-diamond-lfm-unsloth-pilot:
+    benchmark_family: GPQA Diamond
+    official_task: gpqa_diamond_cot_zeroshot
+    dataset: Idavidrein/gpqa gpqa_diamond
+    expected_samples: 198
+    score_kind: exact_match
+    leaderboard_comparable: false
+    methodology: lm-evaluation-harness GPQA Diamond COT zero-shot, one-sample smoke slice against LFM 2.5 1.2B served by Unsloth llama.cpp.
+    notes: Uses the actual gated GPQA Diamond dataset with --limit 1, so this validates wiring and access, not a benchmark score.
+    source_url: https://epoch.ai/benchmarks/gpqa-diamond
+    command:
+      - ./.venv/Scripts/python
+      - -m
+      - lm_eval
+      - run
+      - --model
+      - local-completions
+      - --model_args
+      - model=LFM2.5-1.2B-Instruct-Q4_K_M.gguf,base_url=http://127.0.0.1:8010/v1/completions,tokenizer_backend=None,tokenized_requests=False,max_length=4096,timeout=120
+      - --tasks
+      - gpqa_diamond_cot_zeroshot
+      - --limit
+      - "1"
+      - --gen_kwargs
+      - max_gen_toks=512,temperature=0
+      - --output_path
+      - reports/lm-eval/lfm-unsloth-gpqa-diamond-pilot-1
+      - --log_samples
+    cwd: .
+    env:
+      OPENAI_API_KEY: llama-cpp
+      PYTHONIOENCODING: utf-8
+    output_path: reports/lm-eval/lfm-unsloth-gpqa-diamond-pilot-1
+    clean_output_path: true
+    model_endpoint: http://127.0.0.1:8010/v1
+    model_name: LFM2.5-1.2B-Instruct-Q4_K_M.gguf
+
+  gpqa-diamond-lfm-unsloth-full:
+    benchmark_family: GPQA Diamond
+    official_task: gpqa_diamond_cot_zeroshot
+    dataset: Idavidrein/gpqa gpqa_diamond
+    expected_samples: 198
+    score_kind: exact_match
+    leaderboard_comparable: false
+    methodology: lm-evaluation-harness GPQA Diamond COT zero-shot over all 198 Diamond questions against LFM 2.5 1.2B served by Unsloth llama.cpp.
+    notes: Uses the real GPQA Diamond dataset. Treat as local generative lm-eval evidence unless methodology is aligned with a target public leaderboard.
+    source_url: https://epoch.ai/benchmarks/gpqa-diamond
+    command:
+      - ./.venv/Scripts/python
+      - -m
+      - lm_eval
+      - run
+      - --model
+      - local-completions
+      - --model_args
+      - model=LFM2.5-1.2B-Instruct-Q4_K_M.gguf,base_url=http://127.0.0.1:8010/v1/completions,tokenizer_backend=None,tokenized_requests=False,max_length=4096,timeout=120
+      - --tasks
+      - gpqa_diamond_cot_zeroshot
+      - --gen_kwargs
+      - max_gen_toks=1024,temperature=0
+      - --output_path
+      - reports/lm-eval/lfm-unsloth-gpqa-diamond-full
+      - --log_samples
+    cwd: .
+    env:
+      OPENAI_API_KEY: llama-cpp
+      PYTHONIOENCODING: utf-8
+    output_path: reports/lm-eval/lfm-unsloth-gpqa-diamond-full
+    clean_output_path: true
+    model_endpoint: http://127.0.0.1:8010/v1
+    model_name: LFM2.5-1.2B-Instruct-Q4_K_M.gguf
+
+  swebench-verified-lfm-pilot:
+    benchmark_family: SWE-bench Verified
+    official_task: mini-extra swebench --subset verified --split test
+    dataset: princeton-nlp/SWE-Bench_Verified
+    expected_samples: 500
+    score_kind: percent_resolved
+    leaderboard_comparable: false
+    methodology: mini-SWE-agent batch generation on a one-instance Verified slice against LFM 2.5 1.2B served by LM Studio; evaluate preds with the official SWE-bench harness.
+    notes: Pilot uses --slice 0:1. It generates a real SWE-bench prediction but is not a 500-instance leaderboard score until the official evaluator runs over the full prediction file.
+    source_url: https://www.swebench.com/verified.html
+    command:
+      - ./.venv/Scripts/mini-extra
+      - swebench
+      - --model
+      - openai/liquid/lfm2.5-1.2b
+      - --model-class
+      - minisweagent.models.litellm_textbased_model.LitellmTextbasedModel
+      - --config
+      - swebench_backticks.yaml
+      - --config
+      - configs/swebench-local-pilot.yaml
+      - --subset
+      - verified
+      - --split
+      - test
+      - --slice
+      - "0:1"
+      - --workers
+      - "1"
+      - --redo-existing
+      - --output
+      - reports/swebench/lfm-verified-pilot
+    cwd: .
+    env:
+      OPENAI_API_BASE: http://127.0.0.1:1234/v1
+      OPENAI_BASE_URL: http://127.0.0.1:1234/v1
+      OPENAI_API_KEY: llama-cpp
+      MSWEA_COST_TRACKING: ignore_errors
+      PYTHONIOENCODING: utf-8
+    output_path: reports/swebench/lfm-verified-pilot
+    clean_output_path: true
+    model_endpoint: http://127.0.0.1:1234/v1
+    model_name: liquid/lfm2.5-1.2b
+
+  swebench-verified-lfm-full:
+    benchmark_family: SWE-bench Verified
+    official_task: mini-extra swebench --subset verified --split test
+    dataset: princeton-nlp/SWE-Bench_Verified
+    expected_samples: 500
+    score_kind: percent_resolved
+    leaderboard_comparable: false
+    methodology: mini-SWE-agent batch generation over all 500 SWE-bench Verified instances against LFM 2.5 1.2B served by LM Studio; evaluate preds with the official SWE-bench harness.
+    notes: This is the real SWE-bench Verified prediction lane. The evaluated score becomes meaningful only after all 500 predictions are generated and official-eval completes.
+    source_url: https://www.swebench.com/verified.html
+    command:
+      - ./.venv/Scripts/mini-extra
+      - swebench
+      - --model
+      - openai/liquid/lfm2.5-1.2b
+      - --model-class
+      - minisweagent.models.litellm_textbased_model.LitellmTextbasedModel
+      - --config
+      - swebench_backticks.yaml
+      - --config
+      - configs/swebench-local-pilot.yaml
+      - --subset
+      - verified
+      - --split
+      - test
+      - --workers
+      - "1"
+      - --output
+      - reports/swebench/lfm-verified-full
+    cwd: .
+    env:
+      OPENAI_API_BASE: http://127.0.0.1:1234/v1
+      OPENAI_BASE_URL: http://127.0.0.1:1234/v1
+      OPENAI_API_KEY: llama-cpp
+      MSWEA_COST_TRACKING: ignore_errors
+      PYTHONIOENCODING: utf-8
+    output_path: reports/swebench/lfm-verified-full
+    clean_output_path: false
+    model_endpoint: http://127.0.0.1:1234/v1
+    model_name: liquid/lfm2.5-1.2b
+
+  swebench-verified-lfm-pilot-official-eval:
+    benchmark_family: SWE-bench Verified
+    official_task: swebench.harness.run_evaluation astropy__astropy-12907
+    dataset: princeton-nlp/SWE-Bench_Verified
+    expected_samples: 500
+    score_kind: resolved
+    leaderboard_comparable: false
+    methodology: Official SWE-bench harness evaluation for the generated LFM mini-SWE-agent prediction, limited to one Verified instance.
+    notes: Uses the official evaluator, but --instance_ids astropy__astropy-12907 means this is a one-instance pilot, not the 500-instance Verified leaderboard score.
+    source_url: https://www.swebench.com/SWE-bench/guides/evaluation/
+    command:
+      - wsl
+      - -d
+      - Ubuntu-22.04
+      - --
+      - bash
+      - -lc
+      - >
+        set -euo pipefail;
+        rm -f openai__*lfm_verified_pilot.json;
+        python3 -m swebench.harness.run_evaluation
+        --dataset_name princeton-nlp/SWE-Bench_Verified
+        --split test
+        --instance_ids astropy__astropy-12907
+        --predictions_path reports/swebench/lfm-verified-pilot/preds.json
+        --max_workers 1
+        --timeout 1800
+        --cache_level instance
+        --clean False
+        --run_id lfm_verified_pilot
+        --report_dir reports/swebench/official-lfm-verified-pilot
+    cwd: .
+    env:
+      PYTHONIOENCODING: utf-8
+    output_path: reports/swebench/official-lfm-verified-pilot
+    clean_output_path: true
+    model_name: liquid/lfm2.5-1.2b
+
+  swebench-verified-lfm-full-official-eval:
+    benchmark_family: SWE-bench Verified
+    official_task: swebench.harness.run_evaluation full verified
+    dataset: princeton-nlp/SWE-Bench_Verified
+    expected_samples: 500
+    score_kind: resolved
+    leaderboard_comparable: false
+    methodology: Official SWE-bench harness evaluation for the generated full LFM mini-SWE-agent prediction file over all SWE-bench Verified test instances.
+    notes: This evaluates all predictions present in reports/swebench/lfm-verified-full/preds.json. It becomes the local 500-instance SWE-bench Verified number after full generation completes.
+    source_url: https://www.swebench.com/SWE-bench/guides/evaluation/
+    command:
+      - wsl
+      - -d
+      - Ubuntu-22.04
+      - --
+      - bash
+      - -lc
+      - >
+        set -euo pipefail;
+        rm -f openai__*lfm_verified_full.json;
+        python3 -m swebench.harness.run_evaluation
+        --dataset_name princeton-nlp/SWE-Bench_Verified
+        --split test
+        --predictions_path reports/swebench/lfm-verified-full/preds.json
+        --max_workers 1
+        --timeout 1800
+        --cache_level instance
+        --clean False
+        --run_id lfm_verified_full
+        --report_dir reports/swebench/official-lfm-verified-full
+    cwd: .
+    env:
+      PYTHONIOENCODING: utf-8
+    output_path: reports/swebench/official-lfm-verified-full
+    clean_output_path: true
+    model_name: liquid/lfm2.5-1.2b
+
+harness_benchmarks:
+  aime25-lfm-sir-full:
+    source_run: runs/20260625-040101-lfm-aime25-full-real-refresh
+    repo_path: C:/Users/example/Source/Repos/sir-thaddeus
+    suite: aime25-lfm-sir-full
+    benchmark_family: AIME 2025
+    official_task: aime25
+    dataset: math-ai/aime25
+    expected_samples: 30
+    min_score: 7.5
+    max_response_chars: 1800
+    methodology: Sends all 30 logged AIME 2025 lm-eval prompts through Sir Thaddeus, extracts the final numeric answer, and scores exact match against the AIME answer.
+    notes: Full benchmark-derived with-harness lane for AIME-style math. The score is exact-answer accuracy, not Sir's general conversation-quality rubric.
+
+  aime25-lfm-sir-tools:
+    source_run: runs/20260625-040101-lfm-aime25-full-real-refresh
+    repo_path: C:/Users/example/Source/Repos/sir-thaddeus
+    suite: aime25-lfm-sir-tools
+    benchmark_family: AIME 2025
+    official_task: aime25
+    dataset: math-ai/aime25
+    expected_samples: 30
+    min_score: 7.5
+    max_response_chars: 1800
+    allowed_tools:
+      - python_eval
+    methodology: Same 30 AIME 2025 prompts through Sir Thaddeus with the sandboxed python_eval tool enabled; the model may write and run programs to compute its answer. Exact match against the AIME answer.
+    notes: TOOL-AUGMENTED lane - NOT comparable to closed-book AIME numbers (published AIME scores are no-tools). Compare only against aime25-lfm-sir-full (no-tools system lane, 1/30) and the raw lm-eval baseline (0/30). Measures whether the system can solve problems the bare model cannot.
+
+  gpqa-diamond-lfm-sir-full:
+    source_run: runs/20260625-040151-lfm-gpqa-diamond-full-real
+    repo_path: C:/Users/example/Source/Repos/sir-thaddeus
+    suite: gpqa-diamond-lfm-sir-full
+    benchmark_family: GPQA Diamond
+    official_task: gpqa_diamond_cot_zeroshot
+    dataset: Idavidrein/gpqa gpqa_diamond
+    expected_samples: 198
+    min_score: 7.5
+    max_response_chars: 1800
+    methodology: Sends all 198 logged GPQA Diamond lm-eval prompts through Sir Thaddeus, extracts the selected answer choice, and scores multiple-choice accuracy against the lm-eval target.
+    notes: Full benchmark-derived with-harness lane for GPQA Diamond. The score is answer-choice accuracy, not Sir's general conversation-quality rubric.
+
+  mmlu-pro-lfm-sir-pilot-140:
+    source_run: runs/20260625-160543-lfm-mmlu-pro-lmstudio-pilot-10
+    repo_path: C:/Users/example/Source/Repos/sir-thaddeus
+    suite: mmlu-pro-lfm-sir-pilot-140
+    benchmark_family: MMLU-Pro
+    official_task: mmlu_pro
+    dataset: TIGER-Lab/MMLU-Pro
+    expected_samples: 12032
+    min_score: 7.5
+    max_response_chars: 1600
+    methodology: Sends the available logged MMLU-Pro prompts through Sir Thaddeus, extracts the selected answer choice, and scores multiple-choice accuracy against the lm-eval target.
+    notes: Pilot-only because the full 12032-sample MMLU-Pro reference run has not completed locally. The pilot score is answer-choice accuracy, not Sir's general conversation-quality rubric.
+
+  mmlu-pro-lfm-sir-sc5-140:
+    source_run: runs/20260625-160543-lfm-mmlu-pro-lmstudio-pilot-10
+    repo_path: C:/Users/example/Source/Repos/sir-thaddeus
+    suite: mmlu-pro-lfm-sir-sc5-140
+    benchmark_family: MMLU-Pro
+    official_task: mmlu_pro
+    dataset: TIGER-Lab/MMLU-Pro
+    expected_samples: 12032
+    min_score: 7.5
+    max_response_chars: 1600
+    env:
+      ST_SELF_CONSISTENCY: "5"
+      ST_HARNESS_DISABLE_FASTPATH: "1"
+    methodology: Same 140 MMLU-Pro pilot prompts through Sir Thaddeus with chain-of-thought self-consistency (5 samples, majority vote). Closed-book - no tools. Answer-choice accuracy against the lm-eval target.
+    notes: Self-consistency lane for the before/after comparison against mmlu-pro-lfm-sir-pilot-140 (37.9% single-shot). Still closed-book, so comparable to the published-methodology baseline.
+
+  mmlu-pro-lfm-sir-smoke-20:
+    source_run: runs/20260625-160543-lfm-mmlu-pro-lmstudio-pilot-10
+    repo_path: C:/Users/example/Source/Repos/sir-thaddeus
+    suite: mmlu-pro-lfm-sir-smoke-20
+    limit: 20
+    benchmark_family: MMLU-Pro
+    official_task: mmlu_pro
+    dataset: TIGER-Lab/MMLU-Pro
+    expected_samples: 12032
+    min_score: 7.5
+    max_response_chars: 1600
+    methodology: Fast 20-case MMLU-Pro-derived Sir Thaddeus smoke lane for local harness iteration; scores answer-choice accuracy against logged lm-eval targets.
+    notes: This is a quick regression loop only. Use the 140-case lane for local sampled evidence and the full 12032-case lane only as an intentional long run.
+
+  ifeval-lfm-sir-full:
+    source_run: runs/20260625-151136-lfm-ifeval-lmstudio-full-chat
+    repo_path: C:/Users/example/Source/Repos/sir-thaddeus
+    suite: ifeval-lfm-sir-full
+    benchmark_family: IFEval
+    official_task: ifeval
+    dataset: google/IFEval
+    expected_samples: 541
+    min_score: 0.0
+    max_response_chars: 5000
+    methodology: Sends all 541 IFEval prompts through Sir Thaddeus without extra wrapper instructions, then scores Sir's final text with lm-evaluation-harness IFEval strict and loose instruction checkers.
+    notes: This is the scorer-specific with-harness IFEval lane, comparable in task/scorer to the base IFEval row.
+
+  aime25-lfm-sir-pilot:
+    source_run: runs/20260624-033229-lfm-unsloth-aime25-full
+    repo_path: C:/Users/example/Source/Repos/sir-thaddeus
+    suite: aime25-lfm-sir-pilot
+    limit: 1
+    benchmark_family: AIME 2025
+    official_task: aime25
+    dataset: math-ai/aime25
+    expected_samples: 30
+    min_score: 7.5
+    max_response_chars: 1800
+    methodology: Generated Sir Thaddeus harness suite from logged AIME 2025 lm-eval samples, then scored with Sir's conversation harness.
+    notes: Pilot proves the after-harness benchmark lane. Increase limit or add a full entry after the generated prompts and scoring look right.
+
+  mmlu-high-school-math-lfm-sir-pilot:
+    source_run: runs/20260624-142849-lfm-hf-mmlu-high-school-math-full
+    repo_path: C:/Users/example/Source/Repos/sir-thaddeus
+    suite: mmlu-high-school-math-lfm-sir-pilot
+    limit: 1
+    benchmark_family: MMLU high school mathematics
+    official_task: mmlu_high_school_mathematics
+    dataset: cais/mmlu high_school_mathematics
+    expected_samples: 270
+    min_score: 7.5
+    max_response_chars: 1200
+    methodology: Generated Sir Thaddeus harness suite from logged MMLU high-school-math lm-eval samples, then scored with Sir's conversation harness.
+    notes: Pilot fills the harness-after lane for MMLU-style multiple choice. It is a one-sample harness quality score, not the full MMLU aggregate.
+
+  gpqa-diamond-lfm-sir-pilot:
+    source_run: runs/20260624-141608-lfm-unsloth-gpqa-diamond-pilot
+    repo_path: C:/Users/example/Source/Repos/sir-thaddeus
+    suite: gpqa-diamond-lfm-sir-pilot
+    limit: 1
+    benchmark_family: GPQA Diamond
+    official_task: gpqa_diamond_cot_zeroshot
+    dataset: Idavidrein/gpqa gpqa_diamond
+    expected_samples: 198
+    min_score: 7.5
+    max_response_chars: 1800
+    methodology: Generated Sir Thaddeus harness suite from logged GPQA Diamond lm-eval samples, then scored with Sir's conversation harness.
+    notes: Pilot fills the harness-after lane for GPQA-style expert QA. It uses one captured GPQA sample because the available LFM raw reference run is a one-sample smoke run.
+
+  swebench-verified-lfm-sir-pilot:
+    source_run: runs/20260624-140024-gemma4-swebench-verified-full-official-eval-31
+    repo_path: C:/Users/example/Source/Repos/sir-thaddeus
+    suite: swebench-verified-lfm-sir-pilot
+    limit: 1
+    benchmark_family: SWE-bench Verified
+    official_task: swebench_verified_diagnosis
+    dataset: princeton-nlp/SWE-bench_Verified
+    expected_samples: 500
+    min_score: 6.0
+    max_response_chars: 2200
+    methodology: Generated Sir Thaddeus harness suite from real SWE-bench Verified issue statements and gold patch clues, then scored with Sir's conversation harness.
+    notes: This fills the harness-after lane with a coding diagnosis score. It is not an official SWE-bench resolved/not-resolved score.

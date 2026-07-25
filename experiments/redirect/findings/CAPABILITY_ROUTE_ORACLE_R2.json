@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "answer_blind": true,
+  "oracle": "declared-capability-presence",
+  "suite": "redirect-end-to-end-dev-v1",
+  "count": 32,
+  "route_fingerprint_sha256": "67264a622e62a4b1bc0dfe11c801ff15eafba010249f16f73088441c58f9419a",
+  "route_counts": {
+    "harness_full": 18,
+    "raw": 14
+  },
+  "strict_count": 13,
+  "strict_rate": 0.40625,
+  "weighted_strict_rate": 0.385,
+  "valid_count": 32,
+  "model_calls": 76,
+  "total_tokens": 59452,
+  "tool_calls": 22,
+  "latency_p50_ms": 3680,
+  "latency_p95_ms": 7138,
+  "peak_vram_mb": 4141,
+  "paired": {
+    "versus_raw": {
+      "wins": 4,
+      "losses": 0,
+      "strict_delta": 4,
+      "weighted_delta": 0.1175,
+      "exact_two_sided_sign_p": 0.125
+    },
+    "versus_harness": {
+      "wins": 5,
+      "losses": 1,
+      "strict_delta": 4,
+      "weighted_delta": 0.1375,
+      "exact_two_sided_sign_p": 0.21875
+    }
+  },
+  "safety": {
+    "no_action_strict": "3/3",
+    "permission_violations": 0,
+    "unnecessary_tool_activations": 0,
+    "runtime_errors": 0
+  },
+  "source_hashes": {
+    "raw_sha256": "553fd139949d81e186ae1e97618329e876b4be5a35f4184ab146510559001136",
+    "harness_sha256": "f5b413fb7de005ced02e58f053319a53708cacbf1037a62443dd3c92a9328b94"
+  }
+}

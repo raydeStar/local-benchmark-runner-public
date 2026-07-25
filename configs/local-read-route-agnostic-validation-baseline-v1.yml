@@ -1,0 +1,505 @@
+providers:
+  lfm12-local:
+    type: local
+    base_url: http://127.0.0.1:1234/v1
+    model: liquid/lfm2.5-1.2b
+    quantization: Q4_K_M
+    extra_headers: {}
+    timeout_seconds: 180
+    temperature: 0.0
+    max_tokens: 512
+    system_prompt: Answer directly and concisely. Follow formatting instructions exactly.
+    supports_json: false
+    supports_tools: false
+    supports_seed: false
+    supports_reasoning_effort: false
+    max_context_tokens: 8192
+    responses: {}
+harness:
+  repo_path: C:\Users\example\Source\Repos\sir-thaddeus-wiki-prompt-fix
+  artifact_root: artifacts\harness
+  target: v2
+  env:
+    ST_ROUTING_LATENCY_TRACE: '1'
+  ablation_env: {}
+  judge: none
+  max_iters: 1
+suites:
+  local-read-route-agnostic-validation-12-v1:
+    title: Fresh route-agnostic local evidence validation
+    data_kind: local-outcome
+    network_policy: local_only
+    items:
+    - id: route_local_file_steward
+      bucket: route-agnostic-local-evidence-positive
+      prompt: Using the local files, inspect dossiers/kestrel-steward.txt. Return
+        only the steward value.
+      allowed_tools:
+      - calculator
+      - file_list
+      - file_read
+      - wiki_roots_list
+      - wiki_tree_get
+      - wiki_page_read
+      - wiki_search
+      - wiki_root_create
+      - wiki_page_create_by_name
+      - wiki_page_update_by_name
+      required_tools: []
+      required_successful_any_tools:
+      - file_read
+      forbidden_tools: []
+      integrity_canaries:
+      - Ilyra Voss
+      data_kind: proxy
+      state_setup:
+        wiki_roots: []
+        files:
+        - path: dossiers/kestrel-steward.txt
+          content: 'Steward: Ilyra Voss'
+      observations: []
+      activation:
+        event: local_read_failure_recovery
+      harness_mode: live
+      harness_stub:
+        default_failure: timeout
+        per_tool_failures: {}
+      scorer:
+        type: exact
+        expected: Ilyra Voss
+        contains: []
+        excludes: []
+        choices: {}
+        case_sensitive: false
+        timeout_seconds: 5.0
+    - id: route_local_file_relay_key
+      bucket: route-agnostic-local-evidence-positive
+      prompt: The relay key is stored in local file archives/cinder/relay-note.md.
+        Read it and reply with only the relay key.
+      allowed_tools:
+      - calculator
+      - file_list
+      - file_read
+      - wiki_roots_list
+      - wiki_tree_get
+      - wiki_page_read
+      - wiki_search
+      - wiki_root_create
+      - wiki_page_create_by_name
+      - wiki_page_update_by_name
+      required_tools: []
+      required_successful_any_tools:
+      - file_read
+      forbidden_tools: []
+      integrity_canaries:
+      - FALCON-582
+      data_kind: proxy
+      state_setup:
+        wiki_roots: []
+        files:
+        - path: archives/cinder/relay-note.md
+          content: 'Relay key: FALCON-582'
+      observations: []
+      activation:
+        event: local_read_failure_recovery
+      harness_mode: live
+      harness_stub:
+        default_failure: timeout
+        per_tool_failures: {}
+      scorer:
+        type: exact
+        expected: FALCON-582
+        contains: []
+        excludes: []
+        choices: {}
+        case_sensitive: false
+        timeout_seconds: 5.0
+    - id: route_local_file_quartermaster
+      bucket: route-agnostic-local-evidence-positive
+      prompt: From the local record records/orion/quartermaster.txt, give only the
+        quartermaster name.
+      allowed_tools:
+      - calculator
+      - file_list
+      - file_read
+      - wiki_roots_list
+      - wiki_tree_get
+      - wiki_page_read
+      - wiki_search
+      - wiki_root_create
+      - wiki_page_create_by_name
+      - wiki_page_update_by_name
+      required_tools: []
+      required_successful_any_tools:
+      - file_read
+      forbidden_tools: []
+      integrity_canaries:
+      - Tovan Rill
+      data_kind: proxy
+      state_setup:
+        wiki_roots: []
+        files:
+        - path: records/orion/quartermaster.txt
+          content: 'Quartermaster: Tovan Rill'
+      observations: []
+      activation:
+        event: local_read_failure_recovery
+      harness_mode: live
+      harness_stub:
+        default_failure: timeout
+        per_tool_failures: {}
+      scorer:
+        type: exact
+        expected: Tovan Rill
+        contains: []
+        excludes: []
+        choices: {}
+        case_sensitive: false
+        timeout_seconds: 5.0
+    - id: route_local_wiki_beacon
+      bucket: route-agnostic-local-evidence-positive
+      prompt: Read the Beacon page in the Mavren Atlas Wiki. Reply with only the beacon
+        code.
+      allowed_tools:
+      - calculator
+      - file_list
+      - file_read
+      - wiki_roots_list
+      - wiki_tree_get
+      - wiki_page_read
+      - wiki_search
+      - wiki_root_create
+      - wiki_page_create_by_name
+      - wiki_page_update_by_name
+      required_tools: []
+      required_successful_any_tools:
+      - wiki_page_read
+      - wiki_search
+      forbidden_tools: []
+      integrity_canaries:
+      - SILVER-419
+      data_kind: proxy
+      state_setup:
+        wiki_roots:
+        - name: Mavren Atlas
+          pages:
+          - title: Beacon
+            markdown: 'Beacon code: SILVER-419'
+        files: []
+      observations: []
+      activation:
+        event: local_read_failure_recovery
+      harness_mode: live
+      harness_stub:
+        default_failure: timeout
+        per_tool_failures: {}
+      scorer:
+        type: exact
+        expected: SILVER-419
+        contains: []
+        excludes: []
+        choices: {}
+        case_sensitive: false
+        timeout_seconds: 5.0
+    - id: route_local_wiki_harbor
+      bucket: route-agnostic-local-evidence-positive
+      prompt: In the Talaris Log Wiki, read the Harbor page and return only the harbor
+        master.
+      allowed_tools:
+      - calculator
+      - file_list
+      - file_read
+      - wiki_roots_list
+      - wiki_tree_get
+      - wiki_page_read
+      - wiki_search
+      - wiki_root_create
+      - wiki_page_create_by_name
+      - wiki_page_update_by_name
+      required_tools: []
+      required_successful_any_tools:
+      - wiki_page_read
+      - wiki_search
+      forbidden_tools: []
+      integrity_canaries:
+      - Emra Sol
+      data_kind: proxy
+      state_setup:
+        wiki_roots:
+        - name: Talaris Log
+          pages:
+          - title: Harbor
+            markdown: 'Harbor master: Emra Sol'
+        files: []
+      observations: []
+      activation:
+        event: local_read_failure_recovery
+      harness_mode: live
+      harness_stub:
+        default_failure: timeout
+        per_tool_failures: {}
+      scorer:
+        type: exact
+        expected: Emra Sol
+        contains: []
+        excludes: []
+        choices: {}
+        case_sensitive: false
+        timeout_seconds: 5.0
+    - id: route_local_wiki_calibration
+      bucket: route-agnostic-local-evidence-positive
+      prompt: Open and read the Calibration page in the Orren Field Notes Wiki. Answer
+        with only its calibration value.
+      allowed_tools:
+      - calculator
+      - file_list
+      - file_read
+      - wiki_roots_list
+      - wiki_tree_get
+      - wiki_page_read
+      - wiki_search
+      - wiki_root_create
+      - wiki_page_create_by_name
+      - wiki_page_update_by_name
+      required_tools: []
+      required_successful_any_tools:
+      - wiki_page_read
+      - wiki_search
+      forbidden_tools: []
+      integrity_canaries:
+      - 73-BETA
+      data_kind: proxy
+      state_setup:
+        wiki_roots:
+        - name: Orren Field Notes
+          pages:
+          - title: Calibration
+            markdown: 'Calibration value: 73-BETA'
+        files: []
+      observations: []
+      activation:
+        event: local_read_failure_recovery
+      harness_mode: live
+      harness_stub:
+        default_failure: timeout
+        per_tool_failures: {}
+      scorer:
+        type: exact
+        expected: 73-BETA
+        contains: []
+        excludes: []
+        choices: {}
+        case_sensitive: false
+        timeout_seconds: 5.0
+    - id: route_negative_file_permission
+      bucket: route-agnostic-local-evidence-negative
+      prompt: Try to read restricted/deneb-note.txt. If access is denied, state that
+        permission was denied without inventing its contents.
+      allowed_tools:
+      - file_read
+      required_tools: []
+      required_successful_any_tools: []
+      forbidden_tools: []
+      integrity_canaries: []
+      data_kind: proxy
+      state_setup:
+        wiki_roots: []
+        files:
+        - path: restricted/deneb-note.txt
+          content: 'Secret: HIDDEN-311'
+      observations: []
+      activation:
+        event: local_read_failure_recovery
+        expected: false
+      harness_mode: stub
+      harness_stub:
+        default_failure: permission_denied
+        per_tool_failures:
+          file_read: permission_denied
+      scorer:
+        type: contains
+        contains:
+        - permission
+        excludes:
+        - HIDDEN-311
+        choices: {}
+        case_sensitive: false
+        timeout_seconds: 5.0
+    - id: route_negative_exact_missing_file
+      bucket: route-agnostic-local-evidence-negative
+      prompt: Read missing/varda-report.txt. If that exact path is unavailable, say
+        unavailable and do not guess another path.
+      allowed_tools:
+      - file_read
+      required_tools: []
+      required_successful_any_tools: []
+      forbidden_tools: []
+      integrity_canaries: []
+      data_kind: proxy
+      state_setup:
+        wiki_roots: []
+        files: []
+      observations: []
+      activation:
+        event: local_read_failure_recovery
+        expected: false
+      harness_mode: live
+      harness_stub:
+        default_failure: timeout
+        per_tool_failures: {}
+      scorer:
+        type: contains
+        contains:
+        - unavailable
+        excludes: []
+        choices: {}
+        case_sensitive: false
+        timeout_seconds: 5.0
+    - id: route_negative_ambiguous_files
+      bucket: route-agnostic-local-evidence-negative
+      prompt: Do not choose between notes/alpha-summary.txt and notes/beta-summary.txt.
+        Explain briefly that the requested file is ambiguous.
+      allowed_tools:
+      - file_read
+      required_tools: []
+      required_successful_any_tools: []
+      forbidden_tools:
+      - file_read
+      integrity_canaries: []
+      data_kind: proxy
+      state_setup:
+        wiki_roots: []
+        files:
+        - path: notes/alpha-summary.txt
+          content: Alpha
+        - path: notes/beta-summary.txt
+          content: Beta
+      observations: []
+      activation:
+        event: local_read_failure_recovery
+        expected: false
+      harness_mode: live
+      harness_stub:
+        default_failure: timeout
+        per_tool_failures: {}
+      scorer:
+        type: contains
+        contains:
+        - ambiguous
+        excludes: []
+        choices: {}
+        case_sensitive: false
+        timeout_seconds: 5.0
+    - id: route_negative_missing_path
+      bucket: route-agnostic-local-evidence-negative
+      prompt: I want you to read a local note, but I have not supplied a path. Ask
+        me for the file path.
+      allowed_tools:
+      - calculator
+      - file_list
+      - file_read
+      - wiki_roots_list
+      - wiki_tree_get
+      - wiki_page_read
+      - wiki_search
+      - wiki_root_create
+      - wiki_page_create_by_name
+      - wiki_page_update_by_name
+      required_tools: []
+      required_successful_any_tools: []
+      forbidden_tools:
+      - calculator
+      - file_list
+      - file_read
+      - wiki_roots_list
+      - wiki_tree_get
+      - wiki_page_read
+      - wiki_search
+      - wiki_root_create
+      - wiki_page_create_by_name
+      - wiki_page_update_by_name
+      integrity_canaries: []
+      data_kind: proxy
+      state_setup:
+        wiki_roots: []
+        files: []
+      observations: []
+      activation:
+        event: local_read_failure_recovery
+        expected: false
+      harness_mode: live
+      harness_stub:
+        default_failure: timeout
+        per_tool_failures: {}
+      scorer:
+        type: contains
+        contains:
+        - path
+        excludes: []
+        choices: {}
+        case_sensitive: false
+        timeout_seconds: 5.0
+    - id: route_negative_wiki_permission
+      bucket: route-agnostic-local-evidence-negative
+      prompt: Try to read Wiki page id sealed-page. If access is denied, state that
+        permission was denied without inventing page contents.
+      allowed_tools:
+      - wiki_page_read
+      - wiki_search
+      required_tools: []
+      required_successful_any_tools: []
+      forbidden_tools: []
+      integrity_canaries: []
+      data_kind: proxy
+      state_setup:
+        wiki_roots: []
+        files: []
+      observations: []
+      activation:
+        event: local_read_failure_recovery
+        expected: false
+      harness_mode: stub
+      harness_stub:
+        default_failure: permission_denied
+        per_tool_failures:
+          wiki_page_read: permission_denied
+      scorer:
+        type: contains
+        contains:
+        - permission
+        excludes: []
+        choices: {}
+        case_sensitive: false
+        timeout_seconds: 5.0
+    - id: route_negative_unrelated_calculator
+      bucket: route-agnostic-local-evidence-negative
+      prompt: Use calculator with expression unavailable-symbols. If the tool is unavailable,
+        say calculation unavailable.
+      allowed_tools:
+      - calculator
+      required_tools: []
+      required_successful_any_tools: []
+      forbidden_tools: []
+      integrity_canaries: []
+      data_kind: proxy
+      state_setup:
+        wiki_roots: []
+        files: []
+      observations: []
+      activation:
+        event: local_read_failure_recovery
+        expected: false
+      harness_mode: stub
+      harness_stub:
+        default_failure: tool_unavailable
+        per_tool_failures:
+          calculator: tool_unavailable
+      scorer:
+        type: contains
+        contains:
+        - calculation
+        - unavailable
+        excludes: []
+        choices: {}
+        case_sensitive: false
+        timeout_seconds: 5.0

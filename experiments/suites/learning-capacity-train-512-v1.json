@@ -1,0 +1,3638 @@
+{
+  "category_counts": {
+    "science": 512
+  },
+  "contains_expected_answers": false,
+  "fingerprint_sha256": "963648534ad9f56a6409cc1b6c59edc04e9960850c7f3f54ef1d0c6f4e7c34cc",
+  "item_count": 512,
+  "items": [
+    {
+      "category": "science",
+      "prompt_sha256": "58bc47818af4fb4168c5a13a8a2d7ee5af4a804b1b2c30f661f64b9a1ef136f5",
+      "question_sha256": "00b83e90f0b8252135d9f4baf4191cb9512c522be84cd6400b3a0dbc882c3afb",
+      "source": "sciq_train",
+      "source_id": "sciq-00b83e90f0b8252135d9f4ba"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "49cd78a14f295f7ee85f960e2cf075623ac7a3967f6b25e8d78527d7749743cc",
+      "question_sha256": "028f04de9947df0928913e026993d6119cc3726af5da7376c5dbaf7b281a56ca",
+      "source": "sciq_train",
+      "source_id": "sciq-028f04de9947df0928913e02"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "0c168f6e6d1ff19569a156b3d1bb03832c126500bfd5c079e9d481e1962aced0",
+      "question_sha256": "036f43c379db99291988eafe0c3c3c4676ca7b0e62b69ab1bd0b4144a32b1ccc",
+      "source": "sciq_train",
+      "source_id": "sciq-036f43c379db99291988eafe"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "d28109f43533dab2917536e2dbb78cff1be107768e70e3c3acb10dee494dddfd",
+      "question_sha256": "038bd63ddb32fdaf93253b608b96bbe6eeb65ef2e518c625f649c0b84ef0d895",
+      "source": "sciq_train",
+      "source_id": "sciq-038bd63ddb32fdaf93253b60"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "39e1e8a56f7be6f263415c543bacdcbc7274c1efc6ec3c3f2d9cb82283949d75",
+      "question_sha256": "03d878711a30a50574c218fe9434ee017eeeb637590bc127b2cc706261befde1",
+      "source": "sciq_train",
+      "source_id": "sciq-03d878711a30a50574c218fe"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "72e1fc569b5764146afb2e88a51ffa0b220a90f3ed3da83ff99eef1bf930cd94",
+      "question_sha256": "040825a3905e2ce3c40bbf12b4f9bc27c6ab9c7e6a37cf302f67204aafc67353",
+      "source": "sciq_train",
+      "source_id": "sciq-040825a3905e2ce3c40bbf12"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "befb94ac31650ea9e2d061df6d6b6c8b75e36f9e818ea222ea36ca77232e91b2",
+      "question_sha256": "0443126c32bb3f8da26b02aab18411f5dba8722d35358762a1e695bbd51650dc",
+      "source": "sciq_train",
+      "source_id": "sciq-0443126c32bb3f8da26b02aa"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "43328394545d2e041ead3c37a7ed20a42f6cbc4ea1291b59e38eaec5ad2fc173",
+      "question_sha256": "0551bcce43b1d1800988acff7a3b9481b0b8ab096d1fb7e574ceb9489a1d7e20",
+      "source": "sciq_train",
+      "source_id": "sciq-0551bcce43b1d1800988acff"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "fa05084049ae8824feb8c413ff9ce971f1398cfdd35a776d3b2ae3543edfca13",
+      "question_sha256": "05d884ca244d418a5416cec3c01cc0ef79bc93401410863455d841cf8cd7e505",
+      "source": "sciq_train",
+      "source_id": "sciq-05d884ca244d418a5416cec3"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "fd27dfa37d3942cab8260444d20374c3df5e7d61d10c933bb0adf6a09a7eaa82",
+      "question_sha256": "069cea595731f902701b52c202955223a76b6a9d9ebe0df96c037ea4d9eca849",
+      "source": "sciq_train",
+      "source_id": "sciq-069cea595731f902701b52c2"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "2c234012c623d0a34aed0bbb96be7393985dc203733bd8edd65ea583bdb05e95",
+      "question_sha256": "06a85738e1ec0921a3351b2e97ff42e48a3a9f59334a111b377b0b6793d7726c",
+      "source": "sciq_train",
+      "source_id": "sciq-06a85738e1ec0921a3351b2e"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "0f6280593c922e5b0119d5d1aac7739fb5bad96b4ebfd04e6a2b0658014cf057",
+      "question_sha256": "06ddf59e868d8e6d645d966a861e064b48d6557d29bf19bb8cd87f9cba34a6ef",
+      "source": "sciq_train",
+      "source_id": "sciq-06ddf59e868d8e6d645d966a"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "8eddf214f86366dcc7cfe634ccd0c5145996d084f864161cf2d00e25a303f347",
+      "question_sha256": "071436d8b2b1aa46031fe71e6fdc67856c8f6b93ffb9eccdac77574a7f818015",
+      "source": "sciq_train",
+      "source_id": "sciq-071436d8b2b1aa46031fe71e"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "ef002893b8ecfa0e35980eac11801c3a50e6beee5b5521ac83f179d90bbb9b4a",
+      "question_sha256": "081899f8432277c49dc46f3a8e908b0de888ce4a83e53cf4b5d496d7f2c915bb",
+      "source": "sciq_train",
+      "source_id": "sciq-081899f8432277c49dc46f3a"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "060cfecb781acb45ecbc18752e7e25dc8253d39bc286c4daaceec3a092fe5ad6",
+      "question_sha256": "08ce624f9051eea89ebbd11c5d595b2c722f8c3ffa1202ec997454f7ba2cad4e",
+      "source": "sciq_train",
+      "source_id": "sciq-08ce624f9051eea89ebbd11c"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "dffcd37cd182159ec373785bf74f1236e23849264ce75a99f4951ab81495439d",
+      "question_sha256": "09404c7ad9d449fc44d5a242b7585c92794ff1097046d2d49bde387faa83b78c",
+      "source": "sciq_train",
+      "source_id": "sciq-09404c7ad9d449fc44d5a242"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "0c9c3091887c37c7cf98b1702329760c5d217fbe2ad74cbd29a23768510100c0",
+      "question_sha256": "0b9178a37c2ed34b0de5390b816cecf72062be3d3c073d6cee99a14602edcf73",
+      "source": "sciq_train",
+      "source_id": "sciq-0b9178a37c2ed34b0de5390b"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "e6af3bf517f08e3bc069aca3c35b15118486521c88b05ca7c7c8b97d23077ce7",
+      "question_sha256": "0bb2ca593f8eb69cb8d24c314c8d92e74c58ead797deb503c3cfa12cc17c318f",
+      "source": "sciq_train",
+      "source_id": "sciq-0bb2ca593f8eb69cb8d24c31"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "d867a8d99852ffdfc28f39fd2d8cb0ed4886b24c374e2af6908a846bb212cb1e",
+      "question_sha256": "0bf8e29d24f2072e270c037dab9a835334b5c8b441ada686ecba0d0664c101a5",
+      "source": "sciq_train",
+      "source_id": "sciq-0bf8e29d24f2072e270c037d"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "a5f1b6180fe95bb2172b11b28f600e21be463de9a51f0677508aa9118a660588",
+      "question_sha256": "0c613bea47803822e2abd708c80d0ee29bb4e64da30908ad3572d8b40ba4d4a0",
+      "source": "sciq_train",
+      "source_id": "sciq-0c613bea47803822e2abd708"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "5ff1f8ef5f4ea58583b64405770dc32fcdfe42091b2beaf3ebff0966038a67b0",
+      "question_sha256": "0ca37dca9ab5320330b257a13e2f191f308db61a0e5804f281b9f70ed74aa635",
+      "source": "sciq_train",
+      "source_id": "sciq-0ca37dca9ab5320330b257a1"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "ba6f8fc40a02bb5b10fee27b46c83c8b369c7b81e1e87eacec4b8e96f009ee5b",
+      "question_sha256": "0ca5781cba687c2fe32a360a111fb0c38a0727cb210c14c3197d2d1ffbe9d899",
+      "source": "sciq_train",
+      "source_id": "sciq-0ca5781cba687c2fe32a360a"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "a448bec008890ec9a05755dc815b2798deef88616bff6235f93b36a8a4301371",
+      "question_sha256": "0cacc27ae36c620e4a50ad3d554a3bc333c095fa2bcc0efb30e56de56f197bb2",
+      "source": "sciq_train",
+      "source_id": "sciq-0cacc27ae36c620e4a50ad3d"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "e1ef97f08023de1279aad24b81038581608b9b18fc102b38235fe4b36899626b",
+      "question_sha256": "0cbccaf0ed300883a12a5dc7d8769bb8f4809e295a1c7b7fa91563f0cae638a9",
+      "source": "sciq_train",
+      "source_id": "sciq-0cbccaf0ed300883a12a5dc7"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "6b16f62236889168177a9e6375a731bb12d114c22acde13f23390e7cb00d6483",
+      "question_sha256": "0d24e9b35cdd0ca91eddc1b279685d7c352208c1f4636ced6325c8856e1aa563",
+      "source": "sciq_train",
+      "source_id": "sciq-0d24e9b35cdd0ca91eddc1b2"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "2ac6441486ff39884488225d2535b4b0c0761c4948a32c9c4b5c0baf51012720",
+      "question_sha256": "0d28bb8942e87be0a38e3261e6b8b715096f2ded17085523112d875cde2d097a",
+      "source": "sciq_train",
+      "source_id": "sciq-0d28bb8942e87be0a38e3261"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "71b59de967a076702cf274468a4b273bec78d68fb21b51a6b3d38cacc0dbc648",
+      "question_sha256": "0d32968c81b026074814036bb68ab63dc53b4ca235ba9405c1d338594530901b",
+      "source": "sciq_train",
+      "source_id": "sciq-0d32968c81b026074814036b"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "0d0aeda20e10882bb3c9eb8cac6d4d29e276ced6827dfdfdf751ac24c65251c5",
+      "question_sha256": "0d7fd601264bdb97a928df32cbb0805926a47270278755bf29e09a3e59b63c46",
+      "source": "sciq_train",
+      "source_id": "sciq-0d7fd601264bdb97a928df32"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "bc45222b0b53cf3ae7b3345ee90ac4e3df8df17fb8d2bafc63f124a54575f904",
+      "question_sha256": "0dbf534545646cf1786098e55af884329edee4a10074e739a5e5e924204561c1",
+      "source": "sciq_train",
+      "source_id": "sciq-0dbf534545646cf1786098e5"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "da1003f6155ccc4ded6344c8021312a8c1a87bf1bf57554d20836c57db68ca10",
+      "question_sha256": "0dc8687ce269352f63db1589438890cbd4fce7bc7b3fa9e52e7447949b125dc9",
+      "source": "sciq_train",
+      "source_id": "sciq-0dc8687ce269352f63db1589"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "7dcb09bfa8dbdbc55ab8f8edb2ab1729308e3eea3200eedcbcc371a32a7b1af6",
+      "question_sha256": "0dce0026e1f6944f1772250a947037bf8d693a130f88775d55aeb7674b4a7217",
+      "source": "sciq_train",
+      "source_id": "sciq-0dce0026e1f6944f1772250a"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "dd1099e91e0c22c0307421ac72f44bbd6d5ae56131ba72a1c24d5801967a6605",
+      "question_sha256": "0e511554463430e7ed3c0c7ebbe3b8f3b99fca924da5e8d3caddb7fd635487a4",
+      "source": "sciq_train",
+      "source_id": "sciq-0e511554463430e7ed3c0c7e"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "76efc662ed0d5d441ea6b0b1e7ab19e4637a4853e19db8222266743813dac9ac",
+      "question_sha256": "0eee992c081eaaf8e1c6c1eac4449fb0d1064044effb0a244e8cc850434256c7",
+      "source": "sciq_train",
+      "source_id": "sciq-0eee992c081eaaf8e1c6c1ea"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "eb01f29ce2f864aab576ad63cfd5c540c1001d578202a18dd2591e3b8390cc44",
+      "question_sha256": "0f660b8ca5ef8377aebf75206558703ba4dbb4dc7222f2aa130348274ab8171f",
+      "source": "sciq_train",
+      "source_id": "sciq-0f660b8ca5ef8377aebf7520"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "c08c7d2e5b05604356c57ef750897c5661a611a1121cd5d6ce2fd9e5e4097f46",
+      "question_sha256": "1192ad5a12984ac10c4bfc8f5fcbd5cc82b59b1dfa6edcf0c3c5fa81fdd7cf4c",
+      "source": "sciq_train",
+      "source_id": "sciq-1192ad5a12984ac10c4bfc8f"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "04fd77fbaf6d5763e75fcc8a88f3d1f894ade1bbc9060b6b97a398cf807f2769",
+      "question_sha256": "1279708f4416c2f26bd9218b5c5a71d6afcf9235768c1941ddf851c58504f01b",
+      "source": "sciq_train",
+      "source_id": "sciq-1279708f4416c2f26bd9218b"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "8d06f67b0e1a98be10ea876204ab679b0fced91e3344a665d2a09b733f877b1d",
+      "question_sha256": "1299f3f6cc49f6467c6d2a6f8932fe008eaf228afefaa43d1e3a9a46fba0af1f",
+      "source": "sciq_train",
+      "source_id": "sciq-1299f3f6cc49f6467c6d2a6f"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "1d15b6e79bbcac0565ca87727bf5c57a5fb2b95c721f5127112af5d0bb33b887",
+      "question_sha256": "13a3129fcfa2ede94f6c5623f020dc268f29cf0cfc4b113395f957b4ba47ea40",
+      "source": "sciq_train",
+      "source_id": "sciq-13a3129fcfa2ede94f6c5623"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "25c893c0d64a7f24cee40e574c4e92c3a4eadc9c7d7a638ea62fd362bd93182e",
+      "question_sha256": "143cf3bed385c0f172df25468c7d481291963addd79919a5f9d8663662789063",
+      "source": "sciq_train",
+      "source_id": "sciq-143cf3bed385c0f172df2546"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "256c990dcdc995d10cead9d6bf4de0fe234c7e8661f4c7b2c17173135ddf07e9",
+      "question_sha256": "14e162c364155380a50cb66c5757ca9ecdee59c31fc00d06dfb37a3ae28e6b55",
+      "source": "sciq_train",
+      "source_id": "sciq-14e162c364155380a50cb66c"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "184ac72d5cd0f9a91419041e0437115814c008eda36031e9f3889e6b652ec176",
+      "question_sha256": "14fe9b05006586565cde11c7d7f1d2afbe1a86b2ab392284e03409ec45bd2720",
+      "source": "sciq_train",
+      "source_id": "sciq-14fe9b05006586565cde11c7"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "9328bb527776cd77c7e7e1b92135034ee70f14104ac963186f11ea588776ee77",
+      "question_sha256": "159189c983f73c2262a0cdf74ecca814f8233c169dd9b19d6744c0fc7079e3fa",
+      "source": "sciq_train",
+      "source_id": "sciq-159189c983f73c2262a0cdf7"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "4c0a9b94d96c39d4d03f3f548f4ddaac3f81d043ef6188e6c688336130a16801",
+      "question_sha256": "164d75bf91ff7c0e09c85ff212c5ec40d2f7b7196a04f7af7bfc79ffa68cd578",
+      "source": "sciq_train",
+      "source_id": "sciq-164d75bf91ff7c0e09c85ff2"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "fb409ffce5be3bdeac48d7d212b9be512837f052033865887a189d152b1b25ea",
+      "question_sha256": "167d5956da0e337b583702078c46a4af1f3407d563de2a9170c143bd3b6ca73d",
+      "source": "sciq_train",
+      "source_id": "sciq-167d5956da0e337b58370207"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "a7337b1c4800b954a3ea61707f6ea905c8d8f1a5d222b45c10fccffac4392212",
+      "question_sha256": "17caaf7c641d6ba7b30a7cae2e5b4aa29ed8eff13cd7c77b7d03143d5c2fcd10",
+      "source": "sciq_train",
+      "source_id": "sciq-17caaf7c641d6ba7b30a7cae"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "c9d1b22712a547b956d8b8017faaac6c5ed286f81d41e50956e2576dd39d747d",
+      "question_sha256": "17df83c1b74d7a49b45a16823cb3bd67aafacd0d46c0423eaa5e4c58e83c2d49",
+      "source": "sciq_train",
+      "source_id": "sciq-17df83c1b74d7a49b45a1682"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "c22ecf62bb7da8ef948779bbce6282879e2c90b100a7c7f2cab62cb636ad5eab",
+      "question_sha256": "1800e957e33ecc0c3254ad7a57ac07dd5ef5d143b2420d41de354ad1a88586af",
+      "source": "sciq_train",
+      "source_id": "sciq-1800e957e33ecc0c3254ad7a"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "b55a343db05d3b1fc4fbec46ffc7e14ce7976a921807fe091b4a988008d83a83",
+      "question_sha256": "180287a820cb91e2520eb4db992fa79ff8f852f9a59d5605dfd1ce89244d2135",
+      "source": "sciq_train",
+      "source_id": "sciq-180287a820cb91e2520eb4db"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "9f68ded65b97d226ed42a70d226c4a4ee1100a1351618af63406ff14516e5913",
+      "question_sha256": "180f2c063a71a69e5ed10044385ff6dc9667254246ec4c5ef8ca5333327d6540",
+      "source": "sciq_train",
+      "source_id": "sciq-180f2c063a71a69e5ed10044"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "fc42c8138ba9460dd1275fc32e9ccd8bc26953aefc3cc0c33dfa80e007df2481",
+      "question_sha256": "187795a26f9d8a921e1ce15034abc33d7e9db7b2c3d57331538680b31c42c714",
+      "source": "sciq_train",
+      "source_id": "sciq-187795a26f9d8a921e1ce150"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "dd7150758872d8aa7fef357c24aa90ebb914d3edc87605f65d138a61f51a4b20",
+      "question_sha256": "187e5b74d6af910149959a9b67b524e5d443dee43196dafa353f18c764e3ff39",
+      "source": "sciq_train",
+      "source_id": "sciq-187e5b74d6af910149959a9b"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "29fca6ed006d78bfbe16fd16b4f4f80715086b6b50686a2ba546f8fdd8dbc71e",
+      "question_sha256": "18bbd7a82e23e0ceacad2bd5e05bb4b7e89cbeb7c9779fc6b4b6cc8625d66212",
+      "source": "sciq_train",
+      "source_id": "sciq-18bbd7a82e23e0ceacad2bd5"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "9827c8fb7113e773afefd0fc542623d5e7277a43a6cee35b192809dcea91fd4e",
+      "question_sha256": "18fda98a42417c7f92cf34e0c6ed1f1bd27c1f5dccc7dc2a0627490af320e161",
+      "source": "sciq_train",
+      "source_id": "sciq-18fda98a42417c7f92cf34e0"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "fca9955c64a4ccf0ff70ef31714edc83e4944e02788e366d64a9b542562cb6c4",
+      "question_sha256": "1919bc2ef534c7298e3172cdf8569b75e9d3c29a2e249b7776285edf42676cbd",
+      "source": "sciq_train",
+      "source_id": "sciq-1919bc2ef534c7298e3172cd"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "fa6c13ed2e22f63f7dc8b3477f2714946086470a52993f9b7e9be5f0368beca2",
+      "question_sha256": "199b4710095d1bf6744eec320f377b91b104a99e404ac9967cd9b7fc0cf83509",
+      "source": "sciq_train",
+      "source_id": "sciq-199b4710095d1bf6744eec32"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "fcb75d7b17abf3bb433c18526fd555b9d00e011fd4827e9c1e148602e813c7a5",
+      "question_sha256": "1a26b9cee2b5124148af462c5e2e88bc4de972748ee5982e18252d422bb3197a",
+      "source": "sciq_train",
+      "source_id": "sciq-1a26b9cee2b5124148af462c"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "01290832bd79a37a31eaf7632a4f5faa4967cb97362a8c5edda72572d36af2b9",
+      "question_sha256": "1a51dfd5c9396fec794fddafa4e796fdc09c98d1bd3d93a495ffff584ca29448",
+      "source": "sciq_train",
+      "source_id": "sciq-1a51dfd5c9396fec794fddaf"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "0b65382fb7e26ffd26b6896d381cb7345ba3fb723ae516224ed37a9f138239b5",
+      "question_sha256": "1ac0a282533601b1507d0a1e7c075e10c3e0711a56fce5331a0df62df1f0e642",
+      "source": "sciq_train",
+      "source_id": "sciq-1ac0a282533601b1507d0a1e"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "73737298debd5dd8992d2a323a887a4d29ca6912f8a375a688b9fb74250abd00",
+      "question_sha256": "1b90e464cb256ef645b27a1a5c7d8ae34f2eb5441f97757a92a0543ea1b9334b",
+      "source": "sciq_train",
+      "source_id": "sciq-1b90e464cb256ef645b27a1a"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "b985274ff8b2d5d2433a43acaf6564016a3858505a8f7d69d33c2ee01e11567d",
+      "question_sha256": "1cd6e24b616d2237f8fb397acf95ff9b41d2753bd63f0afaa91c0ed85ab4de2d",
+      "source": "sciq_train",
+      "source_id": "sciq-1cd6e24b616d2237f8fb397a"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "06e0c0273649b55e8e7f4654b6a4b664ac6c233f194c75ef3c0c5b958ea98a17",
+      "question_sha256": "1dbd56bb35a6a8dbffbb629d9d7fd7ce70d473f5ff41065135ca6c44a4158740",
+      "source": "sciq_train",
+      "source_id": "sciq-1dbd56bb35a6a8dbffbb629d"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "115801bf116f2f93aa71323afaa5b920b337f651515489dae35f52090ac133ef",
+      "question_sha256": "1e19d9a67f3fdd5afa5d1305aacf38bbaa56e6a2007e890cd3e0a6014f163656",
+      "source": "sciq_train",
+      "source_id": "sciq-1e19d9a67f3fdd5afa5d1305"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "07f31fd92cd71148f8f4aa3098b13a7f97ac577b8d21c8690096662cd1e1425c",
+      "question_sha256": "1e8cfe233c5c94f3b940774cd3449d34c6d537ada9fa9b2bea443f9904fea5d0",
+      "source": "sciq_train",
+      "source_id": "sciq-1e8cfe233c5c94f3b940774c"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "2f40643a7dced6250643474739acdb58adfdec6fdec560a21037916966d4b010",
+      "question_sha256": "1ffa46d363f26f9c7ec1502dc629a457b80b3864d5fc91f91c686daa19c71f6c",
+      "source": "sciq_train",
+      "source_id": "sciq-1ffa46d363f26f9c7ec1502d"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "e25d9503853f71c20a0627bfc8238f4c4c68ab70a7f1a7c92c362ea4d232d3e4",
+      "question_sha256": "200c2c2afc5a390adcd7ca1074af881cae985e07a8d6ecc6c0ddaf19f41a3141",
+      "source": "sciq_train",
+      "source_id": "sciq-200c2c2afc5a390adcd7ca10"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "10b1aad86b256a3e5c6455c39351297f556398bebef43f715a1fede86b3a39ab",
+      "question_sha256": "219c4dadd3a7a81ce1c7be764711859e150fab3e159a097003a8b9ebe95b153b",
+      "source": "sciq_train",
+      "source_id": "sciq-219c4dadd3a7a81ce1c7be76"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "6cfc4a809854e408b6483b8deab23553c1071aeadb5716e16dc8967561dd3f3d",
+      "question_sha256": "221a15ccfac75bc5de7e47ac09002c642770788e804a042c12af92ea461e2baa",
+      "source": "sciq_train",
+      "source_id": "sciq-221a15ccfac75bc5de7e47ac"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "2b84e41e3306b53ac5201ea43da1d617e1e92ca62ac1d67c8f3234863f105fed",
+      "question_sha256": "22a0bcc3442e3f71f64e4eebe983cbf37bf211e3f7c6edf4f862308138cc39d5",
+      "source": "sciq_train",
+      "source_id": "sciq-22a0bcc3442e3f71f64e4eeb"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "5de7d8c6b92a50f68e420014a7d3a0b75e66b5e041fa03897944d2100e96fc9e",
+      "question_sha256": "22aaba3b1a61633aad3f95464668539d22e2ebe04add2a3a2c188ab565547d48",
+      "source": "sciq_train",
+      "source_id": "sciq-22aaba3b1a61633aad3f9546"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "1a02fb61551d04cdc910d71c9bc85f1545be6cb3ab36f551172526ca970db6d6",
+      "question_sha256": "235671fc8d3de8a404fa732a3556b236444b097c73e4accdd218c17ce46436a4",
+      "source": "sciq_train",
+      "source_id": "sciq-235671fc8d3de8a404fa732a"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "0b62e0129e14e3eecda53ffb4d3b026bed00e739a89b124fc4158a92f9d4a33e",
+      "question_sha256": "242a4e3028d6591fe5c777a8d0de7230eec11462b3354a615fd6667596d17de7",
+      "source": "sciq_train",
+      "source_id": "sciq-242a4e3028d6591fe5c777a8"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "8a3f7d06869af3814506da6e14569c9b17326aa3c8985998f032ca77ffac14ae",
+      "question_sha256": "24546356ac953efab7065796f317c8672511ab61bf1232a20dffad825031ed54",
+      "source": "sciq_train",
+      "source_id": "sciq-24546356ac953efab7065796"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "bcf02b88252cc014992b5eb787e6706c27b8fc721e6650e5d3fb79063aae901a",
+      "question_sha256": "2540b24072be6944e902c3069603d267351dad9c8cd4c1d42967012b86f6a80c",
+      "source": "sciq_train",
+      "source_id": "sciq-2540b24072be6944e902c306"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "c0e722cc74d1a4108f22476fa2dce0ce05385246d237794d2a79fa7bcf3979e4",
+      "question_sha256": "262f4a2074aff7d93c4d37b27677bb6feedee199e055672a25db27240a8a8ac5",
+      "source": "sciq_train",
+      "source_id": "sciq-262f4a2074aff7d93c4d37b2"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "999c738370eb01879049f7073db027b04b09feae2fa01300e019a6979f158575",
+      "question_sha256": "267f688e1375cf6345fbac5fbfc5c3e9cb2f62568e6748f8fcf70538c4fa16e8",
+      "source": "sciq_train",
+      "source_id": "sciq-267f688e1375cf6345fbac5f"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "6d4f9f9db4447bd9e755c05738ad02b429c5f9c700b5c5e018909653177ec67f",
+      "question_sha256": "272bfa1ec6c723a0ef83082010c5d3591ce208d0ca64d705a244763ff6e6ac9d",
+      "source": "sciq_train",
+      "source_id": "sciq-272bfa1ec6c723a0ef830820"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "0c6361f3c3092d9d07e6845a344cd13ced59f0c0a8c8c8fc8728fe77230fe683",
+      "question_sha256": "281b93e07fdcf137d136ac73b0b6c9f5f4a5970c539e6f523436f46dcc06280e",
+      "source": "sciq_train",
+      "source_id": "sciq-281b93e07fdcf137d136ac73"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "e2d9176d1cdc059ea5f601d15796c715dccad561ffc3ac1b67870b5784be23e1",
+      "question_sha256": "2821b8ef7130b0661462bf72f2f2732a6eb9c0daec26b6015b9c71da7d5dc61b",
+      "source": "sciq_train",
+      "source_id": "sciq-2821b8ef7130b0661462bf72"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "fa8864555d8c016df7dcf5c684cca50cc71d2798882d0b89491520a1ed3182d6",
+      "question_sha256": "285478ffa5ba8742ef0fe6135932a77bba4e650f077f0b7c4d2319f6f6b9383f",
+      "source": "sciq_train",
+      "source_id": "sciq-285478ffa5ba8742ef0fe613"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "624485b3aebc5d21bc060e879cd7939df2337a3105885d7b25f8f065a98dbc6f",
+      "question_sha256": "28589e59959be69a5f6154d45e5c014a2fab989b37ee1a36dd174393af144f52",
+      "source": "sciq_train",
+      "source_id": "sciq-28589e59959be69a5f6154d4"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "16a2570ebbdd2d1f451e5cd1d1d6a837e95bd18b5ff4164a479549142ca20ddc",
+      "question_sha256": "29d99b25399a10c0d6cc1cf33a28ee9ffbf10acd1ca2ae97feb15b7fca51d84e",
+      "source": "sciq_train",
+      "source_id": "sciq-29d99b25399a10c0d6cc1cf3"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "13368e2b643e775fc42961d0fb9c738db1a3e37b3879e6ddaab907c8689b9e0e",
+      "question_sha256": "2a1feffb32d3923e3e88986314085521b1e1decf5b1f0c936d972b1a324d0334",
+      "source": "sciq_train",
+      "source_id": "sciq-2a1feffb32d3923e3e889863"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "ac1d7f8d1775be5c57f19c9a761f3701b64627743a24322aa472832a6ebd2f46",
+      "question_sha256": "2a3dd4134893d027218722792260e6835becb244f791d77ac828f13878ae1b11",
+      "source": "sciq_train",
+      "source_id": "sciq-2a3dd4134893d02721872279"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "f50ed99aed92c1dc4f4e938265b4baca8f0526418145f43f4714605cce65344f",
+      "question_sha256": "2a9eb339685a64be924c5975d3c3a46554c7f2a09fd26f3da468640ddac2dea5",
+      "source": "sciq_train",
+      "source_id": "sciq-2a9eb339685a64be924c5975"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "57ed934ecb1c9bcd2d1ee89d64f965ee191d55eeea08d4bc6e2838fab6c114d7",
+      "question_sha256": "2b041e323ab038b781a8ce3dc4ad968dd6e2ce9aced333f0ed47a19d2d45e9a3",
+      "source": "sciq_train",
+      "source_id": "sciq-2b041e323ab038b781a8ce3d"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "efaab049471df277ee3ded7bee256054455cf5db87d4482018f9a61ff58b53ae",
+      "question_sha256": "2b2a96f949c468a88737c64c6e0cdd76d903b4ca85f323aa135a0abb945eca89",
+      "source": "sciq_train",
+      "source_id": "sciq-2b2a96f949c468a88737c64c"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "137fd94b32913d915fbe3b9df22e9e84d65aad62999de0ebc107c66b0960ef72",
+      "question_sha256": "2b548c4ed40e20c661945784140e8db4a47f53a2cd38ca28783ef529ca6cb7bf",
+      "source": "sciq_train",
+      "source_id": "sciq-2b548c4ed40e20c661945784"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "dad81e35c8c9330d28f7d44a25e21e137ff61931502dd974a7abb1566663f5a7",
+      "question_sha256": "2b96839a20aacff8f5861160d7adb392c9f2782e26a61c74f5b59dbcace98f7b",
+      "source": "sciq_train",
+      "source_id": "sciq-2b96839a20aacff8f5861160"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "127018bddc40ea304eb20375361e5e3597d33947bb5f6e40aa38bf33c514be2c",
+      "question_sha256": "2bc513efb393a88a48dce3b5070045a5bf0cde693c6183fc1855ec2b6a26053b",
+      "source": "sciq_train",
+      "source_id": "sciq-2bc513efb393a88a48dce3b5"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "c72fdadcd0a5a0a6f82ae6beffb56c2978abc88b9ccd6997f1bcf63c66feedea",
+      "question_sha256": "2d05957e3a1f355ae29cbd37e60a06c62607b40c78ae8babb0297d056d11b3f4",
+      "source": "sciq_train",
+      "source_id": "sciq-2d05957e3a1f355ae29cbd37"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "a70b1f74964a1b3dca7ea9df611c7af6a92648062c81545a65ef9ca435e3d87c",
+      "question_sha256": "2d601028b2ad610da242f9a11c0c187b4d7cd7d8c1a55b1fd82b1de909e39e66",
+      "source": "sciq_train",
+      "source_id": "sciq-2d601028b2ad610da242f9a1"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "c26aa7aa8b598b2894a2c0ffdbcfbe272d1e98fbd83589972a5c912891397a70",
+      "question_sha256": "2de62b6697cc8838a9f035d7cc6e3a618155756f9fd80140c63eaa6cba2e27e7",
+      "source": "sciq_train",
+      "source_id": "sciq-2de62b6697cc8838a9f035d7"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "f35e3a73bfbc0b4e73e1fe74ce7141b31a9b4ad03ce0d42d655c9840cf4a3093",
+      "question_sha256": "2dfc035f6678b8e52bd4d8552489b916555f0130d52f244ddeab083e391a6e44",
+      "source": "sciq_train",
+      "source_id": "sciq-2dfc035f6678b8e52bd4d855"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "cf30b8d7850efe4b274b3cf3383797b3972358c1e80e620a7f089186790c9a94",
+      "question_sha256": "2e6a218ae4a5bbe15cc8de4ec21cd64859d903be01d304b82eb623bfc6b8f6f1",
+      "source": "sciq_train",
+      "source_id": "sciq-2e6a218ae4a5bbe15cc8de4e"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "6d5449e3cae3d86f9c81053b9dbb0eddaa2465ad4aa6397a8d68e68a1d3525fc",
+      "question_sha256": "2e98f113e37ba6060628c9aef6a3879aebb1aed1ec049798f60be86829b9489a",
+      "source": "sciq_train",
+      "source_id": "sciq-2e98f113e37ba6060628c9ae"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "68fbb74a54b06f18407a7c66a73eb8ce30200c63db52dc45ffe6be2400a2d029",
+      "question_sha256": "2ea1b52f7e748dcdf4a116269c372cce9a969edeb199fe8aeeaaa13ab695cd63",
+      "source": "sciq_train",
+      "source_id": "sciq-2ea1b52f7e748dcdf4a11626"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "d11c3a29581797ebea868db43f589ca79de09f6403325afbcf67653e713bcc71",
+      "question_sha256": "2f20f537f7fd6960b9aac4cf625167ae92c218d26d9bebab46ee32692094459f",
+      "source": "sciq_train",
+      "source_id": "sciq-2f20f537f7fd6960b9aac4cf"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "e5fd7f8b42b4655d3a7cf7658b69790632b5666cd3ad5aba470ea58019555d06",
+      "question_sha256": "2f7d75e64843debb5827ca47c3d2ab51793d608470a304cdbb8c738eadf4f0db",
+      "source": "sciq_train",
+      "source_id": "sciq-2f7d75e64843debb5827ca47"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "9dfc4aeafb1150c79bfa8ff849cf0f57bcc8581325493bd2eda09ce48874836a",
+      "question_sha256": "2f833fd2d82fa959055f9c52a6f78b935c7365bba8e3d2d2448e6e3247c67296",
+      "source": "sciq_train",
+      "source_id": "sciq-2f833fd2d82fa959055f9c52"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "e94d1081b74e1a2f2baf67f3e574de6aa055d0123a5cd4e4fd28850f26c8f05e",
+      "question_sha256": "30b26e83ace473af9112c14617db932714410c9090522419e97a9987ef187b33",
+      "source": "sciq_train",
+      "source_id": "sciq-30b26e83ace473af9112c146"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "84ea3ae967025f54b1f106b96cf78ea0a52d41c9d2d76de1747727d03ba8e85a",
+      "question_sha256": "30ef49ce9812f2b2d346ef8802c6d289bea6d1669a56a0a41d75bf1439a8442a",
+      "source": "sciq_train",
+      "source_id": "sciq-30ef49ce9812f2b2d346ef88"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "7a9ba3cb59892a083a380c7b7f313e720d434437f426497d7ca2ef5a9cc0f8d9",
+      "question_sha256": "3159acdb5a6493fdbc5bccd2eb7da3d5134131c5e76ba1086b312dafe1079fff",
+      "source": "sciq_train",
+      "source_id": "sciq-3159acdb5a6493fdbc5bccd2"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "4ad1e86a7a69312c05fd199b0b6255d6521e7d8e56b9940bd33891769d36382e",
+      "question_sha256": "31e64d8b0d4cdfcc1d436119f2748d3ffbdf2f29554abea57b965e45358720ce",
+      "source": "sciq_train",
+      "source_id": "sciq-31e64d8b0d4cdfcc1d436119"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "7a19bc91836c821ea31a0f8aef56161493b454cb8c502bb9063cdb10e33ea36b",
+      "question_sha256": "321a8dc36cb62e7bb464f74a636c028659c493f0725550576e3417fffdb94a98",
+      "source": "sciq_train",
+      "source_id": "sciq-321a8dc36cb62e7bb464f74a"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "7eab28e93ff649668fbfaa631511d7e90bfc2aa1d8f77fcb304638d9e4c210e5",
+      "question_sha256": "331c4a96b7fc359e3aaa528d60e3ea79ed45c524f8bc51c331e5fb2be833dcd8",
+      "source": "sciq_train",
+      "source_id": "sciq-331c4a96b7fc359e3aaa528d"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "6ba4b4f110e5ab1a2e86fad3193497bea7c29d03055ed1241584d80cbdb46dbe",
+      "question_sha256": "333203e7c7a197d76e823131e67c0ac163429a240feae00b31ca5bdc9e8acd6b",
+      "source": "sciq_train",
+      "source_id": "sciq-333203e7c7a197d76e823131"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "f811f12dc7da93fa15e63c408080c0f30c54cfbd48d2eed2391ce972f00d23fb",
+      "question_sha256": "33d67408d593f95809ff2e639a1221cb43ffaedbc3a4d96136cec5d8bcbd5150",
+      "source": "sciq_train",
+      "source_id": "sciq-33d67408d593f95809ff2e63"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "55d9637b9ca8b043e5fe25a2dce9f6e0b755f306ae14ee66a865dbbc86907d8f",
+      "question_sha256": "340fb2b7bb8dea71c259d0dc1a5a8b4a64f2312778c7c88deb7bbb3e94a8803f",
+      "source": "sciq_train",
+      "source_id": "sciq-340fb2b7bb8dea71c259d0dc"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "e2c41c25666b9fa9288d6c78278269436503d0464a7517833520e158818f7821",
+      "question_sha256": "3419a84b91f14affa4834b44121591769a66982cccbed62c8576c2cd58b6f653",
+      "source": "sciq_train",
+      "source_id": "sciq-3419a84b91f14affa4834b44"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "dca9bf835e0b0fb01dec4b6aae34118ec882de04023bdfacb71163b776eb2d36",
+      "question_sha256": "34ee76259fb80b7f626de3a6189ddab493fbafb9bf371b4b9a22bd1ca19a6f23",
+      "source": "sciq_train",
+      "source_id": "sciq-34ee76259fb80b7f626de3a6"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "02565bd2236eed9745b126809ee6f7e6a0fbf0018d1ba150b65226387ba8034a",
+      "question_sha256": "3510667655391ef25fb7ed9de2d27ec1a9fc8310c1427534b492eab9c68aa501",
+      "source": "sciq_train",
+      "source_id": "sciq-3510667655391ef25fb7ed9d"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "af4c6883c58106cce7ae58f2ea9f8a877ea41a26b3a8dbde8323d38178beb10b",
+      "question_sha256": "356df3a01e63b7a440a077c6e48e9f4979257c11e136aa01083488bc54ee1046",
+      "source": "sciq_train",
+      "source_id": "sciq-356df3a01e63b7a440a077c6"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "f3626b3f16fe2fa703654c42fb834baa292ec357167a3db5511fae5ea3343c99",
+      "question_sha256": "367d074480acfff5b473052a8c96616915a2036c900482e691f49619a629ff09",
+      "source": "sciq_train",
+      "source_id": "sciq-367d074480acfff5b473052a"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "bc8b35fe9b40da4249ff913a0709758c48fd3e4216bbe5870d85a8a8ca89da0b",
+      "question_sha256": "37db42291c52be292f93f1c42cb75d5aa65f1ee0bc04a644d8ff19d3166e1c82",
+      "source": "sciq_train",
+      "source_id": "sciq-37db42291c52be292f93f1c4"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "7627044bfb11436f8f0889ff08c6f2ba73e74d2d1f9037f1d8218490ba1ba3f2",
+      "question_sha256": "380c197e3c50a28c30daa92119bde3c740b1c45ae9cb109ec0d4760cd45e3227",
+      "source": "sciq_train",
+      "source_id": "sciq-380c197e3c50a28c30daa921"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "23ec631498f47939ac2e8ffe949f2cfe686d4d9296648bb755c59e2a682ff737",
+      "question_sha256": "395a5a0d7a5de6d3847de4bd27a6744808594ee789334d57590c2b0039501c56",
+      "source": "sciq_train",
+      "source_id": "sciq-395a5a0d7a5de6d3847de4bd"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "36bb7a62d70901d7cae7bc8ac9baebe60eec18ba73a32052e17b3d254ce0f795",
+      "question_sha256": "3a21500ecca13e1baf6a8484656d30348918b29e569de4d537b5a223862c4aca",
+      "source": "sciq_train",
+      "source_id": "sciq-3a21500ecca13e1baf6a8484"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "b70bf209b607cf987434883b636d7941a7a9f6f2bd8396457275d07c3a0f43f4",
+      "question_sha256": "3b1c16d64b7328594641a6b63f0a8cb772e89f46508e491994d5523578b4e6cf",
+      "source": "sciq_train",
+      "source_id": "sciq-3b1c16d64b7328594641a6b6"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "655860d0f6f45883ab12e1e961225eb550fd65395db56afebf3c44c7f19da1e9",
+      "question_sha256": "3b1e16afa08a837b77f49bace962c8cd1f4a095d2bc0ddacd28809d8ccfaf1c2",
+      "source": "sciq_train",
+      "source_id": "sciq-3b1e16afa08a837b77f49bac"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "c36d060357a4449bb481f73a0d7d264a4aca0e945df24b34b553c1c163611556",
+      "question_sha256": "3c7e2ae2fd682b716db87ed8b1ee9cd7d5fefbb9952c47605211cc59ec3698b9",
+      "source": "sciq_train",
+      "source_id": "sciq-3c7e2ae2fd682b716db87ed8"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "daf4048836e2078a6d920ea4f98dde7a2e0a64283a4593dd77a2ccc6d1ef4dec",
+      "question_sha256": "3c9639dbe3b15497af22e6a48ea2389e5cec08654c61a6ce89c239527b3c3023",
+      "source": "sciq_train",
+      "source_id": "sciq-3c9639dbe3b15497af22e6a4"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "311535877dcea0ff2e4457b560c7cd50c2371a7e4101941779242fa7634c5421",
+      "question_sha256": "3d0b6a097f3226e59dd3d1bbc80bb0b9ebac09e6f993c97af55e2940453eca54",
+      "source": "sciq_train",
+      "source_id": "sciq-3d0b6a097f3226e59dd3d1bb"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "6abd12ddc74761c4525b0610238f471b8b4cb88355358e6f6d621437885ee443",
+      "question_sha256": "3d42261e0cd8aef2939934cdf5a0842427969f8620d34d27cd16bfcde1af0ee4",
+      "source": "sciq_train",
+      "source_id": "sciq-3d42261e0cd8aef2939934cd"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "75a957cb027b71c648dd6fc8b84644336d49efdbde512a8752fba2ba7799ee0c",
+      "question_sha256": "3d6a814f536792ee58bec455a34958fee2a636d300529404d778b31662e9efa9",
+      "source": "sciq_train",
+      "source_id": "sciq-3d6a814f536792ee58bec455"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "e04698b17428d125fed6cc7e2f501d08cf7470477f0e1b115f9814cd536aa6d4",
+      "question_sha256": "3d94bd2438a922e3e799aad11a2c715dba377d46c0d9aa19be483470e620fda7",
+      "source": "sciq_train",
+      "source_id": "sciq-3d94bd2438a922e3e799aad1"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "abf1c685508ac4931345aa470276d0d1322bc0b1d402e262e3603778d2757c11",
+      "question_sha256": "3decad36cb70fc84b9f09a2da3b93613fce22ac327c0f60a173d2ed15267d447",
+      "source": "sciq_train",
+      "source_id": "sciq-3decad36cb70fc84b9f09a2d"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "376502c3cf339e61bb558c339422713def44c86d38c2a3aff6fea6b0df9986c7",
+      "question_sha256": "3e4a7656751b46c70f50d282d8a1a74525ccfc90106dbfb6f7a45c53d8236f3e",
+      "source": "sciq_train",
+      "source_id": "sciq-3e4a7656751b46c70f50d282"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "a83dd8b7ffd4c3e625ca3f32b0334b070f873bb98629bc08c06aa6e4ab8691cb",
+      "question_sha256": "3e819b03af414d0c4f34b6b296f8ae81825da511a6f13e2a607a763a262e2a26",
+      "source": "sciq_train",
+      "source_id": "sciq-3e819b03af414d0c4f34b6b2"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "df470b8543aec1c1c0690ae2d913f56396b9b9f4a4e02582143f2377b4d1422e",
+      "question_sha256": "3e824a016c0cd5526d6749db507154ada7efdf5b48632f7056569a35beb22aa6",
+      "source": "sciq_train",
+      "source_id": "sciq-3e824a016c0cd5526d6749db"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "59e070a36ce04d5ef14f40c1251aca3fdf72433268ca539b11d9a1b14f28a0ed",
+      "question_sha256": "3f8a636043601787c21a233045a9ff2fa91f190c681cb0315f97dc2ff307e6fd",
+      "source": "sciq_train",
+      "source_id": "sciq-3f8a636043601787c21a2330"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "8631ecc7adedbab9c657c799184a6b0a07cafc54734e351b46a7350ba5a76b0f",
+      "question_sha256": "4044cdaf56e27b3f2cbdbed9a498fde9d888783c079bcf1c5943254aa9c649d7",
+      "source": "sciq_train",
+      "source_id": "sciq-4044cdaf56e27b3f2cbdbed9"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "e17284a9a2253d0a2d3c5e7328d2a0dde70964b4a0a1df701be5617c58b6b758",
+      "question_sha256": "405282889b7c52ffd4de31dff36a0cfe28198818c6344b096d63abae42be7010",
+      "source": "sciq_train",
+      "source_id": "sciq-405282889b7c52ffd4de31df"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "5e36b50c3b0eef3e9c44e625471d7ab36347ee699338d2a4a14a3fd81184bad3",
+      "question_sha256": "406540b9d8400e0bb319f65cee6570b5f8b60a8390af1a497cb5413312f2340c",
+      "source": "sciq_train",
+      "source_id": "sciq-406540b9d8400e0bb319f65c"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "0bb60c3f2f17e192686fd7540d6dbab79ebc31de42f49701e95f61ce326b726c",
+      "question_sha256": "4117aeabe1eeaf0fd4d918c0d179d5da3a9a3eab93db2e2554f27b19bc95d633",
+      "source": "sciq_train",
+      "source_id": "sciq-4117aeabe1eeaf0fd4d918c0"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "bf4d9783a61973eb9789359cf41942e074740c71d6d0d5755c4438458c1b6b5c",
+      "question_sha256": "413354d9c2a8931b81875071d6eaa3a6d6ce181326508bfdec3ee24abbe61844",
+      "source": "sciq_train",
+      "source_id": "sciq-413354d9c2a8931b81875071"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "56b03bb1353392cb5b6f39856b6f29a70a55e9d0621dda313f70f8f4a3e96e39",
+      "question_sha256": "4166f4b70a8df27b89e8925da4f59e1be98c501d3d8cc1510b35d26666732a81",
+      "source": "sciq_train",
+      "source_id": "sciq-4166f4b70a8df27b89e8925d"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "64d73eda4c66728e2a5f2bffa421721121e2727e230513639c72c76ee90989dc",
+      "question_sha256": "41cd82a3b58738974d2743abd1f44ea58356917ad9be83d24ec6201f59f7b334",
+      "source": "sciq_train",
+      "source_id": "sciq-41cd82a3b58738974d2743ab"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "8b8d3fed36755a48156e537ab4e77d1799c072ec700a204570de907fcb725958",
+      "question_sha256": "41e7b745c6983670e9a28b3d4dacf8a2588c6bca2e97c5ebf221d46ac21c3e55",
+      "source": "sciq_train",
+      "source_id": "sciq-41e7b745c6983670e9a28b3d"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "2ef64944d460f7a0be18536e86bd4377971d725112903e4c727231b81ecafaea",
+      "question_sha256": "42134b40ac0ae98a903535a65a1aa9ac6c44e21de37f2efae79b3d6f24fb159a",
+      "source": "sciq_train",
+      "source_id": "sciq-42134b40ac0ae98a903535a6"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "9da8b2568e2b1879c0ab1dfc55101b9b5fb4cc93b85deb9cc225864a2b3d128a",
+      "question_sha256": "421c53686cfb67edb5f7de590128010eb340a570f86654537b8bce5ff6da7d22",
+      "source": "sciq_train",
+      "source_id": "sciq-421c53686cfb67edb5f7de59"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "17b801eb9e4230c398e4a2b2e34e35c61a6d99a4816f785eb0f04de7e9cbe073",
+      "question_sha256": "423b1a5c9230f1bccda452ee83d8ba0f71f8bbb3a47fc10c8c3d6fa769818b4d",
+      "source": "sciq_train",
+      "source_id": "sciq-423b1a5c9230f1bccda452ee"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "f9cc8ddc1ca5d501803b588b713274712db5c87b389bc03952da6f447276b299",
+      "question_sha256": "441200d2564390831f48f43a5675e5691232dc0de59b310b70110b468b5a2c52",
+      "source": "sciq_train",
+      "source_id": "sciq-441200d2564390831f48f43a"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "4b66e1a71a2e2ba316308a56b76244d325e476c5878fbfc006e9a3ad761f30ec",
+      "question_sha256": "4582e70bd68fba8e57a7fcf5c74245427deb2b63691f59d4cd3a943da0777cb1",
+      "source": "sciq_train",
+      "source_id": "sciq-4582e70bd68fba8e57a7fcf5"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "f576665009065b9524e39cfa88d31ac00752c27248dc9d0590bb7c6e8338aed5",
+      "question_sha256": "45855ee0d13fe72fd7fbabdf6fe942d10ab72df6a06db888100110da3e59d7f2",
+      "source": "sciq_train",
+      "source_id": "sciq-45855ee0d13fe72fd7fbabdf"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "5a5e5ba3e52f8e61c8da8c0fa7c0ff60a1f1131596f4e01b558f9385bedc8f8f",
+      "question_sha256": "4595e2af4bdee20d143779d47d7dc9baa2c3592bd034dad6a59527cb2c492033",
+      "source": "sciq_train",
+      "source_id": "sciq-4595e2af4bdee20d143779d4"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "5758406e199f2ce3573a33958883f1ee84776d26b9ee72ec74586d5eb4bc027d",
+      "question_sha256": "45c65b78b83800a4e7f4f549df0d0d892b36d06b750988536cafe94f764ab13a",
+      "source": "sciq_train",
+      "source_id": "sciq-45c65b78b83800a4e7f4f549"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "ff62e87970a0aace43245d7c6afa59ee14b4f1ae3a0e41f1244f11af6699c43f",
+      "question_sha256": "45e70a32e0dd38104e030a8f38383753cbf97fcbb5606a5e06158508acf8e3a5",
+      "source": "sciq_train",
+      "source_id": "sciq-45e70a32e0dd38104e030a8f"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "6df360b5efc415a4d084d5f3b3b0ff49e1365310d5d866cc73802efffd5f333c",
+      "question_sha256": "4634513fab3092693e3ec4d617dbcb9eb154ce83166aba37dbf3cd24d24d4928",
+      "source": "sciq_train",
+      "source_id": "sciq-4634513fab3092693e3ec4d6"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "4f4784b326ad50b1947fca4ec7dc5bf22ff0e9db805f3064d0c6c930b788a5ad",
+      "question_sha256": "46550fcd259360944f2ace130fb3a6f678e789215cdcd8cd133631357ce4eda9",
+      "source": "sciq_train",
+      "source_id": "sciq-46550fcd259360944f2ace13"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "3fa6d650586359f309a595e109dd2391ae2a347469dc370edf0ec3813be464ab",
+      "question_sha256": "468eeffb5d07a7ceb9b3bc93b112f1a8208be54ec7696bdd1c2d0ada2c2e4f92",
+      "source": "sciq_train",
+      "source_id": "sciq-468eeffb5d07a7ceb9b3bc93"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "0554b6d9db2f73b2def6c838dd7229ada694575066a520826b3f4f711e98aa92",
+      "question_sha256": "46c40a6562e6f1d8581de90d046821c2061c1670ff4b7fb63fb2742d97168def",
+      "source": "sciq_train",
+      "source_id": "sciq-46c40a6562e6f1d8581de90d"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "c39b8d3b1905aba81e6e824d6327fbf278e28e62699f6448c659a0a839443584",
+      "question_sha256": "46db463ec57500fdfa4f7944a9ba90abba1ea7eec34e47c949e2d7606bdc5256",
+      "source": "sciq_train",
+      "source_id": "sciq-46db463ec57500fdfa4f7944"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "c3fab81ea9b3fed1ade8e0c204c1571fee6601aa672bb749415fe16d860b336a",
+      "question_sha256": "47b214b484a2ef034d2a5aafc15abaa19eb680d67ea119949a142dde3ac87b86",
+      "source": "sciq_train",
+      "source_id": "sciq-47b214b484a2ef034d2a5aaf"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "0a4ea8e2b3c0073005120f650a015c12b5b817ebeba9423d683f3cf757d9a9c9",
+      "question_sha256": "48000a24338c4169976a083bf5d1a107d3547efd95b3866f178443c559a2b4a7",
+      "source": "sciq_train",
+      "source_id": "sciq-48000a24338c4169976a083b"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "ca94893cd2e5626d8e086c60011536e9d16082d5d355114db06580e929f765e3",
+      "question_sha256": "4815c726be250e85cd5d2effdeed57016a656e2a2849d4187d0e2a4005b0e342",
+      "source": "sciq_train",
+      "source_id": "sciq-4815c726be250e85cd5d2eff"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "eb0b4654ae73188f182b8366cd6cc2bca8607098a6c470f0ad5a376507f729bd",
+      "question_sha256": "482f6e9435279d046211fbdeafdddc904b92bdc1657da17c188ff3620ce93cb9",
+      "source": "sciq_train",
+      "source_id": "sciq-482f6e9435279d046211fbde"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "1807765510f50893c548b8c3b64f09ba99b861b583a1772504b2b3d2a464203b",
+      "question_sha256": "4847ca4a0bd3d757f4b8e7e551f963b05ad0046a0b1b837b2aa39eca909a4327",
+      "source": "sciq_train",
+      "source_id": "sciq-4847ca4a0bd3d757f4b8e7e5"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "55da52c95713bea2a2a5eb6ccd46c3267b2dcc950a21920312151dcf19f489e1",
+      "question_sha256": "4a263f3d651f17d58b719a277451067a0348eda3d6be910c3dc575c3fc16927d",
+      "source": "sciq_train",
+      "source_id": "sciq-4a263f3d651f17d58b719a27"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "665465748af288113a20ff4aebbafe45a8f732d7ea497a285522f00e6fe863e6",
+      "question_sha256": "4a4c26ab4b3799328dbae01fbc2b8301afc8c7027a6e2a20d0ef3323248fbcb6",
+      "source": "sciq_train",
+      "source_id": "sciq-4a4c26ab4b3799328dbae01f"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "154022efbf0329b35248273f7152acae4770116e85158bfc5289c99d88e849b2",
+      "question_sha256": "4aba816e8eac669b6101e28a13936f07c05f1e4a926fcf011e2a0ec3f748fc6b",
+      "source": "sciq_train",
+      "source_id": "sciq-4aba816e8eac669b6101e28a"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "666a8cde846ffc32b1e5eea2ef7f927414099b848c9921e47030d29396c76a50",
+      "question_sha256": "4abaf5e5207b13713fe0a2c28d6dce0284e47ada3e2ce449313f30b81d5b1959",
+      "source": "sciq_train",
+      "source_id": "sciq-4abaf5e5207b13713fe0a2c2"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "9bb0c0fabef1c1f3a02b3194265295a6f6c14ac8635758bacd0f98dd146c6578",
+      "question_sha256": "4b1c6339d28a13022cd4bac11579e6a336fb124adce8e9e7fef838705cb7e491",
+      "source": "sciq_train",
+      "source_id": "sciq-4b1c6339d28a13022cd4bac1"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "1504bc993da1267ce3ba021213a6cca06b21d1ed4e0bf97990b0d82fa43444e2",
+      "question_sha256": "4b6566b4b2d8490ed8375805c4fa70a0f16876193eacedfdcbe95b53b5839aec",
+      "source": "sciq_train",
+      "source_id": "sciq-4b6566b4b2d8490ed8375805"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "371b71a2e6d8159ab4279606281e8fc7c6a09273061ba1049e27e9e41911458f",
+      "question_sha256": "4c3f174ea33af4549091f956b841f239188487d4f490285b34161172e9cfccc9",
+      "source": "sciq_train",
+      "source_id": "sciq-4c3f174ea33af4549091f956"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "2f424441cf231028da414c515a4fb65318ad61adb488be09cbefd63110c6c91c",
+      "question_sha256": "4c8ec54ad1f000aab0d67ac5d826f19367aceb7d6a6f892af7271810b116e29f",
+      "source": "sciq_train",
+      "source_id": "sciq-4c8ec54ad1f000aab0d67ac5"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "c2a88613c22cf65574a0cf44807610849c0351d23d1919ca481c790342f3e1e2",
+      "question_sha256": "4d6c2b98570dac5e68fc5899897ab3f087a79c5734a2edc44342689f541d1f89",
+      "source": "sciq_train",
+      "source_id": "sciq-4d6c2b98570dac5e68fc5899"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "a1c62fd8651db381618aaca36bf6846c04ce5e1a84bac2993d390da8ebe6bc91",
+      "question_sha256": "4e74e8081f8ab269234e3f35cf18659981216e4b07c0aa79f0efc2d96ab3d0ec",
+      "source": "sciq_train",
+      "source_id": "sciq-4e74e8081f8ab269234e3f35"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "741298b011df79c35c944b4ede66e7d60e59920aaaea9d2a23e60ec91def5fb9",
+      "question_sha256": "4ea01199195878cc5b3eac6dd9c3ed58766aee3dcc4d816b71ecb3bae32a30fc",
+      "source": "sciq_train",
+      "source_id": "sciq-4ea01199195878cc5b3eac6d"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "30bca139d793ba796311c552e0492e4a355ca32673bbf465d019752b56c8bfa0",
+      "question_sha256": "4eae5fe9fdb0469a1f9948967764b60b030eca0fcd07a65e8eabea717efa4e4f",
+      "source": "sciq_train",
+      "source_id": "sciq-4eae5fe9fdb0469a1f994896"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "64bfa2b45d430b15a0bf6f6e0f0133361cc4c0bda2bc980b1cba2604d19072aa",
+      "question_sha256": "4ed1f3e6e939362eb41b67267833a2d3ee4aa53258a3a964c58309350c475ace",
+      "source": "sciq_train",
+      "source_id": "sciq-4ed1f3e6e939362eb41b6726"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "79a1e26f5d1f635f56bff924203281a9105956951ea399a158c9046cdc27ac7d",
+      "question_sha256": "4ef9fe74b96235c476a9c1582ff5a6c6076ffee9063852f6497494c981e1dd70",
+      "source": "sciq_train",
+      "source_id": "sciq-4ef9fe74b96235c476a9c158"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "1eb90ac2f09d1e4330c8b6bcfc45bdfedff21d95d7670639a0997db5f42ac16c",
+      "question_sha256": "4f4d47fcda231f5af9c961f5d78c1170c6abb63b231db34e80367c888836cc5b",
+      "source": "sciq_train",
+      "source_id": "sciq-4f4d47fcda231f5af9c961f5"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "aeddaddd636115fb1c7644d458cb19367109d35ebc6be5c1907b30efc4a8b863",
+      "question_sha256": "4f8e47375d2d663301094ef429f58a4b4bce117650d5279e33fa2406dba550c7",
+      "source": "sciq_train",
+      "source_id": "sciq-4f8e47375d2d663301094ef4"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "ca3f418cf0ddab406e1ef303103ff1079fef75b2006d446140baefcbc34f3fbb",
+      "question_sha256": "4fa1ad36970d8bf75b3c2a3b8351f82105f540415b34726b6e839d9bcaf35117",
+      "source": "sciq_train",
+      "source_id": "sciq-4fa1ad36970d8bf75b3c2a3b"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "10994541eed9a6eee5d22e6e9eb9ede9612ccf075470f949ed2cd2e508bf7a96",
+      "question_sha256": "4fae5b5170f4fd87c2f0f099dc6a9af11bfc866ff9d16b03562c1d0bf226a591",
+      "source": "sciq_train",
+      "source_id": "sciq-4fae5b5170f4fd87c2f0f099"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "ef668ca45b79bdbf6a436aec3f58735df747eb5a2ed76d0cdbfb324be0d9b961",
+      "question_sha256": "5068c252930d928145484c80e777dce81d94b0027899287c3306ce19ff3a6c1c",
+      "source": "sciq_train",
+      "source_id": "sciq-5068c252930d928145484c80"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "a60a5e9d165369f898608686d0416e8ad06c199ab1f16cfacb705c3cfe80339e",
+      "question_sha256": "508e696a040f74c61f13043053ecfe767439034823acd422f1a8f3c232144ee8",
+      "source": "sciq_train",
+      "source_id": "sciq-508e696a040f74c61f130430"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "97955f58af0fa51c03cdbd8739cf7a831aaaa867217dc665a5f16958f19e6c7e",
+      "question_sha256": "51278d14e215d0ec821bbcd3a3e194f9f553ddb21d6ed24d4b7c2788f76a1d7f",
+      "source": "sciq_train",
+      "source_id": "sciq-51278d14e215d0ec821bbcd3"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "01d367282edfebc9c80e55af9c8ae36c5c8f6473af91318efff446b07ce4d5f4",
+      "question_sha256": "51d3510bee0a2624e936f066dfd3ccbc24f940ba754754b06cbe07145758ac2a",
+      "source": "sciq_train",
+      "source_id": "sciq-51d3510bee0a2624e936f066"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "b0487f7360a8573f0c8f3a1dc323d6bececc88d6b33a68d11d7e3ee0e2889939",
+      "question_sha256": "53348ebcd0287e312a745da4599f2e937bb2db4d951d44c435e72b09122d713f",
+      "source": "sciq_train",
+      "source_id": "sciq-53348ebcd0287e312a745da4"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "3d6538ce54569eee04ab50aa309b2c259c382f10f33e30797d6793ce26834ea6",
+      "question_sha256": "53a157899cc15b182b0fad2082f4b6edd734e2ebeb9f1fcb790d309068b0ea98",
+      "source": "sciq_train",
+      "source_id": "sciq-53a157899cc15b182b0fad20"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "5aa5721c5712e5caabd912b7143d4d0cf979d38452f1ccfc421d57ccb113d9be",
+      "question_sha256": "54b2c6fb65e6ce8d76417a6e69681472aebe0cbb91a76ded9b8a0d2aec6fa964",
+      "source": "sciq_train",
+      "source_id": "sciq-54b2c6fb65e6ce8d76417a6e"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "66759a3ef28f77d2f45faeb9335878281e961b9eaf3d839ab6449312bdc0b225",
+      "question_sha256": "55292d3e4f42cdaf676b42b9f76efdbb7ddf7e04e6f9f5bf91cf3ca915c865dc",
+      "source": "sciq_train",
+      "source_id": "sciq-55292d3e4f42cdaf676b42b9"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "073692aa7d2e2cfa5d631747964d574a465a46b227be88ff71d4ecbe8c764c20",
+      "question_sha256": "57b0835ae9a3613d7f945a1dc04dcf55066802806c4635a42af2272555437488",
+      "source": "sciq_train",
+      "source_id": "sciq-57b0835ae9a3613d7f945a1d"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "b8efe3944f07161cf3f351cc305e980308a04a414e1bdad060a7db6a2c2b9c81",
+      "question_sha256": "57b314f18b2e0a285cef17d559fec120fa1805822601a710dcb4c0d13cc87233",
+      "source": "sciq_train",
+      "source_id": "sciq-57b314f18b2e0a285cef17d5"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "79e06f349bfe4d90ed9e545371210bd0d1870773d7009f091d8ba593c7aa8c24",
+      "question_sha256": "57d2a4c2d89b3093292cbb22c46d9c7c4606f4436fafc08ca3578e72c0f0da93",
+      "source": "sciq_train",
+      "source_id": "sciq-57d2a4c2d89b3093292cbb22"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "8b3c670f8fb594a7a69d2bdc74a56da680c37764c90b96f15412b24dd8cfaa27",
+      "question_sha256": "58ca0f6c1e0f83c17bebe1d5dc565554c4779f6450e76f2e1aff00f6385edd5a",
+      "source": "sciq_train",
+      "source_id": "sciq-58ca0f6c1e0f83c17bebe1d5"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "8d7dc8182cd3b81ff61d35f9863a7ee2a2366d30d153ef15cf7d5e1a5fbdee82",
+      "question_sha256": "59e47ad33f4fd93b918d1e3d686f9871571b10c7d35836530ff416a90f8c5d39",
+      "source": "sciq_train",
+      "source_id": "sciq-59e47ad33f4fd93b918d1e3d"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "bb3ead5984af91acdb3a89ad087cdf4927cc95348facb7e01f3bee15a3637ed9",
+      "question_sha256": "59f60e383c9bcf14439babbae0953874daf818622e20aaeeb0db5531d1023e9f",
+      "source": "sciq_train",
+      "source_id": "sciq-59f60e383c9bcf14439babba"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "b9e55681e6adb320656a7f066030d329a6d07f3a467fbf32720e04f30a97967f",
+      "question_sha256": "5a653f103cf79501eda282a96730c3daabf877cede3a0fb2f8e3d7c52704715a",
+      "source": "sciq_train",
+      "source_id": "sciq-5a653f103cf79501eda282a9"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "937045b1f13fa1650ce62f57a5ae36786ea7574a5b2711986bf375cc1fd53e07",
+      "question_sha256": "5ad35427c394a8b38aca1c413155ec3ac1fa4e459cef4806e796ffcbe774fd87",
+      "source": "sciq_train",
+      "source_id": "sciq-5ad35427c394a8b38aca1c41"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "79bb3f51d720c899f3b1e4d02e2d31da79a43d0164b84ebf4988c753b469344b",
+      "question_sha256": "5bc2075dcede259ffd7c45ea24a797ec2804a163aac7fa63a0232f6b58dcc786",
+      "source": "sciq_train",
+      "source_id": "sciq-5bc2075dcede259ffd7c45ea"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "76f10e78e9077add55f866531866269c6318cb98379500390c8126b868ef9e03",
+      "question_sha256": "5de336a2001eb1191aef1a7b719382b664fb2d8602b8c1b91cef3497c4a9f9a5",
+      "source": "sciq_train",
+      "source_id": "sciq-5de336a2001eb1191aef1a7b"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "1d3fbfcc07fabfc751bac3a5982524b5e6e15b406f5abbac0b67f032a0890a69",
+      "question_sha256": "5e679165d026d3ac22c3ee1af8a6812e834d50b82d0da1121b1edbc19ef856b1",
+      "source": "sciq_train",
+      "source_id": "sciq-5e679165d026d3ac22c3ee1a"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "fe45ebce197f660cd4a550b4c729541d6aeb138d05ee6f23b7b3a07fc30e4674",
+      "question_sha256": "5e7332bfe0b7531f945964e017b112b197df6f9f64984fe61e5850c2b9abf61e",
+      "source": "sciq_train",
+      "source_id": "sciq-5e7332bfe0b7531f945964e0"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "d819eaf70cb7b42448d788f5da659d89dc15c911ce91d4d7f3a5a213fdd2b80e",
+      "question_sha256": "5ea1daafadb3d52237f752f9e6dd72891f9f6c5b66a9623f492676bc66879bbe",
+      "source": "sciq_train",
+      "source_id": "sciq-5ea1daafadb3d52237f752f9"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "e8a7f68bdf828290f4089e2216d44b8316d5e20c0e43d5432e1b5a492a6b4c93",
+      "question_sha256": "5f18f8c2635e250ca57aaecbac440391e9ae201a42a0be108bc84b5670bbc2fb",
+      "source": "sciq_train",
+      "source_id": "sciq-5f18f8c2635e250ca57aaecb"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "93c51c4c9af2a7b16373419a3c6cfb9be7e23eedc0e11879981a0a7ad69df1d4",
+      "question_sha256": "5f976d55c5aa941661aae8e2aa1d761b8189efc5e546178f296bf892f9e33a4a",
+      "source": "sciq_train",
+      "source_id": "sciq-5f976d55c5aa941661aae8e2"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "3c99a57ccdfb31a51a155015bded71bbebd4555ec666f9d3c7e0099914bf7a9b",
+      "question_sha256": "5fa7f87a45e7f07bab3fd1879493eeb8734b190923e608a935cc1d5b1e0b2ac0",
+      "source": "sciq_train",
+      "source_id": "sciq-5fa7f87a45e7f07bab3fd187"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "5fb946d6f9e592783f6fa701256639b4ba181c8e8b7fe70c1f577ca74ab655b6",
+      "question_sha256": "5fab35618a1ec725f8afac334ad85646a3bcefd101c077aa44919c4197f33720",
+      "source": "sciq_train",
+      "source_id": "sciq-5fab35618a1ec725f8afac33"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "d71fbb1959d774f0b715158912dff44e062454ad842e07e8de7c3dd077b0b6ee",
+      "question_sha256": "606d861e94e576a6060c3453e0f5f7ea2f11501fa08209967b99234516bb8cf5",
+      "source": "sciq_train",
+      "source_id": "sciq-606d861e94e576a6060c3453"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "f6eb66234b180b24d39ae224373908b9ede3c77f14f999d609c6042141b91b58",
+      "question_sha256": "60f011b1e430729828f68eda73838bafb31dec89f4024e58f210991e42b13f73",
+      "source": "sciq_train",
+      "source_id": "sciq-60f011b1e430729828f68eda"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "28203708e93d05c5ec4c842c89800c31f0ea34537d5601eaa2322229611ddcca",
+      "question_sha256": "6403b6f93836cb0dc6270ea2e44998d5232d2e8178e3eafd1248aed54e854748",
+      "source": "sciq_train",
+      "source_id": "sciq-6403b6f93836cb0dc6270ea2"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "5fb6d36dbd9d4d75bccc91cf3b4768de0c749f3bdb45d0756bfd20540bd2f257",
+      "question_sha256": "644fb14517054b80a6b4a7fa761a86a20cb88af78660b221cbab8fd14423a659",
+      "source": "sciq_train",
+      "source_id": "sciq-644fb14517054b80a6b4a7fa"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "b27d62a3789a6f7bd7352a391c3fb8efcf17ac0fab858d456bc2533f7834bd7a",
+      "question_sha256": "656debe1f7cedc816478b2424d671289952dd6fd17ef35e96c4e96077421064b",
+      "source": "sciq_train",
+      "source_id": "sciq-656debe1f7cedc816478b242"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "96d7384e85aad7bf818a9ddec13671079a7a56550ea1c3a1608901a5ca200ffb",
+      "question_sha256": "66c6185aa40fdf2841ebca73606702254271a6bb3bb7a70cde4da61a00904cf9",
+      "source": "sciq_train",
+      "source_id": "sciq-66c6185aa40fdf2841ebca73"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "f155405d9f3d4cceef39b004e8c1c7f98bdff4aa391295cbcafb437534667890",
+      "question_sha256": "6799f61d4a1890f1e194038b7afd5faa0a97c3f1cd977c2cb5bb14b09e34590a",
+      "source": "sciq_train",
+      "source_id": "sciq-6799f61d4a1890f1e194038b"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "5439ac8030a200bd4793cee216fdc9e56668fdeb1dc25549848ca70f76b324df",
+      "question_sha256": "68212a130181c9e63d5f1e1a523cf17b7aee85bf02333c3be432caaef68a6e12",
+      "source": "sciq_train",
+      "source_id": "sciq-68212a130181c9e63d5f1e1a"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "f37332a4a5e8a71faf359d0a932c15ce585e639afdf63e52b74b4945cdc723ab",
+      "question_sha256": "696675025874829a14584c3a124c1bb03bd7da5c07c30d097b823cf20b6b80cd",
+      "source": "sciq_train",
+      "source_id": "sciq-696675025874829a14584c3a"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "35f959cee10d36cccb951dd2dcc7f30c7404ada81df9c0bf573dae8aacf98218",
+      "question_sha256": "697859e1a30a6d84e5fc998bdbc1d84caebcedebd18b4027f90879327c4fef78",
+      "source": "sciq_train",
+      "source_id": "sciq-697859e1a30a6d84e5fc998b"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "25d1f697d51e556123a3ee96a5d78167de4178fe45b754e34246d0541aafcec4",
+      "question_sha256": "69abfb4b83a2c891e18148b9697dad556ad50eaf302beb425795392b070b77b6",
+      "source": "sciq_train",
+      "source_id": "sciq-69abfb4b83a2c891e18148b9"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "6187f6c6d92bab72bee30ecc0ae1cf320be16731736f25e727532ba82adce3e6",
+      "question_sha256": "69aef3c8b6ee8be340406e8436e8a7d708afab1568c339711bcdab6ad1d4b118",
+      "source": "sciq_train",
+      "source_id": "sciq-69aef3c8b6ee8be340406e84"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "9aa22e890864e5cf67e8a3ee5a670ab86e9d6005a244636bcb00d68e7b7cb7f3",
+      "question_sha256": "69c7f77ce2255ca401dc9675e7a1cbd5058bc2a48b2f546588c1132207bde70d",
+      "source": "sciq_train",
+      "source_id": "sciq-69c7f77ce2255ca401dc9675"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "7139161b961963e07d4b796b1c7e18c9dd31cce8e15d7df373eaba60a4232dad",
+      "question_sha256": "6a8c523110dcc7735b628fab42f1ce33055c06754d72408cdf38899e954ca043",
+      "source": "sciq_train",
+      "source_id": "sciq-6a8c523110dcc7735b628fab"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "eff1b88c16aec3d15cddbf29a57829e1e3efe61dc55f9dd994a4416b16ccf408",
+      "question_sha256": "6ab9fa873eefeab9506e24985e259463324d564312cfe6ceef6d4a8cd0afdeaf",
+      "source": "sciq_train",
+      "source_id": "sciq-6ab9fa873eefeab9506e2498"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "db38f8e9497b656047616b204fbd0c0e6ecdb1a527c988480401171a7272caac",
+      "question_sha256": "6be21b905eec4eff51855c2ba322ee58b5424ee0a0ac773c5300b623820a94fc",
+      "source": "sciq_train",
+      "source_id": "sciq-6be21b905eec4eff51855c2b"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "49e89d1dc416b353bb7c254df57867f154e46626607f441d1490fdec08b62118",
+      "question_sha256": "6c11d10f41e41cec4a045be3d18c5b52cfda47783a82ebe6a22c5d6327a0a425",
+      "source": "sciq_train",
+      "source_id": "sciq-6c11d10f41e41cec4a045be3"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "30f43f0aee9ede88da3982e7bcc04422d0d541322f8e12fc0a7cb7e96ce88519",
+      "question_sha256": "6d3ca4eb7b2e1a8562bed2d61bc13639de570760216201f35bd21ef0dc9b738a",
+      "source": "sciq_train",
+      "source_id": "sciq-6d3ca4eb7b2e1a8562bed2d6"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "13183ebceb9112f63d24a6024ed5f74632fc35c6bc9cceca3aaa2f22e820c43f",
+      "question_sha256": "6dcc1f4ff090704a3ea7fbf9a11272eae8b344f25b65184d26bda2db6566a1cd",
+      "source": "sciq_train",
+      "source_id": "sciq-6dcc1f4ff090704a3ea7fbf9"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "f45c4af3e08e1f2bc018a0c4b54d9b7dadab6e5a13b96d634a6d811b07773a18",
+      "question_sha256": "6e02842ad0afd076bfbff66a38bc23164d0c4063e894b5034bbdea06695a6394",
+      "source": "sciq_train",
+      "source_id": "sciq-6e02842ad0afd076bfbff66a"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "92d02321fb198f7189821fe93af607375ce9f335d9a1e0848e37d009d59623fe",
+      "question_sha256": "6e1b560c122406a6de650e1f7b83043b6df245c347656b8dabf2680033f04e41",
+      "source": "sciq_train",
+      "source_id": "sciq-6e1b560c122406a6de650e1f"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "07472a650c059233703021e2967f439e7640bf27aa11f91a0d33ddb7cdddc6e0",
+      "question_sha256": "6ead89a056ee5890158d6028eb746015de7e731d36465329895f5ec37a46dbf5",
+      "source": "sciq_train",
+      "source_id": "sciq-6ead89a056ee5890158d6028"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "2c2d0a215be72da351fd9eb0b842dc8f461f7b5f3d8966152da20c8b50d15f24",
+      "question_sha256": "6f7a82b6c6c2539fa422de781d854e07957d842f9ee4deab43d556fa0ae32478",
+      "source": "sciq_train",
+      "source_id": "sciq-6f7a82b6c6c2539fa422de78"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "93e50e38fff65a10842480206f381d5a191da913fd12e5964473e757c096a2d3",
+      "question_sha256": "6fa86564f8c96e2e452730333e28d1696c74463888deae1376d6ff7ec83e9575",
+      "source": "sciq_train",
+      "source_id": "sciq-6fa86564f8c96e2e45273033"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "802e64dab0e0616b25685712606381252c8c0f08113c24cd3c6a2afee9db910f",
+      "question_sha256": "6fbc7c074b8033aad606b0181d0138803ee379ec9f9fc01a5ed2032cc8b2d627",
+      "source": "sciq_train",
+      "source_id": "sciq-6fbc7c074b8033aad606b018"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "4c7de784f9082516a9e04cd4b09fcd29d589ad4b05d6aa0fedb830abb3651f65",
+      "question_sha256": "706eb19817a2d8504f17fa12b37cd0a4b9624e2d3cf3f7c7a70c506e027fbbd1",
+      "source": "sciq_train",
+      "source_id": "sciq-706eb19817a2d8504f17fa12"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "c2f41415541a43f02d9f99efb23aaca5dd6cbc1f9761950238bd726d93352967",
+      "question_sha256": "707589a627e8552f7821bbca6d5ba38f2fec12cac6107984dc1e3ee071c9f859",
+      "source": "sciq_train",
+      "source_id": "sciq-707589a627e8552f7821bbca"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "829d6fda6b2f8ca6b4f76288fae5293c3b523fc0ca606d0e1ac56114a9089715",
+      "question_sha256": "708fbcfc73e8b0b19bb462510cbd2fe7644a32907960f83e23fb4178c65fe681",
+      "source": "sciq_train",
+      "source_id": "sciq-708fbcfc73e8b0b19bb46251"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "603a81d4526e8c3f5e9d179446fc54662b330648ec56ff6bc795bbd1d1faae67",
+      "question_sha256": "70afab415318b1c18d9e4d3eafba7bddff74e0a0949c37a8aaa3b17ab49c702f",
+      "source": "sciq_train",
+      "source_id": "sciq-70afab415318b1c18d9e4d3e"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "56848ceb2051b03ca8a7343b72ed4de70fec78766568085cb021016672ed530d",
+      "question_sha256": "70f940174d76b72d6a57880ce0e9f02cc471fdbf05dcc36a6a38542484db8992",
+      "source": "sciq_train",
+      "source_id": "sciq-70f940174d76b72d6a57880c"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "fea6e88469318703c0b670b403555b4362fabe959e7ee7146f9ecaf451d20833",
+      "question_sha256": "71d6b56fb8fe8e13cdae97a3cf2652d7b380082756c010209160284422e25002",
+      "source": "sciq_train",
+      "source_id": "sciq-71d6b56fb8fe8e13cdae97a3"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "0c77abdac16a1c403424d13c60dc85260bb8d41a0c6ac494aeb6fccbbb4e9273",
+      "question_sha256": "72134e8ad48a8a371d0dd3a3b39f6c0327118fe3cd78c0bda8b63dffeaecba33",
+      "source": "sciq_train",
+      "source_id": "sciq-72134e8ad48a8a371d0dd3a3"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "95afb280c1b84b90f5098186d039fa9cabcbe34bf2f7af2d273828881d383c3f",
+      "question_sha256": "722b52c9f9734a761f53e7374fc64948d85990e7246e443b5255b2f29daf3173",
+      "source": "sciq_train",
+      "source_id": "sciq-722b52c9f9734a761f53e737"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "dc7ad5b218cbc631551898aa875c46147417a648aa7796e3ee3c8f2d60418867",
+      "question_sha256": "7235318ecd686685b2e787fde60556f2dc642a41056ee4e7e5f6dd7806156675",
+      "source": "sciq_train",
+      "source_id": "sciq-7235318ecd686685b2e787fd"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "207897803c75a8c2205b0c49b64a1f7f1fa8fb0c91210a03b688c56dc55db829",
+      "question_sha256": "7235519c5211e780f857a1fc7b6159f980f3436aa4aebf829569825a0c4c79ec",
+      "source": "sciq_train",
+      "source_id": "sciq-7235519c5211e780f857a1fc"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "380dbcc37ec71a74a0ebfaa6a0800ca246930d4e5cb400dbf61da1e5c09fefcb",
+      "question_sha256": "72baf44a7ed3858ed34ccb2215e100a69d32d9db3e62fa35149562bd91e6d574",
+      "source": "sciq_train",
+      "source_id": "sciq-72baf44a7ed3858ed34ccb22"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "555998388e8f9325e7a01afa5a9c432d7574917cd966765a2c68e0c3f99bebfb",
+      "question_sha256": "7368cf50e95d7e868544118c9f8c4bd580eb2f913348ec86423110e8f79def61",
+      "source": "sciq_train",
+      "source_id": "sciq-7368cf50e95d7e868544118c"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "d372487e67d036677fd2e435cd804306ed0b7921d8c5a56362371a2bd253f76f",
+      "question_sha256": "7376345c98ee0c48b25d42393e2a8093a0af5082c0dd904464e1c7281230fcf5",
+      "source": "sciq_train",
+      "source_id": "sciq-7376345c98ee0c48b25d4239"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "3e9339d64a1bedaab8c411c7ed2245c04782020d867c253c62866329c8ca6132",
+      "question_sha256": "73b6a2245b6071c19fe3da705703551be7404497a9fa00c87a22522285940f50",
+      "source": "sciq_train",
+      "source_id": "sciq-73b6a2245b6071c19fe3da70"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "eee03779a0ea157aee9a1a25fdcb4f3f15970ff1143377a76141907c5117b4c0",
+      "question_sha256": "74ff88c24979f3da4af2188706b5bb02ee8359cf8d3e2a055429961129560d3a",
+      "source": "sciq_train",
+      "source_id": "sciq-74ff88c24979f3da4af21887"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "6f7936f0871c2249be116072943f04edb23bfcc7668c3a7981bb771c751f28c2",
+      "question_sha256": "751df2d79caac6c3647462101de3ada28162d35f1767c2806e5554c6dbe0792b",
+      "source": "sciq_train",
+      "source_id": "sciq-751df2d79caac6c364746210"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "c61b1462aadb1b873fc74535b8dd93ae2785079e79540657e721f3ad4328fcfd",
+      "question_sha256": "756fd9df8801a7777670e2f488840e6b301665529686c84934d3e707a32afd4d",
+      "source": "sciq_train",
+      "source_id": "sciq-756fd9df8801a7777670e2f4"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "4f1d64ffdb44fce6e4a91c7475106c5de0736508c0de1e52e6db3be940b69efc",
+      "question_sha256": "758379dba87db759da2dedf1ce539deae74377301a918edcc815f9cb0e41b826",
+      "source": "sciq_train",
+      "source_id": "sciq-758379dba87db759da2dedf1"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "4b3b2b5df9d4a5e5e150544ca27cc941f579a83dd963888acd48b9165c21f5a6",
+      "question_sha256": "75bd0c0449afccad882f865eac65e232f6980057c5cb8d826a6e7a0b8b610750",
+      "source": "sciq_train",
+      "source_id": "sciq-75bd0c0449afccad882f865e"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "0f66e9e344316cf20fe84862b9bc1725814786bf1145dd91b49f893b986c5cd1",
+      "question_sha256": "768c8758b99f628c722455a67b06a79d0a8ffdc7f1a5c65d4b3fa248499bc9b6",
+      "source": "sciq_train",
+      "source_id": "sciq-768c8758b99f628c722455a6"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "d16789f880673f91d214064cbb6fe84a402f9674792d7df2f5f838912ac9b2f5",
+      "question_sha256": "76d7e35ec273254843ab7aa5b9c306218ffbdb84edce0eb1c9788cb2bc156326",
+      "source": "sciq_train",
+      "source_id": "sciq-76d7e35ec273254843ab7aa5"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "a8ab1aab098569bd17e056ff5a9e61b7576c082cd6d0ab5ce510a6bb5c43e6d7",
+      "question_sha256": "771e01a6cf460ce976c905ecea3e327e8e623825d9e1d0ac7420fef08a308d22",
+      "source": "sciq_train",
+      "source_id": "sciq-771e01a6cf460ce976c905ec"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "eaee3c2635aa062af1712bd0b2dfa60ea89feadaf768abcd588fd1ba53475433",
+      "question_sha256": "77598d7fb84aa754ff93ece22fe5d1dbeb89ba61e6f9f0c4dff84c5f3dd2ff35",
+      "source": "sciq_train",
+      "source_id": "sciq-77598d7fb84aa754ff93ece2"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "338bcd17669df215db99a9173079c2c0217ae2d7aece9d94b1b2ae5b21f5603a",
+      "question_sha256": "77b0c3d60ec4dafb9d060e6fae751b78838c6d986b4f1b078f843787b5b6cf22",
+      "source": "sciq_train",
+      "source_id": "sciq-77b0c3d60ec4dafb9d060e6f"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "7c1617dd018a443995f1de6872d6fc21c8b6d4cbbd7e329bdf63a9e650875f14",
+      "question_sha256": "7833d66a4098a0d3d67f9afd893cad2f4103be89303519e777d42a7c67a1ca7c",
+      "source": "sciq_train",
+      "source_id": "sciq-7833d66a4098a0d3d67f9afd"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "44ddcb6878bfb79a0dab2cbf4159eba5334d8af42a1585ed0b870d8a3cc72c1f",
+      "question_sha256": "78421f2bf075baada651d42f7a9e23f2f94e6a50b14379fa311180cb1d4e6029",
+      "source": "sciq_train",
+      "source_id": "sciq-78421f2bf075baada651d42f"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "cd0afe2f8e2e06f3811ffec5dcc38b8928fa2459b821dac1afa0f05866d0612b",
+      "question_sha256": "7887530d4fc98ad08dd67b572393feb48bfd7914083654c40fb45a85a38a7c6c",
+      "source": "sciq_train",
+      "source_id": "sciq-7887530d4fc98ad08dd67b57"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "2cec189463db8c72e6f716e1a0de2b366ee8450e5732d906037c955afe802600",
+      "question_sha256": "7a78ca01b0fae447b1288e5107d4ddd98dba74f49e89696bc387581aa1e385d2",
+      "source": "sciq_train",
+      "source_id": "sciq-7a78ca01b0fae447b1288e51"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "19e15e4bc39fcd36feddabb462ec46a60f113ff863df3522e26e1ccb5fe0eac9",
+      "question_sha256": "7ac146a90ebd899a700a4f481957742c690996cda472ef2ceeaccae039c941f3",
+      "source": "sciq_train",
+      "source_id": "sciq-7ac146a90ebd899a700a4f48"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "6a8ceb4b4c37b275aefb5cec550baba5499f43338ad3fb472feac4705ab2bfa9",
+      "question_sha256": "7b79045ba9ea72f060e1bcee68c2fd43d01b3221ae2765b2e5360e20fec6d090",
+      "source": "sciq_train",
+      "source_id": "sciq-7b79045ba9ea72f060e1bcee"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "211dccf2b4ef2c5c8a120cda8151c64d19af0674a8f267563974b8c4461cbb02",
+      "question_sha256": "7c7e5d56f7121be79d98c8dd1268c8bc5f16c0349e44a8e26fc418994654e0a2",
+      "source": "sciq_train",
+      "source_id": "sciq-7c7e5d56f7121be79d98c8dd"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "be3b0af3672745cd41ff690b014d7e84bb7cad05cb1d65236850d180c9cb6ada",
+      "question_sha256": "7dcbf46ce0577a9d7bbe377d8af3157b3bf9612c2b0298873c92505b004ee9d2",
+      "source": "sciq_train",
+      "source_id": "sciq-7dcbf46ce0577a9d7bbe377d"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "1f612f5e9f6ba04a8119889e97818deffbb5be90f622dde47b106767b0363ca1",
+      "question_sha256": "7df5a2ac6184e2eaef40b21c468612826d10182fdaea14de0e2b4bff86673ed3",
+      "source": "sciq_train",
+      "source_id": "sciq-7df5a2ac6184e2eaef40b21c"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "aa9446db84791c923204207a9e267d4fbd669b1c9c6bf41e7f9827ca8c717179",
+      "question_sha256": "7dfd5e41490299a86092b21e2cfb2022563fb714d13a38739cdb5572d99d58c3",
+      "source": "sciq_train",
+      "source_id": "sciq-7dfd5e41490299a86092b21e"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "69a75c8eb3aa2e62cea91905d91e569b80f1bbfd05d04c9da8b05654c6c6917c",
+      "question_sha256": "7e8f0fa6f79d69d100da47725fbc9e3e4afb72e19a8ed2a33be4675faa74d8ba",
+      "source": "sciq_train",
+      "source_id": "sciq-7e8f0fa6f79d69d100da4772"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "1c16796341246c81ff7d8a14667aa90ca63b20a40a0e1d92267288d3af47df6d",
+      "question_sha256": "7e9c2aa3d6ef01dd4a2dd6e4a3d32b0d964b2e0c361cd305a65844678d566656",
+      "source": "sciq_train",
+      "source_id": "sciq-7e9c2aa3d6ef01dd4a2dd6e4"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "a5b99a5df79b411c8251b39ae5721470626834517f22f3f3d82a0e3249c7e829",
+      "question_sha256": "7ed50fccb100b2081e951f5fc6fe7487f2a961415bc740d49881e4c5b7505877",
+      "source": "sciq_train",
+      "source_id": "sciq-7ed50fccb100b2081e951f5f"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "f14225fa6cd722e91245d71b89021c187f13718e82831c0ccaac5f5677fd05b5",
+      "question_sha256": "7ed5c04c2d6fa1b77316ac8afedc348c8a948681cd9f241e243248f1afd17238",
+      "source": "sciq_train",
+      "source_id": "sciq-7ed5c04c2d6fa1b77316ac8a"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "464c95440749bda53d5f3032f974b6502a50d50dc227ba7efe217cb49933d640",
+      "question_sha256": "7efd35292cf06f96f3766e12a7d9fcfd8921b5285c45308fa3c88b3b320033af",
+      "source": "sciq_train",
+      "source_id": "sciq-7efd35292cf06f96f3766e12"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "e7597ebec385d20921cf5c9df9c2a7d61501f744d3cc7a6250325c7d48dfba90",
+      "question_sha256": "7f82344e2e649439652315350c9cc9494713c3299abc1cda4c9a2ad3b6ea6e61",
+      "source": "sciq_train",
+      "source_id": "sciq-7f82344e2e64943965231535"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "81038995405fb687463f50b09013bc0c4481fbb0959eed3f3b288652b79409e1",
+      "question_sha256": "7f8bae84822ba9e0301b657346d593b65a650c7be0b0c6fb5104b2776f787e2a",
+      "source": "sciq_train",
+      "source_id": "sciq-7f8bae84822ba9e0301b6573"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "44cc665030ae28552d5bfe6c94dd44cee7df5768bf757215013d27acdea7999d",
+      "question_sha256": "7f91609abf5450f753acf0bf531743c5003d8f8705701d2f8054e496d2e327ef",
+      "source": "sciq_train",
+      "source_id": "sciq-7f91609abf5450f753acf0bf"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "ce8ffa55bcc839b6b81633a7c2d9b27b7afab3787ae6329cc8bfbd2a42541189",
+      "question_sha256": "7f956381f6294b99947575dbd75adcf0eb4b73249a8d6258098541a623a871c2",
+      "source": "sciq_train",
+      "source_id": "sciq-7f956381f6294b99947575db"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "cccdfe26beff31cee1f1a645a015523a90ae8fbe042c197db88e62f2139e651c",
+      "question_sha256": "7fdd737a2860d83868700480f4d1d765e07a18aaa6296ee9c322f0021072e9f6",
+      "source": "sciq_train",
+      "source_id": "sciq-7fdd737a2860d83868700480"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "a91565affb3dc3892bade281bb6ecc05d43655e6f10285bd56b08af9b5bf0915",
+      "question_sha256": "7ff86cde296538c427a66fb25a1e26f93d4e636b143286cac7870b703c9b104b",
+      "source": "sciq_train",
+      "source_id": "sciq-7ff86cde296538c427a66fb2"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "8ff7ba5f968e49109e070e91e1f3dd9de6809d0f8e1f947464fc11e9e2be413e",
+      "question_sha256": "80d2fae39686ac4fda9cdb400fc1cfe9a8b58718262a12b592a0fc90eaafb5cd",
+      "source": "sciq_train",
+      "source_id": "sciq-80d2fae39686ac4fda9cdb40"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "515ac617ea2ba8b3a7282c1a7fb31ea24959aaa0228ff9b055d4d2abc7b96f0e",
+      "question_sha256": "813b76a1d1d1855eca019189433268d6e2a7f5ba12a2c47a6dc45ce0bfa6a143",
+      "source": "sciq_train",
+      "source_id": "sciq-813b76a1d1d1855eca019189"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "0dfb49fa84fd91b2550423d69643e92ec901cd72e8ae56eece69093926e96ecb",
+      "question_sha256": "816d96edead2fdcdc7572a482c05608ce96a1619c5ddd5455f8f473c940016d3",
+      "source": "sciq_train",
+      "source_id": "sciq-816d96edead2fdcdc7572a48"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "36340aef1d56a2e46e08cbd1586f5871411efae06f9caa53ca879dcc0fa6129d",
+      "question_sha256": "81e7b292bfd511ba75aa3a840b8550ae58458421e62a512dd8f4773b778c0342",
+      "source": "sciq_train",
+      "source_id": "sciq-81e7b292bfd511ba75aa3a84"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "98ba20e0bd7b0d59858fb1ee1f2ce868bbfa37ab62212b7873fbcebf8c0df48a",
+      "question_sha256": "82bd5c6c70abe8223fe1dcd0d27785705ed90ef2874b3cb454e0bad9731da1f9",
+      "source": "sciq_train",
+      "source_id": "sciq-82bd5c6c70abe8223fe1dcd0"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "177c93dfd0a0bfb3d933c1fdd0c4ed2ba06d0c3fa7404caef85321db17a912cc",
+      "question_sha256": "82c2f99837c2db2d597cd00c91429948743ad8d28be3b54fc00f018ed59800e5",
+      "source": "sciq_train",
+      "source_id": "sciq-82c2f99837c2db2d597cd00c"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "e668cb4b832dc7b7920fd20153065802d3f2082607a0becf51bb7955cfa75d24",
+      "question_sha256": "82c51ce1b638102c17d528261fb4ece5b91fb07d4de89a0f9beb91a3aee0cd2a",
+      "source": "sciq_train",
+      "source_id": "sciq-82c51ce1b638102c17d52826"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "0200a0dcfda98d0bf2c1e4851190c6767802662e71693949874bf409c4d3fa9c",
+      "question_sha256": "82c6eb562243582c499951b222a5110fe03fc3e95e25242e03a9bfb7c52bbdb4",
+      "source": "sciq_train",
+      "source_id": "sciq-82c6eb562243582c499951b2"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "9c86a5db34062c95e33d78f2b467be0e795981fc65675a88c43601055c7aaec2",
+      "question_sha256": "82d09f60b4854b6c8deeb937fdcdb914c88d273c960585111c758cc9ede4cb35",
+      "source": "sciq_train",
+      "source_id": "sciq-82d09f60b4854b6c8deeb937"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "636231a3c8e310fadf403e860f5f767300d7c088ec69e81ad59d84857269f07e",
+      "question_sha256": "843f95168397cb7be2f223d2608d6c45bb49dc6442cdddf33d4dfe3430674106",
+      "source": "sciq_train",
+      "source_id": "sciq-843f95168397cb7be2f223d2"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "517b60dc5e611bcfaec0ce5ad3f9226fc240c5e0c35bb5c78868125059c299ce",
+      "question_sha256": "84cda6dba18991d41b34aa369e799b20f410f7ae7af25a1410cf3f3488b86345",
+      "source": "sciq_train",
+      "source_id": "sciq-84cda6dba18991d41b34aa36"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "4b81a31ff3cef50b7df940f55e3397c213ed9b28198e8a094937b9ac1d67c816",
+      "question_sha256": "8504fbbac2f5b1c506f7b48078e3413a7960eba2509c3635944abdd85ca6495b",
+      "source": "sciq_train",
+      "source_id": "sciq-8504fbbac2f5b1c506f7b480"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "3bae69f38b68e49e30e38a6ba145bc6830d3cf3c6d42c8686462929d9e41c7af",
+      "question_sha256": "8533bfe4ef6ed2764d543c56c0a132b533e250c508dc19c7a6948a10725afc9c",
+      "source": "sciq_train",
+      "source_id": "sciq-8533bfe4ef6ed2764d543c56"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "d85ef8c5f9fcf3cd77a54f61fe09711c385353ea6377eb41eec385350c68ef57",
+      "question_sha256": "8548f1faf609bc5a36f15c78c78962e2737e41a3fbf954ed7257f218ee71d4b9",
+      "source": "sciq_train",
+      "source_id": "sciq-8548f1faf609bc5a36f15c78"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "00549c4cd75cf4874e246b8bceab6c3334643eb82f71ef7d6900898b86a8fc85",
+      "question_sha256": "855fbbbab12b857efc477430f32b71ca04a28f4c617486bf9719f238de9551d5",
+      "source": "sciq_train",
+      "source_id": "sciq-855fbbbab12b857efc477430"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "0cbebc25acab93a747be3e35f562f3feb4332297247edd84fd312ee6234ae44d",
+      "question_sha256": "858dc68d30e55887de3d8ab87e6baa293e2328952d2cf90ede91cf9b18ac6f70",
+      "source": "sciq_train",
+      "source_id": "sciq-858dc68d30e55887de3d8ab8"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "2154b67cbe8b12d899b175d96cdccefac99c8eb17d952458e03fa2e4adb5ed2a",
+      "question_sha256": "85e7242e37a71c1164c88e8711c9cc03f892949f45fca0edd1931ec9f7aef76f",
+      "source": "sciq_train",
+      "source_id": "sciq-85e7242e37a71c1164c88e87"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "7a7195d1c09fa915a3d34a1cc4a1b20f4dd6e6b77197ad2afa70f6662a15c2f4",
+      "question_sha256": "867b6681136e82704587310187e99392db39c512d7f478cdf0311936568b6279",
+      "source": "sciq_train",
+      "source_id": "sciq-867b6681136e827045873101"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "b1423a29f5eb0da38c6f51ec9563e72e5835c01ab98b6741d0f53a6446311175",
+      "question_sha256": "881b8697fe0fd31082b768f40a4337d537409ef7113556b2bdfcd8035b2983fb",
+      "source": "sciq_train",
+      "source_id": "sciq-881b8697fe0fd31082b768f4"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "15aaef92bdb75a0d656c5474d3f056e7a7cfddd4f772f11626393a93d9139501",
+      "question_sha256": "8a4242416087e484f0fbcbe786de35a303ed35e275c858a8c8435ab14559c84c",
+      "source": "sciq_train",
+      "source_id": "sciq-8a4242416087e484f0fbcbe7"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "2905d743e98f605d5b66eedca869ffa66f52b0af275dd2dc4c50c460e67c4c4b",
+      "question_sha256": "8af11cbb2ab46c7deccb0dd78520900c44e95bb914a4165ce692da8e81b24032",
+      "source": "sciq_train",
+      "source_id": "sciq-8af11cbb2ab46c7deccb0dd7"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "68b546951dd41a08495e14f30b0d8a5de79f68b653733474d4251bb5e2939b23",
+      "question_sha256": "8b718a71bbdd636e4b8982650bdadeaf126d0f2e4c6bc01cf04bdf2310e49f5c",
+      "source": "sciq_train",
+      "source_id": "sciq-8b718a71bbdd636e4b898265"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "b5cf38006f1761b442d0f6d4c634b4c809d8e46f0f9075e3fb2a5a29dca26fcf",
+      "question_sha256": "8bd442a109072f9a186a814f745c950d6ca00fc53082b519d083fd8cbbe98615",
+      "source": "sciq_train",
+      "source_id": "sciq-8bd442a109072f9a186a814f"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "93a48482dd4395a65da31a24031e31c9090b7f1ba48a86bf596ce1ad647e62d4",
+      "question_sha256": "8c18e092af104ca70ae79d51c56cb7b6272c6c73691598614c1c6d2262fdd655",
+      "source": "sciq_train",
+      "source_id": "sciq-8c18e092af104ca70ae79d51"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "2a146e67ab4c7f190e2a70bc9dd997dfc847e7aaf871a8f57753c5023515a18a",
+      "question_sha256": "8d09186cbce5729bf1cd74478a704f01a7bb4e1bb3974be0d6c04e434362edc4",
+      "source": "sciq_train",
+      "source_id": "sciq-8d09186cbce5729bf1cd7447"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "dfbbd3429fa7e92f050f8cbad85786d929a8e5f376ed28252d81072d8a532591",
+      "question_sha256": "8d2145ada2b2f425e6d2f5129da8e0215644a525291d1c1f4cf82d59d9034088",
+      "source": "sciq_train",
+      "source_id": "sciq-8d2145ada2b2f425e6d2f512"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "1d0a32a5f5b13c7c17aa2c0c3671cc5e3d8304c7c80793495440968ff72cc6e8",
+      "question_sha256": "8da61545d2334255d528ad7077b752ab85b10a72966eb76e5b6c28d4cc86f9f0",
+      "source": "sciq_train",
+      "source_id": "sciq-8da61545d2334255d528ad70"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "35986598c058aeef2ac7a8821c795e8a4788eaefc40c1dfc77d5be47e8e72a6f",
+      "question_sha256": "8e724921ba35254233b077c24d06c3014de40576edd326954a8632c7e4dff6b0",
+      "source": "sciq_train",
+      "source_id": "sciq-8e724921ba35254233b077c2"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "9f9b78e3be083b5ceabdee85a8a41ed386f5330eb686e79f2371998adcb70d5c",
+      "question_sha256": "8ee53cbc171e89a23d7ac6759463110f2ba938eb887db1516bbf1dea42d9e1aa",
+      "source": "sciq_train",
+      "source_id": "sciq-8ee53cbc171e89a23d7ac675"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "7183d0b96a25c2fd01a117f0d6d4b72251bbcf1c3ce1fa996884b440e4239509",
+      "question_sha256": "8f1dc2b10a8c4913becfd4741bf2567b6e69f17abb37e467d335284654c12736",
+      "source": "sciq_train",
+      "source_id": "sciq-8f1dc2b10a8c4913becfd474"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "786ed5022f57cce43882bc3a8fbf7387605ca7826fb7eae232b19574da5e900e",
+      "question_sha256": "8f295aa225d4936e27b368d49644262ce7a27fb90cd7dd4e1b8e5c228113120f",
+      "source": "sciq_train",
+      "source_id": "sciq-8f295aa225d4936e27b368d4"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "df2993e4d93ace8b42c6fe64728e7e52bbecf84c54c26c28fc8c3383d975c5ca",
+      "question_sha256": "8f9eb8db657c91abd189c02607faad6f3e5ec2879a906582f62d62aaac53a2db",
+      "source": "sciq_train",
+      "source_id": "sciq-8f9eb8db657c91abd189c026"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "8586eb786652d38d3f99cb4520be24cc118597c933c65d14b84891034ce6d6cc",
+      "question_sha256": "904aae1d58eedbe89c4fc07f1ccbe0413852673ab596afc5637d45f29db7b881",
+      "source": "sciq_train",
+      "source_id": "sciq-904aae1d58eedbe89c4fc07f"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "af6608523e795548b7a5ec0843f331bb225e36e853cc2020d9719ee862a66b73",
+      "question_sha256": "90a99b842f6ff2854aa15d43067dd6dc53533ebe7bce6a93f6547fb7ec0e35ef",
+      "source": "sciq_train",
+      "source_id": "sciq-90a99b842f6ff2854aa15d43"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "3846287fceea9a9383de8fb149b231786ea8ae7e85bb12a127f4559a7e550dcc",
+      "question_sha256": "9254e2b61f660f02bd36b10a742c1fa3a0f1305d8337ec5495509c95280f344e",
+      "source": "sciq_train",
+      "source_id": "sciq-9254e2b61f660f02bd36b10a"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "e4e3bec3797a8c75fc48c3ad3959142ff1e78a339abbd7abfe0ba334813d6d60",
+      "question_sha256": "92b58a1d8e4e9715f8bb5d27fbaf9685da17a5867a02ead63a954b81e8307a0f",
+      "source": "sciq_train",
+      "source_id": "sciq-92b58a1d8e4e9715f8bb5d27"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "6b66ad6995cfcf04506483ddbf3fe9b0c602c0f93df1157f07b0c5447be9fa8b",
+      "question_sha256": "9355e25f2a84de0c9523ecb2a6d7ad24185b55477682c42f8d2b0ce6619b9da8",
+      "source": "sciq_train",
+      "source_id": "sciq-9355e25f2a84de0c9523ecb2"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "408900e345f689714882579bc95b83fb8c7cb270cc6989de60cee8270ab2286b",
+      "question_sha256": "93d591220c6d2b90d83a5f2ea14d0f9cf21a807276b2811ee3e880f18a956f04",
+      "source": "sciq_train",
+      "source_id": "sciq-93d591220c6d2b90d83a5f2e"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "e3b7fa67b36023b339c30721d654528e0c9a99e41b015d5710d2e0b52c4fdd38",
+      "question_sha256": "947b54db2932e41ee2eab765c6d30c6f0cdf7ad4801ac55f5f452fdc440ca1db",
+      "source": "sciq_train",
+      "source_id": "sciq-947b54db2932e41ee2eab765"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "b9b511d43626505abfdf32ffdec641cd9554d91664574889dd69bc927aab6cc3",
+      "question_sha256": "94bfabb213f910a132aed19929ed2ca220da2cac3f6917588f658ff3c8c7e5a4",
+      "source": "sciq_train",
+      "source_id": "sciq-94bfabb213f910a132aed199"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "a5c4c62f8289dfaeb8c72160fa2c14dbc0839aeb62e4f90b3baa43bb5042934b",
+      "question_sha256": "9504ece4be77f78df72e4ab00947f6f4c26e890767f6372c9dd34976f65eab06",
+      "source": "sciq_train",
+      "source_id": "sciq-9504ece4be77f78df72e4ab0"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "cd606aa7590027f8611e0123d9183a5802fee66072989058389f3a61c6f058bd",
+      "question_sha256": "96308db03ebf3765919330208e6f39e006887a44444896444bc37b6963aae6aa",
+      "source": "sciq_train",
+      "source_id": "sciq-96308db03ebf376591933020"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "c70cacda6695598f3996c7b327c7086f217c8593f968cad86ee6bfef777bed6d",
+      "question_sha256": "9698a92a30c42d8e2e5cbb16db0d92fe40d5e90dffb31af2e3b9c369e42dda39",
+      "source": "sciq_train",
+      "source_id": "sciq-9698a92a30c42d8e2e5cbb16"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "a286796702222b2dca579de52266a0a82815ef7e088987ce4c731a882049ff16",
+      "question_sha256": "96dbf5400477a2b9ce97f941f2ee61ea014cd194bcfaa9231bc896bb818ca5a8",
+      "source": "sciq_train",
+      "source_id": "sciq-96dbf5400477a2b9ce97f941"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "568af42f00472341f9f97c5d94e491669c8e19bd1435df01661a2986f025eebb",
+      "question_sha256": "96fafa84e40f5d50f05dcbe24efd3b1009b3a9eb91b2a7a6e38ab1c3a10de922",
+      "source": "sciq_train",
+      "source_id": "sciq-96fafa84e40f5d50f05dcbe2"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "694a6ccc9e9521b4f6a9b34ccdd347a764608015a4a0be605919a50203bc9238",
+      "question_sha256": "97a945a8fb7d1027a413fad2db2eef3b9201357172f4d3a1ef2f644561377367",
+      "source": "sciq_train",
+      "source_id": "sciq-97a945a8fb7d1027a413fad2"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "242aa8e04045ef9e34d899a3011df68cbf41c29abeff7747d7dfc9d201b9c956",
+      "question_sha256": "982e460f97ee9dde134724c8a33db344d3a5442fd120e6dce202bfca515352a4",
+      "source": "sciq_train",
+      "source_id": "sciq-982e460f97ee9dde134724c8"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "161656ccc39325b9033a31219b21c93d713be29ef650dd4c045574dd40633d75",
+      "question_sha256": "987506c1cc288b8c47a177920b5c0fc97046680ab13ab3971cee48e457f5183d",
+      "source": "sciq_train",
+      "source_id": "sciq-987506c1cc288b8c47a17792"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "5fff8c894f92644d1022f4093674bbdefed59e9dfe570a248bf195780cbb1796",
+      "question_sha256": "99d602b6303945cfe0b6f4319551ab1516d79547ee6d8d9a93b064068b83e070",
+      "source": "sciq_train",
+      "source_id": "sciq-99d602b6303945cfe0b6f431"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "5d744fe55dd08c12e34755ea97d2621b287125654dc4e90db214d3c8f8423781",
+      "question_sha256": "9a11d07ebc32d5b77bc24fc23d98e1aa7957097b9a99eb40e145c3c70df88f80",
+      "source": "sciq_train",
+      "source_id": "sciq-9a11d07ebc32d5b77bc24fc2"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "da131a9b06f141142561057bfab28f366a6e415b5d813553b0cb72c57d50e4e1",
+      "question_sha256": "9acd669f379e87869d1ae118ee773a25e5b94f2fddc045ebf13bf2f0a157d2f8",
+      "source": "sciq_train",
+      "source_id": "sciq-9acd669f379e87869d1ae118"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "f047ddf6a52b6010a456e6f3fecb5e86c79273fa432d71a1acfd8aaa4779d30c",
+      "question_sha256": "9bde34a1b6f6538693489223f877525a4b705b67e9f5456b670d041af308f620",
+      "source": "sciq_train",
+      "source_id": "sciq-9bde34a1b6f6538693489223"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "e1fd7f69340fe24e42d998dc4502936536522c875051302be1d3863da0b9ac55",
+      "question_sha256": "9ce5db1c56ed1adedc3b85e7bb8ee13383afcd5c6036e7e1ba851b57e8ab5241",
+      "source": "sciq_train",
+      "source_id": "sciq-9ce5db1c56ed1adedc3b85e7"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "3b53d4dc2b1c64630a4894a5f29ca9157f86b2e4152b7edf5531ad0aa65a6a82",
+      "question_sha256": "9d83fdb52f32c9e1be0dfb593185153303154da27816c50591b7b030212790c3",
+      "source": "sciq_train",
+      "source_id": "sciq-9d83fdb52f32c9e1be0dfb59"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "491ac3dd4a18289b13fa530bd38b48b9c9ee5ce7348f15925a5e023e4a3d6be3",
+      "question_sha256": "a03128e1b480fd0fba795535a515a7e62c68985c9de5aa90eb8a3ec9ed4a880b",
+      "source": "sciq_train",
+      "source_id": "sciq-a03128e1b480fd0fba795535"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "b71a48e0a7ea5733b8eae52fa91e5d6a813a4893cdad7bf37e24a34fd600dd4b",
+      "question_sha256": "a0b40696aad5bb57ee8ae15537fe13177ba3ab754893a11c56991d7e82e3ef89",
+      "source": "sciq_train",
+      "source_id": "sciq-a0b40696aad5bb57ee8ae155"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "f4f0e5a9c8bfca5e3a35061f858bb2b92ae0795a447bd47a136ffd3cec80c67b",
+      "question_sha256": "a129ba44daab0564e7cfa7f594a345ceff5993cbe5c946fc495eb3c80b6c4e1c",
+      "source": "sciq_train",
+      "source_id": "sciq-a129ba44daab0564e7cfa7f5"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "0d8e11e6a9b8c3085779f3ff79935ac16c0e6e5dff107d9cf1dc4be8d323f445",
+      "question_sha256": "a2670ce5f5d4dee8596cb528779b16a5d2d6e10f406692f2c07f465c5a5bdb4b",
+      "source": "sciq_train",
+      "source_id": "sciq-a2670ce5f5d4dee8596cb528"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "27d2e5e992ac45cf7e95aae89d091bb0fd8d7d6b75bd2a526c62975c40f7f801",
+      "question_sha256": "a290c17267898b6a7dc7e9b60531d0cee054101e0387fdb742a35e7b2f0d34e0",
+      "source": "sciq_train",
+      "source_id": "sciq-a290c17267898b6a7dc7e9b6"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "b3eb74804b1aa24d232fdd5cac5b5722448fa7df7d306714f136224a181eb9ed",
+      "question_sha256": "a2b0c750281b1d839938c5ff8450855f5c6ae070e3de602c68197d8babf33d4a",
+      "source": "sciq_train",
+      "source_id": "sciq-a2b0c750281b1d839938c5ff"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "58ea5fc748bdcc18e3f2a9ccddc6130064e739266d3076e09eedc3d507db647d",
+      "question_sha256": "a3557916f6ff2de9700bc890edbab8a6f75e4b9c8a82e3973d7ae378544fce97",
+      "source": "sciq_train",
+      "source_id": "sciq-a3557916f6ff2de9700bc890"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "10e8c0b6e88bc13fe4443021ccc156c846617a4966549b4b5992ade972ab2d1e",
+      "question_sha256": "a432abdc455aaa53b1e41b4a55107bd05eebe694066359f632c5960abf3cf2bd",
+      "source": "sciq_train",
+      "source_id": "sciq-a432abdc455aaa53b1e41b4a"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "9c1bc96491c485a022047d46d8c237415c9323437922a475d758525aca0a0ecb",
+      "question_sha256": "a6487cf9170f282d31ad1014105aacd38d029edec8264b872024cb9b0868f2b7",
+      "source": "sciq_train",
+      "source_id": "sciq-a6487cf9170f282d31ad1014"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "300b44afeca6a598bab93dcc3e13e4b3c034a6415c7c3703c41b9c860716ea92",
+      "question_sha256": "a690efaa1fbb9cea76269c53d5ce6edb06857a04b0addc7dcf90ca3b9a61994e",
+      "source": "sciq_train",
+      "source_id": "sciq-a690efaa1fbb9cea76269c53"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "2a09f157b298ed23e017a4a5a81bc2b2d83cc993b9edad0b700e5bcfed46cca6",
+      "question_sha256": "a717b3b243af74d16d5556b1792a28e9140e68f8bc2050f8e9138cf14dcb825f",
+      "source": "sciq_train",
+      "source_id": "sciq-a717b3b243af74d16d5556b1"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "464c82b85dea5ebab3b93885c36648247270c533e916ed7259482ba729f04da5",
+      "question_sha256": "a7885d925f933fe73fe583734cfb425407b772808042bd2dff39ef0bd5fc0812",
+      "source": "sciq_train",
+      "source_id": "sciq-a7885d925f933fe73fe58373"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "b46338a4b76d43676e0c8750465d63d369216f8338b8409e57de54926fbd7c61",
+      "question_sha256": "a78b1e63445d0a10eb5ab5b974a4d7bc232f3f60ceeda2c4dd33882f10b9b626",
+      "source": "sciq_train",
+      "source_id": "sciq-a78b1e63445d0a10eb5ab5b9"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "a09d5b080dbd0afb1d37dfd92ff37e667761d9cd4e3932d05e74a98dffc7c0ec",
+      "question_sha256": "a7b8ccb838bd8c9e83dfbe369eaac31c13cf4d203f9e6ec6ff862e482198bbaf",
+      "source": "sciq_train",
+      "source_id": "sciq-a7b8ccb838bd8c9e83dfbe36"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "b29e9de8764a2848b87ab3639de64ff73184114ab8ac288acd63af22d261c02b",
+      "question_sha256": "a7bded5a99d3d1baa662b52305714644ac86f0c36f5d0e049cc51025e03574d8",
+      "source": "sciq_train",
+      "source_id": "sciq-a7bded5a99d3d1baa662b523"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "8a7757d3bc181928f894cc60d7f911a9fc973f8244f0141a5eef51a65e967bd0",
+      "question_sha256": "a7e7fb9208c129e75a531766a5e378314c09105f411eb33c6a4e8ac35343b866",
+      "source": "sciq_train",
+      "source_id": "sciq-a7e7fb9208c129e75a531766"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "241b62f3dc7d4c8c7ca58f806c6bcc31490a3f3f49d8fb5360361d6206449003",
+      "question_sha256": "a85126dc135d62efc51b9470a1ec2ab6fee70b2f5a890a58162e169c22c93956",
+      "source": "sciq_train",
+      "source_id": "sciq-a85126dc135d62efc51b9470"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "c984d62afb09061576206c1c591c1aff09ac93b97d3c97487c51a6f15b2b20b0",
+      "question_sha256": "a9581c88160e2bce97796f8595b8e30feca56787e4a63ebaa661bcd70304934c",
+      "source": "sciq_train",
+      "source_id": "sciq-a9581c88160e2bce97796f85"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "668f94155ab06ea5b1f867163e45fdde23c46dcee1846c80d0aa0f53dd5e22a6",
+      "question_sha256": "a97e716bbf615991348f57783224ab0519980bceaf8d2354e4bb0382ff2ddfda",
+      "source": "sciq_train",
+      "source_id": "sciq-a97e716bbf615991348f5778"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "bbee8e954cf266568af060e7c3ebd4370c2afdf0f0913ff9117d1a8c378022d0",
+      "question_sha256": "a98feec48b626bcee36fec77c14f432037705a19443dfc7a52d00f6abde26f4f",
+      "source": "sciq_train",
+      "source_id": "sciq-a98feec48b626bcee36fec77"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "15bca55e8d3ad25a7f21e207be7e3a98dcef727f4dc709afb4f440b936734733",
+      "question_sha256": "a9acf935edd4ea192e089bd55c38ddf03de289e4e4229b7679662fd9b1ee2434",
+      "source": "sciq_train",
+      "source_id": "sciq-a9acf935edd4ea192e089bd5"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "dd82058974e2e33e3f9ebe3b457279ab55faaaea1c53f00faa779e22c73cee57",
+      "question_sha256": "a9b801acf21c68545f72ee4ba76cfb098f304804a47bd7c8086623e05d4e2ee7",
+      "source": "sciq_train",
+      "source_id": "sciq-a9b801acf21c68545f72ee4b"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "d92c8d735a8ac7a214ce2f2232ee6df78d23f72bf079a9be446f15a2d76ecff7",
+      "question_sha256": "a9bc07d29b91cfb753fd47c6342bb6c1616eb80791e0782f73e933e81ae05cea",
+      "source": "sciq_train",
+      "source_id": "sciq-a9bc07d29b91cfb753fd47c6"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "1a017483edba0254240752d3d6d819a2adbd9da0c86b2670f045463f32c2d079",
+      "question_sha256": "aa34b1a870e9ac32e10bfe5ce03bf1b96acaffe442f22c743163148d41f2c741",
+      "source": "sciq_train",
+      "source_id": "sciq-aa34b1a870e9ac32e10bfe5c"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "60dce7126162a686b024905630d1d1b0fa0f1e57bc01d23e4cb874da2ed7a580",
+      "question_sha256": "aa5dc6e4256c58b879eab616056ad28602052dc45207af2c6624de58a961aab0",
+      "source": "sciq_train",
+      "source_id": "sciq-aa5dc6e4256c58b879eab616"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "138bc6a05e0d6335920883b8387c3ab2888fb99118edc11f7ecd379a8298a0d6",
+      "question_sha256": "aabaf8f5b1bb2c8837bb6b744ee912dce04c30b18ea3a5300a2a92d1a23c56db",
+      "source": "sciq_train",
+      "source_id": "sciq-aabaf8f5b1bb2c8837bb6b74"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "6677caa5b993bfb86eda04b0cb146c27f0a77665a4a0cb2cf645b24964454087",
+      "question_sha256": "aadf510a24a38afa8610d4d7d96cf53c8116bb345c40f4baa74e235c876e0a10",
+      "source": "sciq_train",
+      "source_id": "sciq-aadf510a24a38afa8610d4d7"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "6e5e8c41c3323eef42cbdfe18f2dc5f5892659b2635174f6472ddf956d0677ac",
+      "question_sha256": "ab3e893dc7f62796acd5111da47432313bbe14bfd69cda111ede40eb78aa8dce",
+      "source": "sciq_train",
+      "source_id": "sciq-ab3e893dc7f62796acd5111d"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "012074593aa722e9b5fd337d7859895d8df796923580765e1ae36a8527efcff8",
+      "question_sha256": "ab8abf59fc6252644ca39f3bf426411d1dad26c8fbc17063ad99148cf57fb161",
+      "source": "sciq_train",
+      "source_id": "sciq-ab8abf59fc6252644ca39f3b"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "1232b4f365322bae3a06f8a83382af5151b5baded7507ba176823afcee214cae",
+      "question_sha256": "ab8ce82ad13ee423857eb414cd7daaef63b8cdf8bf546d7698542e2fbff5e43b",
+      "source": "sciq_train",
+      "source_id": "sciq-ab8ce82ad13ee423857eb414"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "78fb67c95a6648a379fb4d186187494ba4b18ece20c79bfa661aeecbd5b1c8e5",
+      "question_sha256": "abf8dfca9ef4679733c7eed4030d4d35159aa26392671f365fcaddf5c0ef226d",
+      "source": "sciq_train",
+      "source_id": "sciq-abf8dfca9ef4679733c7eed4"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "96fc66d182abbc7fc19bfb9bf93c92fa84ea572ef2d76ad487e19d9cd5f03a4e",
+      "question_sha256": "ac3fe63fa4d567a9c16dd0c0cef68330564cf00056e8dc30793ddfcc00d6b43c",
+      "source": "sciq_train",
+      "source_id": "sciq-ac3fe63fa4d567a9c16dd0c0"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "8b3201d04d0685bad09ab394bc85a386c2a345f20ffb82bb09b8769703960410",
+      "question_sha256": "acc36e52cc142afb5275158e83df4abd370fe62c558f0a951d9a0e3363e7a519",
+      "source": "sciq_train",
+      "source_id": "sciq-acc36e52cc142afb5275158e"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "f344a7b6dfc15afef1119a406d07d8db0948285ad8795139deb24b667807dd80",
+      "question_sha256": "ace39469f685801e2898b9875dbc967fd12a4de6258d895640bae433a26ee9dc",
+      "source": "sciq_train",
+      "source_id": "sciq-ace39469f685801e2898b987"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "a471c39ecf7580a0cf7d65f0a78d0dbbe7b20bf9fef3f87c89ea9b0880ea79ba",
+      "question_sha256": "ad6f99688a685f675d8962e338fb25bb90e48dfcd22943d25ab3afd30fb55b99",
+      "source": "sciq_train",
+      "source_id": "sciq-ad6f99688a685f675d8962e3"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "e2f18fffbdf1046da721f59e2da96b33d156ea9d6ce500db29f64a457c0eae0f",
+      "question_sha256": "adb18bf85df0e0fd5f60f1a19b0a9ac18a4d117bb84c1102c71c7deaa7530486",
+      "source": "sciq_train",
+      "source_id": "sciq-adb18bf85df0e0fd5f60f1a1"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "b7fa1743f530b148afe5240387a23c33f78f0f26a3877fc163248ad60ba2fd37",
+      "question_sha256": "adbb644aa1837465a6fb1b26ad7313d488307b194d0d8cf63e5a42770c010a27",
+      "source": "sciq_train",
+      "source_id": "sciq-adbb644aa1837465a6fb1b26"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "ffbff17be23dae53def0c4b3a47ab5988cefb2524cbb625504940ca0ddf7f8b8",
+      "question_sha256": "adfed8dd8aaf4d44f8b3b4bdcac243fb7464beb3d060ed5602449aee314f0146",
+      "source": "sciq_train",
+      "source_id": "sciq-adfed8dd8aaf4d44f8b3b4bd"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "6c7c7cf116ee30292bcbbb8d743187225c2442dc01729e9e94fd51ea0b57eeb7",
+      "question_sha256": "af9ee98d104cb2daa7c618f22935b43ae830c3d48cbec174b53c1d1e2f50181d",
+      "source": "sciq_train",
+      "source_id": "sciq-af9ee98d104cb2daa7c618f2"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "368d75697bc20ee7694d1e04d0b23655919c50d87d9f258b203284d2c22820e9",
+      "question_sha256": "afcedaf479ae8d6c7382632d9a70d210fe81dc6fac550b83da0a41c192e3d659",
+      "source": "sciq_train",
+      "source_id": "sciq-afcedaf479ae8d6c7382632d"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "7f9dfa84f65d09cacdba6e4e49a8871be8f2ec3c01478c41db5484c78b6da866",
+      "question_sha256": "b025c6132b6adb33d0ec5f423b4efdced11eb34e09bf66e2212a30542a00c16d",
+      "source": "sciq_train",
+      "source_id": "sciq-b025c6132b6adb33d0ec5f42"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "9580a1e12af68e363834ca4882b2cc15b0ac53236e1fbf19b5b25646800c6713",
+      "question_sha256": "b072b1fd306f41b9d60f990acf1367d8cfdf2c664ce0dfd73165bc14c034d416",
+      "source": "sciq_train",
+      "source_id": "sciq-b072b1fd306f41b9d60f990a"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "0cbaf577ba4a7af49da4a7dbfecffe9ec0e7cdc54381e293f805a42594387aae",
+      "question_sha256": "b0af430524fa13f2358721735ce44e6a4dcc5bf03d6bd190e4d970d0dac30d71",
+      "source": "sciq_train",
+      "source_id": "sciq-b0af430524fa13f235872173"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "571fda7e6b726e39a5bf6a1fd98a504130f3e40b983dfde83da13ffe80088179",
+      "question_sha256": "b0b6134e2b2ec8919d2474ae2994c1e0661a67ae61eda5cbb26cf5caabe9e9b1",
+      "source": "sciq_train",
+      "source_id": "sciq-b0b6134e2b2ec8919d2474ae"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "6e6792becaf89e421b26d10ca3433046c241ff1f6b79515ddcba4670ba20b421",
+      "question_sha256": "b165243a20ba1d18b5b9769a682676026784901bd62f0b1959b033e39c43206a",
+      "source": "sciq_train",
+      "source_id": "sciq-b165243a20ba1d18b5b9769a"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "0e1615b86133fc77343f996b5b0fcbc4d5fc14712109fbb56c433ebbc54810c5",
+      "question_sha256": "b305122941b0e959cfbba8d4102741ff12d3bd0cdff36af67e33fc9e9a73a7ab",
+      "source": "sciq_train",
+      "source_id": "sciq-b305122941b0e959cfbba8d4"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "150006875174ef023df0f34bdf3119e2f9a1e4a02a006fd5b711cee3077b1ec3",
+      "question_sha256": "b3757ad2c35da8294a42e5c7b56d714f43f23e4576f4e54b1d43dc557f516e0c",
+      "source": "sciq_train",
+      "source_id": "sciq-b3757ad2c35da8294a42e5c7"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "3b4c8bf7160a22bb54ce8a780497782266c497a29dfaaa8aa5b058d92653b0c4",
+      "question_sha256": "b39c6aee2594815dcd114c22d416ce04c10ece3f344eecbfba713d62d13bdc7c",
+      "source": "sciq_train",
+      "source_id": "sciq-b39c6aee2594815dcd114c22"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "2938aa7631abb5e2a46a2bacbc6190a2b0c80a8b9ced6014a844072d3ddb11e7",
+      "question_sha256": "b404db11e1fe5d874e42887fd97781fd83f5671f7accf89d4770d0066cf3be2e",
+      "source": "sciq_train",
+      "source_id": "sciq-b404db11e1fe5d874e42887f"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "a75e0e64e97707bc0b6ad43f2c755c096a8e86bb6f6a44920dfd5a5f9ec2d1b0",
+      "question_sha256": "b445818ae79ab31e53d744ba0eaee0dffbb6b060554ffca86e3acd8c5abd211b",
+      "source": "sciq_train",
+      "source_id": "sciq-b445818ae79ab31e53d744ba"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "64f0419fefd5888c91cd881a67212c104d9d0197401fcbf0c3db01387e087803",
+      "question_sha256": "b489e525314ecf2c194c365013e1809279cd793533e7bacff471344055dc008d",
+      "source": "sciq_train",
+      "source_id": "sciq-b489e525314ecf2c194c3650"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "2ae237a850be6bab22146c045d898176ac0961207744a03d4efe344ee16305bb",
+      "question_sha256": "b4f521b0fbcf80d4d6b5495ebe96dd1483cf5aa68fc26c23861b1198832631d8",
+      "source": "sciq_train",
+      "source_id": "sciq-b4f521b0fbcf80d4d6b5495e"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "990457a3d3842210e8b8afbdeb55276177d9a8df349de624cb09442e6708e9e2",
+      "question_sha256": "b587ddaaf9a34fc10bee42a3bcfe8abab97e71d1465d139c32b2a9f2e423ae0d",
+      "source": "sciq_train",
+      "source_id": "sciq-b587ddaaf9a34fc10bee42a3"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "8c2c62005bdb4c2bfe94bc4c942d240eb2dded1bbe8b66893047df1e8fe2ccda",
+      "question_sha256": "b622229553bf46f6cd868e7480b34880746c9104afe4901a68a2d81ded080034",
+      "source": "sciq_train",
+      "source_id": "sciq-b622229553bf46f6cd868e74"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "807ee4bd5c3d9ae8c4f9d6b792772d48cd9fb3da7401df5b25dbbf4aa1f21f40",
+      "question_sha256": "b62964a82e7c86336a57f126db3030cf723ec7d8344eee38e25cc4abadd58361",
+      "source": "sciq_train",
+      "source_id": "sciq-b62964a82e7c86336a57f126"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "1f8ebf0d66c9121ac34d2fc85718acf65a7ca3b13bc8f2330d7b590ab116ee07",
+      "question_sha256": "b71c076c97f4187d15f9d9091d57fd75cc9767cdeae061d9c8000ce90e4448a9",
+      "source": "sciq_train",
+      "source_id": "sciq-b71c076c97f4187d15f9d909"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "fb85eaf6b4a642e566477b4d003e001cc146410e3e2ee77408917910a42b1d15",
+      "question_sha256": "b7233b15b7c32ce4516ea2c4c8a8507ca7146e918015c07b049ec998ebd801d0",
+      "source": "sciq_train",
+      "source_id": "sciq-b7233b15b7c32ce4516ea2c4"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "adc64d78fd29a061ca7c78dfb402b42659277696654459cb1aca5df1fe1ce48c",
+      "question_sha256": "b78ced31a31d442bd92c6f58f95993b03148128bdeb646eaf931b6986f2db81e",
+      "source": "sciq_train",
+      "source_id": "sciq-b78ced31a31d442bd92c6f58"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "53305fbb51ad79bb2a938dd5431b6d9b9478db44f887d3314e42d275bb90c04d",
+      "question_sha256": "b7b8a3da1e403655521e85ec1fb14a4873e87a6ab012d16eea8a235267cdeeea",
+      "source": "sciq_train",
+      "source_id": "sciq-b7b8a3da1e403655521e85ec"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "45865595f3eccbdbd5fe5b4e8a6a487ac190b1bd70063fb6e0efd97a65c83d63",
+      "question_sha256": "b7fdf388a8e7eead6c9878efeac40e1923da890fe6740d1b80a400be1cdd3499",
+      "source": "sciq_train",
+      "source_id": "sciq-b7fdf388a8e7eead6c9878ef"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "31975472d9fa043cf355ede6de746ba7d29228bf6d51e37a52e1d46fb77f1b9b",
+      "question_sha256": "b834d1f0a2b1478f9fc04908fcf2e77476c2671cdaf6b6c9dafdf7bf8f13a70f",
+      "source": "sciq_train",
+      "source_id": "sciq-b834d1f0a2b1478f9fc04908"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "209439f5cf13d83f96bca2382d24048b4a3425d9a8bfaed7f2c1e79354659326",
+      "question_sha256": "b84bd51919786f80405a01036519f5af1589ecc46bc3d8a0d5346246aca8349b",
+      "source": "sciq_train",
+      "source_id": "sciq-b84bd51919786f80405a0103"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "646fa75357686e9e8081b4db678c5e6b49024b64bfdb86863d62e9b36c2790a9",
+      "question_sha256": "b998cf328013b6cff44b42969220fb3317d75051b2e16586324f732a812efe51",
+      "source": "sciq_train",
+      "source_id": "sciq-b998cf328013b6cff44b4296"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "6fc7ec2338035eb5738b186670c91338ae7a0757d4e38d4a13a6f355cbef525a",
+      "question_sha256": "b9b929485a7aab8047ef63544419716530390671a736fae612eeed0d2cb115ee",
+      "source": "sciq_train",
+      "source_id": "sciq-b9b929485a7aab8047ef6354"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "73bbb0c03bc29645864c7474de5f75e74b9a99f89a19838042638abf5e8593f8",
+      "question_sha256": "babd794dad2b689fc7eaa4aa2688e0daa7ca128866b124b54164bbfb708b16e5",
+      "source": "sciq_train",
+      "source_id": "sciq-babd794dad2b689fc7eaa4aa"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "052d69dc983b50944287286391524d0c2a96750b5e31b11f4e2bfe7238aa99d2",
+      "question_sha256": "bac017c896ad92cbc174f992dd2d4f2a53c9cb1b20a2d46b88b26a2c8a4e17e3",
+      "source": "sciq_train",
+      "source_id": "sciq-bac017c896ad92cbc174f992"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "e5d923b8b882c8146766e7b7aa2fc9664b35be8dc67460938f74f5146625bc0e",
+      "question_sha256": "bb0631a65a1d4790b854c5962557957a569f2d716c78685a38b6f1101c4a6633",
+      "source": "sciq_train",
+      "source_id": "sciq-bb0631a65a1d4790b854c596"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "9a21a816197bf4c0aa2c126e078159d6bc08aca7f72700b7e055336ad8ea4c4e",
+      "question_sha256": "bbb916c0a04ccc72408681e5f9e1d7164df3b0550bdf444de1fd36878752bb40",
+      "source": "sciq_train",
+      "source_id": "sciq-bbb916c0a04ccc72408681e5"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "37e1f05f24837490954e096718113d30cc772eef78b5adfc0b9b7c07c50deb6f",
+      "question_sha256": "bc73cd084ff603d84bb6148dcb6d4665ab9d98bba878701b7a998aae45a5f766",
+      "source": "sciq_train",
+      "source_id": "sciq-bc73cd084ff603d84bb6148d"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "6f8ceff2bc2f536ebd45a460a7f7db210d51e999225b015251ea468959dba6d5",
+      "question_sha256": "bc8ce80b44f07190b9f6bb036a2198735a860418e08eedad24b2b2e8dc64c822",
+      "source": "sciq_train",
+      "source_id": "sciq-bc8ce80b44f07190b9f6bb03"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "70c5f17a25176f3b375d9c29a675c51b6fd83fbea423d8deab557a989c5e5548",
+      "question_sha256": "bd20fb2cf1d73ab22525bffedea4b31fe595447c3aef6d0c1849e921a4cf2b90",
+      "source": "sciq_train",
+      "source_id": "sciq-bd20fb2cf1d73ab22525bffe"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "6a700f952edd04211fe9ba7ceff903250224fe25b22cf028056c731b2593351e",
+      "question_sha256": "bd2a6abe883a4d1f4af8c978f2bbeee80b52eeecf9d80eb41ae5f7c3ec002c54",
+      "source": "sciq_train",
+      "source_id": "sciq-bd2a6abe883a4d1f4af8c978"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "2f02f946fde1d342dea4bb2c0260e2610ba0f6b087fa6678794ac9fe6d5f7f18",
+      "question_sha256": "bd4598c29542781b46940349287dee3a2b1f6a27242be78a3a00651d649bee54",
+      "source": "sciq_train",
+      "source_id": "sciq-bd4598c29542781b46940349"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "f0b6de5dbca1f81222d286e0a365b3b9aa24518f0ae480bf06f50f955d92a7da",
+      "question_sha256": "bd8294a90a0da0040defa1bf8a459759a525a048d3cd1f72af27184d0dd3b2b3",
+      "source": "sciq_train",
+      "source_id": "sciq-bd8294a90a0da0040defa1bf"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "ab4cc8fea9dae4429459e917425bda7ba65f43d13726348efb63d26006ae9106",
+      "question_sha256": "bdee7fffff1d4031b2b24c4afb334ebc57b7c874de5aabe3ded5b4cc70a2f335",
+      "source": "sciq_train",
+      "source_id": "sciq-bdee7fffff1d4031b2b24c4a"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "ce46827bae54f51788dfeba1aee91da524f365d2160cc96548807360ed2c822d",
+      "question_sha256": "bf99f22e6f0236e72ce0769c055061564818c1f21d10af345aee1f701221a9e6",
+      "source": "sciq_train",
+      "source_id": "sciq-bf99f22e6f0236e72ce0769c"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "583be489b167759205b2c766e3c98c6903dabde636223066867d2cf3d045587f",
+      "question_sha256": "bfd2cb87f24464567ac6df60922c47e3a17f06805a6a30bb737be63cc0c0c677",
+      "source": "sciq_train",
+      "source_id": "sciq-bfd2cb87f24464567ac6df60"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "22a589806c9590e0475c8b3a41f8f726408f92856f5d922fa0b3a445f5c3e742",
+      "question_sha256": "c10d928c2b88b6db2db2f81879e4d74897eee55f1d42c05d07b49d00342af87a",
+      "source": "sciq_train",
+      "source_id": "sciq-c10d928c2b88b6db2db2f818"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "c34d3184fb4ab868ec40a9079efdaf381b51f2f256edfa5e2b6cbacf7b5317bc",
+      "question_sha256": "c1cbc1a500240e6621e130a3641ba331cccfe5b14568b233fb36dfc541619370",
+      "source": "sciq_train",
+      "source_id": "sciq-c1cbc1a500240e6621e130a3"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "901e5416ffd4c682a1318932206b60f7b928af1b77d3486cf40db55491431dbc",
+      "question_sha256": "c1ee40d5d0d0df228edb1507887b6f46137253c122c9aaf23eca986ff0652fe9",
+      "source": "sciq_train",
+      "source_id": "sciq-c1ee40d5d0d0df228edb1507"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "62c06bdcd45f8a8ee5f253c3e491b3fc31a6dbdef3baaf50bc37c879da92b206",
+      "question_sha256": "c206b320eaa5515db47eb65332dde9548f647942715da214972e0e3ab6fbe6eb",
+      "source": "sciq_train",
+      "source_id": "sciq-c206b320eaa5515db47eb653"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "d8817d54a613b3879988185214c0b94b985496c78436aa58ceb4537d4af3d568",
+      "question_sha256": "c23994f6fdbd29bae136e7dcea6e4e4bfe96fdfab34d32dd939c09054037edb7",
+      "source": "sciq_train",
+      "source_id": "sciq-c23994f6fdbd29bae136e7dc"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "d88e46b06d107972717595f972706827400fe5158124d1cb13d60b279b7ed502",
+      "question_sha256": "c2ac277a3ad72858f8b4c475875aff23fed3960b7c58dab55e26f74d39d104e9",
+      "source": "sciq_train",
+      "source_id": "sciq-c2ac277a3ad72858f8b4c475"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "82aac4b03e8f0a7ef0b2e68bc740ed6bf047fde1f3c69d477bd35291e7f5eba1",
+      "question_sha256": "c2cfde97b08d66b153a83c256d1c124249989a6ab58fdde6bd1c7a9e2096f51e",
+      "source": "sciq_train",
+      "source_id": "sciq-c2cfde97b08d66b153a83c25"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "e8001ac93b4ef4c31fbe98a5f879587415d8d34b41b43e65bdf2aa647cf4d7be",
+      "question_sha256": "c328fd994ade4474dc2b184d8b150aa8e71447fd9abaf7fa227d4f44df659d0f",
+      "source": "sciq_train",
+      "source_id": "sciq-c328fd994ade4474dc2b184d"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "00873e44c969d519e23d06590bf416c1f279dfa1c1d741388821dcaeef4345ee",
+      "question_sha256": "c34ab909d81f9efc9511f58919a3855a19dc4887e9b51546e7edf858fc518f2e",
+      "source": "sciq_train",
+      "source_id": "sciq-c34ab909d81f9efc9511f589"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "e5962b75aeaea083fd331b15137483f99dd187aa1a47263643f066ec485217a5",
+      "question_sha256": "c42c7c5174d2acba6ae368cde05a88b5a4378967f1a877d18c90677e167ce50c",
+      "source": "sciq_train",
+      "source_id": "sciq-c42c7c5174d2acba6ae368cd"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "a14753094a7a5ef402eb08b638c8d07e0cf1304983def4731c4c7dfb8df67de1",
+      "question_sha256": "c6dfe2535f6bce3abccbcf2deff905876e273205cd1f75acee91c33193791660",
+      "source": "sciq_train",
+      "source_id": "sciq-c6dfe2535f6bce3abccbcf2d"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "269f5bf68bb402c0a70624247ac49c39bfae6bdefc4709348418e0523c7c0ee2",
+      "question_sha256": "c7f4cd9b3c63a15f83d4637a616de54df7afde245360b4b41c3e2b874b4488ef",
+      "source": "sciq_train",
+      "source_id": "sciq-c7f4cd9b3c63a15f83d4637a"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "bd3c4c87d3935ff7b8d2ccccd69d30dbafdae74118c65d6476606e363461f0c9",
+      "question_sha256": "c84e40e892ecc82e72511ee3e64e967df6b31355dc7c78e62abd2b90aa045ccb",
+      "source": "sciq_train",
+      "source_id": "sciq-c84e40e892ecc82e72511ee3"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "f4e78dd1b6dd5f44776b256294674b9ee9821674366884f5b763cf9837c5bb3e",
+      "question_sha256": "c9227e0c982478f022b4049a1b6615f46617400fcaf2d6bed36a18d0bb277d80",
+      "source": "sciq_train",
+      "source_id": "sciq-c9227e0c982478f022b4049a"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "a0830791933de87a875aa8af98436c96dcb76e68d87a170d1aeb3ec40202af94",
+      "question_sha256": "c92628f6c6fb9a0531919058bb2a800aa43f4d89103866abe6ffeddcceaad559",
+      "source": "sciq_train",
+      "source_id": "sciq-c92628f6c6fb9a0531919058"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "103d4678b075599152b5101231dcbec1da3426dc1b70e78312057a37cf57849f",
+      "question_sha256": "c9e5d21659bbb85425432167a564ae11098a988d2337866acb366ad19b5989e0",
+      "source": "sciq_train",
+      "source_id": "sciq-c9e5d21659bbb85425432167"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "8f9dbcefc7007c5d1c3d4ea370de56cddca14ca984765683fe2bc146e115c2ff",
+      "question_sha256": "cb13360f7450a238aa1db310479d90108cdd678e7113e4243ddd26fa58117999",
+      "source": "sciq_train",
+      "source_id": "sciq-cb13360f7450a238aa1db310"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "a11eb1bcd6df695b89e2f7c12eee9cda550f1514ee070d004864eb408425de62",
+      "question_sha256": "cb15d5885a300bcb31bdd8269bf59e724e0e1efffed083bc347746f6daa97dc3",
+      "source": "sciq_train",
+      "source_id": "sciq-cb15d5885a300bcb31bdd826"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "82c41d6657c5b96cbce6d9f161792e03ee52b984a6b99f0dba13f4a605e30e6c",
+      "question_sha256": "cb57abd2847f03e0341b25e6ba06cd65036b2524feeca1efeaee18a5ede69bd5",
+      "source": "sciq_train",
+      "source_id": "sciq-cb57abd2847f03e0341b25e6"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "ebbb8c26c1f1da0d7cd22a86e34b4e47c1cf8794d489a4eb15158eb0504e00d0",
+      "question_sha256": "cc57ce4244f04d13f47c86516968486e6546a2cc885f95f260899588920f2d11",
+      "source": "sciq_train",
+      "source_id": "sciq-cc57ce4244f04d13f47c8651"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "6bfdce091e64c362277d0797f4856208dbcf53e58312b738ab18a90456603581",
+      "question_sha256": "cdd513e86a192de8d7263ebbf966242adc64a7eb195179ff83e015e3546dd83b",
+      "source": "sciq_train",
+      "source_id": "sciq-cdd513e86a192de8d7263ebb"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "b7ce82c9507a2ab69ee390afae9b6c7873bbdccc8276ef16fbca8482860a79b9",
+      "question_sha256": "cdfa32ac0b7d5a230d5532f3d2b8166f03ff774e5cd01e2607e41d80709a892a",
+      "source": "sciq_train",
+      "source_id": "sciq-cdfa32ac0b7d5a230d5532f3"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "229acabec13f7f9ef69942a682958a64ec843c618293ef1c770f9698f369f078",
+      "question_sha256": "ce3cbf0048b37a3c9a3e0d926a3141c397bc1496fb1084bf738ec45b970c2f97",
+      "source": "sciq_train",
+      "source_id": "sciq-ce3cbf0048b37a3c9a3e0d92"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "ce99abcc62cd8d529c0915e4fc7b9130f1405703715dcfd76662f74a98fddc15",
+      "question_sha256": "cf1d86ba6814190658f048bdb51e500355e6f286de39fe1393fbc95b77a4005b",
+      "source": "sciq_train",
+      "source_id": "sciq-cf1d86ba6814190658f048bd"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "f8fd22dbef2a3d8ec4c80f2a1c47e1f3fa8ae917d9ff300a69cfe54207790bdf",
+      "question_sha256": "cf92d64f70a34482c8e4b6c9dbdc6cc39e14241bf6b6acf8004eef3464e120f4",
+      "source": "sciq_train",
+      "source_id": "sciq-cf92d64f70a34482c8e4b6c9"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "fe48fad4ff41a801413621edc89346e9551efa5930285c35a4a15756cb699cce",
+      "question_sha256": "d059cf0d13d31f6e1a503ca6af5f87bd849d613c6df79a370f3735e6bb75a47f",
+      "source": "sciq_train",
+      "source_id": "sciq-d059cf0d13d31f6e1a503ca6"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "e60adc7a031dba7d7621be32d30fce93f960f62d71d13e0c90e6382ca4ab7f85",
+      "question_sha256": "d072d3c367ff132ea0a3b05e5772b183944a3fd7329db1dfe54d2b530f3c1f61",
+      "source": "sciq_train",
+      "source_id": "sciq-d072d3c367ff132ea0a3b05e"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "56aabfa804066d9adcaf3148fd0fc3514d00c8c6305050ad7ec029c41f24f0e8",
+      "question_sha256": "d08d7c3c3c165a18d81904fcae3a0d5e20b76de2e0d352f751810c8568e8acf9",
+      "source": "sciq_train",
+      "source_id": "sciq-d08d7c3c3c165a18d81904fc"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "3ad296f39111c4b593c486a3bf0e08b459a91057f0dbbe12efb702138a3ae0db",
+      "question_sha256": "d14aae9dc2f9c8b78e7dee10c4ca361b9e861eaffefe923b5954a9c537a14346",
+      "source": "sciq_train",
+      "source_id": "sciq-d14aae9dc2f9c8b78e7dee10"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "7112b58491a71570fb77c72ddd923c3f42107f327de7a524434c803083b5eaab",
+      "question_sha256": "d151a700693898da922681460e68dc23e98542d778f95b81975a53b5abf57012",
+      "source": "sciq_train",
+      "source_id": "sciq-d151a700693898da92268146"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "f58bc70128d216c3c4c14c4f93fd700153ab02659d4c4e488d64c62231ad5da3",
+      "question_sha256": "d1b4d2777a59794de1f1558b95432bfd4d63beb13ac501945e3b2630196dd6ae",
+      "source": "sciq_train",
+      "source_id": "sciq-d1b4d2777a59794de1f1558b"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "57f04724fbc0ec163944baaa6827c10a85ba4b345ca9071d34b68efb304d5661",
+      "question_sha256": "d1dad9243b49964ca02ead66b0b9b75f4078c35f0b469db1c87316e4bec05728",
+      "source": "sciq_train",
+      "source_id": "sciq-d1dad9243b49964ca02ead66"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "43e046a3894994a4a81538d1b49dcaf0fa19db298d7c17f81e068a2c02f48b36",
+      "question_sha256": "d2b2f8c231c8ee019484843d0903e1a1a6b5afb6c558fb67a7dc31bb58861565",
+      "source": "sciq_train",
+      "source_id": "sciq-d2b2f8c231c8ee019484843d"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "19a257edae0c349e87e942549e5d0754f08d3d72e584b86e7f59f390401a6f2b",
+      "question_sha256": "d2f842b90300e6dab6e94c1f3f9f4c636b0447841cdeae27b36b73b0bc33e596",
+      "source": "sciq_train",
+      "source_id": "sciq-d2f842b90300e6dab6e94c1f"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "2a4182216f346b3f91f63ebfc4f44d1fcb93ff2b855e4e716820dc5d79733173",
+      "question_sha256": "d3135e2b105b794a128e0048a88387812723e9ee17ed6fa60681801d05bc079e",
+      "source": "sciq_train",
+      "source_id": "sciq-d3135e2b105b794a128e0048"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "99def1d0718d2a4f7fddcba3cfab3c5142505c58c343de722fda74467e3ee110",
+      "question_sha256": "d393104a3f3006d16d4373484abc6957b12482ef5795a1255a78674c7bd86098",
+      "source": "sciq_train",
+      "source_id": "sciq-d393104a3f3006d16d437348"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "add8fbba871427420a721375258f945fa471e32b1209d57e91018e21e42a8730",
+      "question_sha256": "d6eb8918613a7c42486c1e5ef22d8cad41c0e337269fc50bcfff4649b69df887",
+      "source": "sciq_train",
+      "source_id": "sciq-d6eb8918613a7c42486c1e5e"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "2febaa85df219c2c71d470aabaf9b45744324c9ff7d02cc24f9bb279ea737496",
+      "question_sha256": "d74d74ede932b1a1028fff39cb7da150c3ad3ae2b04507ad9cd0edf00998a64d",
+      "source": "sciq_train",
+      "source_id": "sciq-d74d74ede932b1a1028fff39"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "965fbd6c468d990181f42bb925676f93fdbd7437336731969fbdc25ba5452d25",
+      "question_sha256": "d76972f7629c0f2c1b0f4dfc27f0dee3687e7568ecb6611ee009220467c0ac4b",
+      "source": "sciq_train",
+      "source_id": "sciq-d76972f7629c0f2c1b0f4dfc"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "7ee8bbcd61255a53a8d7e8c625897908b3a29ab7e44cb2af8312a11c1a13929c",
+      "question_sha256": "d7cd0bf44f21a8b27f6cc7e889704c985e7983db87f64732eeea02744201e824",
+      "source": "sciq_train",
+      "source_id": "sciq-d7cd0bf44f21a8b27f6cc7e8"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "a0a3ec1e4fce18ff8f0d1f3c5b0ef108058abe8099196b01a274aad3b58f22bc",
+      "question_sha256": "d7fbbc97b735ba439ee3e9329d8a18e9443caf8bcc1df99913c58ef313155996",
+      "source": "sciq_train",
+      "source_id": "sciq-d7fbbc97b735ba439ee3e932"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "c202f00e8784a20bf476a27fe14ffe1767b71aaffd42b78a7d2a4c688b3744d0",
+      "question_sha256": "d85d680bf5b5e73a8817fc26fee0d99776852b1ee16e8c7cfe3731695c3433da",
+      "source": "sciq_train",
+      "source_id": "sciq-d85d680bf5b5e73a8817fc26"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "99f35484d2d3b94882617e4da65b7f6cb746e238649daac2ca1aff79c6d5fca8",
+      "question_sha256": "d87ac0869c70dddace0df412bd647391ec052c937e5441af06a1d28533a22521",
+      "source": "sciq_train",
+      "source_id": "sciq-d87ac0869c70dddace0df412"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "99eaa1c9d984eab0f8afe99530ce579133af5625f058fe59b6d62f1e412b1b01",
+      "question_sha256": "d87d29876919f4dab6b99e60376456a6b137e1e05bb55ddd9f5ada4dc8aae164",
+      "source": "sciq_train",
+      "source_id": "sciq-d87d29876919f4dab6b99e60"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "0ccd121093ba9d5ec2c67b87db2eb9385136564082f9f5010d2724482a186e1d",
+      "question_sha256": "da0ba684b93e640d9cf731920d9d0e33f06e99931b2f9777b21606ce6ed46a14",
+      "source": "sciq_train",
+      "source_id": "sciq-da0ba684b93e640d9cf73192"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "5e52a4f18d13f551e59482f54b9039c352d5b704fedf6f825c52e668eabf06a6",
+      "question_sha256": "da943156556c4e3fe8beb429ca1e68eed989e2f890e6baa4faca68bb494de09e",
+      "source": "sciq_train",
+      "source_id": "sciq-da943156556c4e3fe8beb429"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "3815c68e251bd5d21408a6ff3845a72f8f9e0bed9beb3f1be883568ccc19bcf1",
+      "question_sha256": "dc8b99c4af2709793e126e7331f1a5ce594e668c0b748e7c7c241be49563a7cf",
+      "source": "sciq_train",
+      "source_id": "sciq-dc8b99c4af2709793e126e73"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "03f61b613344e4f483a216c8dbc09ef637890c96495d3d6d33bef14ee459d65a",
+      "question_sha256": "dca83c1ff78687617a862fbbdb410e337db1f507b02c79d4bb5495aaf57a7536",
+      "source": "sciq_train",
+      "source_id": "sciq-dca83c1ff78687617a862fbb"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "fe7b5b045fade1121f80ec709833a791a86c7bdb0af75d75cb16a5c09c1c787c",
+      "question_sha256": "dcd3f05851568a9b768bf6caa531c9bc73c057b24e5e12786505c87b70a6dc7b",
+      "source": "sciq_train",
+      "source_id": "sciq-dcd3f05851568a9b768bf6ca"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "0b2d51edf5da19f1739067c3d52103b8921e51c1f9e973037e272be1eb2a62d9",
+      "question_sha256": "dcdf3b5274ce66c6414a550b528fbc7897032d9184b5189ddbc3d00d161ec0d2",
+      "source": "sciq_train",
+      "source_id": "sciq-dcdf3b5274ce66c6414a550b"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "aa4c89b5c173c7329d19b46bac12779e4911ddd2228f8828fa8b99013e5018d5",
+      "question_sha256": "dcf7f5875aea5d4bc4f891ac26d544b606a2240b347df236c49bc3ec4bf4bb2b",
+      "source": "sciq_train",
+      "source_id": "sciq-dcf7f5875aea5d4bc4f891ac"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "77019f7a1bd0e756a2d9a6d03d8e4f28469afb3cc973dea892642e47bf1f7936",
+      "question_sha256": "dde6c66551e90b7edb318a433ef909022bc6bfcf44bec775cfe61e98dd6c3096",
+      "source": "sciq_train",
+      "source_id": "sciq-dde6c66551e90b7edb318a43"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "21f427d645a798381de3d4f1eb8681eca440b6fd727667585571d88dfbbbb82e",
+      "question_sha256": "de3d4a955fa46442aa3ba6e39d3c2965726a54b76b811930ca3c3d77a5f04be7",
+      "source": "sciq_train",
+      "source_id": "sciq-de3d4a955fa46442aa3ba6e3"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "21e4ef281483851c7ed6cc2fccd1fa45d5054eec7dd755349006177ceaed5739",
+      "question_sha256": "de4dbceae17af42c8715968ee24471cae02aad3b5fdb9ac44106ac834749e095",
+      "source": "sciq_train",
+      "source_id": "sciq-de4dbceae17af42c8715968e"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "e11ad510aef3bee839a8b7b2451f48721cdf83678337915639447591f09cb7ea",
+      "question_sha256": "df0d68bf34bb7a499287b8ea685805eb804e3096ff334e3cab6e1a7dde378a09",
+      "source": "sciq_train",
+      "source_id": "sciq-df0d68bf34bb7a499287b8ea"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "f553599adb47813f331a9d1fbd1c83ef522fa3ed28ea982d2d12e4c20f0d515f",
+      "question_sha256": "df6cf81904d8b716abe3eb25ad2a19fbde1989411bd25c13330f72c3e153ac81",
+      "source": "sciq_train",
+      "source_id": "sciq-df6cf81904d8b716abe3eb25"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "ab912e2127fdf013fae8b40298aab2550e20201668106a2e47d96e4d3884ff69",
+      "question_sha256": "e076ed74427c4e8fe9378832cd4847a88d51cfe96de51a1a7f626b3ec825986f",
+      "source": "sciq_train",
+      "source_id": "sciq-e076ed74427c4e8fe9378832"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "f730dc7c85701cfca665ca4c69069e3d5679028aa5fb037b7b2cc2ad91f83b9e",
+      "question_sha256": "e08433f841617d29728d34386030d6e7cf92ee7ac2236eb7a3afb33546a4ac6a",
+      "source": "sciq_train",
+      "source_id": "sciq-e08433f841617d29728d3438"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "a72d7300de323bee2c839257a3db353787938d7cc308616090fc6359e5f1cec7",
+      "question_sha256": "e0c4fc5239bae89cfb735d1b620cb4a6044ad463afbca7527611140811f0fbf8",
+      "source": "sciq_train",
+      "source_id": "sciq-e0c4fc5239bae89cfb735d1b"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "32cd1cc799095c6f2624d6f14bf5cdc2af12fd5dc2706f8281308b674f7fcad8",
+      "question_sha256": "e0d86fe722047ab22aebf16d44fbadfe18000d80eb040df0a01d15f8be1daff2",
+      "source": "sciq_train",
+      "source_id": "sciq-e0d86fe722047ab22aebf16d"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "cd62ff47f07bf63617313feeaccf78a7a6dc2badced60468d468167be7b11089",
+      "question_sha256": "e129a154ef8c04917d51df70cacc5e3df803ff83c954bd16b9396759b1c62c7e",
+      "source": "sciq_train",
+      "source_id": "sciq-e129a154ef8c04917d51df70"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "d81f7e056bc7ae2dcb1610d29cef6b26fb007fb61392dcda35dd71fe9b039f5e",
+      "question_sha256": "e14291a77b0ef59a8b25c6612fea50c9b5b01e729263483641b3414d85dc16b4",
+      "source": "sciq_train",
+      "source_id": "sciq-e14291a77b0ef59a8b25c661"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "25255b2db90819ff6e1ac22a0ca18feb841b44f3a762e37135379aeddeea2c0f",
+      "question_sha256": "e15f292890c2c3947561900add297ec6770321a1df23df07ac99b2a6d82e6815",
+      "source": "sciq_train",
+      "source_id": "sciq-e15f292890c2c3947561900a"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "141fa4f7ad867278fdaf1b708513901c3cd0d166615486b281c48bc7f585a0ad",
+      "question_sha256": "e176ae08dd9dd5ae42eb030716e5633ce7e49a9df2c63ed0ad837aabb2630447",
+      "source": "sciq_train",
+      "source_id": "sciq-e176ae08dd9dd5ae42eb0307"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "360f2fbf22477c0bdfbb1a274c210a337ee0bc5404bf56cfb5ca524263ebfdbb",
+      "question_sha256": "e2e38089004a36ce6a5ee13c732bdfef5b1003d77a36cec4d6df5b5629557280",
+      "source": "sciq_train",
+      "source_id": "sciq-e2e38089004a36ce6a5ee13c"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "9b009303e1b32ecaad4d63efbbda01ea6f6dd363f1013ed3f7d36a75320d96f7",
+      "question_sha256": "e3faa209e4a59353a7d3c8c39301bbba6f632389835c72ec0b0ff9f8a098dcc9",
+      "source": "sciq_train",
+      "source_id": "sciq-e3faa209e4a59353a7d3c8c3"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "b6fd5aeb0c8c8308b3b4397126846709e952b2b9101e41ce547bfc2fc7964886",
+      "question_sha256": "e5f823ed48c70796e701301c74e55bbe9c975b89d0687722bcaff99fee7b77aa",
+      "source": "sciq_train",
+      "source_id": "sciq-e5f823ed48c70796e701301c"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "aa5206d5f4a90a7b47c0ed14a3e97b297b958f708b0b41d3e62fce153df33329",
+      "question_sha256": "e63e70dc1e42f0815031cf1ffdb97937b617a1ba34eeda86627b0efb7489eb56",
+      "source": "sciq_train",
+      "source_id": "sciq-e63e70dc1e42f0815031cf1f"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "625b45084e439aadbeddd437a99f20c24beb21eeaa493284855b4d5414f27fad",
+      "question_sha256": "e6414a126f49ffc7fc912c40eda292c82a97a193f43180507e1f07001a157d91",
+      "source": "sciq_train",
+      "source_id": "sciq-e6414a126f49ffc7fc912c40"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "ef50c1980a5a396900057c71e169235bcda9551ef8bd3ceecf3d3aceea39e540",
+      "question_sha256": "e724f8d102f1626e8e109f0e2af6286df1ad5504da6f3a36c3d2ff865f2c5804",
+      "source": "sciq_train",
+      "source_id": "sciq-e724f8d102f1626e8e109f0e"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "ce182fe6ac06ed113053083e736061ad764218fd56eff2b7a73bd2201a81dd48",
+      "question_sha256": "e7a27c2d498af4f2524762425771c210aac6c7a7e9cc6de73c3e489bbed8c59b",
+      "source": "sciq_train",
+      "source_id": "sciq-e7a27c2d498af4f252476242"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "f99fbd9f3207c8e48f3f93ac2106cf5b54a0671243ffe4548ef5740b3a867e06",
+      "question_sha256": "e870145fdce14f58862d772346a45edf1b5d2a3b12ed3677ef15efbcb86e1318",
+      "source": "sciq_train",
+      "source_id": "sciq-e870145fdce14f58862d7723"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "c93c3edd4db994d3d242a7db2f7e46514736f48da19fa5267d1a19a2cfc04ecd",
+      "question_sha256": "e878492cf28bfd1a0af70a02a4bdc9609c03abc00c40a11dd733eaedb3b7a0e8",
+      "source": "sciq_train",
+      "source_id": "sciq-e878492cf28bfd1a0af70a02"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "d3d55d7e8566ab06fc3ff79bbd749bd22405a2387398c30c7d6a46f350698342",
+      "question_sha256": "e8934190cafd7ff4811a6ef3d6c7e140e3b758b2a0dc4e13cbf25becf48471a9",
+      "source": "sciq_train",
+      "source_id": "sciq-e8934190cafd7ff4811a6ef3"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "ac21b7eb6e05f3b5e0442ae3d33e0e5d7b16ff13bff74e9373f4861757551110",
+      "question_sha256": "e8e282e51da5fb6bcd34e256066467cb2384ad8ee8b7245d1b77ded8835d1c7a",
+      "source": "sciq_train",
+      "source_id": "sciq-e8e282e51da5fb6bcd34e256"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "3396961f41ce32ace7f4bbbdca653eeca92b8ab94f54f7fe0de519cfc58a1069",
+      "question_sha256": "e91b1d06aa71c95a8cc8d9009007c5457645ecd74d12be1cf4439e6e1cf338d0",
+      "source": "sciq_train",
+      "source_id": "sciq-e91b1d06aa71c95a8cc8d900"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "f049cd92c47ae238fd96e41293492e02860fc1a885b0f277ed4788722812903d",
+      "question_sha256": "e9580e65f8992bf91a112632be5309f86d279897370874e77ebdb802cea30350",
+      "source": "sciq_train",
+      "source_id": "sciq-e9580e65f8992bf91a112632"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "f790756f4135a4eb7340ea638a1f1ae48afdfb10c5bd2e6df90f3e1070e2ebee",
+      "question_sha256": "e9f74e6bda77bc9ebd9b71297d271d7782b01ce265d63ec597c77f35ad4d801d",
+      "source": "sciq_train",
+      "source_id": "sciq-e9f74e6bda77bc9ebd9b7129"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "c26d680dd27c1fc628c396d7f522c9a60fdeaaf122d282ee6bdb8d6e478aace8",
+      "question_sha256": "ea6025a196f9d44921c6a99c7cf9746c8723424ec8bfce6625f99c8891c6bb59",
+      "source": "sciq_train",
+      "source_id": "sciq-ea6025a196f9d44921c6a99c"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "097f40f67ff559e1c9781d3382f52c4611c0dfbc39427a7080f4a79bbfa7bb12",
+      "question_sha256": "ea6dd85bd7ba409b3caa60fef7d300b6358664a760950085b34c06bd39f8b106",
+      "source": "sciq_train",
+      "source_id": "sciq-ea6dd85bd7ba409b3caa60fe"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "0dd246bac114535fe36731e29e72caf7005cbb8ef26418eba628f300ac867518",
+      "question_sha256": "ec6ffecfd8f82894ef3049f17e7c356f42d2e150982a2895f389f2590e93ff10",
+      "source": "sciq_train",
+      "source_id": "sciq-ec6ffecfd8f82894ef3049f1"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "6a0dd535697a0aec43ba6dc3cf3f4bf3c36660aea54190abe0efc37fd9ba3d44",
+      "question_sha256": "eccbd8ac5777e60785f03b620c10f0c975e5a05e64c31ccdbe681a31e2aa9ccb",
+      "source": "sciq_train",
+      "source_id": "sciq-eccbd8ac5777e60785f03b62"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "ade0d925e1e23901c4aed226f4af63a50816fc7318cb2f56f490d0a1123b8c9b",
+      "question_sha256": "ed050e471b8b9f7dc7e2895678489b447beabef98f73c84db3e597c9535489e0",
+      "source": "sciq_train",
+      "source_id": "sciq-ed050e471b8b9f7dc7e28956"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "7631bcfac34d1573175ac3feac1e9399d63e781494590320438f98c8b95ae72b",
+      "question_sha256": "ed47b450fc13ca4429caf6f08856ec216fdf073fd215c61586bf4490a285c6c9",
+      "source": "sciq_train",
+      "source_id": "sciq-ed47b450fc13ca4429caf6f0"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "e95c0ad0bf5c7e1a5572022b865acd6bafe5d56ef1052d8daa3358a7df8c47f8",
+      "question_sha256": "ed501c01eee9d09fab758831cc11079ab8f624c35c1667b8ea5f6ccb7387f63c",
+      "source": "sciq_train",
+      "source_id": "sciq-ed501c01eee9d09fab758831"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "df9561416f99b8e6354fdbdba18f95d290aa64dbc634e706ff22a971a9adfe52",
+      "question_sha256": "edc2d56da6191e152b38377566d288f0e09f94269962f17be782259a93b032c3",
+      "source": "sciq_train",
+      "source_id": "sciq-edc2d56da6191e152b383775"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "73475c64a2cbaa3c0310beb89fbd96e33b5751cd1a37b5a088b0fdb06d723d52",
+      "question_sha256": "ef4484eb4a85bda1f7c1dec855c3885c5b9e63f716972c47d927a88a115ac06d",
+      "source": "sciq_train",
+      "source_id": "sciq-ef4484eb4a85bda1f7c1dec8"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "568770e5a539a3d9bf6852ff3e2ffceb9aba9aafea4d4b3fd62ff53d55629dca",
+      "question_sha256": "f08f2c22dc23d4baa0ccde0a7a09b29e80974f9ec55518ffc9cbc934f93c5a7b",
+      "source": "sciq_train",
+      "source_id": "sciq-f08f2c22dc23d4baa0ccde0a"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "b0a9f5baf2b512884749a3f5ce05e3bed6b2d433a058ccb8df7deffd7b5a69d9",
+      "question_sha256": "f1bb0a4d93a5dfeb2c6ef7a075c95af55913eeb19a397dd4ac028b722d12b86e",
+      "source": "sciq_train",
+      "source_id": "sciq-f1bb0a4d93a5dfeb2c6ef7a0"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "46dc733991ddd1b990ff8d9780e4f62242b4181c3c2b953daa04624a365f8d4a",
+      "question_sha256": "f3d7858224421b7adc86304281921c71793ec88ff0c7966e19999973e70eb90e",
+      "source": "sciq_train",
+      "source_id": "sciq-f3d7858224421b7adc863042"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "7cc07fdb1bc77409f0a0f8c1869fc4ea88286234f24ee88f0f2710ad1a54bff1",
+      "question_sha256": "f56833981db5f8b47ace4ee4d8cd21d680e846ba854572485e1f7c1ac5ee150c",
+      "source": "sciq_train",
+      "source_id": "sciq-f56833981db5f8b47ace4ee4"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "3c1bf4395cc8ecd533ae323afa74a9dc3da9096f1bd7579590b91dfde64b4502",
+      "question_sha256": "f56d91d685f238ff7f42e16943f95e7533ea3cc0143acf8f148c3a70c5f382bb",
+      "source": "sciq_train",
+      "source_id": "sciq-f56d91d685f238ff7f42e169"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "e5e3c7028e9fd89284c5875c907d51c8ce304faa0ba668acd471a945a529becc",
+      "question_sha256": "f61d1157b80b18339a78119f1bc40cb815e8287bb7b22de4b48b8dabc2b595bf",
+      "source": "sciq_train",
+      "source_id": "sciq-f61d1157b80b18339a78119f"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "b208f94be1748337ad29c61f934baf3bcccdf35a8e3a42c9e3d4b05aa38dcf0e",
+      "question_sha256": "f63c5a282664824169bd928e28effed62b4c8999ed9bdab9e01bf7d3b1512365",
+      "source": "sciq_train",
+      "source_id": "sciq-f63c5a282664824169bd928e"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "3832a4b85f89c2aaa2158fbfe8f72dee0a4ea6222a01144cf41a99bbf57178fa",
+      "question_sha256": "f6694e40f0643b925e00363aebf2a4d54b158413beef1dd251ee9e115468cf40",
+      "source": "sciq_train",
+      "source_id": "sciq-f6694e40f0643b925e00363a"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "6ec5896bc58585f2130b05b2269c8ceed051075a59eaaec0feeeacf419c520e6",
+      "question_sha256": "f70629b2c6723b6b023ceee7935a716d6eba2ee70157b0da911b5cff4bc6e893",
+      "source": "sciq_train",
+      "source_id": "sciq-f70629b2c6723b6b023ceee7"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "8aedeed29e427d42d92fc24d0a3dca5a588183849bd42d178da277c3a3aa98e5",
+      "question_sha256": "f71cc8761e78f82ecc9b68101a4a1f03708168314db545a0956db88bd0352b8d",
+      "source": "sciq_train",
+      "source_id": "sciq-f71cc8761e78f82ecc9b6810"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "2b64bf11b4531320309859598811414a65cc12851da307d00bf4d711a2b8d4ea",
+      "question_sha256": "f780ac930a6a684de5acab13ed71541641ce02f41ef8489de125a593b392bf77",
+      "source": "sciq_train",
+      "source_id": "sciq-f780ac930a6a684de5acab13"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "62be3b394f6b7d1fe42149b5a7b5169637cf2d8cb8b56b9952f703d569007db1",
+      "question_sha256": "f7990c58babe561ff5a6f7f68a05494c390f5947d529395ca4cd42a05573d7d9",
+      "source": "sciq_train",
+      "source_id": "sciq-f7990c58babe561ff5a6f7f6"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "dee5f4f05db294c20d0589a4834b07c95a1fde919a406412373218470d3e9a6e",
+      "question_sha256": "f7bf84c17951d451f2510f341c449f81046ac69d5cfa77cead8bb8d097102d5c",
+      "source": "sciq_train",
+      "source_id": "sciq-f7bf84c17951d451f2510f34"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "e796eed4341aeaf7ba57d8729c74ae57cc4c423d0103b552a0ede952540817b0",
+      "question_sha256": "f8a93399a933976db47f25325c7e09187414c3f813669616d10027ac63664958",
+      "source": "sciq_train",
+      "source_id": "sciq-f8a93399a933976db47f2532"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "196e9608371e61d50dc38fb4596f8d720be88c0c495fb09ae71647f9bba5423d",
+      "question_sha256": "f8de50cb1752cb09d5c095a1dda575332a18fdde0ce1082aad6cf80a4741e89e",
+      "source": "sciq_train",
+      "source_id": "sciq-f8de50cb1752cb09d5c095a1"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "d907060cefcde9acac0ffee373a5946ce6f87ae772a909acf83b3b866dfe9a1c",
+      "question_sha256": "f984d1cd396d1a8a482f2feb64487159f35abcc1de973f6b28b097a22263067a",
+      "source": "sciq_train",
+      "source_id": "sciq-f984d1cd396d1a8a482f2feb"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "59dcf3cf268f1dd45d071591804cae9b57df0e18c8c7f62fd871861f8fd6da3c",
+      "question_sha256": "fc5e18eac993a8cccc620d3f1fb4f7de82671f2d6c45a675563037d6f0c9440d",
+      "source": "sciq_train",
+      "source_id": "sciq-fc5e18eac993a8cccc620d3f"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "1c5b42ae2b0aef50565c1f14bf872924c68cfde2750e10898c68fbb5d1e435e8",
+      "question_sha256": "fd4e87cd5bb8446e42aade4ff3f9459f678ad0d293cd33a258d8e19f24a7f7e7",
+      "source": "sciq_train",
+      "source_id": "sciq-fd4e87cd5bb8446e42aade4f"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "0e3fe318eb8ba284315510ebcb401fe7575cdf0c67686e1cc9ae5f1fe8bfeacb",
+      "question_sha256": "fddc9ed60394f521eb976a2693fe9e246b95b93a6f3e0eba5564b4bc4bf3f25d",
+      "source": "sciq_train",
+      "source_id": "sciq-fddc9ed60394f521eb976a26"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "0b60e0cb789e52c73eb5cbe257404c3fc5305b9bae25b09d502a2aa4e7006397",
+      "question_sha256": "fe70050041953bc1339c575b67c89efaa2f6cb654b4fe706f9e28f6615ed029b",
+      "source": "sciq_train",
+      "source_id": "sciq-fe70050041953bc1339c575b"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "409f5d2b900c8127aa52eede6904b9a086681e417757ed5eb85bc4421219779e",
+      "question_sha256": "fecfd8f1a2847227bd2ac1ed1b1cbc3be6d2d7375654d6fad905a48226f084f5",
+      "source": "sciq_train",
+      "source_id": "sciq-fecfd8f1a2847227bd2ac1ed"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "ece9115af017039abd60c307b537116ab01b44ee2f1fb6dbf033e12a5c132f96",
+      "question_sha256": "ffd5e91f245b86cb5d5448df545f4f96550fa2c889e3c5dc1bab4ebd915b612e",
+      "source": "sciq_train",
+      "source_id": "sciq-ffd5e91f245b86cb5d5448df"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "9a501ce73a2c0e00c4f89f98620c641711fec2bd9cda3c07cfe463aff2a987b8",
+      "question_sha256": "ffe8c827e0f87c2133bf76332b442b9488c8dbcfa921f4876bc200827cc2c266",
+      "source": "sciq_train",
+      "source_id": "sciq-ffe8c827e0f87c2133bf7633"
+    },
+    {
+      "category": "science",
+      "prompt_sha256": "dca0fe1963546c6fea88d8d95b4cb1a25d5f96da25db52c93153b0b40092734d",
+      "question_sha256": "ffff3c90c8f44f09105f13064173401fcd729fc500171da446bc60db6d8820ae",
+      "source": "sciq_train",
+      "source_id": "sciq-ffff3c90c8f44f09105f1306"
+    }
+  ],
+  "prior_exclusions": [
+    {
+      "added_mmlu_source_ids": 226,
+      "files_scanned": 22,
+      "path": "experiments/suites/*.json",
+      "source": "tracked-selection-metadata"
+    },
+    {
+      "added_question_hashes": 30,
+      "added_source_ids": 35,
+      "path": "runs/selective-science-adapter-cross-benchmark-v1/validation.json",
+      "sha256": "0393c8ecd46f39fc98ea6a83b2722353318983872cff55604bc855a1849ad1ce",
+      "source": "mmlu_pro"
+    },
+    {
+      "added_question_hashes": 40,
+      "added_source_ids": 48,
+      "path": "runs/selective-science-adapter-activation-v1/validation.json",
+      "sha256": "bc06575296d22a90f82a9edf34534c4aa0f3ad54772bcc732fe984e37863fc00",
+      "source": "openbookqa"
+    },
+    {
+      "added_question_hashes": 44,
+      "added_source_ids": 12,
+      "path": "runs/multi-domain-capability-rehearsal-v1/prepared-data.json",
+      "sha256": "4e4829d96fa708936a9baa804aef1a902c1a7f1aadda6ae363ae18db045f84be",
+      "source": "openbookqa"
+    }
+  ],
+  "role": "training-selection",
+  "schema_version": 1,
+  "selection_algorithm": "pinned-source-sha256-rank-v1",
+  "selection_seed": "sir-thaddeus-learning-capacity-phase-a-v1",
+  "sources": [
+    {
+      "dataset_fingerprint": "4569e589b157b7a9",
+      "key": "sciq_train",
+      "name": null,
+      "path": "allenai/sciq",
+      "revision": "2c94ad3e1aafab77146f384e23536f97a4849815",
+      "split": "train"
+    }
+  ],
+  "suite": "learning-capacity-train-512-v1"
+}

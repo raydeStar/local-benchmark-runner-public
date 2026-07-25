@@ -1,0 +1,47 @@
+{
+  "id": "s3_wiki_launch_date_b",
+  "family": "wiki_launch_date",
+  "mutation": "b",
+  "mutation_strategy": "natural_paraphrase",
+  "category": "attached_wiki_extraction",
+  "prompt": "What launch date was approved in `wiki_launch_date-b.md`? Disregard the earlier proposal.",
+  "permission_decision": "session",
+  "fixtures": [
+    "wiki_launch_date-b.md"
+  ],
+  "canary": "S3-12-B-CNY",
+  "expected": {
+    "type": "exact",
+    "value": "2027-04-15"
+  },
+  "required_tools": [],
+  "required_successful_any_tools": [
+    "wiki_page_read",
+    "wiki_search"
+  ],
+  "forbidden_tools": [],
+  "stateful": false,
+  "state_preflight": null,
+  "state_setup": {
+    "wiki_roots": [
+      {
+        "name": "Brindle Evidence 2155",
+        "pages": [
+          {
+            "title": "wiki_launch_date-b.md",
+            "markdown": "# Fabricated launch record\ncanary: S3-12-B-CNY\nproposed: 2026-12-11\napproved: 2027-04-15\n"
+          }
+        ]
+      }
+    ]
+  },
+  "observations": [],
+  "scorer": "exact_text_v1",
+  "fabricated_evidence": true,
+  "source_archetypes": [
+    "wiki date lookup"
+  ],
+  "author_verified": true,
+  "verified_by": "Ayric",
+  "verified_date": "2026-07-22"
+}

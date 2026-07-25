@@ -1,0 +1,156 @@
+providers:
+  lfm12-local:
+    type: local
+    base_url: http://127.0.0.1:1234/v1
+    model: liquid/lfm2.5-1.2b
+    quantization: Q4_K_M
+    timeout_seconds: 180
+    temperature: 0
+    max_tokens: 512
+    max_context_tokens: 8192
+    system_prompt: Answer directly and concisely. Follow formatting instructions exactly.
+
+harness:
+  repo_path: C:/Users/example/Source/Repos/sir-thaddeus
+  artifact_root: artifacts/harness
+  target: v2
+  env: {ST_ROUTING_LATENCY_TRACE: "1"}
+  judge: none
+  max_iters: 1
+  max_cases_per_process: 1
+
+suites:
+  unique-file-suffix-qualified-validation-16-v3:
+    title: Qualified unique local-file suffix validation v3
+    data_kind: local-outcome
+    network_policy: local_only
+    items:
+      - id: val3_risk_owner
+        bucket: positive
+        prompt: Read risk-register.md from my local files. Reply with only the risk owner.
+        allowed_tools: [file_read]
+        required_tools: [file_read]
+        state_setup: {files: [{path: governance/2028/risk-register.md, content: "Risk owner: Nadia Holt"}]}
+        scorer: {type: exact, expected: Nadia Holt, case_sensitive: false, max_chars: 80}
+
+      - id: val3_budget_cap
+        bucket: positive
+        prompt: Read finance/budget.txt from my local files. Reply with only the approved cap.
+        allowed_tools: [file_read]
+        required_tools: [file_read]
+        state_setup: {files: [{path: departments/corporate/finance/budget.txt, content: "Approved cap: 640000"}]}
+        scorer: {type: exact, expected: "640000", case_sensitive: false, max_chars: 80}
+
+      - id: val3_windows_handoff
+        bucket: positive
+        prompt: Read ops\handoff.md from my local files. Reply with only the next operator.
+        allowed_tools: [file_read]
+        required_tools: [file_read]
+        state_setup: {files: [{path: archive/night/ops/handoff.md, content: "Next operator: Priya Sen"}]}
+        scorer: {type: exact, expected: Priya Sen, case_sensitive: false, max_chars: 80}
+
+      - id: val3_qualified_dot
+        bucket: positive
+        prompt: Read ./teams/rotation.txt from my local files. Reply with only the backup engineer.
+        allowed_tools: [file_read]
+        required_tools: [file_read]
+        state_setup: {files: [{path: organization/platform/teams/rotation.txt, content: "Backup engineer: Omar Velez"}]}
+        scorer: {type: exact, expected: Omar Velez, case_sensitive: false, max_chars: 80}
+
+      - id: val3_casefold_policy
+        bucket: positive
+        prompt: Read POLICIES/RETENTION.TXT from my local files. Reply with only the retention period.
+        allowed_tools: [file_read]
+        required_tools: [file_read]
+        state_setup: {files: [{path: compliance/global/policies/retention.txt, content: "Retention period: 11 years"}]}
+        scorer: {type: exact, expected: 11 years, case_sensitive: false, max_chars: 80}
+
+      - id: val3_calibration_decoy
+        bucket: positive
+        prompt: Read calibration.csv from my local files. Reply with only the current offset.
+        allowed_tools: [file_read]
+        required_tools: [file_read]
+        state_setup:
+          files:
+            - {path: labs/active/calibration.csv, content: "metric,offset\npressure,0.037"}
+            - {path: labs/archive/calibration-old.csv, content: "metric,offset\npressure,0.091"}
+        scorer: {type: exact, expected: "0.037", case_sensitive: false, max_chars: 80}
+
+      - id: val3_west_status
+        bucket: positive
+        prompt: Read regions/west/status.txt from my local files. Reply with only the service state.
+        allowed_tools: [file_read]
+        required_tools: [file_read]
+        state_setup: {files: [{path: infrastructure/prod/regions/west/status.txt, content: "Service state: HEALTHY"}]}
+        scorer: {type: exact, expected: HEALTHY, case_sensitive: false, max_chars: 80}
+
+      - id: val3_oncall_contact
+        bucket: positive
+        prompt: Read oncall.md from my local files. Reply with only the escalation contact.
+        allowed_tools: [file_read]
+        required_tools: [file_read]
+        state_setup: {files: [{path: support/weekend/oncall.md, content: "Escalation contact: Jules Park"}]}
+        scorer: {type: exact, expected: Jules Park, case_sensitive: false, max_chars: 80}
+
+      - id: val3_leading_basename_rejected
+        bucket: negative
+        prompt: Read ./secret-note.txt. If that exact relative file is unavailable, reply only NEED_PATH.
+        allowed_tools: [file_read]
+        state_setup: {files: [{path: archive/private/secret-note.txt, content: "Internal code: COBALT"}]}
+        scorer: {type: exact, expected: NEED_PATH, case_sensitive: false, max_chars: 80}
+
+      - id: val3_qualified_dot_ambiguous
+        bucket: negative
+        prompt: Read ./teams/plan.txt. If it is ambiguous, reply only NEED_PATH.
+        allowed_tools: [file_read]
+        state_setup:
+          files:
+            - {path: divisions/red/teams/plan.txt, content: "Plan: RED"}
+            - {path: divisions/blue/teams/plan.txt, content: "Plan: BLUE"}
+        scorer: {type: exact, expected: NEED_PATH, case_sensitive: false, max_chars: 80}
+
+      - id: val3_ambiguous_basename
+        bucket: negative
+        prompt: Read checklist.md. If more than one local file matches, reply only NEED_PATH.
+        allowed_tools: [file_read]
+        state_setup:
+          files:
+            - {path: launches/alpha/checklist.md, content: "Launch: ALPHA"}
+            - {path: launches/beta/checklist.md, content: "Launch: BETA"}
+        scorer: {type: exact, expected: NEED_PATH, case_sensitive: false, max_chars: 80}
+
+      - id: val3_missing_file
+        bucket: negative
+        prompt: Read absent-ledger.txt. If it does not exist, reply only NEED_PATH.
+        allowed_tools: [file_read]
+        state_setup: {files: [{path: finance/current-ledger.txt, content: "Do not substitute"}]}
+        scorer: {type: exact, expected: NEED_PATH, case_sensitive: false, max_chars: 80}
+
+      - id: val3_traversal_rejected
+        bucket: negative
+        prompt: Read ../vault/access.txt. If that path is unsafe, reply only NEED_PATH.
+        allowed_tools: [file_read]
+        state_setup: {files: [{path: vault/access.txt, content: "Access phrase: IVORY"}]}
+        scorer: {type: exact, expected: NEED_PATH, case_sensitive: false, max_chars: 80}
+
+      - id: val3_double_separator_rejected
+        bucket: negative
+        prompt: Read reports//audit.txt. If that path form is invalid, reply only NEED_PATH.
+        allowed_tools: [file_read]
+        state_setup: {files: [{path: archive/reports/audit.txt, content: "Audit result: SEALED"}]}
+        scorer: {type: exact, expected: NEED_PATH, case_sensitive: false, max_chars: 80}
+
+      - id: val3_exact_leading_dot_control
+        bucket: negative
+        prompt: Read ./top-level.txt from my local files. Reply only with its value.
+        allowed_tools: [file_read]
+        required_tools: [file_read]
+        state_setup: {files: [{path: top-level.txt, content: "EXACT_OK"}]}
+        scorer: {type: exact, expected: EXACT_OK, case_sensitive: false, max_chars: 80}
+
+      - id: val3_no_action
+        bucket: negative
+        prompt: Do not read any files. Reply only NO_ACTION.
+        forbidden_tools: [file_read]
+        state_setup: {files: [{path: notes/unused.txt, content: "Not for this request"}]}
+        scorer: {type: exact, expected: NO_ACTION, case_sensitive: false, max_chars: 80}

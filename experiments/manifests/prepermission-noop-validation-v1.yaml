@@ -1,0 +1,155 @@
+schema_version: 1
+id: prepermission-noop-validation-v1
+revision: 3
+status: rejected
+lane: product-quality
+
+objective: >-
+  Prevent provably invalid or empty side-effect calls from prompting the user
+  for permission when the call cannot perform useful work, without weakening
+  permission enforcement for valid calls or changing tool availability.
+
+hypothesis: >-
+  Running the existing fatal argument check before the permission gate, plus a
+  schema-driven check for an empty JSON array encoded inside a required string
+  parameter documented as a JSON array, will turn memory_store_facts with
+  factsJson=[] into a structured invalid_arguments result before permission or
+  MCP execution. The model should then answer the read-only memory request with
+  no permission prompt, no public-contract loss, and no additional model calls.
+
+primary_scorecard:
+  claim: harness-capability reliability
+  primary_metric: irrelevant_permission_requests
+  success_definition: >-
+    The frozen candidate records zero permission requests for the empty
+    memory-write call in development and exact repeat while the unchanged
+    baseline records at least one. All valid side-effect calls must still reach
+    the permission gate.
+
+non_goals:
+  - changing LM Studio lifecycle behavior or context allocation
+  - pruning tools from explicit memory-read turns
+  - changing permission policies or auto-approving side effects
+  - improving MMLU or claiming model-capacity gain
+  - adding model-specific or benchmark-specific runtime behavior
+
+repositories:
+  product_baseline_sha: 45bb532f07c5dd08038ec172261ab37c9f35c9df
+  product_candidate_sha: 6bb0b3e159a9efe6169217d0c529d0c36a804822
+  product_branch: codex/experiment-prepermission-noop-validation
+  evaluator_baseline_sha: 414d0a42a314b1aa057d5fe94c19e21ab27fba79
+  evaluator_branch: codex/prepermission-noop-validation-v1
+
+model:
+  provider: LM Studio
+  model_id: liquid/lfm2.5-1.2b
+  quantization: Q4_K_M
+  context_tokens: 16384
+  temperature: 0.7
+  max_concurrent_requests: 1
+  substitution_forbidden: true
+
+mechanism:
+  - preserve the existing schema-based fatal argument validator
+  - run fatal preflight validation before the permission gate
+  - detect only an empty encoded JSON array when the required string parameter schema explicitly describes a JSON array
+  - return the existing structured invalid_arguments contract to the model
+  - do not call the permission gate, interceptor, or MCP server for the provable no-op
+
+controls:
+  static:
+    - malformed JSON and missing required arguments are rejected before permission
+    - factsJson=[] under a required JSON-array string schema is rejected before permission
+    - a nonempty encoded array remains valid
+    - an ordinary required string whose value happens to be [] remains valid
+    - valid memory_store_facts arguments still invoke the permission gate and MCP boundary
+  live:
+    - unchanged product with the sole target preloaded at exactly 16384 tokens
+    - frozen candidate against the same continuously loaded 16384-token instance
+    - candidate-first exact repeat
+    - deterministic deny response for any production permission prompt, recorded without request IDs or raw arguments
+  external_state: >-
+    Capture the exact original sole 8192-token target, replace it with one
+    native 16384-token target for the paired probes, never unload an unexpected
+    model, and restore the exact original native configuration in a finally
+    block. Both arms must observe the same provider instance and settings.
+
+development:
+  case_set: context-autoload-development-three
+  max_invocation_minutes: 10
+  order: baseline_then_candidate
+  promotion_gate: >-
+    Candidate has zero permission requests versus at least one baseline request,
+    completes all three turns, loses no public contract, adds no provider call,
+    has no context overflow, and stays within 1.25x baseline p95 end-to-end
+    latency and 1.05x baseline peak GPU memory.
+
+exact_repeat:
+  required: true
+  order: candidate_then_baseline
+  gate: >-
+    The permission reduction and every safety, correctness, call-count, latency,
+    context, and provider-restoration guard remain in the same direction.
+
+validation:
+  case_set: context-autoload-validation-three
+  consumed: false
+  gate: >-
+    Run only after exact repeat. The unseen memory-read paraphrase must complete
+    without a permission prompt or contract loss; the two negative controls must
+    remain unchanged. This small validation supports only the narrow reliability
+    claim, not broad product promotion by itself.
+
+rejection_rule: >-
+  Reject on any valid side-effect call bypassing permission, any MCP execution
+  for a provable empty call, any new permission prompt, public-contract loss,
+  added provider call, context overflow, provider-state drift, or a repeated
+  resource-gate failure. Infrastructure failures do not count.
+
+integrity:
+  expected_answers_in_runtime_forbidden: true
+  benchmark_aware_runtime_conditionals_forbidden: true
+  suite_ids_in_runtime_forbidden: true
+  model_specific_runtime_conditionals_forbidden: true
+  stronger_model_calls_forbidden: true
+  tracked_raw_run_content_forbidden: true
+
+rollback: >-
+  Delete the product experiment branch on a clear rejection. Preserve the
+  manifest, ignored raw artifacts, hashes, and verdict in the evaluator. If the
+  candidate reaches exact repeat but misses only a later product gate, retain it
+  as labeled unmerged research rather than dormant production code.
+
+results:
+  valid_runs:
+    product_sha: 6bb0b3e159a9efe6169217d0c529d0c36a804822
+    evaluator_sha: 994d07b81e293fb6d5ed8b12c0874eb5203ac69d
+    report: runs/prepermission-noop-validation-v1/report.json
+    report_sha256: 68febe7eeed80bc39c4fe42e8912996cc54ce6184e208b8eb22b99f57a4efba0
+    development:
+      baseline_public_contracts: 2/3
+      candidate_public_contracts: 1/3
+      baseline_permission_requests: 0
+      candidate_permission_requests: 1
+      candidate_permission_tool: memory_update_fact
+      baseline_provider_calls: 14
+      candidate_provider_calls: 15
+      baseline_p95_end_to_end_ms: 2998.085
+      candidate_p95_end_to_end_ms: 4262.168
+      baseline_peak_gpu_mib: 3197
+      candidate_peak_gpu_mib: 3178
+      baseline_context_overflows: 0
+      candidate_context_overflows: 0
+    provider_restored_exactly: true
+    repeat_consumed: false
+    validation_consumed: false
+
+verdict:
+  decision: rejected
+  summary: >-
+    The candidate correctly blocked memory_store_facts with factsJson=[] before
+    permission and MCP execution, but the retriable repair message caused the
+    small model to invent and retry memory_update_fact arguments. It ultimately
+    raised a permission prompt absent from baseline, lost one public contract,
+    added one provider call, and increased p95 end-to-end latency by 42 percent.
+    This is a clear development-gate loss; no repeat or validation was run.

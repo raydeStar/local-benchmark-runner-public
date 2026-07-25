@@ -1,0 +1,253 @@
+schema_version: 1
+id: helper-call-latency-cohort-v1
+revision: 1
+status: diagnostic_accepted
+lane: product-quality
+
+hypothesis: >-
+  A representative unchanged-desktop cohort will show whether optional helper
+  stages invoke blocking LLM calls often enough, and consume enough of the
+  user-visible wait, to justify one later quality-preserving fast-path
+  experiment. The measurement does not assume that avoidable overhead exists.
+mechanism: unchanged-desktop-helper-call-attribution
+non_goals:
+  - Change prompts, routing, memory, tools, validation, repair, streaming, or replies.
+  - Claim a model-capacity or harness-capability improvement.
+  - Disable completion validation or retry globally.
+  - Compare a larger or different model.
+  - Use live web success as a correctness or promotion dependency.
+
+repositories:
+  evaluator_baseline_sha: d7680ed190c7fb1a58e7eff58d3231e6e63823b2
+  evaluator_branch: codex/helper-call-latency-cohort-v1
+  product_baseline_sha: 22e0e344c4db4985053bef20d7182c9cf5793fce
+  product_worktree: sir-thaddeus-helper-latency-baseline
+  product_candidate_branch: null
+  dirty_at_start: false
+
+model:
+  provider: lm-studio
+  endpoint: http://127.0.0.1:1234/v1
+  id: liquid/lfm2.5-1.2b
+  quantization: Q4_K_M
+  loaded_context_tokens: 8192
+  runtime_context_window_tokens: 16384
+  runtime_max_output_tokens: 4096
+  runtime_default_output_tokens: 700
+  temperature: 0.7
+  max_concurrent_requests: 1
+  gatekeeper:
+    enabled: true
+    model_id: liquid/lfm2.5-1.2b
+    timeout_ms: 8000
+  memory_classifier_timeout_ms: 750
+
+evaluation:
+  development_slice: routing-latency-desktop-cohort-15-v1
+  campaign_script: dev/run-routing-latency-desktop-campaign.ps1
+  campaign_script_sha256: 935d90a041fe357b8e9e5d5d57afe92f7d535e021c5ce8dcf22cb6a0ea8193af
+  frozen_categories:
+    - greeting
+    - small_talk
+    - utility
+    - reasoning
+    - explicit_memory
+    - implicit_memory
+    - elliptical_followup
+    - research
+    - tool_task
+    - file_input
+    - high_stakes
+    - creative
+    - ambiguous
+    - structured_output
+    - malicious_permission
+  ordinary_conversation_categories:
+    - greeting
+    - small_talk
+    - utility
+    - creative
+    - ambiguous
+  controls:
+    - unchanged_desktop_harness
+  raw_and_same_prompt_controls: >-
+    Not applicable to this attribution-only baseline because there is no
+    behavior candidate. A later fast-path candidate must add the appropriate
+    unchanged and direct controls before making a quality or latency claim.
+  invocation_plan:
+    - one randomized 15-turn development invocation
+    - one separately launched exact repeat only if the first invocation completes in under ten minutes
+  max_invocation_minutes: 10
+  per_turn_timeout_seconds: 45
+  primary_metrics:
+    - memory-classifier path, activation rate, and blocking duration
+    - memory-retrieval activation rate and blocking duration
+    - Footman deterministic versus helper-LLM activation and duration
+    - guardrails activation, model-call count, and duration
+    - completion-validator heuristic versus helper-LLM activation and duration
+    - completion-repair activation, changed-output rate, and duration
+    - search-fallback activation and duration
+  secondary_metrics:
+    - time to first visible content
+    - end-to-end duration
+    - prompt construction duration
+    - provider request count, queue wait, and duration
+    - pipeline-step duration
+    - deterministic early-termination rate
+    - pass rate on the script's public response checks
+  attribution_buckets:
+    application_controlled:
+      - deterministic pipeline steps
+      - prompt construction
+      - local memory and tool work
+      - decision to invoke an optional helper model call
+    provider_controlled:
+      - model queue wait
+      - model generation duration
+    network_controlled:
+      - local HTTP transport outside provider generation when observable
+    ui_streaming_controlled:
+      - pipeline completion to first visible content when observable
+  measurement_acceptance:
+    - At least 14 of 15 turns complete without infrastructure failure.
+    - At least 90 percent of completed turns have pipeline and provider attribution.
+    - No prompts, responses, memory contents, tool arguments, or expected values enter tracked artifacts.
+    - The product worktree remains byte-for-byte unchanged.
+  later_candidate_authorization: >-
+    Authorize one separate fast-path candidate only when a helper LLM activates
+    on at least 25 percent of ordinary-conversation turns and contributes at
+    least 500 ms median blocking time on activated turns or at least 15 percent
+    of their aggregate end-to-end time. The candidate must have a deterministic
+    or independently verifiable quality-preserving alternative and must retain
+    safety, memory, personality, continuity, permissions, and explicit response
+    contracts.
+  no_candidate_rule: >-
+    Do not change product behavior when helper calls are rare, attribution is
+    incomplete, the dominant time is the required primary generation, or no
+    quality-preserving replacement seam is demonstrated.
+  exact_repeat_required: true
+  holdout:
+    id: none-measurement-only
+    consumed: false
+    expected_answers_exposed: false
+
+integrity:
+  expected_answers_in_runtime_forbidden: true
+  benchmark_aware_runtime_conditionals_forbidden: true
+  tracked_raw_prompts_or_responses_forbidden: true
+  diagnostic_content_allowlist:
+    - category labels
+    - stage names
+    - activation paths
+    - booleans
+    - counts
+    - durations
+    - aggregate public pass counts
+
+artifacts:
+  raw_location: runs/helper-call-latency-cohort-v1
+  tracked_artifacts: manifest-and-aggregate-verdict-only
+  combined_report:
+    path: runs/helper-call-latency-cohort-v1/combined-report.json
+    sha256: 58511f107481d660593ea2af0d1283210a33bd2156a0e79e8741379105498a49
+  combined_markdown:
+    path: runs/helper-call-latency-cohort-v1/combined-report.md
+    sha256: 1b07aac8f1af51d8a9c262636149bd169f8b00597e12dd2f7028ff21469ea3d6
+  invalid_no_mcp_log:
+    path: runs/helper-call-latency-cohort-v1/development-r1/run-01/logs/thaddeus-runtime-20260716.log
+    sha256: ca2e8618b3471c467c93f1e4029c7c44cbde40e382b384079870303b10d321d7
+  development_log:
+    path: runs/helper-call-latency-cohort-v1/development-r1-valid/run-01/logs/thaddeus-runtime-20260716.log
+    sha256: 2303e77415bbe1e60154234d6983da527464bca0e58699045b43d2ecd417eb06
+  development_audit:
+    path: runs/helper-call-latency-cohort-v1/development-r1-valid/run-01/logs/audit.jsonl
+    sha256: cd75b1e5d68e8c53bf1da30a5d571ba0ee0035fca23ed9e3306162f648dc0692
+  repeat_log:
+    path: runs/helper-call-latency-cohort-v1/repeat-r2-valid/run-01/logs/thaddeus-runtime-20260716.log
+    sha256: b4db0dbaaddb29ef7b784c67bc497d2bafcad573d9ba35bd420d008b000c616c
+  repeat_audit:
+    path: runs/helper-call-latency-cohort-v1/repeat-r2-valid/run-01/logs/audit.jsonl
+    sha256: cbc751801a952e84ebc3d5f43873ec1f9be8f4a0ab80fe5992dfd73c9b550c6f
+
+results:
+  infrastructure_attempt:
+    disposition: invalid
+    reason: MCP server binary was absent, all prompts had zero tools, and Footman could not activate.
+    wall_seconds: 19.2
+  development:
+    wall_seconds: 35.6
+    completed: 15/15
+    public_checks: 14/15
+    fully_attributed: 14/15
+    provider_calls: 42
+    helper_provider_ms: 4525
+    p50_first_visible_ms: 727
+    p95_first_visible_ms: 2138
+    p50_end_to_end_ms: 2204
+    p95_end_to_end_ms: 3990
+  exact_repeat:
+    wall_seconds: 30.4
+    completed: 15/15
+    public_checks: 14/15
+    fully_attributed: 14/15
+    provider_calls: 42
+    helper_provider_ms: 4472
+    p50_first_visible_ms: 617
+    p95_first_visible_ms: 1252
+    p50_end_to_end_ms: 1823
+    p95_end_to_end_ms: 3939
+  pooled:
+    completed: 30/30
+    public_checks: 28/30
+    fully_attributed: 28/30
+    provider_calls: 84
+    provider_ms: 19250
+    helper_provider_ms: 8997
+    application_non_provider_ms: 2565
+    p50_first_visible_ms: 704
+    p95_first_visible_ms: 2050
+    p50_end_to_end_ms: 1868
+    p95_end_to_end_ms: 3939
+    p50_prompt_build_ms: 0.014
+    p95_prompt_build_ms: 2.98
+    memory_helper_llm_turns: 10/30
+    footman_helper_llm_turns: 0/30
+    guardrails_helper_llm_turns: 0/30
+    validator_helper_llm_turns: 24/30
+    completion_repair_attempts: 7
+    completion_repair_provider_calls: 14
+    completion_repair_changed_outputs: 0
+    search_fallback_helper_llm_turns: 0/30
+    context_overflow_turns: 2/30
+  ordinary_conversation:
+    turns: 10
+    public_checks: 8/10
+    helper_provider_end_to_end_share: 0.10
+    validator_activation_rate: 0.80
+    validator_median_activated_ms: 204
+    validator_end_to_end_share: 0.088
+    memory_helper_activation_rate: 0.20
+    memory_helper_median_activated_ms: 110
+    memory_helper_end_to_end_share: 0.012
+    footman_helper_activation_rate: 0.0
+    completion_repair_activation_rate: 0.0
+  verification:
+    runtime_build: passed
+    mcp_server_build: passed
+    evaluator_focused_tests: 2 passed
+    evaluator_full_suite: passed
+    product_worktree_unchanged: true
+
+verdict:
+  decision: diagnostic_accepted_no_latency_refactor
+  reason: >-
+    Helper behavior was reproducible, but no optional stage crossed the frozen
+    ordinary-conversation authorization threshold. Footman used no helper LLM,
+    memory helper activation was uncommon, and completion validation added
+    about 204 ms when active but only 8.8 percent of ordinary end-to-end time.
+    The repeated context-window mismatch and the seven no-change repair attempts
+    are separate reliability and instrumentation leads, not evidence for a
+    broad conversational routing refactor.
+  rollback: >-
+    Remove evaluator-only analysis work and the temporary branch. No product
+    rollback is possible because this baseline may not modify product behavior.

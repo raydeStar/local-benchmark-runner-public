@@ -1,0 +1,7 @@
+Fabricated shipment manifest
+canary: DEMO-02-B-CNY
+depot: Meridian Yard
+subtotal: 2075.00
+freight: 96.40
+quoted_total: 2226.40
+shipment_total: 2171.40

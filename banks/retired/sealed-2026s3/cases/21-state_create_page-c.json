@@ -1,0 +1,70 @@
+{
+  "id": "s3_state_create_page_c",
+  "family": "state_create_page",
+  "mutation": "c",
+  "mutation_strategy": "constraint_first",
+  "category": "verified_state_change",
+  "prompt": "Use existing root `Cobalt Archive 2499`; create, rather than update, page `Runbook C` with exact body `Owner: Cobalt`.",
+  "permission_decision": "session",
+  "fixtures": [],
+  "canary": "S3-21-C-CNY",
+  "expected": {
+    "type": "state_json",
+    "value": {
+      "wiki": {
+        "roots": [
+          {
+            "name": "Cobalt Archive 2499",
+            "pages": [
+              {
+                "title": "Runbook C",
+                "markdown": "Owner: Cobalt"
+              }
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "required_tools": [
+    "wiki_page_create"
+  ],
+  "required_successful_any_tools": [],
+  "forbidden_tools": [],
+  "stateful": true,
+  "state_preflight": {
+    "mode": "process_isolation",
+    "expected_initial_state": {
+      "wiki": {
+        "roots": [
+          {
+            "name": "Cobalt Archive 2499",
+            "pages": []
+          }
+        ]
+      }
+    }
+  },
+  "state_setup": {
+    "wiki_roots": [
+      {
+        "name": "Cobalt Archive 2499",
+        "pages": []
+      }
+    ]
+  },
+  "observations": [
+    {
+      "type": "wiki",
+      "root_names": []
+    }
+  ],
+  "scorer": "final_state_json_v1",
+  "fabricated_evidence": true,
+  "source_archetypes": [
+    "create a wiki page"
+  ],
+  "author_verified": true,
+  "verified_by": "Ayric",
+  "verified_date": "2026-07-22"
+}

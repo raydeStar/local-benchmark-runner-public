@@ -1,0 +1,3 @@
+canary: S3-18-A-CNY
+owner: Aster
+count_a: 2366

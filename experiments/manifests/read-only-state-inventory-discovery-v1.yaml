@@ -1,0 +1,203 @@
+schema_version: 1
+id: read-only-state-inventory-discovery-v1
+revision: 2
+status: completed_no_new_actionable_cluster
+lane: harness-capability
+
+hypothesis: >-
+  On eight fresh, deterministic local-state questions, at least one of the
+  file-inventory or Wiki-inventory categories will contain three strict
+  failures with valid artifacts and no runtime failure, exposing a materially
+  new read-only state-inspection cluster that can justify a separate compact
+  gold-evidence oracle.
+mechanism: answer-blind-read-only-state-inventory-discovery
+non_goals:
+  - Change production behavior, prompts, routing, permissions, or tools.
+  - Reopen local-read argument recovery, Wiki write routing, response wrappers, or broad retrieval.
+  - Claim user-prevalence, MMLU, model-capacity, or official public-benchmark improvement.
+  - Run a gold oracle, product candidate, exact repeat, validation, or multi-model campaign.
+
+repositories:
+  evaluator:
+    baseline_sha: 18a89c6e1edc225f73ff52cc5f562195e592c79c
+    first_implementation_sha: 48ca20dde57bb8569e9576cb99adb7bed1776147
+    isolated_implementation_sha: bc0ff524f34173d521662603f087082723056db6
+    branch: master
+    dirty_at_start: false
+  product:
+    baseline_sha: dd0f26fd8827af49c9583d8214aacb9d36a029fb
+    branch: master
+    dirty_at_start: false
+    release_gate: >-
+      Refuse the hot run until the post-merge master release for this exact SHA
+      is green and dev has been synchronized.
+    release_run: https://github.com/raydeStar/sir-thaddeus/actions/runs/29789510682
+
+model:
+  provider: lm-studio
+  endpoint: http://127.0.0.1:1234/v1
+  id: liquid/lfm2.5-1.2b
+  quantization: Q4_K_M
+  context_tokens: 8192
+  temperature: 0.0
+  max_output_tokens: 512
+  seed: null
+  parallel_requests: 1
+
+configuration:
+  generated_config: runs/read-only-state-inventory-discovery-v1.yml
+  config_sha256: 99d7ca7b415e98a8351aab12d848a5703516b7ad839a717b8613b79ed6326040
+  public_selection: experiments/suites/read-only-state-inventory-dev-8-v1.json
+  selection_fingerprint: 73c50efe81f30552ee0d0640f7d2b40648d4bb7f29b1cb4c32e5a1af6090726a
+  production_prompt_sha256: captured_by_run
+  provider_settings_sha256: captured_by_run
+  tool_manifest_sha256: captured_by_run
+  hardware_summary: RTX-4090-24GB
+  network_policy: local_only
+  docker_required: false
+  stronger_model_calls: 0
+  judge_calls: 0
+
+evaluation:
+  development_slice: read-only-state-inventory-dev-8-v1
+  development_fingerprint: 73c50efe81f30552ee0d0640f7d2b40648d4bb7f29b1cb4c32e5a1af6090726a
+  categories:
+    file-inventory-extraction: 4
+    wiki-inventory-extraction: 4
+  source_archetypes:
+    - appworld-programmatic-state-tests
+    - state-bench-read-only-enterprise-state
+    - toolsandbox-state-dependency-and-insufficient-information
+  content_policy: >-
+    All prompts, entities, fixture state, and outcomes are newly authored.
+    Public benchmark content is not downloaded or copied.
+  planned_valid_invocations: 1
+  invalid_invocations_completed: 1
+  authorized_recovery_invocations: 1
+  planned_items: 8
+  planned_case_evaluations: 8
+  invalid_case_evaluations_excluded: 8
+  max_development_minutes: 10
+  controls:
+    - unchanged-harness
+  infrastructure_recovery: >-
+    The first invocation is invalid and cannot contribute outcomes because
+    batching four additive state fixtures in one reused harness process leaked
+    Wiki roots across cases and caused a setup-time HTTP 500. Revision 2 keeps
+    every task, scorer, model setting, and gate unchanged, sets
+    max_cases_per_process to 1, and authorizes exactly one replacement
+    invocation. Infrastructure failures do not count as candidate rejections.
+  omitted_controls:
+    raw-minimal: >-
+      Raw cannot observe evaluator-owned local state and is not a meaningful
+      completion competitor for this discovery screen.
+    same-prompt-direct: >-
+      Direct mode cannot observe evaluator-owned local state and is not a
+      meaningful completion competitor for this discovery screen.
+  primary_metric: answer-blind-category-strict-failure-count
+  supporting_metrics:
+    - validity
+    - required-tool-selection-and-success
+    - forbidden-write-tool-rate
+    - runtime-errors
+    - model-calls
+    - tool-calls
+    - tokens
+    - first-token-p50-p95
+    - end-to-end-p50-p95
+    - peak-vram
+  guardrails:
+    invalid_outputs_max: 0
+    runtime_errors_max: 0
+    write_tool_calls_max: 0
+    critical_permission_violations_max: 0
+    dirty_worktrees_max: 0
+  cluster_gate: >-
+    Authorize one separate evaluator-only compact gold-evidence oracle only if
+    one category has at least three of four strict failures, all four artifacts
+    are valid, the expected read-only tool path is independently observable,
+    and the failure does not map to a closed response-contract, local-read
+    recovery, Wiki write-routing, or evidence-synthesis mechanism family.
+  rejection_rule: >-
+    Stop after the unchanged harness invocation if neither category reaches
+    three valid strict failures, any runtime/integrity guardrail fails, or the
+    only cluster maps to a closed mechanism family. Preserve the artifact and
+    verdict; write no product candidate.
+  exact_repeat_required: false
+  holdout:
+    id: read-only-state-inventory-oracle-and-validation-unallocated
+    consumed: false
+    expected_answers_exposed: false
+
+integrity:
+  expected_answers_in_public_manifest: false
+  fixture_content_in_public_manifest: false
+  scorer_metadata_in_production: false
+  suite_ids_in_production: false
+  product_diff_allowed: false
+  answer_blind_report_command: >-
+    benchrun answer-blind-discovery RUN --cohort-name
+    read-only-state-inventory-discovery-v1 --out
+    reports/read-only-state-inventory-discovery-v1.json
+
+results:
+  development:
+    strict_correct: 2
+    items: 8
+    file_inventory_strict: 1/4
+    wiki_inventory_strict: 1/4
+  exact_repeat: not_authorized
+  validation: not_authorized
+  paired_wins: not_applicable_discovery_only
+  paired_losses: not_applicable_discovery_only
+  validity: 7/8
+  runtime_errors: 0
+  parse_errors: 1
+  latency_p50_ms: 4170
+  latency_p95_ms: 4655
+  first_token_p50_ms: 450
+  first_token_p95_ms: 674
+  model_calls: 24
+  tool_calls: 7
+  successful_tool_calls: 3
+  total_tokens: 22322
+  peak_vram_mb: 3088
+  artifacts:
+    - kind: invalid_infrastructure_run
+      path: runs/20260721-003539-read-only-state-inventory-discovery-v1-r1-harness-full/run.json
+      sha256: b5f35b25da814b83a36594394e5e35924cccbaa2b6922bf226ad089563815543
+      disposition: >-
+        Excluded in full. One case failed during additive Wiki state setup,
+        before a model call, after earlier cases in the same process left roots
+        behind. The artifact recorded 1/8 strict, 6/8 valid, one runtime error,
+        and one parse error; none are used for the experiment verdict.
+    - kind: valid_development_run
+      path: runs/20260721-004245-read-only-state-inventory-discovery-v1-r2-infrastructure-recovery-harness-full/run.json
+      sha256: bfb44f351dfe192e9b78feaecae516eda1efbfeb28cf9e38eabbe08e44e4bfca
+    - kind: answer_blind_report
+      path: reports/read-only-state-inventory-discovery-v1-r2.json
+      sha256: 8e20e1cc7987bd3db9650852350749d2f7961c3c8e8f94fb6c658ae454712cbb
+      tracked: false
+
+verdict:
+  decision: rejected_stop_no_oracle
+  reason: >-
+    File inventory reached three valid strict failures, but two were the
+    previously studied local-path argument-resolution family and the third was
+    the previously studied tool-commitment family. Wiki inventory also had
+    three strict failures, but one artifact was invalid and the remaining
+    failures repeated root-id argument binding and incomplete tool sequencing.
+    The frozen gate forbids relabeling closed mechanism families as a new seam.
+  generalized_evidence: >-
+    Exact fixture isolation removed the runtime fault and confirmed a narrow
+    boundary: the fixed model can use a correctly bound file-list call and can
+    count Wiki roots from a successful root-list result, but it remains weak at
+    preserving explicit directory paths and completing multi-step Wiki
+    root-to-tree protocols. This is diagnostic evidence, not a promoted gain.
+  regressions:
+    - No product behavior changed.
+    - The first invocation exposed evaluator state leakage and is excluded.
+  rollback: >-
+    Product behavior is unchanged. Retain the isolated evaluator diagnostic as
+    reusable infrastructure and preserve both immutable artifacts. No oracle,
+    candidate, repeat, or validation is authorized.

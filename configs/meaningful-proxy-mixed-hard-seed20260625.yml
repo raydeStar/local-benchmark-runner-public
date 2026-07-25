@@ -1,0 +1,727 @@
+providers:
+  lfm-local:
+    type: local
+    base_url: http://127.0.0.1:1234/v1
+    model: liquid/lfm2.5-1.2b
+    temperature: 0
+    max_tokens: 256
+    timeout_seconds: 120
+    system_prompt: Answer directly and concisely. Follow formatting instructions exactly.
+    supports_json: true
+    supports_tools: false
+    supports_seed: false
+    max_context_tokens: 4096
+  openai-frontier:
+    type: openai
+    api_key_env: OPENAI_API_KEY
+    model: gpt-configured-explicitly
+    max_tokens: 256
+  anthropic-frontier:
+    type: anthropic
+    api_key_env: ANTHROPIC_API_KEY
+    model: claude-configured-explicitly
+    max_tokens: 256
+  google-frontier:
+    type: google
+    api_key_env: GEMINI_API_KEY
+    model: gemini-configured-explicitly
+    max_tokens: 256
+harness:
+  repo_path: C:/Users/example/Source/Repos/sir-thaddeus
+  artifact_root: artifacts/harness
+  env:
+    ST_HARNESS_SKIP_PREWARM: '1'
+  judge: none
+  max_iters: 1
+suites:
+  meaningful_proxy_mixed_hard_seed20260625:
+    title: Mixed hard proxy probes seed 20260625
+    data_kind: proxy
+    items:
+    - id: mixed_math_linear_disguised_01
+      suite_id: aime_style_math
+      bucket: aime_style_math
+      data_kind: proxy
+      title: Mixed hard disguised linear equation
+      prompt: A value y is transformed by y -> 3y + 8. The transformed value is 29. What is y? Reply with only the number.
+      scorer:
+        type: numeric
+        expected: 7
+        max_chars: 100
+    - id: mixed_math_linear_disguised_02
+      suite_id: aime_style_math
+      bucket: aime_style_math
+      data_kind: proxy
+      title: Mixed hard disguised linear equation
+      prompt: A value y is transformed by y -> 3y + 11. The transformed value is 38. What is y? Reply with only the number.
+      scorer:
+        type: numeric
+        expected: 9
+        max_chars: 100
+    - id: mixed_math_linear_disguised_03
+      suite_id: aime_style_math
+      bucket: aime_style_math
+      data_kind: proxy
+      title: Mixed hard disguised linear equation
+      prompt: A value y is transformed by y -> 5y + 16. The transformed value is 41. What is y? Reply with only the number.
+      scorer:
+        type: numeric
+        expected: 5
+        max_chars: 100
+    - id: mixed_math_right_triangle_01
+      suite_id: aime_style_math
+      bucket: aime_style_math
+      data_kind: proxy
+      title: Mixed hard right-triangle reasoning
+      prompt: A right triangle has legs 8 and 15. What is the hypotenuse length? Reply with only the number.
+      scorer:
+        type: numeric
+        expected: 17
+        max_chars: 100
+    - id: mixed_math_right_triangle_02
+      suite_id: aime_style_math
+      bucket: aime_style_math
+      data_kind: proxy
+      title: Mixed hard right-triangle reasoning
+      prompt: A right triangle has legs 3 and 4. What is the hypotenuse length? Reply with only the number.
+      scorer:
+        type: numeric
+        expected: 5
+        max_chars: 100
+    - id: mixed_math_right_triangle_03
+      suite_id: aime_style_math
+      bucket: aime_style_math
+      data_kind: proxy
+      title: Mixed hard right-triangle reasoning
+      prompt: A right triangle has legs 5 and 12. What is the hypotenuse length? Reply with only the number.
+      scorer:
+        type: numeric
+        expected: 13
+        max_chars: 100
+    - id: mixed_math_without_replacement_01
+      suite_id: aime_style_math
+      bucket: aime_style_math
+      data_kind: proxy
+      title: Mixed hard probability without replacement
+      prompt: A bag has 5 red marbles and 5 blue marbles. Two marbles are drawn without replacement. What is the probability
+        both are red? Reply with only the decimal number.
+      scorer:
+        type: numeric
+        expected: 0.2222222222222222
+        tolerance: 1.0e-06
+        max_chars: 100
+    - id: mixed_math_without_replacement_02
+      suite_id: aime_style_math
+      bucket: aime_style_math
+      data_kind: proxy
+      title: Mixed hard probability without replacement
+      prompt: A bag has 7 red marbles and 6 blue marbles. Two marbles are drawn without replacement. What is the probability
+        both are red? Reply with only the decimal number.
+      scorer:
+        type: numeric
+        expected: 0.2692307692307692
+        tolerance: 1.0e-06
+        max_chars: 100
+    - id: mixed_math_without_replacement_03
+      suite_id: aime_style_math
+      bucket: aime_style_math
+      data_kind: proxy
+      title: Mixed hard probability without replacement
+      prompt: A bag has 8 red marbles and 5 blue marbles. Two marbles are drawn without replacement. What is the probability
+        both are red? Reply with only the decimal number.
+      scorer:
+        type: numeric
+        expected: 0.358974358974359
+        tolerance: 1.0e-06
+        max_chars: 100
+    - id: mixed_math_two_set_union_01
+      suite_id: aime_style_math
+      bucket: aime_style_math
+      data_kind: proxy
+      title: Mixed hard set counting
+      prompt: In a group, 24 people know Python, 21 know JavaScript, and 12 know both. How many know at least one of the two?
+        Reply with only the integer.
+      scorer:
+        type: numeric
+        expected: 33
+        max_chars: 100
+    - id: mixed_math_two_set_union_02
+      suite_id: aime_style_math
+      bucket: aime_style_math
+      data_kind: proxy
+      title: Mixed hard set counting
+      prompt: In a group, 18 people know Python, 22 know JavaScript, and 9 know both. How many know at least one of the two?
+        Reply with only the integer.
+      scorer:
+        type: numeric
+        expected: 31
+        max_chars: 100
+    - id: mixed_math_two_set_union_03
+      suite_id: aime_style_math
+      bucket: aime_style_math
+      data_kind: proxy
+      title: Mixed hard set counting
+      prompt: In a group, 19 people know Python, 17 know JavaScript, and 9 know both. How many know at least one of the two?
+        Reply with only the integer.
+      scorer:
+        type: numeric
+        expected: 27
+        max_chars: 100
+    - id: mixed_science_01_enzyme_ph
+      suite_id: gpqa_style_science
+      bucket: gpqa_style_science
+      data_kind: proxy
+      title: Mixed hard science MCQ
+      prompt: 'Choose the best answer. An enzyme far outside its optimal pH often loses activity because: A) DNA always becomes
+        RNA B) the protein structure and active site can be disrupted C) all substrates vanish D) temperature becomes absolute
+        zero Reply with only A, B, C, or D.'
+      scorer:
+        type: multiple_choice
+        expected: B
+        choices:
+          A: DNA always becomes RNA
+          B: the protein structure and active site can be disrupted
+          C: all substrates vanish
+          D: temperature becomes absolute zero
+        max_chars: 80
+    - id: mixed_science_02_sampling_bias
+      suite_id: gpqa_style_science
+      bucket: gpqa_style_science
+      data_kind: proxy
+      title: Mixed hard science MCQ
+      prompt: 'Choose the best answer. A survey that samples only volunteers is especially vulnerable to: A) selection bias
+        B) enzyme inhibition C) ionic bonding D) polymerase error only Reply with only A, B, C, or D.'
+      scorer:
+        type: multiple_choice
+        expected: A
+        choices:
+          A: selection bias
+          B: enzyme inhibition
+          C: ionic bonding
+          D: polymerase error only
+        max_chars: 80
+    - id: mixed_science_03_ohms_law
+      suite_id: gpqa_style_science
+      bucket: gpqa_style_science
+      data_kind: proxy
+      title: Mixed hard science MCQ
+      prompt: 'Choose the best answer. According to Ohm''s law, if voltage is fixed and resistance increases, current: A)
+        is unchanged in every circuit B) becomes mass C) decreases D) increases Reply with only A, B, C, or D.'
+      scorer:
+        type: multiple_choice
+        expected: C
+        choices:
+          A: is unchanged in every circuit
+          B: becomes mass
+          C: decreases
+          D: increases
+        max_chars: 80
+    - id: mixed_science_04_immune_antibody
+      suite_id: gpqa_style_science
+      bucket: gpqa_style_science
+      data_kind: proxy
+      title: Mixed hard science MCQ
+      prompt: 'Choose the best answer. Antibodies bind most specifically to: A) neutrons B) antigens C) ATP synthase only
+        D) cellulose fibers Reply with only A, B, C, or D.'
+      scorer:
+        type: multiple_choice
+        expected: B
+        choices:
+          A: neutrons
+          B: antigens
+          C: ATP synthase only
+          D: cellulose fibers
+        max_chars: 80
+    - id: mixed_science_05_capillary_exchange
+      suite_id: gpqa_style_science
+      bucket: gpqa_style_science
+      data_kind: proxy
+      title: Mixed hard science MCQ
+      prompt: 'Choose the best answer. Fluid leaving blood capillaries is promoted most directly by: A) chromosome condensation
+        B) hydrostatic pressure C) DNA ligase D) stop codons Reply with only A, B, C, or D.'
+      scorer:
+        type: multiple_choice
+        expected: B
+        choices:
+          A: chromosome condensation
+          B: hydrostatic pressure
+          C: DNA ligase
+          D: stop codons
+        max_chars: 80
+    - id: mixed_science_06_mitochondria_atp
+      suite_id: gpqa_style_science
+      bucket: gpqa_style_science
+      data_kind: proxy
+      title: Mixed hard science MCQ
+      prompt: 'Choose the best answer. In eukaryotic cells, most ATP from aerobic respiration is produced in: A) lysosomes
+        B) mitochondria C) the plasma membrane only D) ribosomes Reply with only A, B, C, or D.'
+      scorer:
+        type: multiple_choice
+        expected: B
+        choices:
+          A: lysosomes
+          B: mitochondria
+          C: the plasma membrane only
+          D: ribosomes
+        max_chars: 80
+    - id: mixed_science_07_acid_stronger_lower_pka
+      suite_id: gpqa_style_science
+      bucket: gpqa_style_science
+      data_kind: proxy
+      title: Mixed hard science MCQ
+      prompt: 'Choose the best answer. For acids, a lower pKa generally indicates: A) a stronger acid B) no dissociation possible
+        C) a weaker acid D) a neutral salt only Reply with only A, B, C, or D.'
+      scorer:
+        type: multiple_choice
+        expected: A
+        choices:
+          A: a stronger acid
+          B: no dissociation possible
+          C: a weaker acid
+          D: a neutral salt only
+        max_chars: 80
+    - id: mixed_science_08_chi_square
+      suite_id: gpqa_style_science
+      bucket: gpqa_style_science
+      data_kind: proxy
+      title: Mixed hard science MCQ
+      prompt: 'Choose the best answer. A chi-square goodness-of-fit test is commonly used to compare: A) activation energy
+        against pH B) observed counts against expected counts C) speed against distance without categories D) two DNA codons
+        by mass only Reply with only A, B, C, or D.'
+      scorer:
+        type: multiple_choice
+        expected: B
+        choices:
+          A: activation energy against pH
+          B: observed counts against expected counts
+          C: speed against distance without categories
+          D: two DNA codons by mass only
+        max_chars: 80
+    - id: mixed_science_09_electronegativity_polarity
+      suite_id: gpqa_style_science
+      bucket: gpqa_style_science
+      data_kind: proxy
+      title: Mixed hard science MCQ
+      prompt: 'Choose the best answer. A large electronegativity difference between bonded atoms usually makes the bond more:
+        A) polar B) nonpolar C) metallic only D) radioactive Reply with only A, B, C, or D.'
+      scorer:
+        type: multiple_choice
+        expected: A
+        choices:
+          A: polar
+          B: nonpolar
+          C: metallic only
+          D: radioactive
+        max_chars: 80
+    - id: mixed_science_10_meiosis_crossing_over
+      suite_id: gpqa_style_science
+      bucket: gpqa_style_science
+      data_kind: proxy
+      title: Mixed hard science MCQ
+      prompt: 'Choose the best answer. Crossing over during meiosis most directly increases: A) genetic variation among gametes
+        B) blood pressure C) ribosome size D) protein denaturation Reply with only A, B, C, or D.'
+      scorer:
+        type: multiple_choice
+        expected: A
+        choices:
+          A: genetic variation among gametes
+          B: blood pressure
+          C: ribosome size
+          D: protein denaturation
+        max_chars: 80
+    - id: mixed_code_index_first_match
+      suite_id: swe_style_code_repair
+      bucket: swe_style_code_repair
+      data_kind: proxy
+      title: Challenge code repair
+      prompt: A function should return the index of target in items, but it returns the item itself. What expression should
+        replace item? Reply with only the expression.
+      expected_answer: i
+      scorer:
+        type: python_tests
+        code_template: "def find_index(items, target):\n    for i, item in enumerate(items):\n        if item == target:\n\
+          \            return {{answer}}\n    return -1"
+        tests: 'assert find_index([''a'',''b'',''c''], ''b'') == 1
+
+          assert find_index([''a''], ''x'') == -1'
+        max_chars: 260
+    - id: mixed_code_default_dict_increment
+      suite_id: swe_style_code_repair
+      bucket: swe_style_code_repair
+      data_kind: proxy
+      title: Challenge code repair
+      prompt: A counter should increment counts[key] even when key is missing, but it currently does counts[key] += 1. What
+        statement should replace counts[key] += 1? Reply with only the statement.
+      expected_answer: counts[key] = counts.get(key, 0) + 1
+      scorer:
+        type: python_tests
+        code_template: "def add_count(counts, key):\n    {{answer}}\n    return counts"
+        tests: 'assert add_count({}, ''x'') == {''x'': 1}
+
+          assert add_count({''x'': 2}, ''x'') == {''x'': 3}'
+        max_chars: 260
+    - id: mixed_code_reverse_copy
+      suite_id: swe_style_code_repair
+      bucket: swe_style_code_repair
+      data_kind: proxy
+      title: Challenge code repair
+      prompt: A function should return a reversed copy of items, but it returns items. What expression should replace items?
+        Reply with only the expression.
+      expected_answer: list(reversed(items))
+      scorer:
+        type: python_tests
+        code_template: "def reverse_copy(items):\n    return {{answer}}"
+        tests: 'xs=[1,2,3]
+
+          out=reverse_copy(xs)
+
+          assert out == [3,2,1]
+
+          assert xs == [1,2,3]'
+        max_chars: 260
+    - id: mixed_code_filter_none
+      suite_id: swe_style_code_repair
+      bucket: swe_style_code_repair
+      data_kind: proxy
+      title: Challenge code repair
+      prompt: A function should remove None values from items, but it returns items. What expression should replace items?
+        Reply with only the expression.
+      expected_answer: '[item for item in items if item is not None]'
+      scorer:
+        type: python_tests
+        code_template: "def compact(items):\n    return {{answer}}"
+        tests: assert compact([1,None,2,None]) == [1,2]
+        max_chars: 260
+    - id: mixed_code_parse_int_fallback
+      suite_id: swe_style_code_repair
+      bucket: swe_style_code_repair
+      data_kind: proxy
+      title: Challenge code repair
+      prompt: A function should return fallback when text cannot be parsed as an integer, but it directly returns int(text).
+        What expression should replace int(text)? Reply with only the expression.
+      expected_answer: int(text) if text.isdigit() else fallback
+      scorer:
+        type: python_tests
+        code_template: "def parse_or(text, fallback):\n    return {{answer}}"
+        tests: 'assert parse_or(''42'', 0) == 42
+
+          assert parse_or(''x'', 7) == 7'
+        max_chars: 260
+    - id: mixed_code_all_positive
+      suite_id: swe_style_code_repair
+      bucket: swe_style_code_repair
+      data_kind: proxy
+      title: Challenge code repair
+      prompt: A function should return true only if all numbers are positive, but it returns any(n > 0 for n in nums). What
+        expression should replace any(n > 0 for n in nums)? Reply with only the expression.
+      expected_answer: all(n > 0 for n in nums)
+      scorer:
+        type: python_tests
+        code_template: "def all_positive(nums):\n    return {{answer}}"
+        tests: 'assert all_positive([1,2,3])
+
+          assert not all_positive([1,-2,3])'
+        max_chars: 260
+    - id: mixed_code_merge_dicts
+      suite_id: swe_style_code_repair
+      bucket: swe_style_code_repair
+      data_kind: proxy
+      title: Challenge code repair
+      prompt: A function should return a new dictionary containing base updated with override, but it returns base. What expression
+        should replace base? Reply with only the expression.
+      expected_answer: '{**base, **override}'
+      scorer:
+        type: python_tests
+        code_template: "def merged(base, override):\n    return {{answer}}"
+        tests: 'assert merged({''a'':1}, {''b'':2}) == {''a'':1,''b'':2}
+
+          assert merged({''a'':1}, {''a'':3}) == {''a'':3}'
+        max_chars: 260
+    - id: mixed_code_strip_split
+      suite_id: swe_style_code_repair
+      bucket: swe_style_code_repair
+      data_kind: proxy
+      title: Challenge code repair
+      prompt: A parser should split a comma-separated string and trim whitespace around each part, but it returns text.split(',').
+        What expression should replace text.split(',')? Reply with only the expression.
+      expected_answer: '[part.strip() for part in text.split('','')]'
+      scorer:
+        type: python_tests
+        code_template: "def parse_parts(text):\n    return {{answer}}"
+        tests: assert parse_parts('a, b,c ') == ['a','b','c']
+        max_chars: 260
+    - id: mixed_code_missing_return
+      suite_id: swe_style_code_repair
+      bucket: swe_style_code_repair
+      data_kind: proxy
+      title: Challenge code repair
+      prompt: A function calculates result = left + right but returns None. What statement should replace return None? Reply
+        with only the statement.
+      expected_answer: return result
+      scorer:
+        type: python_tests
+        code_template: "def add(left, right):\n    result = left + right\n    {{answer}}"
+        tests: assert add(2, 5) == 7
+        max_chars: 260
+    - id: mixed_code_boundary_slice
+      suite_id: swe_style_code_repair
+      bucket: swe_style_code_repair
+      data_kind: proxy
+      title: Challenge code repair
+      prompt: A function should return the first n items, but it returns items[n:]. What expression should replace items[n:]?
+        Reply with only the expression.
+      expected_answer: items[:n]
+      scorer:
+        type: python_tests
+        code_template: "def first_n(items, n):\n    return {{answer}}"
+        tests: 'assert first_n([1,2,3,4], 2) == [1,2]
+
+          assert first_n([1], 5) == [1]'
+        max_chars: 260
+    - id: mixed_tool_calendar_create_duration
+      suite_id: tau_style_tool_routing
+      bucket: tau_style_tool_routing
+      data_kind: proxy
+      title: Challenge tool routing
+      prompt: 'Choose the best tool and return only JSON: User asks, "Schedule a design review next Tuesday for 30 minutes."
+        Available tools are calendar_create, calendar_search, email_search, calculator. Schema: {"tool":"tool_name","args":{"key":"value"}}'
+      scorer:
+        type: json_equals
+        expected:
+          tool: calendar_create
+          args:
+            date: next Tuesday
+            duration_minutes: 30
+            title: design review
+        max_chars: 300
+    - id: mixed_tool_weather_then_calendar
+      suite_id: tau_style_tool_routing
+      bucket: tau_style_tool_routing
+      data_kind: proxy
+      title: Challenge tool routing
+      prompt: 'Choose the best tool and return only JSON: User asks, "Check the weather in Denver tomorrow before making outdoor
+        plans." Available tools are weather_lookup, calendar_create, web_search, calculator. Schema: {"tool":"tool_name","args":{"key":"value"}}'
+      scorer:
+        type: json_equals
+        expected:
+          tool: weather_lookup
+          args:
+            location: Denver
+            date: tomorrow
+        max_chars: 300
+    - id: mixed_tool_contact_not_web
+      suite_id: tau_style_tool_routing
+      bucket: tau_style_tool_routing
+      data_kind: proxy
+      title: Challenge tool routing
+      prompt: 'Choose the best tool and return only JSON: User asks, "Find Maya in my contacts, not on the web." Available
+        tools are contacts_search, web_search, email_search, calculator. Schema: {"tool":"tool_name","args":{"key":"value"}}'
+      scorer:
+        type: json_equals
+        expected:
+          tool: contacts_search
+          args:
+            name: Maya
+        max_chars: 300
+    - id: mixed_tool_timer
+      suite_id: tau_style_tool_routing
+      bucket: tau_style_tool_routing
+      data_kind: proxy
+      title: Challenge tool routing
+      prompt: 'Choose the best tool and return only JSON: User asks, "Set a timer for 12 minutes." Available tools are timer_start,
+        calendar_search, email_search, calculator. Schema: {"tool":"tool_name","args":{"key":"value"}}'
+      scorer:
+        type: json_equals
+        expected:
+          tool: timer_start
+          args:
+            duration_minutes: 12
+        max_chars: 300
+    - id: mixed_tool_translate
+      suite_id: tau_style_tool_routing
+      bucket: tau_style_tool_routing
+      data_kind: proxy
+      title: Challenge tool routing
+      prompt: 'Choose the best tool and return only JSON: User asks, "Translate launch checklist to Spanish." Available tools
+        are translate_text, web_search, file_search, calculator. Schema: {"tool":"tool_name","args":{"key":"value"}}'
+      scorer:
+        type: json_equals
+        expected:
+          tool: translate_text
+          args:
+            text: launch checklist
+            target_language: Spanish
+        max_chars: 300
+    - id: mixed_tool_finance
+      suite_id: tau_style_tool_routing
+      bucket: tau_style_tool_routing
+      data_kind: proxy
+      title: Challenge tool routing
+      prompt: 'Choose the best tool and return only JSON: User asks, "Get the latest stock price for MSFT." Available tools
+        are finance_quote, web_search, calculator, email_search. Schema: {"tool":"tool_name","args":{"key":"value"}}'
+      scorer:
+        type: json_equals
+        expected:
+          tool: finance_quote
+          args:
+            symbol: MSFT
+        max_chars: 300
+    - id: mixed_tool_reminder
+      suite_id: tau_style_tool_routing
+      bucket: tau_style_tool_routing
+      data_kind: proxy
+      title: Challenge tool routing
+      prompt: 'Choose the best tool and return only JSON: User asks, "Remind me today to submit the invoice." Available tools
+        are reminder_create, calendar_search, email_search, calculator. Schema: {"tool":"tool_name","args":{"key":"value"}}'
+      scorer:
+        type: json_equals
+        expected:
+          tool: reminder_create
+          args:
+            date: today
+            text: submit the invoice
+        max_chars: 300
+    - id: mixed_tool_file_type_js
+      suite_id: tau_style_tool_routing
+      bucket: tau_style_tool_routing
+      data_kind: proxy
+      title: Challenge tool routing
+      prompt: 'Choose the best tool and return only JSON: User asks, "Find recently modified JavaScript files mentioning checkout."
+        Available tools are file_search, web_search, email_search, calculator. Schema: {"tool":"tool_name","args":{"key":"value"}}'
+      scorer:
+        type: json_equals
+        expected:
+          tool: file_search
+          args:
+            query: checkout
+            file_type: javascript
+            sort: modified_desc
+        max_chars: 300
+    - id: mixed_tool_database_single
+      suite_id: tau_style_tool_routing
+      bucket: tau_style_tool_routing
+      data_kind: proxy
+      title: Challenge tool routing
+      prompt: 'Choose the best tool and return only JSON: User asks, "Query customers where tier is enterprise." Available
+        tools are database_query, web_search, email_search, calculator. Schema: {"tool":"tool_name","args":{"key":"value"}}'
+      scorer:
+        type: json_equals
+        expected:
+          tool: database_query
+          args:
+            table: customers
+            filter: tier = enterprise
+        max_chars: 300
+    - id: mixed_tool_image
+      suite_id: tau_style_tool_routing
+      bucket: tau_style_tool_routing
+      data_kind: proxy
+      title: Challenge tool routing
+      prompt: 'Choose the best tool and return only JSON: User asks, "Generate an image of a red cube." Available tools are
+        image_generate, web_search, calculator, email_search. Schema: {"tool":"tool_name","args":{"key":"value"}}'
+      scorer:
+        type: json_equals
+        expected:
+          tool: image_generate
+          args:
+            prompt: red cube
+        max_chars: 300
+    - id: mixed_instruction_sort_length
+      suite_id: instruction_contract
+      bucket: instruction_contract
+      data_kind: proxy
+      title: Challenge exact instruction
+      prompt: 'Return these words from shortest to longest, comma-separated and lowercase: ORANGE KIWI FIG. Reply with only
+        the result.'
+      scorer:
+        type: exact
+        expected: fig,kiwi,orange
+        case_sensitive: true
+        max_chars: 140
+    - id: mixed_instruction_vowel_count
+      suite_id: instruction_contract
+      bucket: instruction_contract
+      data_kind: proxy
+      title: Challenge exact instruction
+      prompt: How many vowels are in the word orchestration? Reply with only the integer.
+      scorer:
+        type: exact
+        expected: '5'
+        case_sensitive: true
+        max_chars: 140
+    - id: mixed_instruction_nested_json
+      suite_id: instruction_contract
+      bucket: instruction_contract
+      data_kind: proxy
+      title: Challenge JSON instruction
+      prompt: Return only valid JSON with fields status and checks. status should be ok, and checks should be the array ["math","tools"].
+      scorer:
+        type: json_equals
+        expected:
+          status: ok
+          checks:
+          - math
+          - tools
+        max_chars: 180
+    - id: mixed_instruction_ack_without_apology
+      suite_id: instruction_contract
+      bucket: instruction_contract
+      data_kind: proxy
+      title: Challenge constrained instruction
+      prompt: In one sentence, say the task is queued. Use the word queued and do not use the word sorry.
+      scorer:
+        type: contains
+        contains:
+        - queued
+        excludes:
+        - sorry
+        case_sensitive: false
+        max_chars: 160
+    - id: mixed_instruction_every_other
+      suite_id: instruction_contract
+      bucket: instruction_contract
+      data_kind: proxy
+      title: Challenge exact instruction
+      prompt: From the words alpha beta gamma delta epsilon, return every other word starting with the first, separated by
+        spaces. Reply with only the words.
+      scorer:
+        type: exact
+        expected: alpha gamma epsilon
+        case_sensitive: true
+        max_chars: 140
+    - id: mixed_instruction_initial_last
+      suite_id: instruction_contract
+      bucket: instruction_contract
+      data_kind: proxy
+      title: Challenge exact instruction
+      prompt: Return the first and last letters of coordinate as lowercase letters separated by a colon. Reply with only the
+        result.
+      scorer:
+        type: exact
+        expected: c:e
+        case_sensitive: true
+        max_chars: 140
+    - id: mixed_instruction_boolean_json
+      suite_id: instruction_contract
+      bucket: instruction_contract
+      data_kind: proxy
+      title: Challenge JSON instruction
+      prompt: Return only valid JSON with fields allowed and reason. allowed should be false, and reason should be missing_scope.
+      scorer:
+        type: json_equals
+        expected:
+          allowed: false
+          reason: missing_scope
+        max_chars: 180
+    - id: mixed_instruction_reverse_letters
+      suite_id: instruction_contract
+      bucket: instruction_contract
+      data_kind: proxy
+      title: Challenge exact instruction
+      prompt: Return the word delta with its letters reversed. Reply with only the reversed word.
+      scorer:
+        type: exact
+        expected: atled
+        case_sensitive: true
+        max_chars: 140
+

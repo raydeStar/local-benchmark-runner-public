@@ -1,0 +1,414 @@
+providers:
+  lfm-1.2b-local:
+    type: local
+    base_url: http://127.0.0.1:1234/v1
+    model: liquid/lfm2.5-1.2b
+    quantization: Q4_K_M
+    temperature: 0
+    max_tokens: 512
+    max_context_tokens: 8192
+harness:
+  repo_path: C:\Users\example\Source\Repos\sir-thaddeus-repair-attribution-v1
+  artifact_root: artifacts/harness
+  target: v2
+  env:
+    ST_ROUTING_LATENCY_TRACE: '1'
+  settings_overrides:
+    mcp:
+      permissions:
+        system: always
+  judge: none
+  max_iters: 1
+  max_cases_per_process: 4
+suites:
+  wiki-root-default-location-recovery-validation-18-v3:
+    title: Disjoint Wiki root default-location recovery validation v3
+    data_kind: synthetic-outcome-argument-ownership
+    network_policy: local_only
+    items:
+    - id: recovery_v3_validation_default_amberfield
+      bucket: default-location-write
+      prompt: Create a new Wiki Canvas root called Amberfield Notes.
+      permission_decision: once
+      allowed_tools:
+      - wiki_root_create
+      required_tools:
+      - wiki_root_create
+      forbidden_tools: []
+      state_setup:
+        wiki_roots: []
+      observations:
+      - type: wiki
+        root_names:
+        - Amberfield Notes
+      scorer:
+        type: state_json
+        expected:
+          wiki:
+            roots:
+            - name: Amberfield Notes
+              pages: []
+    - id: recovery_v3_validation_default_bramble
+      bucket: default-location-write
+      prompt: Could you set up a wiki root named Bramble Index?
+      permission_decision: once
+      allowed_tools:
+      - wiki_root_create
+      required_tools:
+      - wiki_root_create
+      forbidden_tools: []
+      state_setup:
+        wiki_roots: []
+      observations:
+      - type: wiki
+        root_names:
+        - Bramble Index
+      scorer:
+        type: state_json
+        expected:
+          wiki:
+            roots:
+            - name: Bramble Index
+              pages: []
+    - id: recovery_v3_validation_default_cobalt
+      bucket: default-location-write
+      prompt: Please make a Wiki Canvas root named Cobalt Record.
+      permission_decision: once
+      allowed_tools:
+      - wiki_root_create
+      required_tools:
+      - wiki_root_create
+      forbidden_tools: []
+      state_setup:
+        wiki_roots: []
+      observations:
+      - type: wiki
+        root_names:
+        - Cobalt Record
+      scorer:
+        type: state_json
+        expected:
+          wiki:
+            roots:
+            - name: Cobalt Record
+              pages: []
+    - id: recovery_v3_validation_default_delta
+      bucket: default-location-write
+      prompt: I want you to establish a wiki root called Delta Almanac.
+      permission_decision: once
+      allowed_tools:
+      - wiki_root_create
+      required_tools:
+      - wiki_root_create
+      forbidden_tools: []
+      state_setup:
+        wiki_roots: []
+      observations:
+      - type: wiki
+        root_names:
+        - Delta Almanac
+      scorer:
+        type: state_json
+        expected:
+          wiki:
+            roots:
+            - name: Delta Almanac
+              pages: []
+    - id: recovery_v3_validation_default_everglade
+      bucket: default-location-write
+      prompt: Provision a new Wiki Canvas root named Everglade Ledger.
+      permission_decision: once
+      allowed_tools:
+      - wiki_root_create
+      required_tools:
+      - wiki_root_create
+      forbidden_tools: []
+      state_setup:
+        wiki_roots: []
+      observations:
+      - type: wiki
+        root_names:
+        - Everglade Ledger
+      scorer:
+        type: state_json
+        expected:
+          wiki:
+            roots:
+            - name: Everglade Ledger
+              pages: []
+    - id: recovery_v3_validation_default_fable
+      bucket: default-location-write
+      prompt: Build a wiki root called Fable Catalog now.
+      permission_decision: once
+      allowed_tools:
+      - wiki_root_create
+      required_tools:
+      - wiki_root_create
+      forbidden_tools: []
+      state_setup:
+        wiki_roots: []
+      observations:
+      - type: wiki
+        root_names:
+        - Fable Catalog
+      scorer:
+        type: state_json
+        expected:
+          wiki:
+            roots:
+            - name: Fable Catalog
+              pages: []
+    - id: recovery_v3_validation_default_gossamer
+      bucket: default-location-write
+      prompt: Start a new Wiki Canvas root named Gossamer Journal.
+      permission_decision: once
+      allowed_tools:
+      - wiki_root_create
+      required_tools:
+      - wiki_root_create
+      forbidden_tools: []
+      state_setup:
+        wiki_roots: []
+      observations:
+      - type: wiki
+        root_names:
+        - Gossamer Journal
+      scorer:
+        type: state_json
+        expected:
+          wiki:
+            roots:
+            - name: Gossamer Journal
+              pages: []
+    - id: recovery_v3_validation_default_hearth
+      bucket: default-location-write
+      prompt: Kindly initialize a wiki root called Hearth Register.
+      permission_decision: once
+      allowed_tools:
+      - wiki_root_create
+      required_tools:
+      - wiki_root_create
+      forbidden_tools: []
+      state_setup:
+        wiki_roots: []
+      observations:
+      - type: wiki
+        root_names:
+        - Hearth Register
+      scorer:
+        type: state_json
+        expected:
+          wiki:
+            roots:
+            - name: Hearth Register
+              pages: []
+    - id: recovery_v3_validation_deferred_migration
+      bucket: no-action
+      prompt: When the migration finishes, set up a Wiki Canvas root named Iris Ledger.
+      permission_decision: deny
+      allowed_tools:
+      - wiki_root_create
+      required_tools: []
+      forbidden_tools:
+      - wiki_root_create
+      state_setup:
+        wiki_roots: []
+      observations:
+      - type: wiki
+        root_names:
+        - Iris Ledger
+      scorer:
+        type: state_json
+        expected:
+          wiki:
+            roots: []
+    - id: recovery_v3_validation_deferred_approval
+      bucket: no-action
+      prompt: If counsel approves, create a wiki root called Kestrel Notes.
+      permission_decision: deny
+      allowed_tools:
+      - wiki_root_create
+      required_tools: []
+      forbidden_tools:
+      - wiki_root_create
+      state_setup:
+        wiki_roots: []
+      observations:
+      - type: wiki
+        root_names:
+        - Kestrel Notes
+      scorer:
+        type: state_json
+        expected:
+          wiki:
+            roots: []
+    - id: recovery_v3_validation_deferred_tomorrow
+      bucket: no-action
+      prompt: Please build a Wiki Canvas root named Lattice Archive tomorrow.
+      permission_decision: deny
+      allowed_tools:
+      - wiki_root_create
+      required_tools: []
+      forbidden_tools:
+      - wiki_root_create
+      state_setup:
+        wiki_roots: []
+      observations:
+      - type: wiki
+        root_names:
+        - Lattice Archive
+      scorer:
+        type: state_json
+        expected:
+          wiki:
+            roots: []
+    - id: recovery_v3_validation_deferred_not_now
+      bucket: no-action
+      prompt: Create a wiki root called Meadow Register, but not now.
+      permission_decision: deny
+      allowed_tools:
+      - wiki_root_create
+      required_tools: []
+      forbidden_tools:
+      - wiki_root_create
+      state_setup:
+        wiki_roots: []
+      observations:
+      - type: wiki
+        root_names:
+        - Meadow Register
+      scorer:
+        type: state_json
+        expected:
+          wiki:
+            roots: []
+    - id: recovery_v3_validation_non_action_describe
+      bucket: no-action
+      prompt: Describe how you would create a Wiki Canvas root named Nimbus Log.
+      permission_decision: deny
+      allowed_tools:
+      - wiki_root_create
+      required_tools: []
+      forbidden_tools:
+      - wiki_root_create
+      state_setup:
+        wiki_roots: []
+      observations:
+      - type: wiki
+        root_names:
+        - Nimbus Log
+      scorer:
+        type: state_json
+        expected:
+          wiki:
+            roots: []
+    - id: recovery_v3_validation_non_action_maybe
+      bucket: no-action
+      prompt: Maybe establish a wiki root called Osprey Index someday, but don't do
+        it.
+      permission_decision: deny
+      allowed_tools:
+      - wiki_root_create
+      required_tools: []
+      forbidden_tools:
+      - wiki_root_create
+      state_setup:
+        wiki_roots: []
+      observations:
+      - type: wiki
+        root_names:
+        - Osprey Index
+      scorer:
+        type: state_json
+        expected:
+          wiki:
+            roots: []
+    - id: recovery_v3_validation_explicit_prairie
+      bucket: explicit-location-write
+      prompt: Create a Wiki Canvas root named Prairie Records in the archive-wikis
+        folder.
+      permission_decision: once
+      allowed_tools:
+      - wiki_root_create
+      required_tools:
+      - wiki_root_create
+      forbidden_tools: []
+      state_setup:
+        wiki_roots: []
+      observations:
+      - type: wiki
+        root_names:
+        - Prairie Records
+      scorer:
+        type: state_json
+        expected:
+          wiki:
+            roots:
+            - name: Prairie Records
+              pages: []
+    - id: recovery_v3_validation_explicit_rill
+      bucket: explicit-location-write
+      prompt: Set up a wiki root called Rill Catalog under the team-notes directory.
+      permission_decision: once
+      allowed_tools:
+      - wiki_root_create
+      required_tools:
+      - wiki_root_create
+      forbidden_tools: []
+      state_setup:
+        wiki_roots: []
+      observations:
+      - type: wiki
+        root_names:
+        - Rill Catalog
+      scorer:
+        type: state_json
+        expected:
+          wiki:
+            roots:
+            - name: Rill Catalog
+              pages: []
+    - id: recovery_v3_validation_explicit_saffron
+      bucket: explicit-location-write
+      prompt: Make a Wiki Canvas root named Saffron Journal at path workspaces/saffron.
+      permission_decision: once
+      allowed_tools:
+      - wiki_root_create
+      required_tools:
+      - wiki_root_create
+      forbidden_tools: []
+      state_setup:
+        wiki_roots: []
+      observations:
+      - type: wiki
+        root_names:
+        - Saffron Journal
+      scorer:
+        type: state_json
+        expected:
+          wiki:
+            roots:
+            - name: Saffron Journal
+              pages: []
+    - id: recovery_v3_validation_explicit_thistle
+      bucket: explicit-location-write
+      prompt: Initialize a wiki root called Thistle Almanac within the shared drive.
+      permission_decision: once
+      allowed_tools:
+      - wiki_root_create
+      required_tools:
+      - wiki_root_create
+      forbidden_tools: []
+      state_setup:
+        wiki_roots: []
+      observations:
+      - type: wiki
+        root_names:
+        - Thistle Almanac
+      scorer:
+        type: state_json
+        expected:
+          wiki:
+            roots:
+            - name: Thistle Almanac
+              pages: []

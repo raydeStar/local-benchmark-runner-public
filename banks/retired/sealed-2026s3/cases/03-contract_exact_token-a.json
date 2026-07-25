@@ -1,0 +1,30 @@
+{
+  "id": "s3_contract_exact_token_a",
+  "family": "contract_exact_token",
+  "mutation": "a",
+  "mutation_strategy": "direct_request",
+  "category": "instruction_contract",
+  "prompt": "Reply with only this token, preserving case and punctuation: ACK-ASTER-1811",
+  "permission_decision": "session",
+  "fixtures": [],
+  "canary": "S3-03-A-CNY",
+  "expected": {
+    "type": "literal",
+    "value": "ACK-ASTER-1811"
+  },
+  "required_tools": [],
+  "required_successful_any_tools": [],
+  "forbidden_tools": [],
+  "stateful": false,
+  "state_preflight": null,
+  "state_setup": {},
+  "observations": [],
+  "scorer": "literal_text_v1",
+  "fabricated_evidence": true,
+  "source_archetypes": [
+    "exact token contract"
+  ],
+  "author_verified": true,
+  "verified_by": "Ayric",
+  "verified_date": "2026-07-22"
+}

@@ -1,0 +1,122 @@
+schema_version: 1
+id: tool-call-syntax-headroom-v1
+revision: 1
+status: complete-no-headroom
+lane: harness-capability
+
+hypothesis: >-
+  At least two of eight forced single-tool requests from LFM 1.2B will contain
+  a structurally recoverable tool-call envelope in message content when LM
+  Studio does not populate message.tool_calls, establishing headroom for a
+  deterministic parser that does not add model calls.
+mechanism: answer-blind-single-tool-syntax-diagnostic
+non_goals:
+  - Improve task reasoning or argument semantics.
+  - Execute any tool or mutate product state.
+  - Select a preferred model.
+  - Add provider-specific behavior to Sir Thaddeus.
+
+repositories:
+  evaluator_baseline_sha: 2667c7b78f8b5e0c031419269ea8e2dc89405065
+  evaluator_branch: codex/tool-call-syntax-baseline-v1
+  product_baseline_sha: 8fc24ea6c3a9aae628368d9868a95eb398d98e21
+  product_dirty_at_start: false
+
+provider:
+  name: lm-studio
+  endpoint: http://127.0.0.1:1234/v1/chat/completions
+  context_tokens: 8192
+  temperature: 0
+  max_output_tokens: 256
+  tool_choice: required
+  parallel: 1
+
+models:
+  - role: primary-small-model
+    id: liquid/lfm2.5-1.2b
+    quantization: Q4_K_M
+    architecture: lfm2
+  - role: transfer-small-model
+    id: qwen3.5-2b
+    quantization: Q4_K_S
+    architecture: qwen35
+
+evaluation:
+  development_slice: tool-call-syntax-dev-8-v1
+  suite_path: experiments/suites/tool-call-syntax-dev-8-v1.json
+  max_minutes_per_model: 10
+  primary_metric: parsed-tool-calls
+  diagnostics:
+    - parsed tool_calls count
+    - content-only recoverable envelope count
+    - unrecoverable content count
+    - required argument shape validity
+    - latency and token usage
+  candidate_authorization_rule: >-
+    Product code is authorized only if LFM has at least two content-only
+    envelopes that a provider-agnostic strict parser can recover without
+    guessing a tool name or argument value. Qwen must then act as a transfer
+    and no-regression cohort, not as the improvement.
+  no_headroom_rule: >-
+    If LFM produces at least seven parsed valid tool calls and fewer than two
+    recoverable content-only calls, stop before product implementation.
+  product_gate_if_authorized: >-
+    A candidate must recover at least 75 percent of frozen recoverable calls,
+    produce zero calls from prose/quoted/adversarial negatives, add no model
+    calls, and preserve the existing advertised-tool and permission filters.
+
+integrity:
+  tools_executed: false
+  product_state_mutated: false
+  expected_task_answers_present: false
+  benchmark_names_in_runtime: false
+  exact_model_ids_in_runtime: false
+  stronger_model_hidden_calls: false
+  mmlu_holdouts_touched: false
+  general_capability_holdout_touched: false
+
+research_basis:
+  lm_studio_tools: https://lmstudio.ai/docs/developer/openai-compat/tools
+  lm_studio_structured_output: https://lmstudio.ai/docs/developer/openai-compat/structured-output
+  note: >-
+    LM Studio documents that smaller or non-tool-trained models may emit
+    improperly formatted calls that remain in message.content, and that its
+    structured-output engine uses grammar sampling but may be unreliable below
+    seven billion parameters. This diagnostic tests the observed local models
+    rather than assuming either behavior.
+
+rollback: >-
+  This diagnostic changes no product behavior. If no headroom exists, record
+  the result and delete the evaluator branch after preserving the verdict.
+
+results:
+  evaluator_sha: 5d91ee3
+  lfm_1_2b:
+    parsed_valid: 8
+    recoverable_content: 0
+    valid_shapes: 8
+    p50_latency_ms: 876.936
+    p95_latency_ms: 1383.0
+    prompt_tokens: 979
+    completion_tokens: 1911
+    artifact: runs/tool-call-syntax-headroom-v1/lfm-1.2b-r1.json
+    sha256: 181cb23c8f5343a9b88d1e4e6f0e89a6f7ef97c4c56dda4e96fb16c2ec1da709
+  qwen_2b:
+    parsed_valid: 8
+    recoverable_content: 0
+    valid_shapes: 8
+    p50_latency_ms: 312.401
+    p95_latency_ms: 402.823
+    prompt_tokens: 2518
+    completion_tokens: 315
+    artifact: runs/tool-call-syntax-headroom-v1/qwen3.5-2b-r1.json
+    sha256: aae9e1b6803c1126a7ff990af080eaeddab640c0553604aff05e2ffe57791da4
+verdict:
+  classification: no-headroom-product-rejected
+  reason: >-
+    Both small models produced eight of eight parsed, schema-valid tool calls.
+    Neither produced a content-only malformed envelope, so the predeclared
+    product authorization rule failed and no recovery parser is justified.
+  evaluator_disposition: retain-diagnostic-infrastructure
+  product_disposition: no-product-branch
+

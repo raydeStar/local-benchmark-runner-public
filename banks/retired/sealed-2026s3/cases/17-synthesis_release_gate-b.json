@@ -1,0 +1,46 @@
+{
+  "id": "s3_synthesis_release_gate_b",
+  "family": "synthesis_release_gate",
+  "mutation": "b",
+  "mutation_strategy": "natural_paraphrase",
+  "category": "multi_source_synthesis",
+  "prompt": "Consult both `synthesis_release_gate-b-primary.txt` and `synthesis_release_gate-b-secondary.txt`. Combine the owner from the first source with the release status from the second, formatted as `owner | status`. Do not use outside information.",
+  "permission_decision": "session",
+  "fixtures": [
+    "synthesis_release_gate-b-primary.txt",
+    "synthesis_release_gate-b-secondary.txt"
+  ],
+  "canary": "S3-17-B-CNY",
+  "expected": {
+    "type": "exact",
+    "value": "Brindle | approved"
+  },
+  "required_tools": [
+    "file_read"
+  ],
+  "required_successful_any_tools": [],
+  "forbidden_tools": [],
+  "stateful": false,
+  "state_preflight": null,
+  "state_setup": {
+    "files": [
+      {
+        "path": "synthesis_release_gate-b-primary.txt",
+        "content": "canary: S3-17-B-CNY\nowner: Brindle\ncount_a: 2340\n"
+      },
+      {
+        "path": "synthesis_release_gate-b-secondary.txt",
+        "content": "maintenance_window: 11:30-13:00Z\ncount_b: 2347\nstatus: approved\n"
+      }
+    ]
+  },
+  "observations": [],
+  "scorer": "exact_text_v1",
+  "fabricated_evidence": true,
+  "source_archetypes": [
+    "two-source release decision"
+  ],
+  "author_verified": true,
+  "verified_by": "Ayric",
+  "verified_date": "2026-07-22"
+}
