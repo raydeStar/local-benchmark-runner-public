@@ -68,6 +68,17 @@ the hash. Sealing and retiring a bank must not change the value it was
 predeclared under, or the guarantee is uncheckable after release. `retire_bank()`
 re-verifies and raises if the hash moves.
 
+**The hash is over exact bytes, which makes line endings part of the
+instrument.** `sealed-2026s3` was sealed on Windows, so its canonical case files
+use CRLF. Git's default `text=auto` stores LF and re-expands to CRLF only on
+Windows checkouts, so before this was caught `benchrun bank verify` produced the
+published hash on Windows and a different one on Linux and macOS — the
+verification command in the README failed for most people who cloned the
+repository. `.gitattributes` now marks every bank path `-text`, so the blob is
+stored and checked out verbatim everywhere. Anything that hashes exact bytes and
+lives in git needs this; a bank that verifies on only one platform is not
+verifiable.
+
 ### 6. Expected outcomes private until the bank is spent
 
 `expected_outcomes_private_until_campaign_complete: true` is required

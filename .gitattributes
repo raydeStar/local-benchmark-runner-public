@@ -1,0 +1,19 @@
+# Normal text handling by default. Later rules win, so the bank overrides below
+# must come after this line.
+* text=auto
+
+# Bank contents are hash-committed: a sealed bank's SHA-256 is computed over the
+# exact bytes of its spec and case files, and that hash is published before the
+# bank is ever used to measure anything.
+#
+# Git's line-ending translation therefore cannot be allowed anywhere near them.
+# `sealed-2026s3` was sealed on Windows, so its canonical bytes use CRLF. Under
+# the default `text=auto` behaviour git stores LF and re-expands to CRLF only on
+# Windows checkouts, which meant `benchrun bank verify` produced the published
+# hash on Windows and a different one on Linux and macOS. The instrument has to
+# be byte-identical for everyone, or the published hash proves nothing.
+#
+# `-text` disables all translation: the blob is stored verbatim and checked out
+# verbatim on every platform.
+banks/**            -text
+eval/banks/**       -text

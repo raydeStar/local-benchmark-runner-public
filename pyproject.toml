@@ -19,7 +19,11 @@ dependencies = [
 dev = [
   "pytest>=8.2",
   "pytest-cov>=5.0",
-  "ruff>=0.8",
+  # Pinned exactly. An unpinned linter makes CI non-deterministic: ruff 0.16
+  # enables isort (I001) and E402 by default where 0.8 did not, so a green
+  # local run turned into 205 CI findings on an unchanged tree. Bump this
+  # deliberately, and fix the new findings in the same commit.
+  "ruff==0.8.2",
 ]
 leaderboard = [
   "immutabledict>=4.2",
@@ -46,3 +50,9 @@ markers = [
 [tool.ruff]
 line-length = 100
 target-version = "py311"
+
+[tool.ruff.lint]
+# Stated explicitly rather than inherited from whichever ruff is installed, so
+# the rule set does not change under us on a version bump. These are ruff 0.8's
+# defaults: pycodestyle errors plus pyflakes.
+select = ["E4", "E7", "E9", "F"]
