@@ -143,6 +143,8 @@ be linked here.*
 
 ## Related
 
+[Agent Experiment Kit](https://github.com/raydeStar/agent-experiment-kit) checks whether paired evidence supports a change. This runner produces observations and verifies task outcomes. The demo bank is a first-run check.
+
 [**Sir Thaddeus**](https://github.com/raydeStar/sir-thaddeus) — the local-first AI
 assistant this harness was built to measure.
 
